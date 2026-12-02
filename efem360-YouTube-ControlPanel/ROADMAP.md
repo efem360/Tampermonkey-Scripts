@@ -1,44 +1,41 @@
-# Roadmap
+# Development Roadmap
 
-This document describes project direction and work priorities. A roadmap is a planning document, not a promise or evidence that an item is complete. Status must reflect the actual repository state. Keep synchronized with [ROADMAP.TR.MD](./ROADMAP.TR.MD).
+This file tracks future work and current priorities. It is not proof that an item is complete. Keep it synchronized with ROADMAP.TR.MD.
 
-## Status vocabulary
-- **Not started:** no implementation work has begun.
-- **In progress:** implementation is actively being changed.
-- **Blocked:** work cannot proceed until a dependency or decision is resolved.
-- **Ready for testing:** implementation exists but has not passed the required tests.
-- **Verified:** required checks and documented test cases passed.
-- **Released:** included in a tagged/published release.
+## Current release: 2.3.1
 
-## Priority 0 — Reliability
-- [ ] Redesign the module lifecycle so every module has deterministic start/stop behavior.
-- [ ] Capture and execute cleanup callbacks for bundled modules.
-- [ ] Make startup idempotent and handle partial startup failures.
-- [ ] Ensure late asynchronous startup results are cleaned if a module is disabled.
-- [ ] Prevent duplicate listeners, observers, timers, styles and injected UI.
-- [ ] Preserve the protected 2.2.0 backup unchanged.
+### Completed in 2.3.1
+- [x] Add Rainbow Theme as a separate panel module.
+- [x] Respect reduced-motion preferences and preserve focus outlines in the Rainbow Theme CSS.
+- [x] Replace global document mouse-handler assignments in panel dragging with scoped Pointer Events.
+- [x] Make built-in module cleanup exception-safe.
+- [x] Track bundled-module startup state and optional cleanup callbacks.
+- [x] Move versioned 2.2.0 and 2.3.0 snapshots into Backup.
 
-## Priority 1 — Integration and compatibility
-- [ ] Review all source scripts for permissions, external dependencies, network calls and storage-key collisions.
-- [ ] Consolidate Smart Automatic Like with the existing Automatic Like feature.
-- [ ] Consolidate User Blocker with the existing Blacklist feature.
-- [ ] Repair or replace the Tabbed View source before considering integration.
-- [ ] Review the privacy, reliability and necessity of Age Restriction Bypass proxy endpoints.
-- [ ] Review the remaining source scripts for feature overlap and host restrictions.
+### Priority 0 — Runtime reliability
+- [ ] Add explicit cleanup functions to every bundled module; do not rely solely on page reload for module shutdown.
+- [ ] Audit asynchronous startup and cancellation paths in every bundled source module.
+- [ ] Verify that all observers, intervals, timeouts, event listeners, injected styles and UI nodes are released.
+- [ ] Add module-specific failure reporting and state recovery.
 
-## Priority 2 — User interface and settings
-- [ ] Redesign the control panel theme and responsive layout.
-- [ ] Standardize module settings, defaults, persistence and reset behavior.
-- [ ] Add clear module status, error messages and diagnostic information.
-- [ ] Document keyboard shortcuts and host-specific availability.
+### Priority 1 — Consolidation and compatibility
+- [x] Integrate Rainbow Theme without its original global focus-outline suppression.
+- [ ] Consolidate Smart Automatic Like improvements into the existing Automatic Like module only after comparing settings and behavior.
+- [ ] Review User Blocker features against Blacklist without importing its external GM4 polyfill dependency.
+- [ ] Recreate Tabbed View from a valid source; its current source body duplicates Age Restriction Bypass.
+- [ ] Reassess Comment Column styling against Move Comments to Side to avoid duplicate CSS.
+- [ ] Re-audit all standalone source metadata and network permissions.
+- [ ] Check YouTube, YouTube Music and Studio host-specific behavior after YouTube UI changes.
 
-## Priority 3 — Verification and release
-- [ ] Add repeatable static checks and browser automation where feasible.
-- [ ] Execute real-browser tests in Chrome with Tampermonkey on YouTube and YouTube Music.
-- [ ] Test enable, disable, re-enable, reload, SPA navigation and cleanup for every module.
-- [ ] Record environment, steps, expected result, actual result and evidence in Tests/TEST-RESULTS.md.
-- [ ] Update version, changelog, documentation and installation URLs together.
-- [ ] Publish only after release criteria in Tests/TEST-PLAN.md are satisfied.
+### Priority 2 — Verification
+- [ ] Run the repository JavaScript syntax workflow after every code update.
+- [ ] Perform real Chrome + Tampermonkey tests for each module.
+- [ ] Test enable, disable, re-enable, page reload, SPA navigation and cleanup for every module.
+- [ ] Test supported hosts and document unsupported hosts.
+- [ ] Record only tests actually performed in the project README files.
 
-## Release gate
-A module must not be marked Verified solely because it parses. Verification requires its documented runtime tests, including disable/cleanup behavior. Any skipped test must be explicitly recorded as Not tested.
+### Release policy
+- Archive the exact previous release in Backup before replacing the active userscript.
+- Verify backup identity with a cryptographic hash.
+- Update version metadata, UI version, changelog and both README language versions together.
+- Keep backups immutable and retain all released versions.
