@@ -1,21 +1,20 @@
 # efem360 YouTube Control Panel
 
-A Tampermonkey userscript project that brings selected YouTube enhancements together under a central control panel.
+A Tampermonkey userscript that combines selected YouTube enhancements in one control panel.
 
 ## Current release
 
-- **Master Hub:** 2.3.0
+- **Master Hub:** 2.3.1
+- **Modules:** 19 (6 built-in and 13 bundled)
 - **Userscript manager:** [Tampermonkey](https://www.tampermonkey.net/)
 - **Maintainer:** [Kemal Kalender (@efem360)](https://github.com/efem360)
 - **License:** GPL-3.0
 
-**[Install or update Master Hub 2.3.0](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
+**[Install or update Master Hub 2.3.1](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
 
 Open the panel with **Ctrl + Alt + Y**, or use the command registered in the Tampermonkey menu.
 
 ## Included modules
-
-Master Hub 2.3.0 contains 18 modules: six built-in modules and 12 bundled source modules.
 
 | Module | Function |
 |---|---|
@@ -26,6 +25,7 @@ Master Hub 2.3.0 contains 18 modules: six built-in modules and 12 bundled source
 | Return Dislike Counts | Retrieves dislike information from the Return YouTube Dislike service. |
 | Premium Logo | Applies a Premium-style appearance to the YouTube logo; it does not provide Premium access. |
 | Move Comments to Side | Moves the comments area to a side column on wide layouts. |
+| Rainbow Theme and Animations | Adds animated rainbow color transitions and like/dislike effects; respects reduced-motion preferences. |
 | Subscriber Channel Highlighter | Highlights channels identified as subscribed. |
 | Subscription Filter | Filters supported feeds and recommendations according to subscription status. |
 | Hide Live Chat by Default | Starts live-stream chat in its collapsed/hidden state. |
@@ -38,52 +38,64 @@ Master Hub 2.3.0 contains 18 modules: six built-in modules and 12 bundled source
 | AI Content Filter | Filters content according to its Made with AI label. |
 | Show Commenter Names | Attempts to show channel names instead of @handles on supported YouTube surfaces. |
 
+The six built-in modules are Automatic Like, Blacklist, Auto-skip Shorts, Hide Top Bar, Return Dislike Counts and Move Comments to Side. Premium Logo and the other 12 bundled modules run through the bundled-module runner. Rainbow Theme is the 13th bundled module.
+
 ## Usage and compatibility
 
-Module states are stored through Tampermonkey storage. The six built-in modules are designed to start and stop directly from the panel. Bundled modules are initialized through the Master Hub runner.
+Module states are stored through Tampermonkey storage. Built-in modules start and stop directly. Bundled modules currently use a page reload when their state is changed; the reload tears down the previous page context, including its page-scoped timers, observers and event listeners. The runner now stores an optional cleanup callback when a module returns one and handles late startup completion, but the bundled source modules do not all expose an in-place teardown callback yet. Do not interpret this as proof that each bundled module supports live teardown without a reload.
 
-**Known limitation in 2.3.0:** the bundled-module runner does not register a teardown callback on each module instance. The panel's stop path only invokes a module's `cleanup` callback when one is registered. As a result, disabling bundled modules is not currently guaranteed to remove their event listeners, observers, timers or injected UI. See [Sorunlar.txt](./Sorunlar.txt) for the audit findings. Do not treat the panel's OFF state as proof that every bundled feature has fully stopped.
+Rainbow Theme is enabled on www.youtube.com. YouTube Music Control Center is intended for music.youtube.com. The commenter-name module is configured for YouTube, YouTube Music and YouTube Studio. Other modules are subject to their host guards and source-script behavior.
 
-YouTube Music Control Center is intended for `music.youtube.com`. The commenter-name module is configured for YouTube, YouTube Music and YouTube Studio. Other modules are subject to their host guards and source-script behavior.
+## 2.3.1 changes
+
+- Added Rainbow Theme and Animations as the 19th panel module. Its global focus-outline removal was changed to outline: revert, and a prefers-reduced-motion rule was added.
+- Replaced panel dragging based on document.onmousemove and document.onmouseup with scoped Pointer Events listeners managed by an AbortController. Closing the panel removes those listeners and no longer overwrites page-level handlers.
+- Made module cleanup exception-safe so a thrown cleanup callback does not leave a stale module instance or style registry entry.
+- Added explicit bundled-module startup state and optional late-cleanup handling.
+- Made notifications tolerate document-start execution before document.body exists.
+- Centralized the visible version string as 2.3.1.
 
 ## Permissions and privacy
 
-The userscript requests Tampermonkey APIs for storage, styles, menu commands, notifications, XMLHttpRequest, `unsafeWindow` and value-change listeners. Network permissions include the Return YouTube Dislike service and GitHub Gist endpoints used by the subscriber highlighter. Review the permissions shown by Tampermonkey before installation.
+The userscript requests Tampermonkey APIs for storage, styles, menu commands, notifications, XMLHttpRequest, unsafeWindow, value-change listeners and script metadata. Network permissions in the active header include Return YouTube Dislike, YouTube and GitHub Gist endpoints. Review the permissions shown by Tampermonkey before installation.
 
-Some source scripts may contact external services. In particular, the standalone age-restriction bypass source uses alternate proxy endpoints. Review its source and network behavior before installing it. It is not included in Master Hub 2.3.0.
+The Rainbow Theme module itself adds CSS and does not introduce a new network endpoint. Some standalone sources in Kaynaklar have additional requirements. The User Blocker source loads an external GM4 polyfill; the Age Restriction Bypass source sends requests through third-party proxy hosts. Neither source is integrated into Master Hub 2.3.1.
 
-## Source scripts
+## Source scripts and integration decisions
 
-The `Kaynaklar/` directory contains the Master Hub 2.2.0 source snapshot and 18 standalone feature scripts. The six most recently added feature scripts are **not included** in Master Hub 2.3.0:
+The Kaynaklar directory contains the 2.2.0 source snapshot and 18 standalone feature scripts.
 
-- Smart Automatic Like
-- Rainbow Theme and Animations
-- User Blocker
-- Tabbed View
-- Age Restriction Bypass
-- Comment Column and Layout Cleanup
+- Rainbow Theme and Animations is integrated in 2.3.1.
+- Smart Automatic Like overlaps with the built-in Automatic Like module; a second like engine is not started.
+- User Blocker overlaps with the built-in Blacklist module and loads an external GM4 polyfill; it is not integrated as a second blocker.
+- Comment Column and Layout Cleanup overlaps with the existing Move Comments to Side styling; it is not added as a duplicate module.
+- Tabbed View and Age Restriction Bypass have byte-for-byte identical JavaScript bodies after their metadata headers. The Tabbed View source therefore does not implement its advertised tabbed interface and is not integrated.
+- Age Restriction Bypass depends on third-party proxy hosts and is not integrated.
 
-Some of these overlap with existing Master Hub features. The Tabbed View file currently has the same JavaScript body as the Age Restriction Bypass file; it does not implement the tab feature claimed by its name. See [Kaynaklar/README.md](./Kaynaklar/README.md) for the source inventory and notes.
+See [Kaynaklar/README.md](./Kaynaklar/README.md) for the complete inventory and source-level notes.
 
 ## Verification status
 
-The 2.3.0 source passed a JavaScript syntax parse check during this review. The six newly added standalone source files also passed syntax parsing after their metadata URL corrections. This is **static validation only**.
+The 2.3.1 source has been updated in the repository. A repository GitHub Actions workflow runs node --check against JavaScript files under this project directory. The result of the workflow triggered by this release must be checked before syntax validation is reported as passed.
 
-No end-to-end test was performed in a live YouTube session under Tampermonkey. DOM selectors, YouTube internal APIs, account-dependent behavior, navigation transitions and actual module teardown therefore remain unverified. The known defects found during static inspection are listed in [Sorunlar.txt](./Sorunlar.txt).
+A syntax check is static validation only. It does not prove that YouTube DOM selectors, internal APIs, account-dependent behavior, SPA navigation or module behavior work in a live browser. No live Chrome + Tampermonkey end-to-end test was performed as part of this update.
 
-## Version history and backup
+## Version history and backups
 
-- **2.3.0:** Current Master Hub release — [Master-Hub.user.js](./Master-Hub.user.js)
-- **2.2.0:** Preserved backup — [Master-Hub-2.2.0-backup.user.js](./Master-Hub-2.2.0-backup.user.js)
+- **2.3.1:** Current release — [Master-Hub.user.js](./Master-Hub.user.js)
+- **2.3.0:** Previous release — [Backup/Master-Hub-2.3.0-backup.user.js](./Backup/Master-Hub-2.3.0-backup.user.js)
+- **2.2.0:** Preserved initial backup — [Backup/Master-Hub-2.2.0-backup.user.js](./Backup/Master-Hub-2.2.0-backup.user.js)
 
-The 2.2.0 backup must remain unchanged.
+Before publishing each future release, copy the exact currently released userscript into Backup, verify the copy by Git blob SHA (and SHA-256 when available), and only then replace the active file. Backups are immutable and must never be edited in place. See [Backup/README.md](./Backup/README.md).
 
-## Documentation language
+## Project files
 
-- English: [README.md](./README.md)
-- Turkish: [README.TR.MD](./README.TR.MD)
-
-Keep both files synchronized whenever project documentation changes.
+- [Changelog](./CHANGELOG.md) — released changes by version.
+- [Roadmap](./ROADMAP.md) — planned work and priorities.
+- [Source inventory](./Kaynaklar/README.md) — standalone scripts, metadata and integration status.
+- [Backup policy](./Backup/README.md) — immutable release snapshots and restore procedure.
+- [GPL-3.0 license](./LICENSE).
+- [GitHub Actions JavaScript syntax workflow](../.github/workflows/youtube-controlpanel-js-check.yml) — syntax parsing only; not a browser test.
 
 ## Support
 
@@ -91,18 +103,4 @@ Keep both files synchronized whenever project documentation changes.
 - [Issues and bug reports](https://github.com/efem360/Tampermonkey-Scripts/issues)
 - [Maintainer: @efem360](https://github.com/efem360)
 
-## Project documentation
-
-- [Changelog](./CHANGELOG.md) — released changes by version.
-- [Roadmap](./ROADMAP.md) — planned work, priorities and status definitions.
-- [Contributing guide](./CONTRIBUTING.md) — code, review, testing and documentation rules.
-- [Security policy](./SECURITY.md) — responsible vulnerability reporting and security practices.
-- [License](./LICENSE) and [Turkish license guide](./LICENSE.TR.MD) — GPL-3.0 license text and Turkish explanation.
-- [Backup guide](./Backup/README.md) — immutable snapshots and restore procedure.
-- [Test documentation](./Tests/README.md) — [test plan](./Tests/TEST-PLAN.md) and [test results](./Tests/TEST-RESULTS.md).
-- [Architecture](./Docs/ARCHITECTURE.md), [module catalog](./Docs/MODULES.md) and [permissions/privacy](./Docs/PERMISSIONS.md).
-- [GitHub Actions syntax workflow](../.github/workflows/youtube-controlpanel-js-check.yml) — automated JavaScript parsing; it does not replace browser tests.
-
-Turkish documentation is available in the corresponding `.TR.MD` files where provided. Keep language pairs synchronized. GitHub issue templates are stored in the repository-level `.github/ISSUE_TEMPLATE/` directory.
-
-- [Turkish contributing guide](./CONTRIBUTING.TR.MD), [Turkish security policy](./SECURITY.TR.MD) and [English issue report](./Sorunlar.EN.txt).
+Keep README.md and README.TR.MD synchronized in every project update.
