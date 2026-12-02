@@ -32,7 +32,7 @@ efem360 YouTube Control Panel is a modular userscript project. The existing Mast
 | Master Hub baseline | 2.2.0 |
 | Master Hub source/reference | [Kaynaklar/efem360 Master-Hub.js](./Kaynaklar/efem360%20Master-Hub.js) |
 | Preserved baseline backup | [Master-Hub-2.2.0-backup.user.js](./Master-Hub-2.2.0-backup.user.js) |
-| Additional source files | 11 |
+| Additional source files | 12 |
 | Source directory | [Kaynaklar/](./Kaynaklar/) |
 
 The backup file is retained separately at the project root. The source library copy is the working reference for future review and integration. Do not overwrite the backup when preparing a new version.
@@ -70,7 +70,7 @@ The following files were present in the GitHub `Kaynaklar/` directory when this 
 | [efem360 YouTube Otomatik Oynatmayı Kapat.js](./Kaynaklar/efem360%20YouTube%20Otomatik%20Oynatmay%C4%B1%20Kapat.js) | 1.0.0 | Disables autoplay for playlists, channel trailers, home previews and Shorts. |
 | [efem360 YouTube Otomatik Özetleyici.js](./Kaynaklar/efem360%20YouTube%20Otomatik%20%C3%96zetleyici.js) | 1.0.0 | Automatically opens the Ask panel on watch pages, submits a summary prompt in the selected language and provides panel/chat shortcuts. |
 | [efem360 YouTube Premium Logo.js](./Kaynaklar/efem360%20YouTube%20Premium%20Logo.js) | 1.0.0 | Changes the YouTube logo to a Premium-style appearance for signed-in users; it does not enable Premium features. |
-| [efem360 YouTube Yapay Zeka İçerik Filtresi.js](./Kaynaklar/efem360%20YouTube%20Yapay%20Zeka%20%C4%B0%C3%A7erik%20Filtresi.js) | 1.0.0 | Hides, dims or selectively shows videos and Shorts based on the “Made with AI” label. |
+| [efem360 YouTube Yapay Zeka İçerik Filtresi.js](./Kaynaklar/efem360%20YouTube%20Yapay%20Zeka%20%C4%B0%C3%A7erik%20Filtresi.js) | 1.0.0 | Hides, dims or selectively shows videos and Shorts based on the “Made with AI” label. |\n| [efem360 YouTube Yorumcu İsimlerini Göster.js](./Kaynaklar/efem360%20YouTube%20Yorumcu%20%C4%B0simlerini%20G%C3%B6ster.js) | 1.0.0* | Replaces visible @handles with channel names across YouTube, YouTube Music, YouTube Studio and live chat. Its current userscript metadata header appears malformed; repair and validate it before installation. |
 
 ### Source-level considerations for integration
 
@@ -132,7 +132,7 @@ efem360 YouTube Control Panel, YouTube için Tampermonkey betiklerini merkezi bi
 
 ### Kaynak dosyalarındaki özellikler
 
-`Kaynaklar/` klasöründe Master Hub dâhil 12 JavaScript dosyası vardır. Master Hub dışındaki 11 kaynak şu özellikleri kapsar:
+``Kaynaklar/` klasöründe Master Hub dâhil 13 JavaScript dosyası vardır. Master Hub dışındaki 12 kaynak şu özellikleri kapsar:
 
 - **Abone Kanal Vurgulayıcı:** Abone olunan kanalları kanal kimliği, kullanıcı adı ve kanal adına göre tanır; eşleşen bağlantıları yeşil renkle vurgular.
 - **Abonelik Filtresi:** Ana sayfa, izleme önerileri ve Keşfet akışlarını abone olunan kanallarla sınırlar.
@@ -144,7 +144,7 @@ efem360 YouTube Control Panel, YouTube için Tampermonkey betiklerini merkezi bi
 - **Otomatik Oynatmayı Kapat:** Oynatma listeleri, kanal tanıtımları, ana sayfa önizlemeleri ve Shorts otomatik oynatmasını devre dışı bırakır.
 - **Otomatik Özetleyici:** İzleme sayfasındaki Soru/Ask panelini açar, seçilen dilde özet istemi gönderir ve panel/sohbet kısayolları sağlar.
 - **Premium Logo:** Oturum açmış kullanıcılar için logonun görünümünü Premium tarzına dönüştürür; Premium aboneliği sağlamaz.
-- **Yapay Zeka İçerik Filtresi:** “Yapay zeka ile oluşturuldu” etiketine göre videoları ve Shorts içeriklerini gizler, soluklaştırır veya yalnızca bu içerikleri gösterir.
+- **Yapay Zeka İçerik Filtresi:** “Yapay zeka ile oluşturuldu” etiketine göre videoları ve Shorts içeriklerini gizler, soluklaştırır veya yalnızca bu içerikleri gösterir.\n- **Yorumcu İsimlerini Göster:** YouTube, YouTube Music, YouTube Studio ve canlı sohbetlerde @handle yerine kanal adını göstermeyi amaçlar. Kaynak dosyasının userscript metadata başlığı şu an bozuk göründüğünden kurulumdan önce düzeltilip doğrulanmalıdır.
 
 Dosya adları, sürümleri ve ayrıntılı kaynak açıklamaları yukarıdaki **Kaynaklar — Source Library** tablosundadır.
 
