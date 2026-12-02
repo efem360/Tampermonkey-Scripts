@@ -1,29 +1,47 @@
 # Sürüm Değişiklik Günlüğü
 
-Projede yayımlanan sürümlerdeki önemli değişiklikler burada kaydedilir. Bu dosya planlanan işleri değil, gerçekleşmiş değişiklikleri açıklar. Tarihler ISO 8601 (YYYY-AA-GG) biçimindedir. İngilizce karşılığı [CHANGELOG.md](./CHANGELOG.md) ile eş zamanlı tutulmalıdır.
+Yayımlanan sürümlerdeki önemli değişiklikler burada kaydedilir. Planlanan işler ROADMAP.TR.MD dosyasında tutulur. Bu dosya CHANGELOG.md ile eş zamanlı güncellenmelidir.
+
+## [2.3.1] - 2026-12-03
+
+### Eklenenler
+- Gökkuşağı Teması ve Animasyonlar 19. modül (13. entegre modül) olarak eklendi.
+
+### Değiştirilenler
+- Görünen sürüm bilgisi 2.3.1 olarak tek kaynaktan yönetilecek şekilde düzenlendi.
+- Panel sürüklemesi, document.onmousemove ve document.onmouseup yerine AbortController ile yönetilen Pointer Events dinleyicilerine taşındı.
+- Gökkuşağı Teması'na azaltılmış hareket desteği eklendi ve outline: revert ile tarayıcı/kullanıcı odak çerçevesi davranışı korundu.
+- Entegre modül başlatma durumu ve isteğe bağlı temizleme geri çağrısı yönetimi eklendi.
+
+### Düzeltilenler
+- Panel kapatıldığında sürükleme dinleyicileri kaldırılır; sayfanın mouse olay işleyicileri artık ezilmez.
+- Temizleme geri çağrısı hata verdiğinde modül örneğinin ve stil kaydının silinmesi engellenmez.
+- Bildirimler document.body henüz yoksa document.documentElement üzerinden eklenebilir.
+
+### Bilinen sınırlamalar
+- Entegre modüllerin tamamı yerinde temizleme geri çağrısı döndürmüyor. Durum değiştirme işlemi eski sayfa bağlamını sonlandırmak için şu anda sayfayı yeniliyor.
+- Bu sürüm için gerçek Chrome + Tampermonkey uçtan uca testi yapılmadı. Sözdizimi doğrulaması çalışma zamanı doğrulaması değildir.
+- Akıllı Otomatik Beğeni ve Kullanıcı Engelleyici yerleşik modüllerle örtüşür; Sekmeli Görünüm, Yaş Sınırı Atlama kod gövdesini kopyalar; Yaş Sınırı Atlama üçüncü taraf proxy kullanır.
 
 ## [2.3.0] - 2026-12-03
 
 ### Eklenenler
 - Altı yerleşik ve 12 entegre kaynak modülünden oluşan toplam 18 modüllü merkezi Master Hub sürümü.
-- İngilizce ve Türkçe proje dokümantasyonu ile kaynak envanteri.
 
 ### Değiştirilenler
 - Son eklenen altı bağımsız kaynak betiğinin metadata URL alanları düzeltildi.
 
 ### Bilinen sınırlamalar
-- Temizleme geri çağrıları tutarlı biçimde kaydedilmediği için entegre modüllerin durdurulması güvenilir değil.
-- Daha sonra eklenen altı kaynak betiği bu sürüme entegre edilmedi.
-- Sekmeli Görünüm kaynak dosyası, Yaş Sınırı Atlama dosyasının JavaScript gövdesini kopyalıyor.
-- Statik sözdizimi kontrolleri yapıldı; canlı YouTube/Tampermonkey uçtan uca testi yapılmadı.
+- Sonradan eklenen altı bağımsız kaynak betiğinin tamamı entegre edilmedi.
+- Sekmeli Görünüm kaynak dosyası, Yaş Sınırı Atlama JavaScript gövdesini kopyalıyor.
+- Statik sözdizimi kontrolleri yapıldı; canlı YouTube/Tampermonkey uçtan uca testleri yapılmadı.
 
 ## [2.2.0] - Korunan yedek
-- `Master-Hub-2.2.0-backup.user.js` adıyla koruma altındadır.
-- Bu kayıt 2.2.0'ın güncel sürüm olduğunu değil, yedek olarak saklandığını belirtir.
+- Backup/Master-Hub-2.2.0-backup.user.js konumunda değiştirilemez anlık görüntü olarak saklanır.
 
-## Kayıt kuralları
+## Sürüm kayıt kuralları
 - Yayımlanan her sürüm için yeni bölüm açın.
-- Eklenenler, Değiştirilenler, Düzeltilenler, Kaldırılanlar, Güvenlik ve Bilinen Sınırlamalar başlıklarını kullanın.
+- Eklenenler, Değiştirilenler, Düzeltilenler, Kaldırılanlar ve Bilinen Sınırlamalar başlıklarını kullanın.
 - Kullanıcıya görünen davranışı ve geçiş etkilerini açıklayın.
 - Planlanan veya doğrulanmamış işleri tamamlanmış gibi yazmayın.
-- Uygunsa ilgili sorun ve test raporlarına bağlantı verin.
+- Gerçekleştirilen statik/CI kontrollerini kaydedin; tarayıcı testi yapılmadıysa bunu açıkça belirtin.
