@@ -39,7 +39,7 @@ Review the source code and requested permissions before installation. `@grant`, 
 
 ## Update and metadata URLs
 
-The `@homepageURL`, `@supportURL`, `@updateURL` and `@downloadURL` fields in all 19 JavaScript files have been aligned with their current repository locations.
+The six most recently added JavaScript files had their `@homepageURL`, `@supportURL`, `@updateURL` and `@downloadURL` fields corrected to their current repository locations. The other 13 files were not comprehensively re-audited during this documentation update; verify their metadata before relying on this inventory for release.
 
 - `@homepageURL`: the GitHub blob page for the file in this directory.
 - `@supportURL`: [Project GitHub Issues](https://github.com/efem360/Tampermonkey-Scripts/issues).
