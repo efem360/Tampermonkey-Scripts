@@ -170,6 +170,10 @@
     }
 
     function startModule(key) {
+        const host = location.hostname;
+        if (host === 'studio.youtube.com' && key !== 'commenterNames') return;
+        if (host === 'music.youtube.com' && key !== 'musicControl' && key !== 'commenterNames') return;
+        if (!['www.youtube.com', 'm.youtube.com', 'music.youtube.com', 'studio.youtube.com'].includes(host)) return;
         if (moduleInstances[key]) return;
 
         switch(key) {
