@@ -1,62 +1,92 @@
 # efem360 YouTube Control Panel
 
-YouTube deneyimini tek bir Tampermonkey userscript'i ve merkezi yönetim paneli üzerinden düzenleyen proje.
+A Tampermonkey userscript project that brings selected YouTube enhancements together under a central control panel.
 
-## Güncel sürüm
+## Current release
 
 - **Master Hub:** 2.3.0
-- **Betik yöneticisi:** [Tampermonkey](https://www.tampermonkey.net/)
-- **Geliştirici:** [Kemal Kalender (@efem360)](https://github.com/efem360)
-- **Lisans:** GPL-3.0
+- **Userscript manager:** [Tampermonkey](https://www.tampermonkey.net/)
+- **Maintainer:** [Kemal Kalender (@efem360)](https://github.com/efem360)
+- **License:** GPL-3.0
 
-**[Master Hub 2.3.0 — Kur / Güncelle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
+**[Install or update Master Hub 2.3.0](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
 
-Paneli **Ctrl + Alt + Y** kısayoluyla veya Tampermonkey menüsündeki komutla açabilirsiniz.
+Open the panel with **Ctrl + Alt + Y**, or use the command registered in the Tampermonkey menu.
 
-## Modüller
+## Included modules
 
-| Modül | İşlev |
+Master Hub 2.3.0 contains 18 modules: six built-in modules and 12 bundled source modules.
+
+| Module | Function |
 |---|---|
-| Otomatik Beğeni | Belirlenen oynatma yüzdesinde videoyu beğenir. |
-| Karaliste Oluştur | Belirlenen kanalların video, Shorts ve yorum içeriklerini filtreler. |
-| Shorts'ları Oto Geç | Shorts videosunun sonuna yaklaşınca sonraki videoya geçer. |
-| Üst Bar Gizle | YouTube üst başlık alanını gizler. |
-| Beğenmeme Sayılarını Aktif Et | Return YouTube Dislike hizmetinden beğenmeme bilgisi alır. |
-| Premium Logo | YouTube logosunun görünümünü Premium tarzına dönüştürür; Premium erişimi sağlamaz. |
-| Yorumları Yana Taşı | Geniş ekranlarda yorum alanını yan tarafa taşır. |
-| Abone Kanal Vurgulayıcı | Abone olunan kanalları sayfalardaki bağlantılar üzerinden vurgular. |
-| Abonelik Filtresi | Akış ve önerileri abonelik durumuna göre filtreler. |
-| Canlı Sohbeti Varsayılan Gizle | Canlı yayın sohbetini varsayılan olarak kapalı başlatır. |
-| Hız Kontrol Paneli | Oynatıcıya 0.5x adımlarla 5.0x hız kontrolü ekler. |
-| Katıl'a Özel Videoları Gizle | Üyelere özel içerik etiketli video kartlarını gizler. |
-| Kompakt İzleme Görünümü | İzleme sayfasındaki öneri küçük resimlerini ve başlıklarını küçültür. |
-| YouTube Music Kontrol Merkezi | YouTube Music için tema, kontrol paneli, ekolayzır, tekrar ve önbellek özellikleri sunar. |
-| Otomatik Oynatmayı Kapat | Önizleme, oynatma listesi ve Shorts otomatik oynatmasını devre dışı bırakır. |
-| Otomatik Video Özetleyici | YouTube Soru paneli üzerinden otomatik özet istemi gönderir. |
-| Yapay Zekâ İçerik Filtresi | İçerikleri Yapay Zekâ etiketi durumuna göre filtreler. |
-| Yorumcu İsimlerini Göster | Desteklenen YouTube yüzeylerinde @handle yerine kanal adını gösterir. |
+| Automatic Like | Likes the current video after the configured watch percentage is reached. |
+| Blacklist | Filters videos, Shorts and comments from configured channels. |
+| Auto-skip Shorts | Advances to the next Short near the end of the current one. |
+| Hide Top Bar | Hides the YouTube masthead/header area. |
+| Return Dislike Counts | Retrieves dislike information from the Return YouTube Dislike service. |
+| Premium Logo | Applies a Premium-style appearance to the YouTube logo; it does not provide Premium access. |
+| Move Comments to Side | Moves the comments area to a side column on wide layouts. |
+| Subscriber Channel Highlighter | Highlights channels identified as subscribed. |
+| Subscription Filter | Filters supported feeds and recommendations according to subscription status. |
+| Hide Live Chat by Default | Starts live-stream chat in its collapsed/hidden state. |
+| Playback Speed Panel | Adds playback speed controls in 0.5x steps up to 5.0x. |
+| Hide Members-only Videos | Hides video cards marked as members-only. |
+| Compact Watch View | Reduces the size of thumbnails and titles in the watch-page side column. |
+| YouTube Music Control Center | Adds YouTube Music controls and related playback, theme, equalizer and cache features. |
+| Disable Autoplay | Disables supported autoplay behavior for previews, playlists and Shorts. |
+| Automatic Video Summarizer | Opens the YouTube Ask panel and submits a summary prompt. |
+| AI Content Filter | Filters content according to its Made with AI label. |
+| Show Commenter Names | Attempts to show channel names instead of @handles on supported YouTube surfaces. |
 
-## Kullanım
+## Usage and compatibility
 
-Modül durumları Tampermonkey depolama alanında saklanır. Altı yerleşik modül panelden anında açılıp kapatılabilir. Kaynak betiklerden entegre edilen 12 modülün (Premium Logo dâhil) açma/kapatma değişikliği sayfa yenilemesiyle uygulanır. Kaynak betiklerden entegre edilen modüllerin açma/kapatma değişikliği sayfa yenilemesiyle uygulanır; bu modüllerin bir bölümü kendi ayar arayüzünü veya Tampermonkey menü komutlarını sağlar.
+Module states are stored through Tampermonkey storage. The six built-in modules are designed to start and stop directly from the panel. Bundled modules are initialized through the Master Hub runner.
 
-YouTube Music Kontrol Merkezi yalnızca `music.youtube.com` üzerinde; yorumcu isimlerini gösterme özelliği ise YouTube, YouTube Music ve YouTube Studio yüzeylerinde çalışacak şekilde tanımlanmıştır.
+**Known limitation in 2.3.0:** the bundled-module runner does not register a teardown callback on each module instance. The panel's stop path only invokes a module's `cleanup` callback when one is registered. As a result, disabling bundled modules is not currently guaranteed to remove their event listeners, observers, timers or injected UI. See [Sorunlar.txt](./Sorunlar.txt) for the audit findings. Do not treat the panel's OFF state as proof that every bundled feature has fully stopped.
 
-## İzinler ve uyumluluk
+YouTube Music Control Center is intended for `music.youtube.com`. The commenter-name module is configured for YouTube, YouTube Music and YouTube Studio. Other modules are subject to their host guards and source-script behavior.
 
-Betik; Tampermonkey depolama, stil, menü, bildirim, XMLHttpRequest, `unsafeWindow` ve değer değişikliği API'lerini kullanır. Harici bağlantı izni Return YouTube Dislike servisi ile abone kanal vurgulayıcının Gist uç noktaları için tanımlıdır. Kurulum sırasında Tampermonkey'in gösterdiği izinleri inceleyin.
+## Permissions and privacy
 
-YouTube'un dahili arayüzü ve API'leri değişebildiğinden çalışma uyumluluğu zaman içinde etkilenebilir. JavaScript sözdizimi doğrulaması yapılmıştır; canlı YouTube oturumunda ve Tampermonkey altında uçtan uca çalışma testi yapılmış değildir.
+The userscript requests Tampermonkey APIs for storage, styles, menu commands, notifications, XMLHttpRequest, `unsafeWindow` and value-change listeners. Network permissions include the Return YouTube Dislike service and GitHub Gist endpoints used by the subscriber highlighter. Review the permissions shown by Tampermonkey before installation.
 
-## Sürümler ve yedek
+Some source scripts may contact external services. In particular, the standalone age-restriction bypass source uses alternate proxy endpoints. Review its source and network behavior before installing it. It is not included in Master Hub 2.3.0.
 
-- **2.3.0:** Birleşik 18 modüllü güncel sürüm — [Master-Hub.user.js](./Master-Hub.user.js)
-- **2.2.0:** Korunan eski sürüm yedeği — [Master-Hub-2.2.0-backup.user.js](./Master-Hub-2.2.0-backup.user.js)
+## Source scripts
 
-2.2.0 yedeği değiştirilmemelidir. Kaynak betiklerin envanteri ve kaynak notları [Kaynaklar/README.md](./Kaynaklar/README.md) dosyasındadır.
+The `Kaynaklar/` directory contains the Master Hub 2.2.0 source snapshot and 18 standalone feature scripts. The six most recently added feature scripts are **not included** in Master Hub 2.3.0:
 
-## Destek
+- Smart Automatic Like
+- Rainbow Theme and Animations
+- User Blocker
+- Tabbed View
+- Age Restriction Bypass
+- Comment Column and Layout Cleanup
 
-- [GitHub deposu](https://github.com/efem360/Tampermonkey-Scripts)
-- [Hata bildirimi ve destek](https://github.com/efem360/Tampermonkey-Scripts/issues)
-- [Geliştirici: @efem360](https://github.com/efem360)
+Some of these overlap with existing Master Hub features. The Tabbed View file currently has the same JavaScript body as the Age Restriction Bypass file; it does not implement the tab feature claimed by its name. See [Kaynaklar/README.md](./Kaynaklar/README.md) for the source inventory and notes.
+
+## Verification status
+
+The 2.3.0 source passed a JavaScript syntax parse check during this review. The six newly added standalone source files also passed syntax parsing after their metadata URL corrections. This is **static validation only**.
+
+No end-to-end test was performed in a live YouTube session under Tampermonkey. DOM selectors, YouTube internal APIs, account-dependent behavior, navigation transitions and actual module teardown therefore remain unverified. The known defects found during static inspection are listed in [Sorunlar.txt](./Sorunlar.txt).
+
+## Version history and backup
+
+- **2.3.0:** Current Master Hub release — [Master-Hub.user.js](./Master-Hub.user.js)
+- **2.2.0:** Preserved backup — [Master-Hub-2.2.0-backup.user.js](./Master-Hub-2.2.0-backup.user.js)
+
+The 2.2.0 backup must remain unchanged.
+
+## Documentation language
+
+- English: [README.md](./README.md)
+- Turkish: [README.TR.MD](./README.TR.MD)
+
+Keep both files synchronized whenever project documentation changes.
+
+## Support
+
+- [GitHub repository](https://github.com/efem360/Tampermonkey-Scripts)
+- [Issues and bug reports](https://github.com/efem360/Tampermonkey-Scripts/issues)
+- [Maintainer: @efem360](https://github.com/efem360)
