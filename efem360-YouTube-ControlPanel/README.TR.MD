@@ -90,3 +90,17 @@ Proje dokümantasyonu her değiştiğinde iki dosya da eş zamanlı güncellenme
 - [GitHub deposu](https://github.com/efem360/Tampermonkey-Scripts)
 - [Sorun ve hata bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
 - [Geliştirici: @efem360](https://github.com/efem360)
+
+## Proje dokümantasyonu
+
+- [Değişiklik günlüğü](./CHANGELOG.TR.MD) — yayımlanan sürümlerin değişiklikleri.
+- [Geliştirme yol haritası](./ROADMAP.TR.MD) — planlanan işler, öncelikler ve durum tanımları.
+- [Katkı rehberi](./CONTRIBUTING.md) — kod, inceleme, test ve dokümantasyon kuralları (İngilizce).
+- [Güvenlik politikası](./SECURITY.md) — güvenlik açığı bildirme ve güvenlik uygulamaları (İngilizce).
+- [Lisans](./LICENSE) ve [Türkçe lisans açıklaması](./LICENSE.TR.MD) — GPL-3.0 lisans metni ve Türkçe özeti.
+- [Yedek rehberi](./Backup/README.TR.MD) — değiştirilmeyen sürüm kopyaları ve geri yükleme prosedürü.
+- [Test dokümantasyonu](./Tests/README.TR.MD) — [test planı](./Tests/TEST-PLAN.TR.MD) ve [test sonuçları](./Tests/TEST-RESULTS.TR.MD).
+- [Mimari](./Docs/ARCHITECTURE.TR.MD), [modül kataloğu](./Docs/MODULES.TR.MD) ve [izinler/gizlilik](./Docs/PERMISSIONS.TR.MD).
+- [GitHub Actions sözdizimi iş akışı](./.github/workflows/javascript-check.yml) — otomatik JavaScript ayrıştırması yapar; tarayıcı testinin yerine geçmez.
+
+İngilizce dokümanların bağlantıları ilgili dosyalardadır. Dil eşleri birlikte güncellenmelidir.
