@@ -1,29 +1,37 @@
 # YouTube Kontrol Merkezi • Master Hub
 
-**Geliştirici:** Kemal Kalender (@efem360)
+**Geliştirici:** Kemal Kalender (@efem360)  
+**Çalışma sürümü:** 2.3.0
 
-Bu klasör, YouTube ve YouTube Music için tek panelden yönetilen kullanıcı betiği çalışmasının sürüm alanıdır.
+Bu klasör, YouTube ve YouTube Music için merkezi kullanıcı betiği projesidir.
 
 ## Ana dosya
 
-`Master-Hub.js` — ana Tampermonkey betiği.
+- `Master-Hub.js` — yerel çalışma dosyası bu sürümde 2.3.0 olarak güncellendi; GitHub'a ana kaynak dosya aktarımı henüz tamamlanmadı.
 
-## Durum ve kapsam
+## Mevcut modüller
 
-Mevcut çalışma; ana Master Hub modüllerini, video hız kontrolünü, otomatik oynatma kontrolünü, üyelere özel içerik filtrelemesini, abone kayıtlarından yararlanan filtre/işaretleme özelliklerini, otomatik soru panelini, temel AI etiket filtresini ve YouTube Music için temel reklam atlama kontrolünü tek panelde toplar.
+Ana panelde otomatik beğeni, karaliste, Shorts otomatik geçişi, üst bar gizleme, dislike sayıları, Premium logo, yorum yerleşimi, otomatik oynatma müdahalesi, video hız kontrolü, üyelere özel videoları gizleme, canlı sohbet gizleme, küçük kartlar, abone tabanlı filtre/işaretleme, soru paneli, AI etiket filtresi ve temel YouTube Music reklam atlama modülleri bulunur.
 
-Bazı özellikler, önceki kaynak betiklerin tüm gelişmiş davranışları bire bir taşınmadan, mevcut teknik açıklamalara göre yeniden oluşturulmuştur. Özellikle YouTube Music'in gelişmiş EQ/önbellek/Opus özellikleri ve Slopout'un InnerTube tabanlı sınıflandırıcısı bu sürümde tam karşılık değildir. Bu nedenle bu sürüm, kaynakların eksiksiz bire bir birleşimi olarak değerlendirilmemelidir.
+## Bilinen kapsam sınırları
+
+Bu sürüm, yüklenen dört yardımcı betiğin tamamının bire bir ve eksiksiz birleştirilmiş hâli değildir:
+
+- Abone Kontrolü kaynak betiğinin kapsamlı kanal tarama, devam belirteciyle senkronizasyon, periyodik senkronizasyon ve sıfırlama iş akışları henüz Master Hub içine taşınmadı. Mevcut modüller kayıtlı abonelik verilerini okur.
+- Otomatik Soru Sordur kaynağının otomatik özet/soru yürütme, kuyruk ve tanılama iş akışları tam aktarılmadı; mevcut modül düzenlenebilir soru paneli sağlar.
+- YouTube Music kaynak betiğinin 5 bant EQ, ses önbelleği, Opus bitrate, tema ve sanatçı başlığı özellikleri tam aktarılmadı; mevcut modül temel reklam atlama denetimidir.
+- Slopout modülü, kaynak InnerTube sınıflandırıcısının eşdeğeri değildir; sayfada görünen AI ibarelerine dayalı basit bir filtre uygular.
 
 ## Kurulum
 
-Ana betik dosyası GitHub'a eklendikten sonra Tampermonkey üzerinden `Master-Hub.js` dosyasını açıp **Raw** görünümünden kurabilirsiniz.
+Ana JavaScript dosyası bu klasöre yüklendiğinde Tampermonkey üzerinden **Raw** görünümünden kurulabilir.
 
 Panel kısayolu: **Ctrl + Alt + Y**
 
 ## Veri güvenliği
 
-Abonelik kayıtları ve kullanıcı ayarları için mevcut depolama anahtarları korunmaya çalışılır. Betiği güncellemeden önce Tampermonkey dışa aktarma/yedekleme özelliğiyle mevcut betik ve ayarlarınızı yedeklemeniz önerilir.
+Abonelik kayıtlarının mevcut anahtarları korunur; bu betik mevcut kayıtları silmek veya yeniden biçimlendirmek üzere tasarlanmamıştır. Yine de güncellemeden önce Tampermonkey yedeklemesi alın.
 
-## Test notu
+## Test durumu
 
-Sözdizimi kontrolü Node.js ile yapılmıştır. YouTube üzerinde tarayıcı içi çalışma testi bu depoda henüz doğrulanmamıştır.
+Node.js `--check` sözdizimi kontrolü başarılıdır. YouTube üzerinde gerçek tarayıcı çalışma testi yapılmamıştır. Sözdizimi kontrolü, YouTube arayüzüyle çalışma garantisi anlamına gelmez.
