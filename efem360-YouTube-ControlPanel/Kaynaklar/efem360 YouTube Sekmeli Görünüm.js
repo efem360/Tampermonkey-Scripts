@@ -4,8 +4,8 @@
 // @version      1.0.0
 // @description  YouTube videolarında yorumları, listeleri ve bilgileri sekmelere dönüştürerek tek panelden düzenli erişim sağlar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Sekmeli-Gorunum
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Sekmeli-Gorunum/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Sekmeli%20G%C3%B6r%C3%BCn%C3%BCm.js
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @match        https://www.youtube.com/*
 // @exclude      /^https?://\w+\.youtube\.com\/live_chat.*$/
 // @exclude      /^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/
@@ -19,8 +19,8 @@
 // @resource     controlCSS        https://raw.githubusercontent.com/cyfung1031/Tabview-Youtube/4f381d4a50eb7b579a88279f7159bd18668ef902/css/style_control.css
 // @resource     injectionJS1      https://raw.githubusercontent.com/cyfung1031/Tabview-Youtube/4f381d4a50eb7b579a88279f7159bd18668ef902/js/injection_script_1.js
 // @require      https://greasyfork.org/scripts/465421-vanilla-js-dialog/code/Vanilla%20JS%20Dialog.js?version=1188332
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Sekmeli-Gorunum/efem360-YouTube-Sekmeli-Gorunum.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Sekmeli-Gorunum/efem360-YouTube-Sekmeli-Gorunum.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Sekmeli%20G%C3%B6r%C3%BCn%C3%BCm.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Sekmeli%20G%C3%B6r%C3%BCn%C3%BCm.js
 // @run-at       document-start
 // @noframes
 // ==/UserScript==
