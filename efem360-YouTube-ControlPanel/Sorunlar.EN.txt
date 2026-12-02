@@ -1,109 +1,90 @@
-efem360 YouTube Control Panel — 2.3.0 STATIC REVIEW ISSUE REPORT
+efem360 YouTube Control Panel — 2.3.1 CODE REVIEW AND ISSUE LOG
 Date: 2026-12-03
-Scope: Master-Hub.user.js 2.3.0 and the six recently added scripts in Kaynaklar.
-Test type: source/static review and JavaScript syntax parsing.
-Live YouTube + Tampermonkey end-to-end testing WAS NOT PERFORMED.
+Scope: Master-Hub.user.js 2.3.1, source inventory, release backups and project documentation.
+Verification: GitHub source inspection and repository change checks.
+Live Chrome + Tampermonkey end-to-end testing WAS NOT PERFORMED.
 
 ============================================================
-CRITICAL / FUNCTIONAL ISSUES
+FIXES INCLUDED IN 2.3.1
 ============================================================
 
-[BUG-001] BUNDLED MODULES ARE NOT RELIABLY CLEANED UP WHEN DISABLED
-Status: CONFIRMED BY SOURCE INSPECTION
-Affected area: Master Hub 2.3.0 — 12 bundled modules.
+[FIX-001] PANEL DRAG LISTENERS OVERWROTE PAGE HANDLERS
+Status: FIXED IN SOURCE
+Previous behavior:
+makeDraggable() assigned directly to document.onmousemove and document.onmouseup. This could overwrite existing page handlers and did not remove the handlers when the panel closed.
+New behavior:
+Pointer Events listeners are registered with an AbortController and removed when the panel closes.
+
+[FIX-002] CLEANUP ERRORS COULD PREVENT MODULE REGISTRY REMOVAL
+Status: FIXED IN SOURCE
+stopModule() now invokes cleanup inside try/catch/finally. The module instance is removed even if cleanup throws; style registry cleanup also runs in its own finally block.
+
+[FIX-003] NOTIFICATION ROOT COULD BE UNAVAILABLE DURING EARLY STARTUP
+Status: FIXED IN SOURCE
+Notifications now use document.body when available and fall back to document.documentElement.
+
+[FIX-004] BUNDLED MODULE STARTUP STATE WAS NOT TRACKED SUFFICIENTLY
+Status: IMPROVED IN SOURCE
+The runner now records startup state, stores an optional returned cleanup callback, and runs a late cleanup if the module instance was removed before startup completed. Not all bundled source modules return cleanup, so this is not a complete in-place teardown solution.
+
+[FIX-005] RAINBOW THEME COULD BREAK ACCESSIBILITY FOCUS BEHAVIOR
+Status: FIXED IN SOURCE
+The source CSS rule * { outline: none } was changed to outline: revert. A reduced-animation rule was added for prefers-reduced-motion.
+
+============================================================
+OPEN DESIGN LIMITATIONS
+============================================================
+
+[ISSUE-001] NOT ALL BUNDLED MODULES PROVIDE IN-PLACE CLEANUP
+Status: CONFIRMED BY SOURCE INSPECTION — NOT TESTED AS A LIVE FAILURE
 Details:
-- startBundledModule() stores the module instance only as { external: true }.
-- The cleanup function returned by a module runner is not transferred into moduleInstances.
-- stopModule() invokes cleanup only when moduleInstances[key].cleanup exists.
-Impact:
-Event listeners, MutationObservers, timers and injected UI/CSS from bundled modules may continue running after the panel shows OFF.
-Recommended fix:
-Each bundled module start routine must return a cleanup function or register one in its module context. startBundledModule() must await and store it. If the module is disabled while startup is pending, late cleanup must still run.
+Some bundled source modules create event listeners, observers, timers and styles but do not return a cleanup callback. The current external-module state toggle reloads the page, which tears down the old page context. Therefore, the earlier 2.3.0 report statement that resources definitely keep running after OFF was inaccurate.
+Required:
+Each module should provide cleanup for its own resources, and shutdown without a page reload must be verified in a real browser.
 
-[BUG-002] TABBED VIEW FILE CONTAINS THE WRONG SOURCE
-Status: CONFIRMED BY SOURCE COMPARISON
-File: Kaynaklar/efem360 YouTube Sekmeli Görünüm.js
-Compared with: Kaynaklar/efem360 YouTube Yaş Sınırı Atlama.js
-Details:
-The JavaScript bodies after the userscript metadata headers are identical. The Tabbed View file does not implement tabbed UI; it contains the age-restriction bypass code.
-Recommended fix:
-Find or recreate the correct Tabbed View source. Do not publish or integrate it as a tabbed-view feature until verified.
+[ISSUE-002] TABBED VIEW FILE CONTAINS THE WRONG SOURCE
+Status: CONFIRMED BY BODY COMPARISON
+Files:
+Kaynaklar/efem360 YouTube Sekmeli Görünüm.js
+Kaynaklar/efem360 YouTube Yaş Sınırı Atlama.js
+The JavaScript bodies after the metadata headers are byte-for-byte identical. The Tabbed View script does not implement a tabbed interface. It will not be integrated until corrected.
 
-============================================================
-INTEGRATION / DESIGN DEBT
-============================================================
+[ISSUE-003] INTEGRATION STATUS OF THE SIX LATER SOURCE SCRIPTS
+Status: SOURCE REVIEW
+- Smart Automatic Like: overlaps with built-in Automatic Like; not added as a second engine.
+- Rainbow Theme and Animations: integrated in 2.3.1.
+- User Blocker: overlaps with built-in Blacklist and loads an external GM4 polyfill; not integrated.
+- Tabbed View: contains the same body as Age Restriction Bypass; not integrated.
+- Age Restriction Bypass: depends on third-party proxy hosts such as youtube-proxy.zerody.one and ny.4everproxy.com; not integrated.
+- Comment Column and Layout Cleanup: overlaps with built-in Move Comments to Side CSS; not added as a duplicate module.
 
-[ISSUE-003] SIX RECENTLY ADDED SCRIPTS ARE NOT INCLUDED IN 2.3.0
-Status: CONFIRMED AGAINST MODULE LIST AND RUNNER MAP
-Scripts:
-- Smart Automatic Like
-- Rainbow Theme and Animations
-- User Blocker
-- Tabbed View
-- Age Restriction Bypass
-- Comment Column and Layout Cleanup
-Details:
-2.3.0 contains 18 modules. These six scripts are absent from MODULES and BUNDLED_MODULE_RUNNERS.
-Recommended action:
-Review each source independently for the next panel release; consolidate overlapping features; add safe lifecycle and settings adapters. Do not integrate Tabbed View before its source is repaired.
-
-[ISSUE-004] FEATURE OVERLAP
-Status: IDENTIFIED FROM SOURCE FUNCTIONALITY
-- Smart Automatic Like overlaps with built-in Automatic Like.
-- User Blocker overlaps with built-in Blacklist.
-Recommended action:
-Do not run two engines for the same feature. Consolidate under one module or provide an explicit user choice.
-
-[ISSUE-005] EXTERNAL PROXY DEPENDENCY IN AGE RESTRICTION BYPASS SOURCE
-Status: FOUND IN SOURCE; LIVE NETWORK BEHAVIOR NOT TESTED
-File: Kaynaklar/efem360 YouTube Yaş Sınırı Atlama.js
-Details:
-The source uses alternate proxy endpoints. Privacy, trust and availability implications of requests to these endpoints require separate review.
-Recommended action:
-Do not integrate until endpoints, transmitted data and failure behavior have been reviewed.
+[ISSUE-004] NESTED ASYNCHRONOUS STARTUP ERRORS IN BUNDLED MODULES
+Status: REQUIRES DEEP RUNTIME TESTING
+Some source modules start their own IIFE/async flows. The outer runner's Promise handling cannot automatically catch every asynchronous error launched internally without being awaited. Error boundaries and cleanup need to be handled module by module.
 
 ============================================================
-TEST / VERIFICATION GAPS
+TEST / VERIFICATION LIMITS
 ============================================================
 
-[TEST-006] LIVE YOUTUBE TESTING NOT PERFORMED
+[TEST-001] LIVE YOUTUBE TESTING NOT PERFORMED
 Status: NOT TESTED
-Details:
-The review environment cannot control the user's browser session or Tampermonkey UI. Module enable/disable, SPA navigation, player changes, YouTube Music and Studio behavior were not tested in a real account session.
-Required test:
-In a real browser with Tampermonkey installed, enable and disable each module separately; inspect console errors, DOM cleanup, navigation and reload behavior.
+The user's Chrome/Tampermonkey session was not controlled in this environment. Module behavior, live DOM, account-dependent APIs, YouTube Music, Studio and SPA navigation were not verified in a live session.
 
-[TEST-007] SYNTAX CHECK DOES NOT GUARANTEE RUNTIME CORRECTNESS
-Status: LIMITATION
-Details:
-Master-Hub.user.js 2.3.0 and the six recently added source files passed JavaScript syntax parsing. This does not prove YouTube DOM selectors, internal API calls or runtime behavior are correct.
+[TEST-002] JAVASCRIPT SYNTAX
+Status: POST-2.3.1 GITHUB ACTIONS RESULT MUST BE CHECKED
+The repository workflow runs node --check. This is parsing/syntax validation only; it is not runtime or end-to-end testing.
 
 ============================================================
-COMPLETED DOCUMENTATION / REPOSITORY CHANGES
+REPOSITORY LAYOUT
 ============================================================
 
-[DOCS-001] Project documentation structure expanded.
-Added: CHANGELOG, ROADMAP, CONTRIBUTING, SECURITY, license explanation,
-Backup guide, Tests plan/results, Docs architecture/module/permission guides,
-GitHub issue templates and a JavaScript syntax CI workflow.
-Status: FILES ADDED TO REPOSITORY; CONTENT AND WORKFLOW STILL REQUIRE MAINTENANCE.
-Note: The GitHub Actions syntax workflow passed in run 46998473443. This is syntax validation only, not a real-browser test.
+[REPO-001] RELEASE BACKUPS MOVED INTO BACKUP
+- Backup/Master-Hub-2.2.0-backup.user.js SHA: 4a6d8e45a93331bba2c4017a9979885bac876910
+- Backup/Master-Hub-2.3.0-backup.user.js SHA: b86626519af7e0f12d80a5f62be02c06b3aca781
+Both copies were verified against their source files using Git blob SHA.
 
-============================================================
-COMPLETED FIXES
-============================================================
-
-[FIX-001] The six recently added source scripts had @homepageURL, @supportURL,
-@updateURL and @downloadURL fields corrected to their actual Kaynaklar paths.
-Their @supportURL fields point to the project Issues page.
-
-[FIX-002] Root README.md was rewritten in English and README.TR.MD was
-created as its Turkish counterpart.
-
-[FIX-003] The source inventory's metadata statement was narrowed: only the
-six recently added scripts are recorded as corrected; the other 13 files
-were not comprehensively re-audited in this documentation update.
+[REPO-002] DOCUMENTATION STRUCTURE SIMPLIFIED
+Per user instruction, Security, Tests, Docs, Contributing and LICENSE.TR.MD are being removed. LICENSE (GPL-3.0), paired README files, CHANGELOG, ROADMAP, issue logs, source inventory and Backup guides are retained.
 
 NOTE:
-This report lists findings from source review. It does not claim a live
-browser test or verified operation on YouTube.
+This log records source review and repository operations. It does not claim live browser testing or verified behavior in the user's environment.
