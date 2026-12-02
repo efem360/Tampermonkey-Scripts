@@ -1,25 +1,25 @@
- ==UserScript==
- @name         efem360 YouTube Yorumcu İsimlerini Göster
- @namespace    httpsgithub.comefem360
- @version      1.0.0
- @description  YouTube, YouTube Music, YouTube Studio ve canlı sohbetlerde kullanıcı adları (@handle) yerine kanal isimlerini gösterir.
- @author       Kemal Kalender
- @homepageURL  httpsgithub.comefem360Tampermonkey-Scriptstreemainefem360-YouTube-Yorumcu-Isimlerini-Goster
- @supportURL   httpsgithub.comefem360Tampermonkey-Scriptstreemainefem360-YouTube-Yorumcu-Isimlerini-Gosterissues
- @match        httpswww.youtube.com
- @match        httpsmusic.youtube.com
- @match        httpsstudio.youtube.com
- @exclude      httpswww.youtube.compersist_identity
- @exclude      httpsstudio.youtube.compersist_identity
- @exclude      httpsstudio.youtube.comytscframe
- @exclude      httpswww.youtube.comembed
- @icon         httpswww.youtube.comfavicon.ico
- @license      GPL 3.0
- @grant        none
- @updateURL    httpsraw.githubusercontent.comefem360Tampermonkey-Scriptsmainefem360-YouTube-Yorumcu-Isimlerini-Gosterefem360-YouTube-Yorumcu-Isimlerini-Goster.js
- @downloadURL  httpsraw.githubusercontent.comefem360Tampermonkey-Scriptsmainefem360-YouTube-Yorumcu-Isimlerini-Gosterefem360-YouTube-Yorumcu-Isimlerini-Goster.js
- @run-at       document-idle
- ==UserScript==
+// ==UserScript==
+// @name         efem360 YouTube Yorumcu İsimlerini Göster
+// @namespace    https://github.com/efem360
+// @version      1.0.0
+// @description  YouTube, YouTube Music, YouTube Studio ve canlı sohbetlerde kullanıcı adları (@handle) yerine kanal isimlerini gösterir.
+// @author       Kemal Kalender
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Yorumcu%20%C4%B0simlerini%20G%C3%B6ster.js
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @match        https://www.youtube.com/*
+// @match        https://music.youtube.com/*
+// @match        https://studio.youtube.com/*
+// @exclude      https://www.youtube.com/persist_identity
+// @exclude      https://studio.youtube.com/persist_identity
+// @exclude      https://studio.youtube.com/ytscframe
+// @exclude      https://www.youtube.com/embed/*
+// @icon         https://www.youtube.com/favicon.ico
+// @license      GPL 3.0
+// @grant        none
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Yorumcu%20%C4%B0simlerini%20G%C3%B6ster.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Yorumcu%20%C4%B0simlerini%20G%C3%B6ster.js
+// @run-at       document-idle
+// ==/UserScript==
 
 "use strict";
 
