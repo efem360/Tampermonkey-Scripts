@@ -4,16 +4,16 @@
 // @version      1.0.0
 // @description  YouTube oynatıcı çubuğuna, düğmelere ve simgelere gökkuşağı geçişleri, küçük resim büyütme ve beğeni animasyonları ekler.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20G%C3%B6kku%C5%9Fa%C4%9F%C4%B1%20Temas%C4%B1%20ve%20Animasyonlar.js
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @match        *://www.youtube.com/*
 // @match        *://*.www.youtube.com/*
 // @icon         https://www.youtube.com/favicon.ico
 // @license      GPL 3.0
 // @grant        none
 // @run-at       document-start
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar/efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar/efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20G%C3%B6kku%C5%9Fa%C4%9F%C4%B1%20Temas%C4%B1%20ve%20Animasyonlar.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20G%C3%B6kku%C5%9Fa%C4%9F%C4%B1%20Temas%C4%B1%20ve%20Animasyonlar.js
 // ==/UserScript==
 
 (function() {var css = [
