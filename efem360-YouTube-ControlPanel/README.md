@@ -104,3 +104,5 @@ Keep both files synchronized whenever project documentation changes.
 - [GitHub Actions syntax workflow](./.github/workflows/javascript-check.yml) — automated JavaScript parsing; it does not replace browser tests.
 
 Turkish documentation is available in the corresponding `.TR.MD` files where provided. Keep language pairs synchronized.
+
+- [Turkish contributing guide](./CONTRIBUTING.TR.MD), [Turkish security policy](./SECURITY.TR.MD) and [English issue report](./Sorunlar.EN.txt).
