@@ -1,0 +1,98 @@
+efem360 YouTube Control Panel — 2.3.0 STATİK İNCELEME SORUN RAPORU
+Tarih: 2026-12-03
+Kapsam: Master-Hub.user.js 2.3.0 ve Kaynaklar klasöründeki son eklenen altı betik.
+Test türü: Kaynak kodu/statik inceleme ve JavaScript sözdizimi ayrıştırma kontrolü.
+Canlı YouTube + Tampermonkey uçtan uca testi YAPILMADI.
+
+============================================================
+KRİTİK / İŞLEVSEL SORUNLAR
+============================================================
+
+[BUG-001] ENTEGRE MODÜLLER KAPATILDIĞINDA TEMİZLENMİYOR
+Durum: KODDAN DOĞRULANDI
+Etkilenen alan: Master Hub 2.3.0 — 12 entegre modül.
+Açıklama:
+- startBundledModule(), modül örneğini yalnızca { external: true } olarak kaydediyor.
+- Modül çalıştırıcısının döndürdüğü bir temizleme fonksiyonu moduleInstances içine aktarılmıyor.
+- stopModule() yalnızca moduleInstances[key].cleanup varsa bu fonksiyonu çağırıyor.
+Sonuç:
+Panelden kapatılan entegre modüllerin olay dinleyicileri, MutationObserver örnekleri, zamanlayıcıları ve ekledikleri arayüz/CSS bileşenleri çalışmaya devam edebilir. Panelde OFF görünmesi özelliğin gerçekten durduğu anlamına gelmez.
+Önerilen düzeltme:
+Her entegre modülün start fonksiyonu bir cleanup fonksiyonu döndürmeli veya modül bağlamına cleanup kaydetmeli. startBundledModule() bu sonucu bekleyip modül örneğine kaydetmeli. Başlatma devam ederken modül kapatılırsa geç gelen cleanup da çalıştırılmalı.
+
+[BUG-002] SEKMEli GÖRÜNÜM DOSYASI YANLIŞ KAYNAK KODU İÇERİYOR
+Durum: KOD KARŞILAŞTIRMASIYLA DOĞRULANDI
+Dosya: Kaynaklar/efem360 YouTube Sekmeli Görünüm.js
+Karşılaştırılan dosya: Kaynaklar/efem360 YouTube Yaş Sınırı Atlama.js
+Açıklama:
+İki dosyanın userscript metadata başlığından sonraki JavaScript gövdeleri birebir aynı. Sekmeli Görünüm dosyası sekmeli arayüz işlevini uygulamıyor; yaş sınırı atlama kodunu içeriyor.
+Önerilen düzeltme:
+Sekmeli Görünüm için doğru kaynak kodu bulunmalı/yeniden hazırlanmalı. Doğrulanana kadar bu betik sekmeli görünüm olarak yayımlanmamalı ve panele entegre edilmemeli.
+
+============================================================
+ENTEGRASYON / TASARIM BORCU
+============================================================
+
+[ISSUE-003] SON EKLENEN ALTI BETİK 2.3.0'A DAHİL DEĞİL
+Durum: MODÜL LİSTESİ VE ÇALIŞTIRICI EŞLEŞMESİYLE DOĞRULANDI
+Dosyalar:
+- Akıllı Otomatik Beğeni
+- Gökkuşağı Teması ve Animasyonlar
+- Kullanıcı Engelleyici
+- Sekmeli Görünüm
+- Yaş Sınırı Atlama
+- Yorum Sütunu ve Temizlik Düzeni
+Açıklama:
+2.3.0 sürümünde 18 modül var. Sonradan eklenen bu altı betik MODULES listesinde ve BUNDLED_MODULE_RUNNERS eşleşmesinde yer almıyor.
+Önerilen işlem:
+Yeni panel sürümü için her kaynak ayrı ayrı incelenmeli; çakışan özellikler birleştirilmeli; her modüle güvenli başlatma/durdurma ve ayar aktarımı eklenmeli. Sekmeli Görünüm kaynağı düzelmeden entegre edilmemeli.
+
+[ISSUE-004] ÖZELLİK ÇAKIŞMASI
+Durum: KAYNAK İŞLEVLERİNE GÖRE BELİRLENDİ
+- Akıllı Otomatik Beğeni, yerleşik Otomatik Beğeni ile örtüşüyor.
+- Kullanıcı Engelleyici, yerleşik Karaliste ile örtüşüyor.
+Önerilen işlem:
+Aynı işi yapan iki ayrı motor çalıştırılmamalı. Yeni sürümde tek modül altında özellikleri birleştirilmeli veya kullanıcıya açık bir seçim sunulmalı.
+
+[ISSUE-005] YAŞ SINIRI ATLAMA KAYNAĞINDA HARİCİ PROXY BAĞIMLILIĞI
+Durum: KAYNAK KODU İNCELEMESİNDE GÖRÜLDÜ; CANLI AĞ DAVRANIŞI TEST EDİLMEDİ
+Dosya: Kaynaklar/efem360 YouTube Yaş Sınırı Atlama.js
+Açıklama:
+Kaynak, alternatif proxy uç noktaları kullanıyor. Bu uç noktalara gönderilen isteklerin gizlilik, güvenilirlik ve süreklilik etkileri ayrıca değerlendirilmelidir.
+Önerilen işlem:
+Uç noktalar, gönderilen veri ve hata davranışı incelenmeden panele alınmamalı.
+
+============================================================
+TEST / DOĞRULAMA EKSİKLERİ
+============================================================
+
+[TEST-006] CANLI YOUTUBE TESTİ YAPILAMADI
+Durum: TEST EDİLMEDİ
+Açıklama:
+Bu inceleme ortamında kullanıcının tarayıcı oturumu ve Tampermonkey arayüzü kontrol edilemiyor. Gerçek hesapla YouTube sayfasında modül açma/kapatma, SPA gezinmesi, oynatıcı değişimleri, YouTube Music ve Studio davranışları test edilmedi.
+Gerekli test:
+Tampermonkey yüklü gerçek tarayıcıda her modül ayrı ayrı açılıp kapatılmalı; konsol hataları, DOM temizliği, sayfa geçişleri ve yeniden yükleme davranışları kontrol edilmeli.
+
+[TEST-007] SÖZDİZİMİ KONTROLÜ ÇALIŞMA GARANTİSİ DEĞİLDİR
+Durum: SINIRLILIK
+Açıklama:
+Master-Hub.user.js 2.3.0 ve son eklenen altı kaynak dosyası JavaScript sözdizimi kontrolünden geçti. Bu kontrol YouTube DOM seçicilerinin, dahili API çağrılarının veya çalışma zamanı davranışının doğru olduğunu kanıtlamaz.
+
+============================================================
+YAPILAN DÜZELTMELER
+============================================================
+
+[FIX-001] Son eklenen altı kaynak dosyasının @homepageURL, @supportURL,
+@updateURL ve @downloadURL alanları Kaynaklar klasöründeki gerçek
+dosya konumlarına göre güncellendi. @supportURL proje Issues sayfasına
+yönlendirildi.
+
+[FIX-002] Proje kök README.md dosyası İngilizce olarak yeniden yazıldı.
+Aynı içeriğin Türkçe sürümü README.TR.MD olarak eklendi.
+
+[FIX-003] Kaynaklar README'sindeki eski metadata uyarısı güncellendi.
+Yeni altı dosyanın URL düzeltmelerinin yapıldığı belirtildi.
+
+NOT:
+Bu rapor, kod incelemesinde görülen bulguları listeler. Canlı test sonucu
+veya YouTube üzerinde doğrulanmış çalışma iddiası içermez.
