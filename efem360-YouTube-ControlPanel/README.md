@@ -101,8 +101,8 @@ Keep both files synchronized whenever project documentation changes.
 - [Backup guide](./Backup/README.md) — immutable snapshots and restore procedure.
 - [Test documentation](./Tests/README.md) — [test plan](./Tests/TEST-PLAN.md) and [test results](./Tests/TEST-RESULTS.md).
 - [Architecture](./Docs/ARCHITECTURE.md), [module catalog](./Docs/MODULES.md) and [permissions/privacy](./Docs/PERMISSIONS.md).
-- [GitHub Actions syntax workflow](./.github/workflows/javascript-check.yml) — automated JavaScript parsing; it does not replace browser tests.
+- [GitHub Actions syntax workflow](../.github/workflows/youtube-controlpanel-js-check.yml) — automated JavaScript parsing; it does not replace browser tests.
 
-Turkish documentation is available in the corresponding `.TR.MD` files where provided. Keep language pairs synchronized.
+Turkish documentation is available in the corresponding `.TR.MD` files where provided. Keep language pairs synchronized. GitHub issue templates are stored in the repository-level `.github/ISSUE_TEMPLATE/` directory.
 
 - [Turkish contributing guide](./CONTRIBUTING.TR.MD), [Turkish security policy](./SECURITY.TR.MD) and [English issue report](./Sorunlar.EN.txt).
