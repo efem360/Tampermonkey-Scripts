@@ -38,7 +38,7 @@ Paneli **Ctrl + Alt + Y** kısayoluyla veya Tampermonkey menüsündeki komutla a
 
 ## Kullanım
 
-Modül durumları Tampermonkey depolama alanında saklanır. İlk yedi yerleşik modül panelden anında açılıp kapatılabilir. Kaynak betiklerden entegre edilen modüllerin açma/kapatma değişikliği sayfa yenilemesiyle uygulanır; bu modüllerin bir bölümü kendi ayar arayüzünü veya Tampermonkey menü komutlarını sağlar.
+Modül durumları Tampermonkey depolama alanında saklanır. Altı yerleşik modül panelden anında açılıp kapatılabilir. Kaynak betiklerden entegre edilen 12 modülün (Premium Logo dâhil) açma/kapatma değişikliği sayfa yenilemesiyle uygulanır. Kaynak betiklerden entegre edilen modüllerin açma/kapatma değişikliği sayfa yenilemesiyle uygulanır; bu modüllerin bir bölümü kendi ayar arayüzünü veya Tampermonkey menü komutlarını sağlar.
 
 YouTube Music Kontrol Merkezi yalnızca `music.youtube.com` üzerinde; yorumcu isimlerini gösterme özelliği ise YouTube, YouTube Music ve YouTube Studio yüzeylerinde çalışacak şekilde tanımlanmıştır.
 
