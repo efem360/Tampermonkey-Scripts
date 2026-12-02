@@ -87,7 +87,7 @@ Added: CHANGELOG, ROADMAP, CONTRIBUTING, SECURITY, license explanation,
 Backup guide, Tests plan/results, Docs architecture/module/permission guides,
 GitHub issue templates and a JavaScript syntax CI workflow.
 Status: FILES ADDED TO REPOSITORY; CONTENT AND WORKFLOW STILL REQUIRE MAINTENANCE.
-Note: The CI workflow has not yet been confirmed to have run successfully on GitHub Actions.
+Note: The GitHub Actions syntax workflow passed in run 46998473443. This is syntax validation only, not a real-browser test.
 
 ============================================================
 COMPLETED FIXES
