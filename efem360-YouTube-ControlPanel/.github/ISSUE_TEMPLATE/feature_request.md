@@ -30,3 +30,32 @@ Would it require new permissions, external requests, remote code or data transmi
 
 ## Acceptance criteria
 List observable conditions that would prove the feature works.
+
+---
+
+# Türkçe / Turkish
+
+## Sorun veya kullanım senaryosu
+Bu özellik hangi sınırlamayı veya iş akışını çözmeli?
+
+## Önerilen davranış
+Özelliğin kullanıcı açısından nasıl çalışması gerektiğini açıklayın.
+
+## Nerede çalışmalı?
+- [ ] youtube.com
+- [ ] m.youtube.com
+- [ ] music.youtube.com
+- [ ] studio.youtube.com
+- [ ] Diğer:
+
+## Yapılandırma
+Ayar, varsayılan, klavye kısayolu veya kalıcı durum gerekiyor mu?
+
+## Uyumluluk ve çakışmalar
+Mevcut bir modülle veya başka userscript ile örtüşebilir mi?
+
+## Güvenlik ve gizlilik
+Yeni izin, harici istek, uzak kod veya veri aktarımı gerektirir mi?
+
+## Kabul ölçütleri
+Özelliğin çalıştığını kanıtlayacak gözlemlenebilir koşulları listeleyin.
