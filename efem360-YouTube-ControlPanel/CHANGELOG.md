@@ -1,29 +1,47 @@
 # Changelog
 
-All notable project changes are documented here. This file records released changes, not planned work. Dates use ISO 8601 (YYYY-MM-DD). Keep this file synchronized with [CHANGELOG.TR.MD](./CHANGELOG.TR.MD).
+All notable released changes are recorded here. Planned work is tracked in ROADMAP.md. Keep this file synchronized with CHANGELOG.TR.MD.
+
+## [2.3.1] - 2026-12-03
+
+### Added
+- Added Rainbow Theme and Animations as the 19th module (the 13th bundled module).
+
+### Changed
+- Centralized the visible release version as 2.3.1.
+- Replaced panel dragging based on document.onmousemove and document.onmouseup with Pointer Events managed by an AbortController.
+- Added reduced-motion handling to Rainbow Theme and restored browser/user focus-outline behavior with outline: revert.
+- Added explicit bundled-module startup state and optional cleanup callback handling.
+
+### Fixed
+- Panel drag listeners are removed when the panel closes and no longer overwrite page-level mouse handlers.
+- A cleanup exception no longer prevents the module instance and style registry entries from being cleared.
+- Notifications can attach before document.body exists by using the document element as a fallback.
+
+### Known limitations
+- Bundled modules do not all return an in-place cleanup callback. Their state toggle currently reloads the page to tear down the old page context.
+- No live Chrome + Tampermonkey end-to-end test was performed for this release. Syntax validation is not runtime validation.
+- Smart Automatic Like and User Blocker overlap with built-in modules; Tabbed View duplicates the Age Restriction Bypass body; Age Restriction Bypass uses third-party proxies.
 
 ## [2.3.0] - 2026-12-03
 
 ### Added
-- Central Master Hub release containing 18 modules: six built-in modules and 12 bundled source modules.
-- English and Turkish project documentation and a source inventory.
+- Central Master Hub release with 18 modules: six built-in modules and 12 bundled source modules.
 
 ### Changed
 - Corrected metadata URLs in the six recently added standalone source scripts.
 
 ### Known limitations
-- Bundled module teardown is not reliable because cleanup callbacks are not consistently registered.
-- Six later source scripts are not integrated into this release.
-- The Tabbed View source file duplicates the Age Restriction Bypass JavaScript body.
+- The six later standalone scripts were not all integrated.
+- The Tabbed View source duplicates the Age Restriction Bypass JavaScript body.
 - Static syntax checks were performed; live YouTube/Tampermonkey end-to-end tests were not performed.
 
 ## [2.2.0] - Preserved backup
-- Preserved as `Master-Hub-2.2.0-backup.user.js`.
-- This is a backup reference, not a claim that 2.2.0 is the current release.
+- Preserved as an immutable snapshot in Backup/Master-Hub-2.2.0-backup.user.js.
 
-## Entry rules
-- Add a new section for every published version.
-- Separate Added, Changed, Fixed, Removed, Security and Known limitations.
+## Release recording rules
+- Add a section for every published version.
+- Separate Added, Changed, Fixed, Removed and Known limitations.
 - Describe user-visible behavior and migration impact.
 - Do not list planned or unverified work as completed.
-- Link relevant issues and test reports when available.
+- Record the exact static/CI checks performed and explicitly state when browser tests were not performed.
