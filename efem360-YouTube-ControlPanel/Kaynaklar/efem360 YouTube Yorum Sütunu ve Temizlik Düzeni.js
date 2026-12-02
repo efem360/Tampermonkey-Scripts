@@ -4,16 +4,16 @@
 // @version      1.0.0
 // @description  Yorum bölümünü video ile öneri sütunu arasına yerleştirerek eşzamanlı okuma sağlar; tanıtımları, kart ipuçlarını, topluluk gönderilerini ve öneri filtrelerini gizler.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Yorum%20S%C3%BCtunu%20ve%20Temizlik%20D%C3%BCzeni.js
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @match        *://www.youtube.com/*
 // @match        *://*.www.youtube.com/*
 // @icon         https://www.youtube.com/favicon.ico
 // @license      GPL 3.0
 // @grant        none
 // @run-at       document-start
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni/efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni/efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Yorum%20S%C3%BCtunu%20ve%20Temizlik%20D%C3%BCzeni.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Yorum%20S%C3%BCtunu%20ve%20Temizlik%20D%C3%BCzeni.js
 // ==/UserScript==
 
 
