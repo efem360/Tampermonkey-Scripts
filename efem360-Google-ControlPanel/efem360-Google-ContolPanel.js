@@ -23,8 +23,8 @@
 // @connect      www.piyasadoviz.com
 // @connect      piyasadoviz.com
 // @connect      translate.googleapis.com
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ContolPanel/efem360-Google-ContolPanel.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ContolPanel/efem360-Google-ContolPanel.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ContolPanel.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ContolPanel.js
 // @run-at       document-idle
 // ==/UserScript==
 
