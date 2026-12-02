@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✦ efem360 Google CP
+# ✦ efem360 Google Control Panel
 
 ### Google Search, Advanced Operators & OSINT Research Panel
 
@@ -8,19 +8,19 @@
 
 Build precise search queries, combine advanced Google operators, apply detailed filters, explore open-source information, and access practical research tools — all from one integrated panel.
 
-Designed to simplify complex search workflows, efem360 Google CP brings search management and essential research utilities together in a streamlined interface.
+Designed to simplify complex search workflows, efem360 Google Control Panel brings search management and essential research utilities together in a streamlined interface.
 
 <br>
 
 [![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP)
-[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-Google-CP/LICENSE)
+[![Version](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel)
+[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-Google-ControlPanel/LICENSE)
 [![Languages](https://img.shields.io/badge/Languages-130%2B-DC2626?style=for-the-badge)](#language-system)
 [![Platform](https://img.shields.io/badge/Platform-Google%20Search-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://www.google.com/)
 
 <br>
 
-[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-CP/efem360-Google-CP.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP) · [Release History](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP) · [Module Guide](#modules)
+[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Release History](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Module Guide](#modules)
 
 <br>
 
@@ -32,7 +32,7 @@ Designed to simplify complex search workflows, efem360 Google CP brings search m
 
 ## Overview
 
-efem360 Google CP is a Tampermonkey userscript that enhances Google Search with advanced query-building tools, search operators, precision filters, and integrated research utilities.
+efem360 Google Control Panel is a Tampermonkey userscript that enhances Google Search with advanced query-building tools, search operators, precision filters, and integrated research utilities.
 
 Instead of manually constructing complicated search expressions or switching between multiple websites, users can manage many search and research operations through a single floating panel.
 
@@ -72,7 +72,7 @@ Instead of manually constructing complicated search expressions or switching bet
 
 ## Language System
 
-efem360 Google CP includes a multilingual interface with more than 130 language options. Users can select their preferred interface language directly from the panel.
+efem360 Google Control Panel includes a multilingual interface with more than 130 language options. Users can select their preferred interface language directly from the panel.
 
 ### Supported Languages
 
@@ -118,13 +118,13 @@ The selected interface language is saved and can be changed from the panel's lan
 
 ---
 
-[Installation Guide](#installation) · [Features](#features) · [Privacy](#privacy) · [Releases](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP)
+[Installation Guide](#installation) · [Features](#features) · [Privacy](#privacy) · [Releases](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel)
 
 ---
 
 ## 📌 About the Project
 
-**efem360 Google CP** is a userscript that integrates directly into Google Search, bringing advanced search operators, query-building tools, filters, and various utility services together in a single control panel.
+**efem360 Google Control Panel** is a userscript that integrates directly into Google Search, bringing advanced search operators, query-building tools, filters, and various utility services together in a single control panel.
 
 The primary goal of the project is to make Google searches easier to manage and to consolidate different search tools within a single interface.
 
@@ -163,7 +163,7 @@ https://www.tampermonkey.net/
 
 Open the following link to access the installation page:
 
-**[Install efem360 Google CP](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-CP/efem360-Google-CP.js)**
+**[Install efem360 Google ControlPanel](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
 
 Click **Install** on the Tampermonkey installation screen.
 
@@ -182,7 +182,7 @@ The project is updated through a single, stable userscript file.
 Update URL:
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-CP/efem360-Google-CP.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
 ```
 
 **Important:** A separate JavaScript file is not created for every new release. The contents of the same file are updated, and the `@version` value in the userscript header is changed.
@@ -199,7 +199,7 @@ Tampermonkey can check for new versions through the update URL.
 
 Version history and published releases:
 
-https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP
+https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel
 
 ---
 
@@ -881,7 +881,7 @@ Changes made by external service providers may temporarily prevent certain featu
 
 ## 19. User Data
 
-efem360 Google CP is a userscript that runs inside the browser.
+efem360 Google Control Panel is a userscript that runs inside the browser.
 
 User settings and history records are managed through the specified browser and Tampermonkey storage mechanisms.
 
@@ -921,7 +921,7 @@ Displaying IP information does not mean that the project analyzes all network tr
 
 OSINT is an approach to researching and analyzing information available from open sources.
 
-efem360 Google CP provides tools that can help facilitate open-source research through Google search operators and filters.
+efem360 Google Control Panel provides tools that can help facilitate open-source research through Google search operators and filters.
 
 ### Use Cases
 
@@ -1124,16 +1124,16 @@ See the `LICENSE` file in the project repository for details.
 
 | Resource | Link |
 |---|---|
-| GitHub Repository | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP |
-| Releases | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP |
-| Userscript | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-CP/efem360-Google-CP.js |
+| GitHub Repository | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel |
+| Releases | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel |
+| Userscript | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js |
 | Tampermonkey | https://www.tampermonkey.net/ |
 
 ---
 
 <div align="center">
 
-**efem360 Google CP**
+**efem360 Google Control Panel**
 
 Developer: **Kemal Kalender**
 
