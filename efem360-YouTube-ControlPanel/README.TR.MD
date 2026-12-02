@@ -1,21 +1,20 @@
 # efem360 YouTube Kontrol Paneli
 
-Seçili YouTube geliştirmelerini merkezi bir kontrol panelinde bir araya getiren Tampermonkey userscript projesi.
+Seçili YouTube geliştirmelerini tek bir merkezi kontrol panelinde birleştiren Tampermonkey userscript projesi.
 
 ## Güncel sürüm
 
-- **Master Hub:** 2.3.0
+- **Master Hub:** 2.3.1
+- **Modül sayısı:** 19 (6 yerleşik ve 13 entegre kaynak modülü)
 - **Userscript yöneticisi:** [Tampermonkey](https://www.tampermonkey.net/)
 - **Bakım ve geliştirme:** [Kemal Kalender (@efem360)](https://github.com/efem360)
 - **Lisans:** GPL-3.0
 
-**[Master Hub 2.3.0 sürümünü kur veya güncelle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
+**[Master Hub 2.3.1 sürümünü kur veya güncelle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
 
 Paneli **Ctrl + Alt + Y** kısayoluyla veya Tampermonkey menüsüne kaydedilen komutla açabilirsiniz.
 
 ## Dahil edilen modüller
-
-Master Hub 2.3.0; altı yerleşik ve 12 entegre kaynak modülü olmak üzere toplam 18 modül içerir.
 
 | Modül | İşlev |
 |---|---|
@@ -26,6 +25,7 @@ Master Hub 2.3.0; altı yerleşik ve 12 entegre kaynak modülü olmak üzere top
 | Beğenmeme Sayıları | Return YouTube Dislike hizmetinden beğenmeme bilgisi alır. |
 | Premium Logo | YouTube logosuna Premium tarzı görünüm uygular; Premium erişimi sağlamaz. |
 | Yorumları Yana Taşı | Geniş ekran düzenlerinde yorum alanını yan sütuna taşır. |
+| Gökkuşağı Teması ve Animasyonlar | Hareketli gökkuşağı renk geçişleri ve beğeni/beğenmeme efektleri ekler; azaltılmış hareket tercihini dikkate alır. |
 | Abone Kanal Vurgulayıcı | Abone olunduğu belirlenen kanalları vurgular. |
 | Abonelik Filtresi | Desteklenen akış ve önerileri abonelik durumuna göre filtreler. |
 | Canlı Sohbeti Varsayılan Gizle | Canlı yayın sohbetini kapalı/gizli durumda başlatır. |
@@ -38,52 +38,64 @@ Master Hub 2.3.0; altı yerleşik ve 12 entegre kaynak modülü olmak üzere top
 | Yapay Zekâ İçerik Filtresi | İçerikleri Made with AI etiketi durumuna göre filtreler. |
 | Yorumcu İsimlerini Göster | Desteklenen YouTube yüzeylerinde @handle yerine kanal adını göstermeyi amaçlar. |
 
+Altı yerleşik modül; Otomatik Beğeni, Karaliste, Shorts'ları Oto Geç, Üst Bar Gizle, Beğenmeme Sayıları ve Yorumları Yana Taşı'dır. Premium Logo ve diğer 12 entegre modül, entegre modül çalıştırıcısı üzerinden çalışır. Gökkuşağı Teması 13. entegre modüldür.
+
 ## Kullanım ve uyumluluk
 
-Modül durumları Tampermonkey depolama alanında saklanır. Altı yerleşik modül panel üzerinden doğrudan başlatılıp durdurulacak şekilde tasarlanmıştır. Entegre modüller Master Hub çalıştırıcısı üzerinden başlatılır.
+Modül durumları Tampermonkey depolama alanında saklanır. Yerleşik modüller doğrudan başlatılıp durdurulur. Entegre modüllerin durumu değiştirildiğinde mevcut uygulama sayfayı yeniler; bu yenileme önceki sayfa bağlamını, o bağlama ait zamanlayıcıları, gözlemcileri ve olay dinleyicilerini sonlandırır. Çalıştırıcı artık bir modül temizleme işlevi döndürürse bunu saklar ve geç tamamlanan başlatma işlemini yönetir; ancak entegre kaynak modüllerin tamamı henüz sayfa yenilemeden bağımsız, yerinde temizleme geri çağrısı sunmuyor. KAPALI durumunu sayfa yenilemesi olmadan tam temizliğin kanıtı olarak değerlendirmeyin.
 
-**2.3.0 sürümündeki bilinen sınırlama:** entegre modül çalıştırıcısı her modül örneğine durdurma/temizleme geri çağrısı kaydetmiyor. Panelin durdurma yolu yalnızca modül örneğinde `cleanup` geri çağrısı kayıtlıysa bunu çalıştırıyor. Bu nedenle entegre modüller kapatıldığında olay dinleyicilerinin, gözlemcilerin, zamanlayıcıların veya eklenen arayüz öğelerinin kaldırılması garanti değildir. İnceleme bulguları için [Sorunlar.txt](./Sorunlar.txt) dosyasına bakın. Paneldeki KAPALI durumunu, entegre özelliğin tüm bileşenlerinin durduğunun kanıtı olarak kabul etmeyin.
+Gökkuşağı Teması www.youtube.com üzerinde etkinleştirilir. YouTube Music Kontrol Merkezi music.youtube.com alanı için tasarlanmıştır. Yorumcu isimleri modülü YouTube, YouTube Music ve YouTube Studio için yapılandırılmıştır. Diğer modüller kendi alan adı kontrollerine ve kaynak betik davranışlarına tabidir.
 
-YouTube Music Kontrol Merkezi `music.youtube.com` alanı için tasarlanmıştır. Yorumcu isimleri modülü YouTube, YouTube Music ve YouTube Studio için yapılandırılmıştır. Diğer modüller alan adı kontrollerine ve kaynak betik davranışlarına tabidir.
+## 2.3.1 değişiklikleri
+
+- Gökkuşağı Teması ve Animasyonlar 19. panel modülü olarak eklendi. Genel odak çerçevesini kaldıran outline:none kuralı outline:revert ile değiştirildi ve prefers-reduced-motion desteği eklendi.
+- Panel sürüklemesi, document.onmousemove / document.onmouseup atamaları yerine AbortController ile yönetilen Pointer Events dinleyicilerine taşındı. Panel kapatılınca bu dinleyiciler kaldırılır ve sayfanın mevcut olay işleyicileri ezilmez.
+- Modül temizleme geri çağrısı hata verse bile modül örneğinin ve stil kaydının geride kalmaması sağlandı.
+- Entegre modül başlatma durumu ve geç tamamlanan başlatma için isteğe bağlı temizleme yönetimi eklendi.
+- document.body henüz oluşmadan çalışan bildirimler için güvenli kök seçimi eklendi.
+- Görünen sürüm bilgisi 2.3.1 olarak tek kaynaktan yönetilecek şekilde düzenlendi.
 
 ## İzinler ve gizlilik
 
-Userscript; depolama, stil, menü komutları, bildirimler, XMLHttpRequest, `unsafeWindow` ve değer değişikliği dinleyicileri için Tampermonkey API'leri ister. Ağ izinleri Return YouTube Dislike hizmetini ve abone kanal vurgulayıcının kullandığı GitHub Gist uç noktalarını kapsar. Kurulumdan önce Tampermonkey'in gösterdiği izinleri inceleyin.
+Userscript; depolama, stil, menü komutları, bildirimler, XMLHttpRequest, unsafeWindow, değer değişikliği dinleyicileri ve script metadata bilgisi için Tampermonkey API'leri ister. Aktif başlıktaki ağ izinleri Return YouTube Dislike, YouTube ve GitHub Gist uç noktalarını kapsar. Kurulumdan önce Tampermonkey'in gösterdiği izinleri inceleyin.
 
-Bazı kaynak betikler harici hizmetlerle iletişim kurabilir. Özellikle bağımsız yaş sınırı atlama kaynağı alternatif proxy uç noktaları kullanır. Bu betiği kurmadan önce kaynak kodunu ve ağ davranışını inceleyin. Bu özellik Master Hub 2.3.0'a dahil değildir.
+Gökkuşağı Teması modülü CSS ekler ve yeni bir ağ uç noktası kullanmaz. Kaynaklar altındaki bazı bağımsız betiklerin ek gereksinimleri vardır. Kullanıcı Engelleyici kaynağı harici GM4 polyfill yükler; Yaş Sınırı Atlama kaynağı üçüncü taraf proxy sunucularına istek gönderir. Bu iki kaynak Master Hub 2.3.1'e entegre edilmemiştir.
 
-## Kaynak betikler
+## Kaynak betikler ve entegrasyon kararları
 
-`Kaynaklar/` klasörü Master Hub 2.2.0 kaynak anlık görüntüsünü ve bağımsız 18 özellik betiğini içerir. Son eklenen altı özellik betiği **Master Hub 2.3.0'a dahil değildir**:
+Kaynaklar klasörü 2.2.0 kaynak anlık görüntüsünü ve 18 bağımsız özellik betiğini içerir.
 
-- Akıllı Otomatik Beğeni
-- Gökkuşağı Teması ve Animasyonlar
-- Kullanıcı Engelleyici
-- Sekmeli Görünüm
-- Yaş Sınırı Atlama
-- Yorum Sütunu ve Temizlik Düzeni
+- Gökkuşağı Teması ve Animasyonlar 2.3.1'e entegre edildi.
+- Akıllı Otomatik Beğeni, yerleşik Otomatik Beğeni modülüyle örtüşür; ikinci bir beğeni motoru başlatılmadı.
+- Kullanıcı Engelleyici, yerleşik Karaliste modülüyle örtüşür ve harici GM4 polyfill yükler; ikinci bir engelleyici olarak entegre edilmedi.
+- Yorum Sütunu ve Temizlik Düzeni, mevcut Yorumları Yana Taşı stilleriyle örtüşür; yinelenen modül olarak eklenmedi.
+- Sekmeli Görünüm ve Yaş Sınırı Atlama dosyalarının metadata başlıklarından sonraki JavaScript gövdeleri bayt düzeyinde aynıdır. Bu nedenle Sekmeli Görünüm kaynağı vaat ettiği sekmeli arayüzü uygulamaz ve entegre edilmedi.
+- Yaş Sınırı Atlama üçüncü taraf proxy sunucularına bağımlıdır ve entegre edilmedi.
 
-Bu özelliklerin bazıları Master Hub'daki mevcut işlevlerle örtüşür. Sekmeli Görünüm dosyasının JavaScript gövdesi şu anda Yaş Sınırı Atlama dosyasının gövdesiyle aynıdır; dosya adının vaat ettiği sekme özelliğini uygulamaz. Kaynak envanteri ve notlar için [Kaynaklar/README.md](./Kaynaklar/README.md) dosyasına bakın.
+Tam envanter ve kaynak düzeyindeki notlar için [Kaynaklar/README.TR.MD](./Kaynaklar/README.TR.MD) dosyasına bakın.
 
 ## Doğrulama durumu
 
-2.3.0 kaynak kodu bu inceleme sırasında JavaScript sözdizimi ayrıştırma kontrolünden geçti. Son eklenen altı bağımsız kaynak dosyası da metadata URL düzeltmelerinden sonra sözdizimi kontrolünden geçti. Bunlar **yalnızca statik doğrulamalardır**.
+2.3.1 kaynak kodu depoda güncellendi. Depo GitHub Actions iş akışı bu proje klasöründeki JavaScript dosyalarına node --check uygular. Sözdizimi kontrolünün başarılı olduğu ancak bu sürümü tetikleyen iş akışı tamamlanıp sonucu doğrulandıktan sonra yazılacaktır.
 
-Tampermonkey altında gerçek bir YouTube oturumunda uçtan uca test yapılmadı. Bu nedenle DOM seçicileri, YouTube dahili API'leri, hesaba bağlı davranışlar, gezinme geçişleri ve modüllerin gerçekten durdurulması doğrulanmış değildir. Statik incelemede bulunan bilinen kusurlar [Sorunlar.txt](./Sorunlar.txt) dosyasında listelenmiştir.
+Sözdizimi kontrolü yalnızca statik doğrulamadır. YouTube DOM seçicilerinin, dahili API'lerin, hesaba bağlı davranışların, SPA gezinmesinin veya modüllerin canlı tarayıcıdaki davranışının doğru olduğunu kanıtlamaz. Bu güncelleme kapsamında gerçek Chrome + Tampermonkey oturumunda uçtan uca test yapılmadı.
 
-## Sürüm geçmişi ve yedek
+## Sürüm geçmişi ve yedekler
 
-- **2.3.0:** Güncel Master Hub sürümü — [Master-Hub.user.js](./Master-Hub.user.js)
-- **2.2.0:** Korunan yedek sürüm — [Master-Hub-2.2.0-backup.user.js](./Master-Hub-2.2.0-backup.user.js)
+- **2.3.1:** Güncel sürüm — [Master-Hub.user.js](./Master-Hub.user.js)
+- **2.3.0:** Önceki sürüm — [Backup/Master-Hub-2.3.0-backup.user.js](./Backup/Master-Hub-2.3.0-backup.user.js)
+- **2.2.0:** Korunan ilk yedek — [Backup/Master-Hub-2.2.0-backup.user.js](./Backup/Master-Hub-2.2.0-backup.user.js)
 
-2.2.0 yedeği değiştirilmemelidir.
+Her yeni sürüm yayımlanmadan önce o anda yayımlanmış sürümün tam kopyası Backup klasörüne alınmalı; kopya Git blob SHA (ve mümkünse SHA-256) ile doğrulanmalı ve ancak bundan sonra aktif dosya değiştirilmelidir. Yedekler değiştirilemez; eski yedeğin üzerine yazılmaz. Ayrıntılar için [Backup/README.TR.MD](./Backup/README.TR.MD) dosyasına bakın.
 
-## Dokümantasyon dili
+## Proje dosyaları
 
-- İngilizce: [README.md](./README.md)
-- Türkçe: [README.TR.MD](./README.TR.MD)
-
-Proje dokümantasyonu her değiştiğinde iki dosya da eş zamanlı güncellenmelidir.
+- [Değişiklik günlüğü](./CHANGELOG.TR.MD) — yayımlanan sürümlerin değişiklikleri.
+- [Geliştirme yol haritası](./ROADMAP.TR.MD) — planlanan işler ve öncelikler.
+- [Kaynak envanteri](./Kaynaklar/README.TR.MD) — bağımsız betikler, metadata ve entegrasyon durumu.
+- [Yedek politikası](./Backup/README.TR.MD) — değiştirilemez sürüm kopyaları ve geri yükleme prosedürü.
+- [GPL-3.0 lisansı](./LICENSE).
+- [GitHub Actions JavaScript sözdizimi iş akışı](../.github/workflows/youtube-controlpanel-js-check.yml) — yalnızca sözdizimi ayrıştırması yapar; tarayıcı testi değildir.
 
 ## Destek
 
@@ -91,18 +103,4 @@ Proje dokümantasyonu her değiştiğinde iki dosya da eş zamanlı güncellenme
 - [Sorun ve hata bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
 - [Geliştirici: @efem360](https://github.com/efem360)
 
-## Proje dokümantasyonu
-
-- [Değişiklik günlüğü](./CHANGELOG.TR.MD) — yayımlanan sürümlerin değişiklikleri.
-- [Geliştirme yol haritası](./ROADMAP.TR.MD) — planlanan işler, öncelikler ve durum tanımları.
-- [Katkı rehberi](./CONTRIBUTING.md) — kod, inceleme, test ve dokümantasyon kuralları (İngilizce).
-- [Güvenlik politikası](./SECURITY.md) — güvenlik açığı bildirme ve güvenlik uygulamaları (İngilizce).
-- [Lisans](./LICENSE) ve [Türkçe lisans açıklaması](./LICENSE.TR.MD) — GPL-3.0 lisans metni ve Türkçe özeti.
-- [Yedek rehberi](./Backup/README.TR.MD) — değiştirilmeyen sürüm kopyaları ve geri yükleme prosedürü.
-- [Test dokümantasyonu](./Tests/README.TR.MD) — [test planı](./Tests/TEST-PLAN.TR.MD) ve [test sonuçları](./Tests/TEST-RESULTS.TR.MD).
-- [Mimari](./Docs/ARCHITECTURE.TR.MD), [modül kataloğu](./Docs/MODULES.TR.MD) ve [izinler/gizlilik](./Docs/PERMISSIONS.TR.MD).
-- [GitHub Actions sözdizimi iş akışı](../.github/workflows/youtube-controlpanel-js-check.yml) — otomatik JavaScript ayrıştırması yapar; tarayıcı testinin yerine geçmez.
-
-İngilizce dokümanların bağlantıları ilgili dosyalardadır. Dil eşleri birlikte güncellenmelidir. GitHub issue şablonları depo kökündeki `.github/ISSUE_TEMPLATE/` klasöründedir.
-
-- [Katkı rehberi — Türkçe](./CONTRIBUTING.TR.MD), [Güvenlik politikası — Türkçe](./SECURITY.TR.MD) ve [Sorun raporu — İngilizce](./Sorunlar.EN.txt).
+Her proje güncellemesinde README.md ve README.TR.MD eş zamanlı güncellenmelidir.
