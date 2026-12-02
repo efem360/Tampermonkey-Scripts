@@ -62,7 +62,7 @@ const watchElm = (function () {
 
 async function fetchInternalApi(endpoint, body) {
 	const response = await fetch(
-		`https://www.youtube.com/youtubei/v1/${endpoint}?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false`,
+		`https://www.youtube.com/youtubei/v1/${endpoint}?key="LUTFEN API GIRINIZ"&prettyPrint=false`,
 		{
 			method: "POST",
 			body: JSON.stringify({
