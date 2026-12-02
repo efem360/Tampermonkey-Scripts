@@ -4,16 +4,16 @@
 // @version      1.0.0
 // @description  YouTube izleme sayfasında Soru/Ask panelini otomatik açar, seçilen dilde özet istemi gönderir ve kısayollarla panel/sohbet kontrolü sunar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Otomatik-Ozetleyici
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Otomatik-Ozetleyici/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Otomatik%20%C3%96zetleyici.js
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @match        *://www.youtube.com/*
 // @match        *://youtube.com/*
 // @match        *://m.youtube.com/*
 // @icon         https://www.youtube.com/favicon.ico
 // @license      GPL 3.0
 // @grant        none
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Otomatik-Ozetleyici/efem360-YouTube-Otomatik-Ozetleyici.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Otomatik-Ozetleyici/efem360-YouTube-Otomatik-Ozetleyici.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Otomatik%20%C3%96zetleyici.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Otomatik%20%C3%96zetleyici.js
 // @run-at       document-idle
 // @noframes
 // ==/UserScript==
