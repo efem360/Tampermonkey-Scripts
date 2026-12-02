@@ -90,3 +90,17 @@ Keep both files synchronized whenever project documentation changes.
 - [GitHub repository](https://github.com/efem360/Tampermonkey-Scripts)
 - [Issues and bug reports](https://github.com/efem360/Tampermonkey-Scripts/issues)
 - [Maintainer: @efem360](https://github.com/efem360)
+
+## Project documentation
+
+- [Changelog](./CHANGELOG.md) — released changes by version.
+- [Roadmap](./ROADMAP.md) — planned work, priorities and status definitions.
+- [Contributing guide](./CONTRIBUTING.md) — code, review, testing and documentation rules.
+- [Security policy](./SECURITY.md) — responsible vulnerability reporting and security practices.
+- [License](./LICENSE) and [Turkish license guide](./LICENSE.TR.MD) — GPL-3.0 license text and Turkish explanation.
+- [Backup guide](./Backup/README.md) — immutable snapshots and restore procedure.
+- [Test documentation](./Tests/README.md) — [test plan](./Tests/TEST-PLAN.md) and [test results](./Tests/TEST-RESULTS.md).
+- [Architecture](./Docs/ARCHITECTURE.md), [module catalog](./Docs/MODULES.md) and [permissions/privacy](./Docs/PERMISSIONS.md).
+- [GitHub Actions syntax workflow](./.github/workflows/javascript-check.yml) — automated JavaScript parsing; it does not replace browser tests.
+
+Turkish documentation is available in the corresponding `.TR.MD` files where provided. Keep language pairs synchronized.
