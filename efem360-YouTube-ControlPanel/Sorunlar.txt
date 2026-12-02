@@ -1,110 +1,90 @@
-efem360 YouTube Control Panel — 2.3.0 STATİK İNCELEME SORUN RAPORU
+efem360 YouTube Control Panel — 2.3.1 KOD İNCELEME VE SORUN KAYDI
 Tarih: 2026-12-03
-Kapsam: Master-Hub.user.js 2.3.0 ve Kaynaklar klasöründeki son eklenen altı betik.
-Test türü: Kaynak kodu/statik inceleme ve JavaScript sözdizimi ayrıştırma kontrolü.
-Canlı YouTube + Tampermonkey uçtan uca testi YAPILMADI.
+Kapsam: Master-Hub.user.js 2.3.1, Kaynaklar envanteri, sürüm arşivi ve proje dokümantasyonu.
+Doğrulama: GitHub kaynak dosyalarının incelenmesi ve repository değişikliklerinin kontrolü.
+Canlı Chrome + Tampermonkey uçtan uca testi YAPILMADI.
 
 ============================================================
-KRİTİK / İŞLEVSEL SORUNLAR
+2.3.1 İLE DÜZELTİLENLER
 ============================================================
 
-[BUG-001] ENTEGRE MODÜLLER KAPATILDIĞINDA TEMİZLENMİYOR
-Durum: KODDAN DOĞRULANDI
-Etkilenen alan: Master Hub 2.3.0 — 12 entegre modül.
+[FIX-001] PANEL SÜRÜKLEME DİNLEYİCİLERİ SAYFA İŞLEYİCİLERİNİ EZİYORDU
+Durum: KODDA DÜZELTİLDİ
+Eski davranış:
+makeDraggable(), document.onmousemove ve document.onmouseup özelliklerini doğrudan atıyordu. Bu yaklaşım sayfanın mevcut handler'larını ezebilir ve panel kapatıldığında handler'ları temizlemiyordu.
+Yeni davranış:
+Pointer Events dinleyicileri AbortController ile bağlanıyor; panel kapatılınca abort edilerek kaldırılıyor.
+
+[FIX-002] TEMİZLEME HATASI MODÜL KAYDININ SİLİNMESİNİ ENGELLEYEBİLİYORDU
+Durum: KODDA DÜZELTİLDİ
+stopModule() artık cleanup çağrısını try/catch/finally ile yürütüyor. Cleanup hata verse bile modül örneği siliniyor; stil kaydı da kendi finally bloğunda temizleniyor.
+
+[FIX-003] ERKEN YÜKLEMEDE BİLDİRİM KÖKÜ HAZIR OLMAYABİLİYORDU
+Durum: KODDA DÜZELTİLDİ
+Bildirim eklenirken önce document.body, yoksa document.documentElement kullanılıyor.
+
+[FIX-004] ENTEGRE MODÜL BAŞLATMA DURUMU YETERSİZ TAKİP EDİLİYORDU
+Durum: KODDA İYİLEŞTİRİLDİ
+Çalıştırıcı artık başlangıç durumunu kaydediyor, isteğe bağlı cleanup dönüşünü saklıyor ve modül kaydı başlatma tamamlanmadan kaldırılmışsa geç dönen cleanup işlevini çalıştırıyor. Kaynak modüllerin tamamı cleanup döndürmediği için bu, tam yerinde teardown çözümü değildir.
+
+[FIX-005] GÖKKUŞAĞI TEMASI ERİŞİLEBİLİRLİK DAVRANIŞINI BOZABİLİYORDU
+Durum: KODDA DÜZELTİLDİ
+Kaynak CSS içindeki genel * { outline: none } kuralı outline: revert olarak değiştirildi. prefers-reduced-motion tercihi için animasyon/geçiş azaltma kuralı eklendi.
+
+============================================================
+DEVAM EDEN TASARIM EKSİKLERİ
+============================================================
+
+[ISSUE-001] ENTEGRE MODÜLLERİN TAMAMINDA YERİNDE TEMİZLEME YOK
+Durum: KAYNAK KODDAN DOĞRULANDI — CANLI HATA OLARAK TEST EDİLMEDİ
 Açıklama:
-- startBundledModule(), modül örneğini yalnızca { external: true } olarak kaydediyor.
-- Modül çalıştırıcısının döndürdüğü bir temizleme fonksiyonu moduleInstances içine aktarılmıyor.
-- stopModule() yalnızca moduleInstances[key].cleanup varsa bu fonksiyonu çağırıyor.
-Sonuç:
-Panelden kapatılan entegre modüllerin olay dinleyicileri, MutationObserver örnekleri, zamanlayıcıları ve ekledikleri arayüz/CSS bileşenleri çalışmaya devam edebilir. Panelde OFF görünmesi özelliğin gerçekten durduğu anlamına gelmez.
-Önerilen düzeltme:
-Her entegre modülün start fonksiyonu bir cleanup fonksiyonu döndürmeli veya modül bağlamına cleanup kaydetmeli. startBundledModule() bu sonucu bekleyip modül örneğine kaydetmeli. Başlatma devam ederken modül kapatılırsa geç gelen cleanup da çalıştırılmalı.
+Bazı entegre kaynak modüller kendi olay dinleyicisi, gözlemci, zamanlayıcı ve stil bileşenlerini oluşturuyor ancak cleanup geri çağrısı döndürmüyor. Master Hub'ın mevcut dış modül durum değiştirme yolu sayfayı yeniliyor; bu yenileme eski sayfa bağlamını sonlandırır. Dolayısıyla 2.3.0 raporundaki "OFF sonrası kaynaklar kesin olarak çalışmaya devam eder" ifadesi doğru değildi.
+Gereken:
+Her modülün kendi kaynaklarını kapatan cleanup işlevi sağlaması ve sayfa yenilemeden kapatma yolunun gerçek tarayıcıda doğrulanması.
 
-[BUG-002] SEKMEli GÖRÜNÜM DOSYASI YANLIŞ KAYNAK KODU İÇERİYOR
-Durum: KOD KARŞILAŞTIRMASIYLA DOĞRULANDI
-Dosya: Kaynaklar/efem360 YouTube Sekmeli Görünüm.js
-Karşılaştırılan dosya: Kaynaklar/efem360 YouTube Yaş Sınırı Atlama.js
-Açıklama:
-İki dosyanın userscript metadata başlığından sonraki JavaScript gövdeleri birebir aynı. Sekmeli Görünüm dosyası sekmeli arayüz işlevini uygulamıyor; yaş sınırı atlama kodunu içeriyor.
-Önerilen düzeltme:
-Sekmeli Görünüm için doğru kaynak kodu bulunmalı/yeniden hazırlanmalı. Doğrulanana kadar bu betik sekmeli görünüm olarak yayımlanmamalı ve panele entegre edilmemeli.
-
-============================================================
-ENTEGRASYON / TASARIM BORCU
-============================================================
-
-[ISSUE-003] SON EKLENEN ALTI BETİK 2.3.0'A DAHİL DEĞİL
-Durum: MODÜL LİSTESİ VE ÇALIŞTIRICI EŞLEŞMESİYLE DOĞRULANDI
+[ISSUE-002] SEKMEli GÖRÜNÜM DOSYASI YANLIŞ KOD İÇERİYOR
+Durum: KOD GÖVDESİ KARŞILAŞTIRMASIYLA DOĞRULANDI
 Dosyalar:
-- Akıllı Otomatik Beğeni
-- Gökkuşağı Teması ve Animasyonlar
-- Kullanıcı Engelleyici
-- Sekmeli Görünüm
-- Yaş Sınırı Atlama
-- Yorum Sütunu ve Temizlik Düzeni
-Açıklama:
-2.3.0 sürümünde 18 modül var. Sonradan eklenen bu altı betik MODULES listesinde ve BUNDLED_MODULE_RUNNERS eşleşmesinde yer almıyor.
-Önerilen işlem:
-Yeni panel sürümü için her kaynak ayrı ayrı incelenmeli; çakışan özellikler birleştirilmeli; her modüle güvenli başlatma/durdurma ve ayar aktarımı eklenmeli. Sekmeli Görünüm kaynağı düzelmeden entegre edilmemeli.
+Kaynaklar/efem360 YouTube Sekmeli Görünüm.js
+Kaynaklar/efem360 YouTube Yaş Sınırı Atlama.js
+İki dosyanın metadata başlığından sonraki JavaScript gövdeleri bayt düzeyinde aynıdır. Sekmeli Görünüm betiği sekmeli arayüz uygulamıyor. Düzeltilene kadar entegre edilmeyecek.
 
-[ISSUE-004] ÖZELLİK ÇAKIŞMASI
-Durum: KAYNAK İŞLEVLERİNE GÖRE BELİRLENDİ
-- Akıllı Otomatik Beğeni, yerleşik Otomatik Beğeni ile örtüşüyor.
-- Kullanıcı Engelleyici, yerleşik Karaliste ile örtüşüyor.
-Önerilen işlem:
-Aynı işi yapan iki ayrı motor çalıştırılmamalı. Yeni sürümde tek modül altında özellikleri birleştirilmeli veya kullanıcıya açık bir seçim sunulmalı.
+[ISSUE-003] ALTI SONRADAN EKLENEN KAYNAK BETİĞİNİN ENTEGRASYON DURUMU
+Durum: KAYNAK KOD İNCELEMESİ
+- Akıllı Otomatik Beğeni: Yerleşik Otomatik Beğeni ile örtüşüyor; ikinci motor olarak eklenmedi.
+- Gökkuşağı Teması ve Animasyonlar: 2.3.1'e entegre edildi.
+- Kullanıcı Engelleyici: Yerleşik Karaliste ile örtüşüyor ve harici GM4 polyfill yüklüyor; entegre edilmedi.
+- Sekmeli Görünüm: Yaş Sınırı Atlama ile aynı kod gövdesini içeriyor; entegre edilmedi.
+- Yaş Sınırı Atlama: youtube-proxy.zerody.one ve ny.4everproxy.com gibi üçüncü taraf proxy uç noktalarına bağlı; entegre edilmedi.
+- Yorum Sütunu ve Temizlik Düzeni: Yerleşik Yorumları Yana Taşı CSS'siyle örtüşüyor; yinelenen modül olarak eklenmedi.
 
-[ISSUE-005] YAŞ SINIRI ATLAMA KAYNAĞINDA HARİCİ PROXY BAĞIMLILIĞI
-Durum: KAYNAK KODU İNCELEMESİNDE GÖRÜLDÜ; CANLI AĞ DAVRANIŞI TEST EDİLMEDİ
-Dosya: Kaynaklar/efem360 YouTube Yaş Sınırı Atlama.js
-Açıklama:
-Kaynak, alternatif proxy uç noktaları kullanıyor. Bu uç noktalara gönderilen isteklerin gizlilik, güvenilirlik ve süreklilik etkileri ayrıca değerlendirilmelidir.
-Önerilen işlem:
-Uç noktalar, gönderilen veri ve hata davranışı incelenmeden panele alınmamalı.
+[ISSUE-004] BUNDLED MODÜLLERDE İÇ İÇE ASENKRON BAŞLATMA HATALARI
+Durum: DERİN ÇALIŞMA ZAMANI TESTİ GEREKLİ
+Bazı kaynaklar kendi IIFE/async akışlarını çalıştırıyor. Dış runner'ın Promise yakalaması, içte başlatılan ve await edilmeyen tüm asenkron hataları otomatik olarak yakalayamaz. Her modül için hata sınırları ve cleanup ayrı ele alınmalı.
 
 ============================================================
-TEST / DOĞRULAMA EKSİKLERİ
+TEST / DOĞRULAMA SINIRLARI
 ============================================================
 
-[TEST-006] CANLI YOUTUBE TESTİ YAPILAMADI
+[TEST-001] CANLI YOUTUBE TESTİ YAPILMADI
 Durum: TEST EDİLMEDİ
-Açıklama:
-Bu inceleme ortamında kullanıcının tarayıcı oturumu ve Tampermonkey arayüzü kontrol edilemiyor. Gerçek hesapla YouTube sayfasında modül açma/kapatma, SPA gezinmesi, oynatıcı değişimleri, YouTube Music ve Studio davranışları test edilmedi.
-Gerekli test:
-Tampermonkey yüklü gerçek tarayıcıda her modül ayrı ayrı açılıp kapatılmalı; konsol hataları, DOM temizliği, sayfa geçişleri ve yeniden yükleme davranışları kontrol edilmeli.
+Bu ortamda kullanıcının Chrome/Tampermonkey oturumu kontrol edilmedi. Modül davranışı, gerçek DOM, hesap bağımlı API'ler, YouTube Music, Studio ve SPA gezinmesi canlı oturumda doğrulanmadı.
 
-[TEST-007] SÖZDİZİMİ KONTROLÜ ÇALIŞMA GARANTİSİ DEĞİLDİR
-Durum: SINIRLILIK
-Açıklama:
-Master-Hub.user.js 2.3.0 ve son eklenen altı kaynak dosyası JavaScript sözdizimi kontrolünden geçti. Bu kontrol YouTube DOM seçicilerinin, dahili API çağrılarının veya çalışma zamanı davranışının doğru olduğunu kanıtlamaz.
+[TEST-002] JAVASCRIPT SÖZDİZİMİ
+Durum: 2.3.1 SONRASI GITHUB ACTIONS SONUCU DOĞRULANMALI
+Repository workflow node --check çalıştırır. Bu kontrol yalnızca parse/sözdizimi denetimidir; runtime veya E2E testi değildir.
 
 ============================================================
-YAPILAN DÜZELTMELER
+DEPO DÜZENİ
 ============================================================
 
-[FIX-001] Son eklenen altı kaynak dosyasının @homepageURL, @supportURL,
-@updateURL ve @downloadURL alanları Kaynaklar klasöründeki gerçek
-dosya konumlarına göre güncellendi. @supportURL proje Issues sayfasına
-yönlendirildi.
+[REPO-001] YEDEKLER BACKUP KLASÖRÜNE TAŞINDI
+- Backup/Master-Hub-2.2.0-backup.user.js SHA: 4a6d8e45a93331bba2c4017a9979885bac876910
+- Backup/Master-Hub-2.3.0-backup.user.js SHA: b86626519af7e0f12d80a5f62be02c06b3aca781
+Her iki yedek, kaynak dosyalarıyla Git blob SHA karşılaştırılarak doğrulandı.
 
-[FIX-002] Proje kök README.md dosyası İngilizce olarak yeniden yazıldı.
-Aynı içeriğin Türkçe sürümü README.TR.MD olarak eklendi.
-
-[FIX-003] Kaynaklar README'sindeki eski metadata uyarısı güncellendi.
-Yeni altı dosyanın URL düzeltmelerinin yapıldığı belirtildi.
+[REPO-002] DOKÜMANTASYON SADELEŞTİRİLDİ
+Kullanıcının talimatına göre Security, Tests, Docs, Contributing ve LICENSE.TR.MD kaldırılacak. LICENSE (GPL-3.0), README çiftleri, CHANGELOG, ROADMAP, Sorunlar kayıtları, Kaynaklar envanteri ve Backup rehberi korunacak.
 
 NOT:
-Bu rapor, kod incelemesinde görülen bulguları listeler. Canlı test sonucu
-veya YouTube üzerinde doğrulanmış çalışma iddiası içermez.
-
-
-============================================================
-DOKÜMANTASYON / SÜREÇ DOSYALARI
-============================================================
-
-[DOCS-001] Proje dokümantasyonu genişletildi.
-Eklenenler: CHANGELOG, ROADMAP, CONTRIBUTING, SECURITY, LICENSE açıklaması,
-Backup rehberi, Tests test planı/sonuç kaydı, Docs mimari/modül/izin belgeleri,
-GitHub Issue şablonları ve JavaScript sözdizimi CI iş akışı.
-Durum: DOSYALAR DEPOYA EKLENDİ; İÇERİKLERİN VE İŞ AKIŞININ BAKIMI DEVAM ETMELİ.
-Not: GitHub Actions sözdizimi iş akışı 46998473443 numaralı çalıştırmada BAŞARILI oldu. Bu yalnızca sözdizimi kontrolüdür; gerçek tarayıcı testi değildir.
+Bu kayıt kaynak incelemesi ve depo işlemlerini açıklar. Canlı tarayıcı testi veya kullanıcı ortamında doğrulanmış çalışma iddiası içermez.
