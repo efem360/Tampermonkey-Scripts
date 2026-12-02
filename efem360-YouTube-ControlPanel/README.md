@@ -2,669 +2,170 @@
 
 # ✦ efem360 YouTube Control Panel
 
-### YouTube Master Hub · Modular Browser Enhancement Suite
+### YouTube Master Hub · Modular Userscript Project
 
-**A centralized YouTube control panel built for Tampermonkey.**
+**A Tampermonkey project for managing YouTube enhancements from a central panel.**
 
-Manage practical YouTube enhancements from one floating dashboard. Enable or disable individual modules, configure supported settings, keep your preferred options in Tampermonkey storage, and control several parts of the YouTube interface without installing a separate userscript for every included feature.
+[![Tampermonkey](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
+[![Master Hub](https://img.shields.io/badge/Master%20Hub-2.2.0-2563EB?style=for-the-badge)](#master-hub)
+[![Source Library](https://img.shields.io/badge/Source%20Library-Kaynaklar-7C3AED?style=for-the-badge)](#kaynaklar-source-library)
 
-<br>
-
-[![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/Version-2.2.0-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-ControlPanel)
-[![Modules](https://img.shields.io/badge/Modules-7-7C3AED?style=for-the-badge)](#modules)
-[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Manager](https://img.shields.io/badge/Manager-Tampermonkey-00485B?style=for-the-badge)](https://www.tampermonkey.net/)
-
-<br>
-
-[⬇️ Get the Userscript](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Master-Hub.txt) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-ControlPanel) · [Report an Issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Module Guide](#modules)
-
-<br>
-
-**One Panel. Seven Modules. Your YouTube, Your Controls.**
+[Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-ControlPanel) · [Source Library](./Kaynaklar/) · [Issues](https://github.com/efem360/Tampermonkey-Scripts/issues)
 
 </div>
 
 ---
 
-## Contents
+## Project Overview
 
-- [Overview](#overview)
-- [Highlights](#highlights)
-- [Modules](#modules)
-- [Control Panel](#control-panel)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Settings and Data Storage](#settings-and-data-storage)
-- [Permissions and Network Access](#permissions-and-network-access)
-- [Compatibility](#compatibility)
-- [Troubleshooting](#troubleshooting)
-- [Updating](#updating)
-- [Privacy Notes](#privacy-notes)
-- [Project Structure](#project-structure)
-- [Roadmap and Scope](#roadmap-and-scope)
-- [Credits](#credits)
+efem360 YouTube Control Panel is a modular userscript project. The existing Master Hub provides a floating dashboard for enabling and disabling its built-in YouTube modules. The `Kaynaklar/` directory is the source library for the Master Hub and the additional features intended for review and possible integration.
 
----
+**Important distinction:** A JavaScript file being present in `Kaynaklar/` means it is available as a source/reference. It does not mean that its feature has already been integrated into the Master Hub. The published baseline remains **Master Hub 2.2.0**; no integrated 2.3.0 release is represented by this README.
 
-## Overview
+## Current Repository State
 
-**efem360 YouTube Control Panel** is a modular userscript that adds a central management interface to YouTube. Its purpose is to bring several independent quality-of-life features together in one place and make them manageable through a single dashboard.
-
-Rather than opening separate configuration screens or manually editing multiple scripts, users can open the Master Hub, review the available modules, and turn each feature on or off individually. Modules with configurable options also provide access to their settings from the same panel.
-
-The project is designed around three principles:
-
-1. **Centralized control:** Manage the included YouTube enhancements from one dashboard.
-2. **Independent modules:** Enable only the features you want to use.
-3. **Persistent preferences:** Save module states and supported settings through Tampermonkey's value storage.
-
-The script runs on YouTube pages and works with YouTube's dynamically rendered interface. Since YouTube regularly changes its page structure, individual selectors and interface integrations may require maintenance over time.
-
-### Project Information
-
-| Item | Details |
+| Item | Current state |
 |---|---|
 | Project | efem360 YouTube Control Panel |
-| Script name | YouTube Kontrol Merkezi • Master Hub |
-| Current repository version | 2.2.0 |
-| Developer | Kemal Kalender |
-| GitHub | [@efem360](https://github.com/efem360) |
-| Script manager | Tampermonkey |
-| Main platform | YouTube |
-| Main source file | `Master-Hub.txt` |
-| Included modules | 7 |
-| Script language | JavaScript |
-| License metadata | MIT (as declared in the userscript header) |
+| Maintainer | [Kemal Kalender (@efem360)](https://github.com/efem360) |
+| Userscript manager | Tampermonkey |
+| Master Hub baseline | 2.2.0 |
+| Master Hub source/reference | [Kaynaklar/efem360 Master-Hub.js](./Kaynaklar/efem360%20Master-Hub.js) |
+| Preserved baseline backup | [Master-Hub-2.2.0-backup.user.js](./Master-Hub-2.2.0-backup.user.js) |
+| Additional source files | 11 |
+| Source directory | [Kaynaklar/](./Kaynaklar/) |
 
----
+The backup file is retained separately at the project root. The source library copy is the working reference for future review and integration. Do not overwrite the backup when preparing a new version.
 
-## Highlights
+## Master Hub
 
-- **Seven built-in modules:** A collection of YouTube interface and playback enhancements.
-- **Central dashboard:** A single panel for module management.
-- **Individual module switches:** Enable or disable each module independently.
-- **Module descriptions:** View a short explanation of what each module does.
-- **Per-module settings:** Open configuration panels for modules that expose settings.
-- **Persistent module states:** Remember enabled and disabled states through Tampermonkey storage.
-- **Persistent preferences:** Store supported module settings and counters.
-- **Quick keyboard access:** Open or close the Master Hub with `Ctrl + Alt + Y`.
-- **Tampermonkey menu commands:** Open the panel or disable all modules from the userscript menu.
-- **Draggable interface:** Move the main panel around the page.
-- **Notifications:** Receive visual feedback when modules are enabled, disabled, or when supported actions occur.
-- **Independent cleanup:** The module manager calls a module's cleanup routine when that module is disabled, where one is defined.
+The current Master Hub source identifies itself as version **2.2.0** and contains seven built-in modules:
 
----
-
-<a id="modules"></a>
-
-## Modules
-
-The current 2.2.0 source contains seven modules. All modules are disabled by default on a fresh installation. Their enabled states are stored individually.
-
-| # | Module | What it does | Settings |
-|---:|---|---|---|
-| 1 | 👍 Automatic Like | Likes a video after it reaches a user-defined playback percentage. Displays a target marker on the progress bar. | Yes |
-| 2 | 🚫 Channel Blacklist | Hides content from listed channels, provides a blacklist panel, tracks hidden-content statistics, and can pause videos from blocked channels. | Yes |
-| 3 | 📱 Auto-Advance Shorts | Automatically advances to the next YouTube Short when the current Short approaches its end. | Yes |
-| 4 | ⬆️ Hide Top Bar | Hides the YouTube masthead area and reveals it when the pointer is moved over it. | No |
-| 5 | 👎 Return Dislike | Restores dislike-count information using the Return YouTube Dislike service. | No |
-| 6 | 💎 Premium Logo | Replaces the standard YouTube logo with a Premium-style logo. This is a visual modification only. | No |
-| 7 | 💬 Move Comments to the Side | Repositions the comments column beside the video on sufficiently wide screens and hides selected page elements. | No |
-
-### 1. Automatic Like
-
-Automatically clicks the YouTube Like button after a video reaches the playback percentage selected by the user.
-
-**Features**
-
-- Set the like trigger from 0% to 100%.
-- Use a default trigger of 50% on a fresh configuration.
-- Display a red target marker on the video progress bar.
-- Detect video navigation and reset the per-video like state.
-- Avoid clicking the Like button again after the module has registered the video as liked.
-- Keep a total like counter.
-- Enable optional console debug messages.
-
-**Settings**
-
-| Setting | Description |
+| Module | Function |
 |---|---|
-| Like percentage | Playback percentage at which the Like action is triggered |
-| Debug mode | Enables additional module messages in the browser console |
-| Total likes | Displays the stored count of likes performed by the module |
-| Reset counter | Resets the stored like counter after confirmation |
+| Automatic Like | Likes a video after it reaches a configured playback percentage. |
+| Channel Blacklist | Filters content from blocked channels and provides blacklist settings/statistics. |
+| Auto-Advance Shorts | Advances to the next Short near the end of playback. |
+| Hide Top Bar | Hides the YouTube masthead area and reveals it on pointer interaction. |
+| Return Dislike | Retrieves dislike information from the Return YouTube Dislike service. |
+| Premium Logo | Applies a Premium-style visual logo; it does not grant Premium access. |
+| Move Comments to the Side | Repositions the comments area on sufficiently wide screens. |
 
-**How it works**
+The Master Hub panel is opened with **Ctrl + Alt + Y** or its Tampermonkey menu command. Module states and supported settings are stored through Tampermonkey storage.
 
-The module checks the current video's playback progress and looks for YouTube's Like button. When the configured threshold is reached, it clicks the button if it is available and not already recognized as active.
+## Kaynaklar — Source Library
 
-The target percentage is also shown as a marker on the progress bar. The module monitors YouTube navigation so that the next video can be handled independently.
+The following files were present in the GitHub `Kaynaklar/` directory when this README was updated. Their names, userscript metadata and descriptions were inspected directly. The feature descriptions below reflect the source headers; they are not claims of successful runtime testing.
 
-**Important:** The module interacts with the Like control on your signed-in YouTube account. Enable it only if you want videos to be liked automatically.
+| Source file | Version | Purpose stated by source |
+|---|---:|---|
+| [efem360 Master-Hub.js](./Kaynaklar/efem360%20Master-Hub.js) | 2.2.0 | Existing central YouTube control panel and its seven modules. |
+| [efem360 YouTube Abone Kanal Vurgulayıcı.js](./Kaynaklar/efem360%20YouTube%20Abone%20Kanal%20Vurgulay%C4%B1c%C4%B1.js) | 1.0.0 | Tracks subscribed channels using channel ID, username and channel name, then highlights matching links in green. |
+| [efem360 YouTube Abonelik Filtresi.js](./Kaynaklar/efem360%20YouTube%20Abonelik%20Filtresi.js) | 1.0.0 | Filters YouTube home, watch recommendations and Explore feeds to subscribed channels. |
+| [efem360 YouTube Canlı Sohbeti Varsayılan Olarak Gizle.js](./Kaynaklar/efem360%20YouTube%20Canl%C4%B1%20Sohbeti%20Varsay%C4%B1lan%20Olarak%20Gizle.js) | 1.0.0 | Starts YouTube live-stream chat collapsed and preserves the state during page navigation. |
+| [efem360 YouTube Hız Kontrol Paneli.js](./Kaynaklar/efem360%20YouTube%20H%C4%B1z%20Kontrol%20Paneli.js) | 1.0.0 | Adds playback-speed controls in 0.5x increments up to 5.0x. |
+| [efem360 YouTube Katıla Özel Videoları Gizle.js](./Kaynaklar/efem360%20YouTube%20Kat%C4%B1la%20%C3%96zel%20Videolar%C4%B1%20Gizle.js) | 1.0.0 | Hides video cards marked as Members only / Katıl'a özel on desktop and mobile YouTube. |
+| [efem360 YouTube Kompakt İzleme Görünümü.js](./Kaynaklar/efem360%20YouTube%20Kompakt%20%C4%B0zleme%20G%C3%B6r%C3%BCn%C3%BCm%C3%BC.js) | 1.0.0 | Reduces watch-page sidebar thumbnails and adjusts title readability. |
+| [efem360 YouTube Music Kontrol Merkezi.js](./Kaynaklar/efem360%20YouTube%20Music%20Kontrol%20Merkezi.js) | 1.0.0 | Provides a floating YouTube Music panel, themes, auto-pause prevention, ad skipping, five-band equalizer, seamless single-track repeat and Opus/IndexedDB cache support. |
+| [efem360 YouTube Otomatik Oynatmayı Kapat.js](./Kaynaklar/efem360%20YouTube%20Otomatik%20Oynatmay%C4%B1%20Kapat.js) | 1.0.0 | Disables autoplay for playlists, channel trailers, home previews and Shorts. |
+| [efem360 YouTube Otomatik Özetleyici.js](./Kaynaklar/efem360%20YouTube%20Otomatik%20%C3%96zetleyici.js) | 1.0.0 | Automatically opens the Ask panel on watch pages, submits a summary prompt in the selected language and provides panel/chat shortcuts. |
+| [efem360 YouTube Premium Logo.js](./Kaynaklar/efem360%20YouTube%20Premium%20Logo.js) | 1.0.0 | Changes the YouTube logo to a Premium-style appearance for signed-in users; it does not enable Premium features. |
+| [efem360 YouTube Yapay Zeka İçerik Filtresi.js](./Kaynaklar/efem360%20YouTube%20Yapay%20Zeka%20%C4%B0%C3%A7erik%20Filtresi.js) | 1.0.0 | Hides, dims or selectively shows videos and Shorts based on the “Made with AI” label. |
 
-### 2. Channel Blacklist
+### Source-level considerations for integration
 
-The Channel Blacklist module helps hide content associated with channels that you do not want to see.
+- **YouTube Music** runs on `music.youtube.com`, so it needs a separate host scope and lifecycle handling from the main YouTube page modules.
+- **Subscribed-channel highlighting and subscription filtering** both use subscription-related information. Their storage formats and data ownership must be reviewed before sharing data or combining their behavior.
+- **Automatic summarization, AI filtering and other observer-driven scripts** have their own startup and page-navigation behavior. Integration must account for initialization, duplicate execution and cleanup when a module is disabled.
+- **Metadata and permissions differ** between scripts. Required grants, host matches, execution timing and external connections must be reviewed before merging.
+- Standalone source files must not simply be concatenated into the Master Hub without adapting their lifecycle and shared state.
 
-It includes a dedicated management panel for maintaining blocked channels and reviewing activity statistics.
+## Installation and Use
 
-**Features**
+### Existing Master Hub baseline
 
-- Add channel names or handles to the blacklist.
-- Add a channel using the inline block control where available.
-- Maintain a whitelist for channel names that should be exempted.
-- Search the saved blacklist.
-- Review per-channel and total hiding statistics.
-- Track hidden videos, Shorts, comments, and other detected content.
-- Optionally hide Shorts-related sections.
-- Optionally pause a video when it belongs to a blocked channel.
-- Pause or resume blacklist scanning from its panel.
-- Export the blacklist data.
-- Clear saved blacklist entries through the panel.
+The preserved backup is available at:
 
-**Blacklist panel**
+[Master-Hub-2.2.0-backup.user.js](./Master-Hub-2.2.0-backup.user.js)
 
-The module's own panel includes:
+The source/reference copy is:
 
-- A channel count.
-- A total detected-content counter.
-- An add-channel field.
-- A blacklist tab.
-- A statistics tab.
-- A settings tab.
-- A channel search field.
-- Clear and export actions.
-- A pause/resume control.
+[efem360 Master-Hub.js](./Kaynaklar/efem360%20Master-Hub.js)
 
-**Available preferences**
+To install a userscript, open its source in GitHub, use the **Raw** view, and install it through Tampermonkey. Review the script's permissions and source before saving.
 
-| Preference | Purpose |
-|---|---|
-| Scan interval | Controls the configured blacklist scan timing |
-| Hide comments | Includes supported comment elements in blacklist filtering |
-| Pause blocked videos | Pauses and resets playback when a blocked channel is detected on a watch page |
-| Hide Shorts | Hides supported Shorts shelves and entries |
-| Show quick-add buttons | Displays inline controls for adding channels to the blacklist |
-| Whitelist | Exempts matching channel names from blacklist matching |
+### Additional source scripts
 
-The module stores channel entries and their statistics in Tampermonkey storage. It also includes compatibility handling for older saved blacklist entries that were stored as simple channel-name strings.
+The scripts in `Kaynaklar/` are development/reference sources for the project. Until a feature is explicitly integrated into a published Master Hub release, it must be treated as a separate userscript and installed separately only when that is intended. Avoid running both a standalone script and an integrated equivalent at the same time, as duplicate behavior may occur.
 
-**Matching note:** The blacklist primarily matches channel names/handles detected in YouTube's page elements. YouTube may display channel names differently in different areas, so matching can vary depending on the page layout.
+## Compatibility and Permissions
 
-### 3. Auto-Advance Shorts
+Each source file has its own `@match`, `@run-at`, `@grant`, license and update metadata. These are not uniform across the source library. Check the individual userscript header before installation or integration.
 
-Automatically moves to the next Short when the current one is close to finishing.
+YouTube frequently changes its DOM, player and internal data structures. A source that parses correctly may still require maintenance to work with the current YouTube interface. No universal compatibility or defect-free guarantee is made.
 
-**Features**
+Some scripts use only page DOM/CSS, while others use Tampermonkey storage APIs or external requests. The exact permissions are defined in each script's header; do not grant permissions based solely on this summary.
 
-- Detect the current Shorts playback progress.
-- Advance when playback reaches approximately 98%.
-- Display a progress indicator near the lower-right area.
-- Support YouTube's changing, dynamically loaded Shorts interface.
+## Testing and Release Status
 
-The module is intended to reduce the need to manually swipe or click through every Short.
+This README records the repository contents and source-level descriptions. It does **not** claim that all source scripts have been runtime-tested, that they have been merged, or that a new release has been published.
 
-**Note:** Automatic navigation depends on YouTube's Shorts player and page structure. Changes made by YouTube may affect detection or navigation.
-
-### 4. Hide Top Bar
-
-Hides the YouTube masthead area to provide more visible page space.
-
-**Features**
-
-- Hides the top header area.
-- Reveals the header when the pointer moves over the relevant area.
-- Reduces persistent interface elements while browsing.
-
-This module changes the page presentation through CSS. It does not remove YouTube account features or change account settings.
-
-### 5. Return Dislike
-
-Displays dislike-count information using the external Return YouTube Dislike service.
-
-**Features**
-
-- Requests dislike information from the Return YouTube Dislike API.
-- Adds dislike information to supported YouTube video interfaces.
-- Uses YouTube's video context to associate information with the current video.
-
-**External service:** [Return YouTube Dislike](https://returnyoutubedislike.com/)
-
-The availability and accuracy of the displayed information depend on the external service, its data, and compatibility with YouTube's current interface.
-
-### 6. Premium Logo
-
-Replaces supported YouTube logo elements with a Premium-style logo.
-
-**Features**
-
-- Uses an embedded SVG-based logo.
-- Includes separate logo artwork for light and dark page themes.
-- Watches for theme changes and reapplies the appropriate logo styling.
-- Can be disabled independently from the Master Hub.
-
-This is a cosmetic interface change. It does not activate YouTube Premium, provide a subscription, or unlock Premium account features.
-
-### 7. Move Comments to the Side
-
-Rearranges the watch-page layout so that comments can appear beside the video on sufficiently wide screens.
-
-**Features**
-
-- Positions the comments area beside the video.
-- Adjusts the layout for desktop viewport widths.
-- Uses a dedicated comments column and a separate recommendations column.
-- Applies responsive CSS rules for different screen widths.
-- Hides selected promotional, advertising, and other interface elements.
-
-The layout is designed primarily for wider screens. On smaller screens, the browser may not have enough horizontal space for the intended arrangement.
-
-**Note:** This module changes the page layout with CSS. YouTube interface updates, browser zoom, window size, and other extensions may affect the final appearance.
-
----
-
-## Control Panel
-
-The Master Hub provides one place to manage the seven included modules.
-
-### Opening the panel
-
-There are two ways to open it:
-
-1. Press **Ctrl + Alt + Y** while on a supported YouTube page.
-2. Open the Tampermonkey extension menu and select **🎬 Giriş Panelini Aç/Kapat**.
-
-The keyboard shortcut toggles the panel's visibility.
-
-### Panel controls
-
-| Control | Function |
-|---|---|
-| Module checkbox | Enables or disables the selected module |
-| Information button | Displays a short description of the module |
-| Settings button | Opens the settings screen for modules that support configuration |
-| Close button | Closes the panel |
-| Drag handle | Moves the panel to another position |
-
-The panel header displays the module count and the number of currently enabled modules.
-
-### Disable all modules
-
-The Tampermonkey userscript menu includes:
-
-**⚡ Tüm Modülleri Kapat**
-
-Selecting this command saves every module as disabled and runs the available cleanup routines. This is useful when you want to temporarily return to the standard YouTube interface without uninstalling the userscript.
-
----
-
-## Installation
-
-### Requirements
-
-- A supported desktop browser.
-- The [Tampermonkey extension](https://www.tampermonkey.net/).
-- Access to YouTube.
-- An internet connection for YouTube itself and for features that use external services.
-
-### Step 1 — Install Tampermonkey
-
-Install Tampermonkey for your browser:
-
-[https://www.tampermonkey.net/](https://www.tampermonkey.net/)
-
-### Step 2 — Get the userscript
-
-Open the main source file:
-
-**[Master-Hub.txt — GitHub source](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Master-Hub.txt)**
-
-The repository currently stores the userscript with a `.txt` extension. To install it:
-
-1. Open the source file on GitHub.
-2. Select **Raw** and copy the complete source, or download the file.
-3. If downloaded, rename the file from `Master-Hub.txt` to `Master-Hub.user.js`.
-4. Open the renamed file in a text editor and copy its complete contents.
-5. Open the Tampermonkey dashboard.
-6. Create a new userscript.
-7. Replace the editor contents with the copied source.
-8. Save the script.
-
-### Step 3 — Open YouTube
-
-Visit or refresh:
-
-[https://www.youtube.com/](https://www.youtube.com/)
-
-The Master Hub will initialize on supported YouTube pages. All modules are disabled by default unless their saved states already exist in Tampermonkey.
-
-### Step 4 — Open the control panel
-
-Press **Ctrl + Alt + Y**, or use the Tampermonkey menu command.
-
-Enable the modules you want and configure the available settings.
-
----
-
-## Usage
-
-A typical first-time setup looks like this:
-
-1. Install the userscript in Tampermonkey.
-2. Open YouTube.
-3. Press **Ctrl + Alt + Y**.
-4. Enable one module at a time.
-5. Open its settings if a settings button is available.
-6. Adjust the options and save them.
-7. Refresh YouTube if a page element does not update immediately.
-
-### Recommended approach
-
-Enable modules individually rather than activating all of them at once. This makes it easier to identify which module is responsible if a page element behaves unexpectedly.
-
-Some modules operate continuously while enabled, while others primarily apply CSS or respond to video navigation. Their behavior depends on the current YouTube page.
-
----
-
-## Settings and Data Storage
-
-The script uses Tampermonkey's `GM_getValue` and `GM_setValue` APIs to save module states and supported preferences.
-
-### Stored information
-
-Examples of values stored by the current source include:
-
-| Data | Storage purpose |
-|---|---|
-| Module enabled states | Remembers which modules are enabled |
-| Automatic Like percentage | Saves the selected playback threshold |
-| Automatic Like debug setting | Remembers whether debug logging is enabled |
-| Automatic Like counter | Keeps the module's like count |
-| Blacklist entries | Saves blocked channel names and associated statistics |
-| Whitelist entries | Saves channel-name exemptions |
-| Blacklist preferences | Saves supported scanning, hiding, and playback preferences |
-
-The script does not require a separate account or project server to store these preferences. Tampermonkey manages the userscript values in the browser.
-
-### Important storage notes
-
-- Stored values are associated with the userscript manager and browser profile.
-- Clearing Tampermonkey data, removing the userscript, or changing browser profiles may affect saved preferences.
-- Uninstalling the script may make its stored values unavailable.
-- The project does not provide cloud synchronization or cross-device settings synchronization.
-- The blacklist module includes compatibility handling for an older channel-list data format.
-
-If you want to preserve your settings, avoid clearing Tampermonkey's userscript storage before making a backup.
-
----
-
-## Permissions and Network Access
-
-The userscript declares the following Tampermonkey capabilities:
-
-| Permission | Purpose |
-|---|---|
-| `GM_getValue` | Read saved module states and preferences |
-| `GM_setValue` | Save module states and preferences |
-| `GM_addStyle` | Add shared CSS rules |
-| `GM_registerMenuCommand` | Add Master Hub commands to the Tampermonkey menu |
-| `GM_notification` | Request userscript-manager notifications |
-| `GM_xmlhttpRequest` / `GM.xmlHttpRequest` | Provide userscript-managed HTTP request capability |
-| `@connect returnyoutubedislikeapi.com` | Allow requests to the Return YouTube Dislike service |
-| `@connect youtube.com` | Allow requests to the YouTube domain |
-
-The current script specifically integrates the Return YouTube Dislike service. The declared request permissions do not mean that every module continuously sends network requests.
-
-**External dependency:** Return Dislike information depends on the availability of the Return YouTube Dislike service. The other visual and page-management modules primarily interact with the YouTube page itself.
-
----
-
-## Compatibility
-
-### Supported page patterns
-
-The userscript header targets:
-
-- `https://www.youtube.com/*`
-- `https://m.youtube.com/*`
-
-It excludes:
-
-- YouTube embed pages.
-- YouTube live chat pages.
-
-### Browser and interface considerations
-
-- Tampermonkey must be enabled for the YouTube site.
-- YouTube's interface is dynamic and can change without notice.
-- Some modules rely on page elements and selectors that YouTube may rename or replace.
-- Desktop-oriented layout modules may not look the same on narrow screens.
-- Other extensions that modify YouTube's interface may conflict with this script.
-- The current source is a JavaScript userscript and requires a compatible userscript manager.
-
-The project does not claim compatibility with every browser, device, YouTube experiment, or third-party extension combination.
-
----
-
-## Troubleshooting
-
-### The panel does not open
-
-- Confirm that Tampermonkey is enabled.
-- Confirm that the userscript is enabled in the Tampermonkey dashboard.
-- Refresh the YouTube page.
-- Try the Tampermonkey menu command.
-- Check whether another extension is intercepting the keyboard shortcut.
-
-### The keyboard shortcut does not work
-
-The shortcut is **Ctrl + Alt + Y**. Some operating systems, browser extensions, keyboard utilities, or browser-level shortcuts may intercept key combinations.
-
-Use the Tampermonkey menu command as an alternative.
-
-### A module does not appear to work
-
-- Confirm that the module checkbox is enabled.
-- Check whether the current page contains the element the module needs.
-- Refresh the page and try again.
-- Test the module without other YouTube layout or ad-related extensions.
-- Check the browser console for errors.
-
-### Automatic Like does not click the Like button
-
-- Confirm that the video has a valid duration and is playing.
-- Check the selected percentage.
-- Make sure the Like button is available on the current YouTube layout.
-- Check whether the video is already liked.
-- Enable the module's debug mode and review the browser console.
-
-### Blacklist entries do not hide a channel
-
-- Check the saved channel name or handle.
-- Confirm that the channel is not present in the whitelist.
-- YouTube may render channel names differently in some sections.
-- Some content types may not expose a channel name in a selector the module recognizes.
-
-### Return Dislike information is missing
-
-- The external Return YouTube Dislike service may be unavailable.
-- The current video may not have data available.
-- YouTube may have changed the relevant interface elements.
-- Try again later.
-
-### The comments layout looks incorrect
-
-- Increase the browser window width.
-- Check browser zoom.
-- Temporarily disable other extensions that change YouTube's layout.
-- Disable the Move Comments to the Side module to restore its original CSS contribution.
-
----
-
-## Updating
-
-The repository's current userscript file is:
-
-`efem360-YouTube-ControlPanel/Master-Hub.txt`
-
-[Open the latest source on GitHub](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Master-Hub.txt)
-
-The current userscript header does not define a dedicated `@updateURL` or `@downloadURL`. Therefore, do not assume that Tampermonkey will automatically retrieve updates from this repository.
-
-To update manually:
-
-1. Open the latest source file on GitHub.
-2. Copy the complete contents.
-3. Open the existing userscript in the Tampermonkey dashboard.
-4. Replace the old source with the new source.
-5. Save the script.
-6. Refresh YouTube.
-
-**Versioning note:** The repository source currently identifies itself as version **2.2.0**. The version displayed in this README describes that source file, not a separate or unreleased development build.
-
----
-
-## Privacy Notes
-
-The project is designed to keep its module preferences in Tampermonkey's local userscript storage. It does not require a project account or a dedicated efem360 backend.
-
-Please keep the following in mind:
-
-- YouTube page content is read to identify videos, channels, comments, and interface elements needed by enabled modules.
-- The Automatic Like module can interact with your YouTube Like button when its configured threshold is reached.
-- The Blacklist module stores channel names and related local statistics.
-- The Return Dislike module relies on an external service to retrieve dislike information.
-- Browser extensions with access to YouTube pages may be able to observe or modify the same page.
-- This README does not constitute a formal security audit or a guarantee that the script is free of defects.
-
-Review the source code and permissions before installing any userscript.
-
----
-
-## Project Structure
-
-Current repository folder:
-
-```text
-efem360-YouTube-ControlPanel/
-├── Master-Hub.txt
-├── Master-Hub-2.2.0-backup.user.js
-├── YT-Subs-Filter.user.js
-├── Youtube-Subscribed-Checker.user.js
-├── YouTube-Music-Control.user.js
-├── YouTube-Auto-Summarize.user.js
-└── README.md
-```
-
-| File | Description |
-|---|---|
-| `Master-Hub.txt` | Main Master Hub userscript; published version 2.2.0 |
-| `Master-Hub-2.2.0-backup.user.js` | Exact backup of the 2.2.0 source |
-| `YT-Subs-Filter.user.js` | Standalone subscribed-channel recommendation filter |
-| `Youtube-Subscribed-Checker.user.js` | Standalone subscribed-channel checker/highlighter |
-| `YouTube-Music-Control.user.js` | Standalone YouTube Music enhancement suite |
-| `YouTube-Auto-Summarize.user.js` | Standalone YouTube Ask/summary automation |
-| `README.md` | Project documentation |
-
-The four companion userscripts are separate projects bundled in the same repository folder for convenience. They are **not merged into Master Hub 2.2.0**, are **not controlled by its module switches**, and must be installed and updated separately. Do not install a companion if you already use the same standalone script from another source, because duplicate installations can cause repeated behavior.
-
----
-
-## Companion Userscripts (Standalone)
-
-The following source files are provided as separate Tampermonkey scripts. They are not part of the Master Hub runtime or its seven built-in modules.
-
-| Script | Purpose | Matching site |
-|---|---|---|
-| [YT Subs Filter](./YT-Subs-Filter.user.js) | Filters recommendations to subscribed channels | YouTube |
-| [Youtube Subscribed Checker](./Youtube-Subscribed-Checker.user.js) | Identifies/highlights subscribed channels | YouTube |
-| [YouTube Music Control](./YouTube-Music-Control.user.js) | Adds an independent YouTube Music enhancement suite | YouTube Music |
-| [YouTube Auto Summarize](./YouTube-Auto-Summarize.user.js) | Automates the YouTube Ask/summary workflow | YouTube |
-
-### Installing a companion script
-
-1. Open the desired `.user.js` file from the links above.
-2. Open its **Raw** view; Tampermonkey should offer to install it. If it does not, copy the complete source into a new userscript in the Tampermonkey dashboard.
-3. Review the script permissions and source before saving.
-4. Refresh the relevant YouTube or YouTube Music page.
-
-Each companion retains its own upstream metadata, permissions, and execution behavior. The YouTube Music script has different page and startup requirements from the main YouTube userscript; it remains separate rather than being injected through the Master Hub.
-
-**Integration status:** The companion sources are published in this folder, but no claim is made that their controls have been integrated into the Master Hub panel. The published Master Hub source remains version **2.2.0** until a separately reviewed and tested integrated build is released.
-
----
-
-## Roadmap and Scope
-
-The documentation in this README describes the functionality present in the published **Master Hub 2.2.0** source file.
-
-The project folder name and README do not, by themselves, indicate that additional standalone userscripts have been merged into the Master Hub. Only features present in the actual published source should be considered included.
-
-Future development may improve:
-
-- Compatibility with YouTube interface changes.
-- Module lifecycle and cleanup behavior.
-- Settings organization and usability.
-- Accessibility and responsive layout.
-- Documentation and troubleshooting guidance.
-- Integration of additional features after their code has been reviewed and tested.
-
-No future feature should be considered available until it is implemented in the userscript source and published in a release.
+A future integrated release should be produced as a new version, preserving the 2.2.0 backup. Before publication, the combined script should receive at least:
+1. JavaScript syntax validation.
+2. Metadata and permission review.
+3. Module enable/disable and cleanup checks.
+4. YouTube and YouTube Music host-scope checks.
+5. Duplicate initialization and navigation checks.
+6. Runtime testing on the relevant YouTube interfaces.
 
 ---
 
 ## Türkçe Dokümantasyon
 
-### Yayınlanan ana sürüm
+### Projenin amacı
 
-Bu klasördeki ana kontrol paneli kaynağı `Master-Hub.txt` dosyasıdır ve sürüm başlığı **2.2.0** olarak kalmaktadır. `Master-Hub-2.2.0-backup.user.js`, bu kaynağın yedek kopyasıdır.
+efem360 YouTube Control Panel, YouTube için Tampermonkey betiklerini merkezi bir kontrol panelinde birleştirmeyi hedefleyen modüler bir projedir. Mevcut Master Hub kaynağı **2.2.0** sürümündedir ve yedi yerleşik modül içerir.
 
-### Ek userscript'ler
+`Kaynaklar/` klasörü, Master Hub'ın mevcut kaynak kodunu ve daha sonra incelenip panele entegre edilmesi değerlendirilecek ek özelliklerin JavaScript dosyalarını barındırır.
 
-Aşağıdaki dört dosya aynı klasörde sunulur ancak ana panele entegre değildir; Tampermonkey'e ayrı ayrı kurulmaları gerekir:
+**Önemli:** Bir betiğin `Kaynaklar/` klasöründe bulunması, özelliğin Master Hub'a entegre edildiği anlamına gelmez. Bu README güncellendiğinde yayımlanmış entegre 2.3.0 sürümü bulunmamaktadır. 2.2.0 yedeği proje ana klasöründe korunmaktadır.
 
-- [YT Subs Filter](./YT-Subs-Filter.user.js): YouTube önerilerini abone olunan kanallarla sınırlandırır.
-- [Youtube Subscribed Checker](./Youtube-Subscribed-Checker.user.js): Abone olunan kanalları YouTube arayüzünde belirginleştirir.
-- [YouTube Music Control](./YouTube-Music-Control.user.js): YouTube Music için bağımsız geliştirme/denetim özellikleri sağlar.
-- [YouTube Auto Summarize](./YouTube-Auto-Summarize.user.js): YouTube Ask/özet akışını otomatikleştirir.
+### Kaynak dosyalarındaki özellikler
 
-### Kurulum
+`Kaynaklar/` klasöründe Master Hub dâhil 12 JavaScript dosyası vardır. Master Hub dışındaki 11 kaynak şu özellikleri kapsar:
 
-1. İstediğiniz `.user.js` dosyasını açın.
-2. GitHub'da **Raw** görünümüne geçin; Tampermonkey kurulum ekranını açmalıdır.
-3. Kurulum ekranı açılmazsa kaynak kodun tamamını Tampermonkey kontrol panelinde yeni bir betiğe yapıştırın.
-4. İzinleri ve kaynak kodunu inceleyip kaydedin.
-5. İlgili YouTube veya YouTube Music sekmesini yenileyin.
+- **Abone Kanal Vurgulayıcı:** Abone olunan kanalları kanal kimliği, kullanıcı adı ve kanal adına göre tanır; eşleşen bağlantıları yeşil renkle vurgular.
+- **Abonelik Filtresi:** Ana sayfa, izleme önerileri ve Keşfet akışlarını abone olunan kanallarla sınırlar.
+- **Canlı Sohbeti Varsayılan Olarak Gizle:** Canlı yayın sohbetini kapalı başlatır ve sayfa geçişlerinde durumu korur.
+- **Hız Kontrol Paneli:** Oynatıcıya 0.5x adımlarla 5.0x'e kadar hız kontrolleri ekler.
+- **Katıla Özel Videoları Gizle:** Members only / Katıl'a özel etiketli video kartlarını gizler.
+- **Kompakt İzleme Görünümü:** İzleme sayfasındaki yan sütun küçük resimlerini küçültür ve başlık görünümünü düzenler.
+- **YouTube Music Kontrol Merkezi:** Yüzen panel, temalar, otomatik duraklatma engeli, reklam atlama, 5 bantlı ekolayzır, tekli tekrar ve Opus/IndexedDB önbellek özellikleri sunar.
+- **Otomatik Oynatmayı Kapat:** Oynatma listeleri, kanal tanıtımları, ana sayfa önizlemeleri ve Shorts otomatik oynatmasını devre dışı bırakır.
+- **Otomatik Özetleyici:** İzleme sayfasındaki Soru/Ask panelini açar, seçilen dilde özet istemi gönderir ve panel/sohbet kısayolları sağlar.
+- **Premium Logo:** Oturum açmış kullanıcılar için logonun görünümünü Premium tarzına dönüştürür; Premium aboneliği sağlamaz.
+- **Yapay Zeka İçerik Filtresi:** “Yapay zeka ile oluşturuldu” etiketine göre videoları ve Shorts içeriklerini gizler, soluklaştırır veya yalnızca bu içerikleri gösterir.
 
-Aynı işlevi sağlayan başka bir userscript zaten kuruluysa yinelenen çalışmayı önlemek için ikinci kopyayı kurmayın.
+Dosya adları, sürümleri ve ayrıntılı kaynak açıklamaları yukarıdaki **Kaynaklar — Source Library** tablosundadır.
 
-**Önemli:** Bu dört ek betik, Master Hub'ın modül anahtarlarıyla yönetilmez. Ana panelle tek dosyada birleştirilmiş değillerdir. Ana kontrol panelinin yayımlanmış sürümü hâlâ **2.2.0**'dır. Entegre 2.3.0 sürümü yayımlanmış değildir.
+### Entegrasyon sırasında dikkat edilecekler
+
+- YouTube Music betiği `music.youtube.com` üzerinde çalışır; ana YouTube betiğinin alan adı ve yaşam döngüsünden ayrı ele alınmalıdır.
+- Abone kanal vurgulayıcı ile abonelik filtresi abonelik verilerini ortak kullanıyor gibi görünse de depolama biçimleri ve veri sahipliği incelenmeden birleştirilmemelidir.
+- Otomatik özetleyici, yapay zekâ filtresi ve diğer gözlemci tabanlı betiklerin başlatma, sayfa geçişi ve kapatılma davranışları Master Hub'ın modül yaşam döngüsüne uyarlanmalıdır.
+- Her dosyanın `@match`, `@run-at`, `@grant`, lisans ve güncelleme bilgileri farklı olabilir. Birleştirmeden önce tek tek denetlenmelidir.
+- Kaynak dosyaları yaşam döngüsü uyarlaması yapılmadan doğrudan art arda eklenmemelidir.
+
+### Sürüm ve test durumu
+
+Bu README, GitHub'daki kaynak klasöründe bulunan dosyalara ve kaynak başlıklarındaki açıklamalara göre düzenlenmiştir. Tüm betiklerin canlı YouTube ortamında test edildiği veya ek özelliklerin Master Hub'a entegre edildiği iddia edilmemektedir.
+
+Yeni bir entegre sürüm hazırlanırken 2.2.0 yedeği korunmalı; yeni sürüm ayrı dosya ve sürüm numarasıyla yayımlanmalıdır. Yayın öncesinde sözdizimi, izinler, modül açma/kapama, temizlik, YouTube/YouTube Music alan adı ve sayfa geçişi testleri yapılmalıdır.
 
 ---
 
 ## Credits
 
-**Project author and maintainer:** [Kemal Kalender (@efem360)](https://github.com/efem360)
-
-**Project repository:**  
-[efem360/Tampermonkey-Scripts](https://github.com/efem360/Tampermonkey-Scripts)
-
-**YouTube:**  
-[https://www.youtube.com/](https://www.youtube.com/)
-
-**Return YouTube Dislike:**  
-[https://returnyoutubedislike.com/](https://returnyoutubedislike.com/)
-
----
-
-<div align="center">
-
-**efem360 YouTube Control Panel**
-
-*Take control of your YouTube experience.*
-
-[Back to top](#-efem360-youtube-control-panel)
-
-</div>
+**Author and maintainer:** [Kemal Kalender (@efem360)](https://github.com/efem360)  
+**Repository:** [efem360/Tampermonkey-Scripts](https://github.com/efem360/Tampermonkey-Scripts)  
+**Project:** efem360 YouTube Control Panel
