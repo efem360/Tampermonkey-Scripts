@@ -550,15 +550,49 @@ Current repository folder:
 ```text
 efem360-YouTube-ControlPanel/
 ├── Master-Hub.txt
+├── Master-Hub-2.2.0-backup.user.js
+├── YT-Subs-Filter.user.js
+├── Youtube-Subscribed-Checker.user.js
+├── YouTube-Music-Control.user.js
+├── YouTube-Auto-Summarize.user.js
 └── README.md
 ```
 
 | File | Description |
 |---|---|
-| `Master-Hub.txt` | Main JavaScript userscript source |
+| `Master-Hub.txt` | Main Master Hub userscript; published version 2.2.0 |
+| `Master-Hub-2.2.0-backup.user.js` | Exact backup of the 2.2.0 source |
+| `YT-Subs-Filter.user.js` | Standalone subscribed-channel recommendation filter |
+| `Youtube-Subscribed-Checker.user.js` | Standalone subscribed-channel checker/highlighter |
+| `YouTube-Music-Control.user.js` | Standalone YouTube Music enhancement suite |
+| `YouTube-Auto-Summarize.user.js` | Standalone YouTube Ask/summary automation |
 | `README.md` | Project documentation |
 
-The source is stored as a text file in the repository, but its contents are JavaScript and can be installed as a userscript after following the installation instructions.
+The four companion userscripts are separate projects bundled in the same repository folder for convenience. They are **not merged into Master Hub 2.2.0**, are **not controlled by its module switches**, and must be installed and updated separately. Do not install a companion if you already use the same standalone script from another source, because duplicate installations can cause repeated behavior.
+
+---
+
+## Companion Userscripts (Standalone)
+
+The following source files are provided as separate Tampermonkey scripts. They are not part of the Master Hub runtime or its seven built-in modules.
+
+| Script | Purpose | Matching site |
+|---|---|---|
+| [YT Subs Filter](./YT-Subs-Filter.user.js) | Filters recommendations to subscribed channels | YouTube |
+| [Youtube Subscribed Checker](./Youtube-Subscribed-Checker.user.js) | Identifies/highlights subscribed channels | YouTube |
+| [YouTube Music Control](./YouTube-Music-Control.user.js) | Adds an independent YouTube Music enhancement suite | YouTube Music |
+| [YouTube Auto Summarize](./YouTube-Auto-Summarize.user.js) | Automates the YouTube Ask/summary workflow | YouTube |
+
+### Installing a companion script
+
+1. Open the desired `.user.js` file from the links above.
+2. Open its **Raw** view; Tampermonkey should offer to install it. If it does not, copy the complete source into a new userscript in the Tampermonkey dashboard.
+3. Review the script permissions and source before saving.
+4. Refresh the relevant YouTube or YouTube Music page.
+
+Each companion retains its own upstream metadata, permissions, and execution behavior. The YouTube Music script has different page and startup requirements from the main YouTube userscript; it remains separate rather than being injected through the Master Hub.
+
+**Integration status:** The companion sources are published in this folder, but no claim is made that their controls have been integrated into the Master Hub panel. The published Master Hub source remains version **2.2.0** until a separately reviewed and tested integrated build is released.
 
 ---
 
@@ -578,6 +612,35 @@ Future development may improve:
 - Integration of additional features after their code has been reviewed and tested.
 
 No future feature should be considered available until it is implemented in the userscript source and published in a release.
+
+---
+
+## Türkçe Dokümantasyon
+
+### Yayınlanan ana sürüm
+
+Bu klasördeki ana kontrol paneli kaynağı `Master-Hub.txt` dosyasıdır ve sürüm başlığı **2.2.0** olarak kalmaktadır. `Master-Hub-2.2.0-backup.user.js`, bu kaynağın yedek kopyasıdır.
+
+### Ek userscript'ler
+
+Aşağıdaki dört dosya aynı klasörde sunulur ancak ana panele entegre değildir; Tampermonkey'e ayrı ayrı kurulmaları gerekir:
+
+- [YT Subs Filter](./YT-Subs-Filter.user.js): YouTube önerilerini abone olunan kanallarla sınırlandırır.
+- [Youtube Subscribed Checker](./Youtube-Subscribed-Checker.user.js): Abone olunan kanalları YouTube arayüzünde belirginleştirir.
+- [YouTube Music Control](./YouTube-Music-Control.user.js): YouTube Music için bağımsız geliştirme/denetim özellikleri sağlar.
+- [YouTube Auto Summarize](./YouTube-Auto-Summarize.user.js): YouTube Ask/özet akışını otomatikleştirir.
+
+### Kurulum
+
+1. İstediğiniz `.user.js` dosyasını açın.
+2. GitHub'da **Raw** görünümüne geçin; Tampermonkey kurulum ekranını açmalıdır.
+3. Kurulum ekranı açılmazsa kaynak kodun tamamını Tampermonkey kontrol panelinde yeni bir betiğe yapıştırın.
+4. İzinleri ve kaynak kodunu inceleyip kaydedin.
+5. İlgili YouTube veya YouTube Music sekmesini yenileyin.
+
+Aynı işlevi sağlayan başka bir userscript zaten kuruluysa yinelenen çalışmayı önlemek için ikinci kopyayı kurmayın.
+
+**Önemli:** Bu dört ek betik, Master Hub'ın modül anahtarlarıyla yönetilmez. Ana panelle tek dosyada birleştirilmiş değillerdir. Ana kontrol panelinin yayımlanmış sürümü hâlâ **2.2.0**'dır. Entegre 2.3.0 sürümü yayımlanmış değildir.
 
 ---
 
