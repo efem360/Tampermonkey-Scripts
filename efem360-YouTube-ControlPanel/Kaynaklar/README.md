@@ -4,7 +4,7 @@ Bu klasör, **efem360 YouTube Control Panel** projesinde kullanılan Master Hub 
 
 ## Dosya envanteri
 
-Klasörde **13 JavaScript dosyası** bulunur: 1 Master Hub ve 12 bağımsız özellik betiği.
+Klasörde **19 JavaScript dosyası** bulunur: 1 Master Hub ve 18 özellik betiği. Altı yeni özellik dosyası önceki envanter güncellemesinden sonra eklenmiştir.
 
 | Dosya | Sürüm | Açıklama |
 |---|---:|---|
@@ -21,6 +21,12 @@ Klasörde **13 JavaScript dosyası** bulunur: 1 Master Hub ve 12 bağımsız öz
 | [efem360 YouTube Premium Logo.js](./efem360%20YouTube%20Premium%20Logo.js) | 1.0.0 | YouTube logosuna Premium tarzı görünüm uygular; Premium özellik veya abonelik sağlamaz. |
 | [efem360 YouTube Yapay Zeka İçerik Filtresi.js](./efem360%20YouTube%20Yapay%20Zeka%20%C4%B0%C3%A7erik%20Filtresi.js) | 1.0.0 | Made with AI etiketine göre videoları/Shorts içeriklerini gizler, soluklaştırır veya filtreler. |
 | [efem360 YouTube Yorumcu İsimlerini Göster.js](./efem360%20YouTube%20Yorumcu%20%C4%B0simlerini%20G%C3%B6ster.js) | 1.0.0 | Desteklenen YouTube yüzeylerinde @handle yerine kanal adını göstermeyi amaçlar. |
+| [efem360 YouTube Akıllı Otomatik Beğeni.js](./efem360%20YouTube%20Ak%C4%B1ll%C4%B1%20Otomatik%20Be%C4%9Feni.js) | 1.0.0 | Belirlenen izlenme yüzdesinde videoyu beğenir; oynatıcı çubuğunda hedef yüzdesini işaretler ve beğeni/izlenme istatistikleri ile ayar paneli sunar. |
+| [efem360 YouTube Gökkuşağı Teması ve Animasyonlar.js](./efem360%20YouTube%20G%C3%B6kku%C5%9Fa%C4%9F%C4%B1%20Temas%C4%B1%20ve%20Animasyonlar.js) | 1.0.0 | Oynatıcı çubuğu, düğmeler, simgeler, beğeni alanları ve küçük resimler için renk geçişleri ve animasyonlu görsel efektler uygular. |
+| [efem360 YouTube Kullanıcı Engelleyici.js](./efem360%20YouTube%20Kullan%C4%B1c%C4%B1%20Engelleyici.js) | 1.0.0 | Kara listeye alınan kanalların video ve yorumlarını gizler; beyaz liste, Shorts gizleme ve duraklatma/filtreleme seçenekleri sunar. Greasemonkey GM4 polyfill dosyasını harici `@require` ile yükler. |
+| [efem360 YouTube Sekmeli Görünüm.js](./efem360%20YouTube%20Sekmeli%20G%C3%B6r%C3%BCn%C3%BCm.js) | 1.0.0 | **Kaynak uyuşmazlığı:** Başlık ve metadata sekmeli görünüm vaat ediyor; ancak JavaScript gövdesi Yaş Sınırı Atlama dosyasının gövdesiyle birebir aynı. Sekme özelliği bu dosyada doğrulanamadı. |
+| [efem360 YouTube Yaş Sınırı Atlama.js](./efem360%20YouTube%20Ya%C5%9F%20S%C4%B1n%C4%B1r%C4%B1%20Atlama.js) | 1.0.0 | YouTube, mobil YouTube, YouTube Music ve gömülü oynatıcıdaki yaş/içerik kısıtlamalarını aşmak için oynatıcı verisini ve alternatif proxy uç noktalarını kullanır. Harici proxy kullanımına ilişkin gizlilik notları kaynakta yer alır. |
+| [efem360 YouTube Yorum Sütunu ve Temizlik Düzeni.js](./efem360%20YouTube%20Yorum%20S%C3%BCtunu%20ve%20Temizlik%20D%C3%BCzeni.js) | 1.0.0 | Geniş ekranlarda yorumları video ile öneriler arasındaki ayrı sütuna taşır; reklam alanları, kart ipuçları, topluluk gönderileri ve öneri filtreleri için CSS düzenlemeleri uygular. |
 
 ## Kurulum
 
@@ -33,21 +39,25 @@ Bir betiği kurmadan önce kaynak kodunu ve istediği izinleri inceleyin. `@gran
 
 ## Güncelleme ve proje bağlantıları
 
-Kaynak klasöründeki bütün JavaScript dosyalarının metadata URL alanları dosyanın **gerçek GitHub konumuna** göre düzenlenmiştir:
+Metadata URL durumunu son dosya taramasında ayrıca kontrol ettim:
 
-- `@homepageURL`: İlgili dosyanın GitHub üzerindeki dosya sayfası.
-- `@supportURL`: Projenin GitHub Issues sayfası.
-- `@downloadURL`: İlgili dosyanın `main` dalındaki ham (raw) içeriği.
-- `@updateURL`: `@downloadURL` ile aynı ham dosya adresi; Tampermonkey güncellemeyi bu dosyadan kontrol eder.
-- `@namespace`: `https://github.com/efem360`.
+- Önceki envanterde bulunan 13 JavaScript dosyasının `@homepageURL`, `@supportURL`, `@updateURL` ve `@downloadURL` alanları proje konumuna göre düzenlenmişti.
+- Sonradan eklenen **altı yeni dosyanın** bu dört alanı hâlâ eski, kök dizin konumlarını gösteriyor; mevcut `Kaynaklar/` klasörüne işaret etmiyor. Bu nedenle bu altı dosyada Tampermonkey indirme/güncelleme bağlantıları düzeltilmeden doğru kabul edilmemelidir.
+- Doğru alanların genel biçimi şöyledir:
+  - `@homepageURL`: İlgili dosyanın `Kaynaklar/` altındaki GitHub blob sayfası.
+  - `@supportURL`: [Proje GitHub Issues](https://github.com/efem360/Tampermonkey-Scripts/issues).
+  - `@downloadURL` ve `@updateURL`: İlgili dosyanın `Kaynaklar/` altındaki raw GitHub adresi.
+  - `@namespace`: `https://github.com/efem360`.
 
-Dosyalar `Kaynaklar/` klasöründe tutulduğu için güncelleme ve indirme adresleri de aynı klasördeki gerçek dosya yollarını gösterir. Betik dosyası yeniden adlandırılır veya taşınırsa ilgili dört URL alanı da yeni konuma göre güncellenmelidir.
+Bu README güncellemesi dosyaların metadata satırlarını değiştirmez; altı yeni dosyanın URL düzeltmesi ayrı bir kaynak kodu işlemidir.
 
 **Destek ve hata bildirimi:** [GitHub Issues](https://github.com/efem360/Tampermonkey-Scripts/issues)
 
 ## Önemli teknik notlar
 
-- Bu klasördeki 12 özellik betiği, proje kökündeki **Master Hub 2.3.0** dosyasına entegre edilmiştir. Entegre bir modül Master Hub üzerinden etkinleştiriliyorsa aynı kaynak betiği ayrıca kurmayın; iki kopya yinelenen davranışlara neden olabilir.
+- Proje kökündeki **Master Hub 2.3.0**, önceki envanterdeki 12 özellik betiğiyle hazırlanmıştır. Bu taramada eklenen altı yeni özellik dosyası 2.3.0'a entegre değildir.
+- Akıllı Otomatik Beğeni, Master Hub'ın yerleşik Otomatik Beğeni modülüyle; Kullanıcı Engelleyici ise Karaliste modülüyle benzer/örtüşen işlevlere sahiptir. İkisini Master Hub ile aynı anda ayrıca kurmak yinelenen işlemlere neden olabilir.
+- Sekmeli Görünüm dosyasının kod gövdesi Yaş Sınırı Atlama dosyasıyla birebir aynıdır. Bu uyuşmazlık giderilmeden Sekmeli Görünüm'ün vaat edilen sekme işlevini sağladığı varsayılmamalıdır.
 - [Master-Hub.user.js](../Master-Hub.user.js) proje kökündeki birleşik 2.3.0 kurulum dosyasıdır. Bu klasördeki [efem360 Master-Hub.js](./efem360%20Master-Hub.js) ise 2.3.0 için temel alınan 2.2.0 kaynak dosyasıdır; tek başına güncel kurulum hedefi değildir.
 - YouTube Music Kontrol Merkezi, `music.youtube.com` alanında çalışır; ana YouTube betiklerinden farklı bir alan adı kapsamına sahiptir.
 - Her betiğin `@match`, `@exclude`, `@run-at`, `@grant` ve diğer metadata değerleri kendi çalışma gereksinimlerine göre belirlenmiştir. Birleştirme sırasında bunlar topluca kopyalanmamalı, modül bazında değerlendirilmelidir.
