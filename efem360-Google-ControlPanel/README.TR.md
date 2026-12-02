@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✦ efem360 Google CP
+# ✦ efem360 Google Kontrol Paneli
 
 ### Google Arama, Gelişmiş Operatörler ve OSINT Araştırma Paneli
 
@@ -8,19 +8,19 @@
 
 Daha hassas arama sorguları oluşturun, gelişmiş Google operatörlerini birleştirin, ayrıntılı filtreler uygulayın, açık kaynak araştırmaları yapın ve kullanışlı araştırma araçlarına tek bir panel üzerinden erişin.
 
-efem360 Google CP, karmaşık arama işlemlerini kolaylaştırmak ve farklı araçlar arasında geçiş ihtiyacını azaltmak amacıyla geliştirilmiştir. Arama yönetimini ve temel araştırma yardımcılarını tek bir bütünleşik arayüzde bir araya getirir.
+efem360 Google Control Panel, karmaşık arama işlemlerini kolaylaştırmak ve farklı araçlar arasında geçiş ihtiyacını azaltmak amacıyla geliştirilmiştir. Arama yönetimini ve temel araştırma yardımcılarını tek bir bütünleşik arayüzde bir araya getirir.
 
 <br>
 
 [![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP)
-[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-Google-CP/LICENSE)
+[![Version](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel)
+[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-Google-ControlPanel/LICENSE)
 [![Languages](https://img.shields.io/badge/Languages-130%2B-DC2626?style=for-the-badge)](#dil-sistemi)
 [![Platform](https://img.shields.io/badge/Platform-Google%20Search-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://www.google.com/)
 
 <br>
 
-[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-CP/efem360-Google-CP.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP) · [Sürüm Geçmişi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP) · [Modül Rehberi](#modules)
+[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Sürüm Geçmişi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Modül Rehberi](#modules)
 
 <br>
 
@@ -32,7 +32,7 @@ efem360 Google CP, karmaşık arama işlemlerini kolaylaştırmak ve farklı ara
 
 ## Genel Bakış
 
-efem360 Google CP, Google Arama deneyimini gelişmiş sorgu oluşturma araçları, arama operatörleri, hassas filtreler ve bütünleşik araştırma yardımcılarıyla geliştiren bir Tampermonkey userscript'idir.
+efem360 Google Control Panel, Google Arama deneyimini gelişmiş sorgu oluşturma araçları, arama operatörleri, hassas filtreler ve bütünleşik araştırma yardımcılarıyla geliştiren bir Tampermonkey userscript'idir.
 
 Kullanıcıların karmaşık arama ifadelerini elle oluşturmak veya farklı web siteleri arasında sürekli geçiş yapmak yerine, birçok arama ve araştırma işlemini tek bir kayan panel üzerinden yönetmesini sağlar.
 
@@ -72,7 +72,7 @@ Kullanıcıların karmaşık arama ifadelerini elle oluşturmak veya farklı web
 
 ## Dil Sistemi
 
-efem360 Google CP, 130'dan fazla dil seçeneğine sahip çok dilli bir arayüz sunar. Kullanıcılar tercih ettikleri arayüz dilini doğrudan panel üzerinden seçebilir.
+efem360 Google Control Panel, 130'dan fazla dil seçeneğine sahip çok dilli bir arayüz sunar. Kullanıcılar tercih ettikleri arayüz dilini doğrudan panel üzerinden seçebilir.
 
 ### Desteklenen Diller
 
@@ -118,13 +118,13 @@ Seçilen arayüz dili kaydedilir ve panelin dil seçim alanından değiştirileb
 
 ---
 
-[Kurulum Rehberi](#kurulum) · [Özellikler](#ozellikler) · [Gizlilik](#gizlilik) · [Sürümler](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP)
+[Kurulum Rehberi](#kurulum) · [Özellikler](#ozellikler) · [Gizlilik](#gizlilik) · [Sürümler](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel)
 
 ---
 
 ## Genel Bakış
 
-efem360 Google CP; güçlü sorgu oluşturma yeteneklerini, arama operatörlerini, filtreleme araçlarını ve pratik araştırma yardımcı programlarını tek bir entegre arayüzde birleştirerek Google Arama deneyimini geliştiren gelişmiş bir Tampermonkey kullanıcı betiğidir (userscript).
+efem360 Google Control Panel; güçlü sorgu oluşturma yeteneklerini, arama operatörlerini, filtreleme araçlarını ve pratik araştırma yardımcı programlarını tek bir entegre arayüzde birleştirerek Google Arama deneyimini geliştiren gelişmiş bir Tampermonkey kullanıcı betiğidir (userscript).
 
 Kullanıcılar, karmaşık arama ifadelerini manuel olarak oluşturmak veya birden fazla web sitesi ile araç arasında geçiş yapmak yerine, arama iş akışlarını merkezi bir panel üzerinden yönetebilirler.
 
@@ -161,7 +161,7 @@ Kullanıcılar, karmaşık arama ifadelerini manuel olarak oluşturmak veya bird
 
 ## 📌 Proje Hakkında
 
-**efem360 Google CP**, Google arama sayfasına doğrudan entegre olan, gelişmiş arama operatörlerini, sorgu oluşturma araçlarını, filtreleri ve çeşitli yardımcı servisleri tek bir kontrol panelinde birleştiren bir kullanıcı betiğidir.
+**efem360 Google Kontrol Paneli**, Google arama sayfasına doğrudan entegre olan, gelişmiş arama operatörlerini, sorgu oluşturma araçlarını, filtreleri ve çeşitli yardımcı servisleri tek bir kontrol panelinde birleştiren bir kullanıcı betiğidir.
 
 Projenin temel amacı, Google arama işlemlerini daha kolay yönetilebilir hâle getirmek ve farklı arama araçlarını tek bir arayüz altında toplamaktır.
 
@@ -200,7 +200,7 @@ https://www.tampermonkey.net/
 
 Aşağıdaki bağlantıyı açarak kurulum ekranına ulaşabilirsiniz:
 
-**[efem360 Google CP – Betiği Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-CP/efem360-Google-CP.js)**
+**[efem360 Google ControlPanel – Betiği Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
 
 Tampermonkey kurulum ekranında **Yükle** seçeneğine tıklayın.
 
@@ -219,7 +219,7 @@ Proje, sabit bir kullanıcı betiği dosyası üzerinden güncellenmektedir.
 Güncelleme adresi:
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-CP/efem360-Google-CP.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
 ```
 
 **Önemli:** Her yeni sürümde farklı bir JavaScript dosyası oluşturulmaz. Aynı dosyanın içeriği güncellenir ve betik başlığındaki `@version` değeri değiştirilir.
@@ -236,7 +236,7 @@ Tampermonkey, güncelleme adresi üzerinden yeni sürümü kontrol edebilir.
 
 Sürüm geçmişi ve yayımlanan sürümler:
 
-https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP
+https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel
 
 ---
 
@@ -918,7 +918,7 @@ Servis tarafında yapılan değişiklikler bazı özelliklerin geçici olarak ç
 
 ## 19. Kullanıcı Verileri
 
-efem360 Google CP, tarayıcı içerisinde çalışan bir kullanıcı betiğidir.
+efem360 Google Kontrol Paneli, tarayıcı içerisinde çalışan bir kullanıcı betiğidir.
 
 Kullanıcı ayarları ve geçmiş kayıtları, belirtilen tarayıcı ve Tampermonkey depolama mekanizmaları üzerinden yönetilir.
 
@@ -958,7 +958,7 @@ IP bilgisi görüntüleme özelliği, kullanıcının bütün ağ trafiğini ana
 
 OSINT, açık kaynaklardan elde edilebilen bilgilerin araştırılması ve analiz edilmesi yaklaşımıdır.
 
-efem360 Google CP, Google arama operatörleri ve filtreleri aracılığıyla açık kaynak araştırmalarını kolaylaştırabilecek araçlar sunar.
+efem360 Google Kontrol Paneli, Google arama operatörleri ve filtreleri aracılığıyla açık kaynak araştırmalarını kolaylaştırabilecek araçlar sunar.
 
 ### Kullanım alanları
 
@@ -1161,16 +1161,16 @@ Detaylı bilgi için proje deposundaki `LICENSE` dosyasına göz atabilirsiniz.
 
 | Kaynak | Bağlantı |
 |---|---|
-| GitHub Deposu | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP |
-| Sürümler | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP |
-| Kullanıcı Betiği | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-CP/efem360-Google-CP.js |
+| GitHub Deposu | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel |
+| Sürümler | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel |
+| Kullanıcı Betiği | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js |
 | Tampermonkey | https://www.tampermonkey.net/ |
 
 ---
 
 <div align="center">
 
-**efem360 Google CP**
+**efem360 Google Control Panel**
 
 Geliştirici: **Kemal Kalender**
 
