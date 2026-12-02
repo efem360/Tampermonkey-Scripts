@@ -4,8 +4,8 @@
 // @version      1.0.0
 // @description  YouTube videolarını ve Shorts içeriklerini "Yapay zeka ile oluşturuldu" (Made with AI) etiketine göre gizler, soluklaştırır veya yalnızca bu içerikleri gösterir.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Yapay-Zeka-Icerik-Filtresi
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Yapay-Zeka-Icerik-Filtresi/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Yapay%20Zeka%20%C4%B0%C3%A7erik%20Filtresi.js
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @match        https://www.youtube.com/*
 // @match        https://m.youtube.com/*
 // @grant        GM_getValue
@@ -15,8 +15,8 @@
 // @run-at       document-start
 // @noframes
 // @license      GPL 3.0
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Yapay-Zeka-Icerik-Filtresi/efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Yapay-Zeka-Icerik-Filtresi/efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Yapay%20Zeka%20%C4%B0%C3%A7erik%20Filtresi.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Yapay%20Zeka%20%C4%B0%C3%A7erik%20Filtresi.js
 // ==/UserScript==
 
 /* Slopout for YouTube — silently filters videos YouTube doesn't label as "Made with AI".
