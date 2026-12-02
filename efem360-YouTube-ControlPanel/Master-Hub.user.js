@@ -6098,6 +6098,8 @@ function startBlacklist() {
     }
 
     async function runMusicControl() {
+        // The original module requires page-world fetch hooks; route its window access through unsafeWindow.
+        const window = unsafeWindow;
 // ==UserScript==
 // @name         efem360 YouTube Music Kontrol Merkezi
 // @namespace    https://github.com/efem360
