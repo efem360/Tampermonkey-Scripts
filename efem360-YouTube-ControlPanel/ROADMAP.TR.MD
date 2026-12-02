@@ -1,44 +1,41 @@
 # Geliştirme Yol Haritası
 
-Bu belge projenin yönünü ve iş önceliklerini açıklar. Yol haritası bir planlama belgesidir; bir işin tamamlandığının kanıtı veya kesin teslim sözü değildir. Durumlar deponun gerçek durumuna göre güncellenmelidir. İngilizce karşılığı [ROADMAP.md](./ROADMAP.md) ile eş zamanlı tutulmalıdır.
+Bu dosya gelecekteki işleri ve mevcut öncelikleri izler. Bir işin tamamlandığının kanıtı değildir. ROADMAP.md ile eş zamanlı güncellenmelidir.
 
-## Durum ifadeleri
-- **Başlanmadı:** Uygulama çalışması başlamadı.
-- **Devam ediyor:** Kod üzerinde aktif değişiklik yapılıyor.
-- **Engellendi:** Bir bağımlılık veya karar çözülmeden ilerlenemiyor.
-- **Teste hazır:** Uygulama mevcut ancak gerekli testleri geçmedi.
-- **Doğrulandı:** Gerekli kontroller ve belgelenmiş test senaryoları geçti.
-- **Yayımlandı:** Etiketlenmiş/yayımlanmış sürüme dahil edildi.
+## Güncel sürüm: 2.3.1
 
-## Öncelik 0 — Güvenilirlik
-- [ ] Her modül için kesin başlatma/durdurma davranışı sağlayan yaşam döngüsünü yeniden tasarla.
-- [ ] Entegre modüllerin temizleme geri çağrılarını yakala ve çalıştır.
-- [ ] Başlatmanın yinelenmesini önle ve kısmi başlatma hatalarını yönet.
-- [ ] Modül kapatıldıktan sonra tamamlanan asenkron başlatma işlemlerinin temizlenmesini sağla.
-- [ ] Yinelenen dinleyici, gözlemci, zamanlayıcı, stil ve arayüz öğelerini engelle.
-- [ ] Korunan 2.2.0 yedeğini değiştirmeden sakla.
+### 2.3.1 sürümünde tamamlananlar
+- [x] Gökkuşağı Teması'nı ayrı bir panel modülü olarak ekle.
+- [x] Gökkuşağı Teması CSS'sinde azaltılmış hareket tercihini dikkate al ve odak çerçevelerini koru.
+- [x] Panel sürüklemesindeki genel document mouse handler atamalarını kapsamı belirli Pointer Events ile değiştir.
+- [x] Yerleşik modül temizliğini hata toleranslı hale getir.
+- [x] Entegre modül başlatma durumunu ve isteğe bağlı temizleme geri çağrılarını izle.
+- [x] 2.2.0 ve 2.3.0 sürüm kopyalarını Backup klasörüne taşı.
 
-## Öncelik 1 — Entegrasyon ve uyumluluk
-- [ ] Tüm kaynak betiklerin izinlerini, harici bağımlılıklarını, ağ çağrılarını ve depolama anahtarı çakışmalarını incele.
-- [ ] Akıllı Otomatik Beğeni özelliğini mevcut Otomatik Beğeni ile birleştir.
-- [ ] Kullanıcı Engelleyici özelliğini mevcut Karaliste ile birleştir.
-- [ ] Sekmeli Görünüm kaynağını entegrasyonu değerlendirmeden önce düzelt veya yeniden oluştur.
-- [ ] Yaş Sınırı Atlama proxy uç noktalarının gizlilik, güvenilirlik ve gerekliliğini incele.
-- [ ] Diğer kaynak betikleri özellik çakışmaları ve alan adı kısıtları açısından incele.
+### Öncelik 0 — Çalışma zamanı güvenilirliği
+- [ ] Her entegre modüle açık temizleme işlevi ekle; modül kapatmak için yalnızca sayfa yenilemesine güvenme.
+- [ ] Tüm entegre kaynak modüllerde asenkron başlatma ve iptal yollarını denetle.
+- [ ] Tüm gözlemci, interval, timeout, olay dinleyicisi, stil ve arayüz öğelerinin kaldırıldığını doğrula.
+- [ ] Modül bazında hata raporlama ve durum kurtarma ekle.
 
-## Öncelik 2 — Arayüz ve ayarlar
-- [ ] Kontrol panelinin temasını ve duyarlı yerleşimini yeniden tasarla.
-- [ ] Modül ayarlarını, varsayılanları, kalıcılığı ve sıfırlama davranışını standartlaştır.
-- [ ] Açık modül durumu, hata mesajları ve tanılama bilgileri ekle.
-- [ ] Klavye kısayollarını ve alan adına göre kullanılabilirliği belgele.
+### Öncelik 1 — Birleştirme ve uyumluluk
+- [x] Gökkuşağı Teması'nı orijinal genel odak çerçevesi engellemesi olmadan entegre et.
+- [ ] Akıllı Otomatik Beğeni'nin ayar ve davranışlarını karşılaştırdıktan sonra iyileştirmelerini yalnızca mevcut Otomatik Beğeni modülüne birleştir.
+- [ ] Kullanıcı Engelleyici özelliklerini, harici GM4 polyfill bağımlılığını taşımadan Karaliste ile karşılaştır.
+- [ ] Geçerli bir kaynaktan Sekmeli Görünüm'ü yeniden oluştur; mevcut dosyanın gövdesi Yaş Sınırı Atlama ile aynı.
+- [ ] Yinelenen CSS oluşmasını önlemek için Yorum Sütunu stillerini Yorumları Yana Taşı ile karşılaştır.
+- [ ] Tüm bağımsız kaynak dosyalarının metadata ve ağ izinlerini yeniden denetle.
+- [ ] YouTube arayüzü değişikliklerinden sonra YouTube, YouTube Music ve Studio alan adı davranışlarını kontrol et.
 
-## Öncelik 3 — Doğrulama ve sürüm
-- [ ] Tekrarlanabilir statik kontroller ve mümkün olan yerlerde tarayıcı otomasyonu ekle.
-- [ ] Chrome + Tampermonkey ile YouTube ve YouTube Music üzerinde gerçek tarayıcı testleri yap.
-- [ ] Her modülde etkinleştirme, devre dışı bırakma, yeniden etkinleştirme, yenileme, SPA gezinmesi ve temizliği test et.
-- [ ] Ortamı, adımları, beklenen/gerçek sonucu ve kanıtı Tests/TEST-RESULTS.md dosyasına kaydet.
-- [ ] Sürüm numarası, değişiklik günlüğü, dokümantasyon ve kurulum URL'lerini birlikte güncelle.
-- [ ] Yalnızca Tests/TEST-PLAN.md içindeki sürüm kabul koşulları sağlandıktan sonra yayımla.
+### Öncelik 2 — Doğrulama
+- [ ] Her kod güncellemesinden sonra depo JavaScript sözdizimi iş akışını çalıştır.
+- [ ] Her modülü gerçek Chrome + Tampermonkey ortamında test et.
+- [ ] Her modülde etkinleştirme, devre dışı bırakma, yeniden etkinleştirme, sayfa yenileme, SPA gezinmesi ve temizliği test et.
+- [ ] Desteklenen alan adlarını test et ve desteklenmeyenleri belgele.
+- [ ] Proje README dosyalarına yalnızca gerçekten yapılan testleri kaydet.
 
-## Sürüm kabul koşulu
-Bir modül yalnızca sözdizimi kontrolünden geçti diye Doğrulandı olarak işaretlenemez. Doğrulama; devre dışı bırakma/temizleme davranışı dahil belgelenmiş çalışma zamanı testlerini gerektirir. Atlanan her test açıkça Test edilmedi olarak kaydedilmelidir.
+### Sürüm politikası
+- Aktif userscript değiştirilmeden önce önceki sürümün tam kopyasını Backup içine arşivle.
+- Yedek kimliğini kriptografik hash ile doğrula.
+- Sürüm metadata'sını, arayüzdeki sürümü, changelog'u ve iki dildeki README dosyalarını birlikte güncelle.
+- Yedekleri değiştirilemez tut ve yayımlanan tüm sürümleri sakla.
