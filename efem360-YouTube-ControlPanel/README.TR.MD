@@ -101,8 +101,8 @@ Proje dokümantasyonu her değiştiğinde iki dosya da eş zamanlı güncellenme
 - [Yedek rehberi](./Backup/README.TR.MD) — değiştirilmeyen sürüm kopyaları ve geri yükleme prosedürü.
 - [Test dokümantasyonu](./Tests/README.TR.MD) — [test planı](./Tests/TEST-PLAN.TR.MD) ve [test sonuçları](./Tests/TEST-RESULTS.TR.MD).
 - [Mimari](./Docs/ARCHITECTURE.TR.MD), [modül kataloğu](./Docs/MODULES.TR.MD) ve [izinler/gizlilik](./Docs/PERMISSIONS.TR.MD).
-- [GitHub Actions sözdizimi iş akışı](./.github/workflows/javascript-check.yml) — otomatik JavaScript ayrıştırması yapar; tarayıcı testinin yerine geçmez.
+- [GitHub Actions sözdizimi iş akışı](../.github/workflows/youtube-controlpanel-js-check.yml) — otomatik JavaScript ayrıştırması yapar; tarayıcı testinin yerine geçmez.
 
-İngilizce dokümanların bağlantıları ilgili dosyalardadır. Dil eşleri birlikte güncellenmelidir.
+İngilizce dokümanların bağlantıları ilgili dosyalardadır. Dil eşleri birlikte güncellenmelidir. GitHub issue şablonları depo kökündeki `.github/ISSUE_TEMPLATE/` klasöründedir.
 
 - [Katkı rehberi — Türkçe](./CONTRIBUTING.TR.MD), [Güvenlik politikası — Türkçe](./SECURITY.TR.MD) ve [Sorun raporu — İngilizce](./Sorunlar.EN.txt).
