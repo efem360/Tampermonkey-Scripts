@@ -96,3 +96,15 @@ Yeni altı dosyanın URL düzeltmelerinin yapıldığı belirtildi.
 NOT:
 Bu rapor, kod incelemesinde görülen bulguları listeler. Canlı test sonucu
 veya YouTube üzerinde doğrulanmış çalışma iddiası içermez.
+
+
+============================================================
+DOKÜMANTASYON / SÜREÇ DOSYALARI
+============================================================
+
+[DOCS-001] Proje dokümantasyonu genişletildi.
+Eklenenler: CHANGELOG, ROADMAP, CONTRIBUTING, SECURITY, LICENSE açıklaması,
+Backup rehberi, Tests test planı/sonuç kaydı, Docs mimari/modül/izin belgeleri,
+GitHub Issue şablonları ve JavaScript sözdizimi CI iş akışı.
+Durum: DOSYALAR DEPOYA EKLENDİ; İÇERİKLERİN VE İŞ AKIŞININ BAKIMI DEVAM ETMELİ.
+Not: CI iş akışının GitHub Actions üzerinde çalıştığı henüz doğrulanmadı.
