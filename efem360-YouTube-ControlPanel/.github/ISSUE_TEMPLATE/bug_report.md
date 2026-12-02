@@ -42,3 +42,44 @@ Paste relevant errors after removing cookies, tokens, account identifiers and pr
 
 ## Additional context
 Screenshots or recordings may be attached after sensitive information is redacted.
+
+---
+
+# Türkçe / Turkish
+
+## Özet
+Gözlenen sorunu açıkça açıklayın.
+
+## Etkilenen sürüm ve modül
+- Master Hub sürümü:
+- Modül / bağımsız betik:
+- Sayfa alan adı:
+
+## Ortam
+- İşletim sistemi:
+- Tarayıcı ve tam sürümü:
+- Tampermonkey sürümü:
+- İlgili eklenti/userscript'ler:
+
+## Yeniden üretme adımları
+1.
+2.
+3.
+
+## Beklenen davranış
+Ne olması gerekiyordu?
+
+## Gerçek davranış
+Ne oldu?
+
+## Konsol hataları
+Çerez, token, hesap tanımlayıcısı ve özel verileri temizleyerek ilgili hataları ekleyin.
+
+## Test durumu
+- [ ] Gerçek tarayıcıda yeniden üretildi
+- [ ] Birden fazla kez yeniden üretildi
+- [ ] Diğer userscript'ler kapatılarak test edildi
+- [ ] Henüz test edilmedi; bildirim statik incelemeye dayanıyor
+
+## Ek bilgi
+Hassas bilgileri gizledikten sonra ekran görüntüsü veya kayıt ekleyebilirsiniz.
