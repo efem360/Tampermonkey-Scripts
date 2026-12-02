@@ -4,8 +4,8 @@
 // @version      1.0.0
 // @description  YouTube ana sayfa, izleme önerileri ve keşfet akışlarını yalnızca abone olunan kanallarla filtreler.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Abonelik-Filtresi
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Abonelik-Filtresi/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Abonelik%20Filtresi.js
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @match        *://*.youtube.com/*
 // @match        *://*.youtube-nocookie.com/*
 // @icon         https://www.youtube.com/favicon.ico
@@ -13,8 +13,8 @@
 // @grant        GM_setValue
 // @grant        GM_getValue
 // @grant        unsafeWindow
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Abonelik-Filtresi/efem360-YouTube-Abonelik-Filtresi.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Abonelik-Filtresi/efem360-YouTube-Abonelik-Filtresi.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Abonelik%20Filtresi.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Abonelik%20Filtresi.js
 // @run-at       document-idle
 // ==/UserScript==
 
