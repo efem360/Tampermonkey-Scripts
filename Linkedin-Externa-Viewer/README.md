@@ -1,6 +1,5 @@
 <div align="center">
 
-<<<<<<< HEAD
 # 🔎 LinkedIN External Viewer
 
 ### Public Profile Viewing Helper • Tampermonkey Userscript • Browser-Based
@@ -2364,4 +2363,3 @@ Developer: **Kemal Kalender**
 Bring your Google search experience together in one panel.
 
 </div>
->>>>>>> eb81c101f45c23ac02755f510594d4b4e7c89f61
