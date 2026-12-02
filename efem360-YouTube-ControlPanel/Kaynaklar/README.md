@@ -47,8 +47,8 @@ Dosyalar `Kaynaklar/` klasöründe tutulduğu için güncelleme ve indirme adres
 
 ## Önemli teknik notlar
 
-- Bu klasörde bulunmak, bir özelliğin Master Hub'a entegre edildiği anlamına gelmez. Bağımsız betikler ayrı ayrı kurulur; aynı işlev Master Hub'a entegre edilirse iki sürümü birlikte çalıştırmak yinelenen davranışlara neden olabilir.
-- Master Hub'ın mevcut kaynak sürümü **2.2.0**'dır. Bu klasördeki diğer betikler ayrı userscript'lerdir.
+- Bu klasördeki 12 özellik betiği, proje kökündeki **Master Hub 2.3.0** dosyasına entegre edilmiştir. Entegre bir modül Master Hub üzerinden etkinleştiriliyorsa aynı kaynak betiği ayrıca kurmayın; iki kopya yinelenen davranışlara neden olabilir.
+- [Master-Hub.user.js](../Master-Hub.user.js) proje kökündeki birleşik 2.3.0 kurulum dosyasıdır. Bu klasördeki [efem360 Master-Hub.js](./efem360%20Master-Hub.js) ise 2.3.0 için temel alınan 2.2.0 kaynak dosyasıdır; tek başına güncel kurulum hedefi değildir.
 - YouTube Music Kontrol Merkezi, `music.youtube.com` alanında çalışır; ana YouTube betiklerinden farklı bir alan adı kapsamına sahiptir.
 - Her betiğin `@match`, `@exclude`, `@run-at`, `@grant` ve diğer metadata değerleri kendi çalışma gereksinimlerine göre belirlenmiştir. Birleştirme sırasında bunlar topluca kopyalanmamalı, modül bazında değerlendirilmelidir.
 - YouTube arayüzü, DOM yapısı ve dahili API'leri değişebilir. Kaynak kodunun mevcut olması, her YouTube sürümünde hatasız çalışacağı garantisini vermez.
