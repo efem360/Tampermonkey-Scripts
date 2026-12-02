@@ -1,0 +1,109 @@
+efem360 YouTube Control Panel — 2.3.0 STATIC REVIEW ISSUE REPORT
+Date: 2026-12-03
+Scope: Master-Hub.user.js 2.3.0 and the six recently added scripts in Kaynaklar.
+Test type: source/static review and JavaScript syntax parsing.
+Live YouTube + Tampermonkey end-to-end testing WAS NOT PERFORMED.
+
+============================================================
+CRITICAL / FUNCTIONAL ISSUES
+============================================================
+
+[BUG-001] BUNDLED MODULES ARE NOT RELIABLY CLEANED UP WHEN DISABLED
+Status: CONFIRMED BY SOURCE INSPECTION
+Affected area: Master Hub 2.3.0 — 12 bundled modules.
+Details:
+- startBundledModule() stores the module instance only as { external: true }.
+- The cleanup function returned by a module runner is not transferred into moduleInstances.
+- stopModule() invokes cleanup only when moduleInstances[key].cleanup exists.
+Impact:
+Event listeners, MutationObservers, timers and injected UI/CSS from bundled modules may continue running after the panel shows OFF.
+Recommended fix:
+Each bundled module start routine must return a cleanup function or register one in its module context. startBundledModule() must await and store it. If the module is disabled while startup is pending, late cleanup must still run.
+
+[BUG-002] TABBED VIEW FILE CONTAINS THE WRONG SOURCE
+Status: CONFIRMED BY SOURCE COMPARISON
+File: Kaynaklar/efem360 YouTube Sekmeli Görünüm.js
+Compared with: Kaynaklar/efem360 YouTube Yaş Sınırı Atlama.js
+Details:
+The JavaScript bodies after the userscript metadata headers are identical. The Tabbed View file does not implement tabbed UI; it contains the age-restriction bypass code.
+Recommended fix:
+Find or recreate the correct Tabbed View source. Do not publish or integrate it as a tabbed-view feature until verified.
+
+============================================================
+INTEGRATION / DESIGN DEBT
+============================================================
+
+[ISSUE-003] SIX RECENTLY ADDED SCRIPTS ARE NOT INCLUDED IN 2.3.0
+Status: CONFIRMED AGAINST MODULE LIST AND RUNNER MAP
+Scripts:
+- Smart Automatic Like
+- Rainbow Theme and Animations
+- User Blocker
+- Tabbed View
+- Age Restriction Bypass
+- Comment Column and Layout Cleanup
+Details:
+2.3.0 contains 18 modules. These six scripts are absent from MODULES and BUNDLED_MODULE_RUNNERS.
+Recommended action:
+Review each source independently for the next panel release; consolidate overlapping features; add safe lifecycle and settings adapters. Do not integrate Tabbed View before its source is repaired.
+
+[ISSUE-004] FEATURE OVERLAP
+Status: IDENTIFIED FROM SOURCE FUNCTIONALITY
+- Smart Automatic Like overlaps with built-in Automatic Like.
+- User Blocker overlaps with built-in Blacklist.
+Recommended action:
+Do not run two engines for the same feature. Consolidate under one module or provide an explicit user choice.
+
+[ISSUE-005] EXTERNAL PROXY DEPENDENCY IN AGE RESTRICTION BYPASS SOURCE
+Status: FOUND IN SOURCE; LIVE NETWORK BEHAVIOR NOT TESTED
+File: Kaynaklar/efem360 YouTube Yaş Sınırı Atlama.js
+Details:
+The source uses alternate proxy endpoints. Privacy, trust and availability implications of requests to these endpoints require separate review.
+Recommended action:
+Do not integrate until endpoints, transmitted data and failure behavior have been reviewed.
+
+============================================================
+TEST / VERIFICATION GAPS
+============================================================
+
+[TEST-006] LIVE YOUTUBE TESTING NOT PERFORMED
+Status: NOT TESTED
+Details:
+The review environment cannot control the user's browser session or Tampermonkey UI. Module enable/disable, SPA navigation, player changes, YouTube Music and Studio behavior were not tested in a real account session.
+Required test:
+In a real browser with Tampermonkey installed, enable and disable each module separately; inspect console errors, DOM cleanup, navigation and reload behavior.
+
+[TEST-007] SYNTAX CHECK DOES NOT GUARANTEE RUNTIME CORRECTNESS
+Status: LIMITATION
+Details:
+Master-Hub.user.js 2.3.0 and the six recently added source files passed JavaScript syntax parsing. This does not prove YouTube DOM selectors, internal API calls or runtime behavior are correct.
+
+============================================================
+COMPLETED DOCUMENTATION / REPOSITORY CHANGES
+============================================================
+
+[DOCS-001] Project documentation structure expanded.
+Added: CHANGELOG, ROADMAP, CONTRIBUTING, SECURITY, license explanation,
+Backup guide, Tests plan/results, Docs architecture/module/permission guides,
+GitHub issue templates and a JavaScript syntax CI workflow.
+Status: FILES ADDED TO REPOSITORY; CONTENT AND WORKFLOW STILL REQUIRE MAINTENANCE.
+Note: The CI workflow has not yet been confirmed to have run successfully on GitHub Actions.
+
+============================================================
+COMPLETED FIXES
+============================================================
+
+[FIX-001] The six recently added source scripts had @homepageURL, @supportURL,
+@updateURL and @downloadURL fields corrected to their actual Kaynaklar paths.
+Their @supportURL fields point to the project Issues page.
+
+[FIX-002] Root README.md was rewritten in English and README.TR.MD was
+created as its Turkish counterpart.
+
+[FIX-003] The source inventory's metadata statement was narrowed: only the
+six recently added scripts are recorded as corrected; the other 13 files
+were not comprehensively re-audited in this documentation update.
+
+NOTE:
+This report lists findings from source review. It does not claim a live
+browser test or verified operation on YouTube.
