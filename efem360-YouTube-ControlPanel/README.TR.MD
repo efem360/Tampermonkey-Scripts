@@ -104,3 +104,5 @@ Proje dokümantasyonu her değiştiğinde iki dosya da eş zamanlı güncellenme
 - [GitHub Actions sözdizimi iş akışı](./.github/workflows/javascript-check.yml) — otomatik JavaScript ayrıştırması yapar; tarayıcı testinin yerine geçmez.
 
 İngilizce dokümanların bağlantıları ilgili dosyalardadır. Dil eşleri birlikte güncellenmelidir.
+
+- [Katkı rehberi — Türkçe](./CONTRIBUTING.TR.MD), [Güvenlik politikası — Türkçe](./SECURITY.TR.MD) ve [Sorun raporu — İngilizce](./Sorunlar.EN.txt).
