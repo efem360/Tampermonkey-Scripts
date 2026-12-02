@@ -39,7 +39,7 @@ Kurulumdan önce kaynak kodunu ve istenen izinleri inceleyin. `@grant`, `@connec
 
 ## Güncelleme ve metadata bağlantıları
 
-Klasördeki 19 JavaScript dosyasının `@homepageURL`, `@supportURL`, `@updateURL` ve `@downloadURL` alanları mevcut depo konumlarına göre düzenlenmiştir.
+Son eklenen altı JavaScript dosyasının `@homepageURL`, `@supportURL`, `@updateURL` ve `@downloadURL` alanları mevcut depo konumlarına göre düzeltilmiştir. Diğer 13 dosya bu dokümantasyon güncellemesi sırasında kapsamlı biçimde yeniden denetlenmemiştir; sürüm yayımlamadan önce metadata alanlarını doğrulayın.
 
 - `@homepageURL`: İlgili dosyanın bu klasördeki GitHub blob sayfası.
 - `@supportURL`: [Proje GitHub Issues](https://github.com/efem360/Tampermonkey-Scripts/issues).
