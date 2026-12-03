@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         YouTube Kontrol Merkezi • Master Hub
 // @namespace    https://github.com/efem360
-// @version      2.3.3
-// @description  YouTube özelliklerini 18 modüllü merkezi panelden yönetin; yerleşik araçlar ve entegre özellik betikleri.
+// @version      2.3.4
+// @description  YouTube özelliklerini 19 modüllü merkezi panelden yönetin; yerleşik araçlar ve entegre özellik betikleri.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Master-Hub.user.js
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
@@ -49,7 +49,7 @@
     const moduleStates = {};
     const moduleInstances = {};
     const styleElements = {};
-    const VERSION = '2.3.3';
+    const VERSION = '2.3.4';
     let mainPanelDragCleanup = null;
 
     // ==================== MODÜL TANIMLARI ====================
@@ -167,6 +167,12 @@
     function toggleModule(key, enabled) {
         saveModuleState(key, enabled);
         if (MODULES[key].external) {
+            const instance = moduleInstances[key];
+            if (!enabled && instance && typeof instance.cleanup === 'function') {
+                stopModule(key);
+                showNotification(MODULES[key].name + ' pasif edildi; kaynakları temizlendi.', 'info');
+                return;
+            }
             showNotification(MODULES[key].name + (enabled ? ' etkinleştirildi' : ' devre dışı bırakıldı') + '. Değişiklik için sayfa yenileniyor.', 'info');
             setTimeout(() => location.reload(), 350);
             return;
@@ -248,7 +254,8 @@
                 if (typeof cleanup === 'function') instance.cleanup = cleanup;
             })
             .catch(error => {
-                if (moduleInstances[key] === instance) delete moduleInstances[key];
+                if (moduleInstances[key] !== instance) return;
+                delete moduleInstances[key];
                 console.error('[Master Hub] Modül başlatılamadı:', key, error);
                 showNotification(MODULES[key].name + ' başlatılamadı; konsolu kontrol edin.', 'error');
             });
@@ -5874,7 +5881,10 @@ function startBlacklist() {
     const CTRL_ID = 'yt-spd-ctrl';
 
     let idx = DEFAULT_IDX;
-    const watchedVideos = new WeakSet();
+    const watchedVideos = new Set();
+    const rateRestoreTimers = new Set();
+    let navigateTimer = null;
+    let initialInjectTimer = null;
 
     function video() {
         return document.querySelector('video');
@@ -5895,10 +5905,12 @@ function startBlacklist() {
     function onRateChange(e) {
         const v = e.currentTarget;
         if (idx === DEFAULT_IDX || v.playbackRate !== 1.0) return;
-        setTimeout(() => {
+        const timer = setTimeout(() => {
+            rateRestoreTimers.delete(timer);
             if (v.playbackRate === 1.0 && idx !== DEFAULT_IDX)
                 v.playbackRate = SPEEDS[idx];
         }, 200);
+        rateRestoreTimers.add(timer);
     }
 
     function watchRate(v) {
@@ -5973,11 +5985,16 @@ function startBlacklist() {
         watchRate(video());
     }
 
-    document.addEventListener('yt-navigate-finish', () => {
+    const onNavigateFinish = () => {
         const old = document.getElementById(CTRL_ID);
         if (old) old.remove();
-        setTimeout(inject, 800);
-    });
+        if (navigateTimer !== null) clearTimeout(navigateTimer);
+        navigateTimer = setTimeout(() => {
+            navigateTimer = null;
+            inject();
+        }, 800);
+    };
+    document.addEventListener('yt-navigate-finish', onNavigateFinish);
 
     const obs = new MutationObserver(() => {
         if (!document.getElementById(CTRL_ID) && document.querySelector('.ytp-right-controls'))
@@ -5985,8 +6002,22 @@ function startBlacklist() {
     });
     obs.observe(document.body, { childList: true, subtree: true });
 
-    setTimeout(inject, 1000);
+    initialInjectTimer = setTimeout(() => {
+        initialInjectTimer = null;
+        inject();
+    }, 1000);
 
+    return () => {
+        document.removeEventListener('yt-navigate-finish', onNavigateFinish);
+        obs.disconnect();
+        if (navigateTimer !== null) clearTimeout(navigateTimer);
+        if (initialInjectTimer !== null) clearTimeout(initialInjectTimer);
+        for (const timer of rateRestoreTimers) clearTimeout(timer);
+        rateRestoreTimers.clear();
+        for (const watchedVideo of watchedVideos) watchedVideo.removeEventListener('ratechange', onRateChange);
+        watchedVideos.clear();
+        document.getElementById(CTRL_ID)?.remove();
+    };
 })();
     }
 
@@ -6057,6 +6088,8 @@ function startBlacklist() {
         }
     }
 
+    const controller = new AbortController();
+    let rootObserver = null;
     const observer = new MutationObserver((records) => {
         const cards = new Set();
         for (const record of records) {
@@ -6091,20 +6124,32 @@ function startBlacklist() {
     }
 
     function watchContent() {
-        new MutationObserver(() => {
-            if (!content?.isConnected) connect();
-        }).observe(document.body, { childList: true, subtree: true });
+        if (!rootObserver) {
+            rootObserver = new MutationObserver(() => {
+                if (!content?.isConnected) connect();
+            });
+            if (document.body) rootObserver.observe(document.body, { childList: true, subtree: true });
+        }
         connect();
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', watchContent, { once: true });
+        document.addEventListener('DOMContentLoaded', watchContent, { once: true, signal: controller.signal });
         connect();
     } else {
         watchContent();
     }
-    addEventListener('yt-navigate-finish', connect, true);
-    addEventListener('yt-page-data-updated', connect, true);
+    addEventListener('yt-navigate-finish', connect, { capture: true, signal: controller.signal });
+    addEventListener('yt-page-data-updated', connect, { capture: true, signal: controller.signal });
+
+    return () => {
+        controller.abort();
+        observer.disconnect();
+        rootObserver?.disconnect();
+        document.querySelectorAll('.' + hiddenClass).forEach(card => card.classList.remove(hiddenClass));
+        style.remove();
+        content = null;
+    };
 })();
 
     }
@@ -6132,6 +6177,7 @@ function startBlacklist() {
 
     // now they decided to make the titles larger as well...
     var style = document.createElement('style');
+    const originalWidths = new Map();
     style.innerText = `
     .ytLockupMetadataViewModelCompact.ytLockupMetadataViewModelResponsiveTypography .ytLockupMetadataViewModelTitle {
        font-size: 1.3rem !important;
@@ -6141,18 +6187,24 @@ function startBlacklist() {
     document.head.appendChild(style);
 
     // I couldn't find another way to do this...
-    setInterval(() => {
-        const onWatchPage = document.location.href.includes("/watch")
-
-        const thumbs = document.getElementsByClassName("ytLockupViewModelContentImage")
+    const compactInterval = setInterval(() => {
+        const onWatchPage = document.location.href.includes("/watch");
+        const thumbs = document.getElementsByClassName("ytLockupViewModelContentImage");
         for (let i = 0; i < thumbs.length; i++) {
-            if (onWatchPage) {
-                thumbs[i].style.width = "33%";
-            } else {
-                thumbs[i].style.width = undefined;
-            }
+            const thumb = thumbs[i];
+            if (!originalWidths.has(thumb)) originalWidths.set(thumb, thumb.style.width);
+            thumb.style.width = onWatchPage ? "33%" : originalWidths.get(thumb);
         }
-    }, 5000)
+    }, 5000);
+
+    return () => {
+        clearInterval(compactInterval);
+        style.remove();
+        for (const [thumb, width] of originalWidths) {
+            if (thumb.isConnected) thumb.style.width = width;
+        }
+        originalWidths.clear();
+    };
 })();
     }
 
@@ -13127,24 +13179,14 @@ html.${CHAT_HIDDEN_CLASS} ytd-watch-flexy[fullscreen]:not(:has([target-id="engag
         	"}",
         "@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }",
         ].join("\n");
-        if (typeof GM_addStyle != "undefined") {
-        	GM_addStyle(css);
-        } else if (typeof PRO_addStyle != "undefined") {
-        	PRO_addStyle(css);
-        } else if (typeof addStyle != "undefined") {
-        	addStyle(css);
-        } else {
-        	var node = document.createElement("style");
-        	node.type = "text/css";
-        	node.appendChild(document.createTextNode(css));
-        	var heads = document.getElementsByTagName("head");
-        	if (heads.length > 0) {
-        		heads[0].appendChild(node);
-        	} else {
-        		// no head yet, stick it whereever
-        		document.documentElement.appendChild(node);
-        	}
-        }
+        const node = document.createElement("style");
+        node.id = "yt-master-rainbow-theme-style";
+        node.type = "text/css";
+        node.appendChild(document.createTextNode(css));
+        const heads = document.getElementsByTagName("head");
+        if (heads.length > 0) heads[0].appendChild(node);
+        else document.documentElement.appendChild(node);
+        return () => node.remove();
     }
 
     async function runAiFilter() {
