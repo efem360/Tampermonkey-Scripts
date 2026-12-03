@@ -50,7 +50,7 @@ If a filename or directory location changes, all four URL fields must be reviewe
 
 ## Master Hub integration status
 
-- The default branch's **Master Hub 2.3.3** contains six built-in modules and 13 bundled modules. The separate 2.3.4 development candidate adds cleanup callbacks for Speed Control, Members-only Hide, Compact View and Rainbow Theme; it is not released.
+- The default branch's **Master Hub 2.3.3** contains six built-in modules and 13 bundled modules. The separate 2.3.4 development candidate adds cleanup callbacks for Speed Control, Members-only Hide, Compact View, Autoplay Off and Rainbow Theme; it is not released.
 - The later-added feature scripts were reviewed for 2.3.3. Rainbow Theme is integrated; overlapping or unsafe sources remain standalone.
 - Smart Automatic Like overlaps with the built-in Automatic Like module; it is not integrated as a second engine.
 - User Blocker overlaps with the built-in Blacklist module and loads an external GM4 polyfill; it is not integrated.
@@ -58,7 +58,7 @@ If a filename or directory location changes, all four URL fields must be reviewe
 - The Age Restriction Bypass script uses third-party proxy endpoints and is not integrated.
 - Comment Column and Layout Cleanup overlaps with the existing Move Comments to Side CSS and is not integrated as a duplicate module.
 - YouTube Music Control Center is intended for the `music.youtube.com` host.
-- The 2.3.4 candidate branch (`dev/master-hub-2.3.4-lifecycle-security`) uses in-place cleanup for four modules only. Other bundled modules still rely on page reload when disabled.
+- The 2.3.4 candidate branch (`dev/master-hub-2.3.4-lifecycle-security`) uses in-place cleanup for five modules only. Other bundled modules still rely on page reload when disabled.
 
 ## Technical notes
 
