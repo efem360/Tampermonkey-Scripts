@@ -15,9 +15,10 @@ Yayımlanan sürümlerdeki önemli değişiklikler burada kaydedilir. Planlanan 
 - Otomatik Oynatmayı Kapat modülünün DOM elemanı bekleyişlerine zaman aşımı eklendi; sayfaya özgü önizleme/Shorts öğeleri isteğe bağlı hale getirildi ve gözlemci, dinleyici, düğme ile değiştirilen oynatma ayarları için temizleme eklendi.
 - Gökkuşağı Teması kendi stil öğesini yönetiyor ve kapatıldığında kaldırılıyor.
 - Modül örneği kaldırıldıktan sonra gelen geç başlatma reddi artık eski bir hata bildirimi üretmiyor.
+- Entegre modüllere, özgün userscript @match tanımlarıyla eşleşen ayrı alan adı kontrolleri eklendi.
 
 ### Doğrulama ve bilinen sınırlamalar
-- GitHub Actions 12. çalıştırması projedeki tüm JavaScript dosyalarında `node --check` kontrolünü geçti (run ID 47005974564).
+- Otomatik Oynatmayı Kapat temizleme değişikliklerinden sonra GitHub Actions 17. çalıştırması projedeki tüm JavaScript dosyalarında `node --check` kontrolünü geçti (run ID 47006775912).
 - Bu sürüm yayımlanmamış geliştirme adayıdır; varsayılan dal hâlâ 2.3.3'tür.
 - Gerçek Chrome + Tampermonkey testi yapılmadı.
 - Diğer entegre modüllerin temizleme işlevleri henüz tamamlanmadı. Pass-through Trusted Types varsayılan politikası inceleme altındadır.
