@@ -2,6 +2,25 @@
 
 Yayımlanan sürümlerdeki önemli değişiklikler burada kaydedilir. Planlanan işler ROADMAP.TR.MD dosyasında tutulur. Bu dosya CHANGELOG.md ile eş zamanlı güncellenmelidir.
 
+## [2.3.4] - Yayımlanmamış geliştirme adayı
+
+### Değiştirilenler
+- Userscript başlığındaki modül sayısı 19 olarak düzeltildi.
+- Entegre modül kapatılırken modül temizleme geri çağrısı sunuyorsa yerinde temizleme kullanılıyor; temizleme sunmayan modüllerde sayfa yenileme geri dönüşü korunuyor.
+
+### Düzeltilenler
+- Hız Kontrol Paneli kapatıldığında gezinme dinleyicisi, MutationObserver, zamanlayıcılar, video ratechange dinleyicileri ve eklenen kontroller kaldırılıyor.
+- Katıla Özel Videoları Gizle kapatıldığında iki gözlemci ayrılıyor, olay dinleyicileri iptal ediliyor, stil kaldırılıyor ve gizlenen kartlar geri yükleniyor.
+- Kompakt Görünüm kapatıldığında interval ve stil kaldırılıyor; değiştirilen küçük resim genişlikleri eski değerlerine döndürülüyor.
+- Gökkuşağı Teması kendi stil öğesini yönetiyor ve kapatıldığında kaldırıyor.
+- Modül örneği kaldırıldıktan sonra gelen geç başlatma reddi artık eski bir hata bildirimi üretmiyor.
+
+### Doğrulama ve bilinen sınırlamalar
+- GitHub Actions 12. çalıştırması projedeki tüm JavaScript dosyalarında `node --check` kontrolünü geçti (run ID 47005974564).
+- Bu sürüm yayımlanmamış geliştirme adayıdır; varsayılan dal hâlâ 2.3.3'tür.
+- Gerçek Chrome + Tampermonkey testi yapılmadı.
+- Diğer entegre modüllerin temizleme işlevleri henüz tamamlanmadı. Pass-through Trusted Types varsayılan politikası inceleme altındadır.
+
 ## [2.3.3] - 2026-12-03
 
 ### Düzeltilenler
