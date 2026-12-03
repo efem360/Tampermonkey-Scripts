@@ -50,7 +50,7 @@ Dosya adı veya klasör konumu değiştirilirse dört URL alanı da yeniden kont
 
 ## Master Hub entegrasyon durumu
 
-- Proje kökündeki Master Hub 2.3.3, altı yerleşik ve 13 entegre modül içerir.
+- Varsayılan daldaki Master Hub 2.3.3, altı yerleşik ve 13 entegre modül içerir. Ayrı 2.3.4 geliştirme adayı Hız Kontrol Paneli, Katıla Özel Videoları Gizle, Kompakt Görünüm ve Gökkuşağı Teması için temizleme geri çağrıları ekler; henüz yayımlanmamıştır.
 - Gökkuşağı Teması ve Animasyonlar 2.3.3'e entegre edildi.
 - Akıllı Otomatik Beğeni, yerleşik Otomatik Beğeni ile örtüşür; ikinci bir motor olarak entegre edilmemiştir.
 - Kullanıcı Engelleyici, yerleşik Karaliste ile örtüşür ve harici GM4 polyfill yükler; entegre edilmemiştir.
@@ -58,6 +58,7 @@ Dosya adı veya klasör konumu değiştirilirse dört URL alanı da yeniden kont
 - Sekmeli Görünüm dosyasının gövdesi Yaş Sınırı Atlama dosyasıyla bayt düzeyinde aynıdır. Sekmeli Görünüm olarak yayımlanmamalı veya panele eklenmemelidir.
 - Yaş Sınırı Atlama betiği üçüncü taraf proxy uç noktalarına bağlıdır; entegre edilmemiştir.
 - YouTube Music Kontrol Merkezi music.youtube.com alanı için tasarlanmıştır.
+- 2.3.4 adayı (`dev/master-hub-2.3.4-lifecycle-security`) yalnızca dört modülde yerinde temizleme sağlar. Diğer entegre modüller kapatılırken hâlâ sayfa yenilemesine dayanır.
 
 ## Teknik notlar
 
