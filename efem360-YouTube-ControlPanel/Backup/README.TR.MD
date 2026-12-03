@@ -1,24 +1,30 @@
 # Yedek Klasörü
 
 ## Amaç
-Bu klasör, yayımlanmış Master Hub userscript'lerinin değiştirilmeyen, sürüm numarası içeren anlık görüntülerini saklamak için ayrılmıştır. Yedek, aktif kurulum dosyası değil, geri dönüş/kurtarma kaynağıdır.
+Bu klasör, yayımlanmış Master Hub userscript sürümlerinin değiştirilemez ve sürüm numaralı kopyalarını saklar. Yedekler geri dönüş içindir; kurulum hedefi değildir.
 
-## Mevcut korunan yedek
-Şu anda belgelenen korunan yedek proje kök dizininde bulunur:
-[`Master-Hub-2.2.0-backup.user.js`](../Master-Hub-2.2.0-backup.user.js).
+## Mevcut yedekler
 
-Dosya byte düzeyinde değiştirilmeden korunmalıdır. Bu klasöre taşınmamış veya kopyalanmamıştır.
+| Sürüm | Dosya | Git blob SHA |
+|---|---|---|
+| 2.2.0 | [Master-Hub-2.2.0-backup.user.js](./Master-Hub-2.2.0-backup.user.js) | 4a6d8e45a93331bba2c4017a9979885bac876910 |
+| 2.3.0 | [Master-Hub-2.3.0-backup.user.js](./Master-Hub-2.3.0-backup.user.js) | b86626519af7e0f12d80a5f62be02c06b3aca781 |
 
-## Yedek alma prosedürü
-Gelecekteki her sürüm için geri dönüş noktası gerektiğinde:
-1. Yayımlanan userscript'in tam kopyasını bu klasöre alın.
-2. Sürümü açıkça belirten dosya adı kullanın; ör. `Master-Hub-2.3.0-backup.user.js`.
-3. Kopyayı yayımlanan dosyayla SHA-256 gibi kriptografik hash üzerinden karşılaştırın.
-4. Kaynak sürümü, tarihi, commit'i ve hash'i yedek manifestine kaydedin.
-5. Yedeği yerinde düzenlemeyin; yeni sürüm için yeni anlık görüntü oluşturun.
+Aktif sürüm, proje kökündeki Master-Hub.user.js dosyasında 2.3.1'dir. 2.2.0 yedeği proje kökünden bu klasöre taşındı ve Git blob SHA değeri değişmedi. 2.3.0 dosyası, aktif dosyanın yerine 2.3.1 konmadan önce buraya kopyalandı; Git blob SHA değeri önceki aktif dosyayla aynıdır.
+
+## Her yeni sürüm için zorunlu prosedür
+
+1. Varsayılan daldaki yayımlanmış Master-Hub.user.js dosyasının tam içeriğini al.
+2. Bu klasörde arşivlenecek sürüm numarasını taşıyan Master-Hub-<sürüm>-backup.user.js adlı kopyayı oluştur.
+3. Yeni yedeği tekrar al ve Git blob SHA değerini kaynak dosyayla karşılaştır. Yerel kopya varsa SHA-256 da hesapla.
+4. Yalnızca doğrulamadan sonra aktif userscript'i, sürüm metadata'sını, panel sürümünü, changelog'u ve iki dildeki README dosyalarını güncelle.
+5. Eski yedeklerin tamamını koru. Bir yedeğin üzerine yazma veya yedeği yerinde düzenleme.
+6. Arşivlenen sürümü, tarihi, kaynak commit'i ve hash değerini bu rehbere veya proje sorun kaydına yaz.
 
 ## Geri yükleme prosedürü
-İstenen anlık görüntüyü seçin, hash değerini doğrulayın, metadata'yı inceleyin ve Tampermonkey üzerinden elle kurun. Seçilen yedek doğrulanmadan aktif betiğin üzerine yazmayın.
 
-## İngilizce / Türkçe
-İngilizce açıklama [README.md](./README.md) dosyasındadır. İki dildeki prosedürler birlikte güncellenmelidir.
+İstenen sürümü seçin, hash değerini doğrulayın, metadata'yı inceleyin ve Tampermonkey üzerinden elle kurun. Seçilen yedek doğrulanmadan aktif betiğin üzerine yazmayın.
+
+## Dil eşleşmesi
+
+Bu dosya Türkçe yedek rehberidir. İngilizce eşleniği README.md dosyasıdır. Yedek envanteri veya prosedürü değiştiğinde iki dosya birlikte güncellenmelidir.
