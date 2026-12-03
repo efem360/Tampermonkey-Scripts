@@ -61,3 +61,10 @@ Bu dosya gelecekteki işleri ve mevcut öncelikleri izler. Bir işin tamamlandı
 - Yedek kimliğini kriptografik hash ile doğrula.
 - Sürüm metadata'sını, arayüzdeki sürümü, changelog'u ve iki dildeki README dosyalarını birlikte güncelle.
 - Yedekleri değiştirilemez tut ve yayımlanan tüm sürümleri sakla.
+
+
+## İlk 2.4.0 kullanıcı testi — 2026-12-03
+- [ ] Katıl'a özel videoları gizleme modülündeki kullanıcı tarafından bildirilen çalışma hatasını araştır ve düzelt (GitHub Issue #2).
+- [ ] Ana paneli uzun dikey liste yerine daha kısa ve yoğun bir düzene yeniden tasarla (GitHub Issue #3).
+- [ ] Yeni panelde arama, aktif filtresi, modül durumu ve mevcut ayar anahtarlarının korunduğunu doğrula.
+- [ ] Kullanıcı testinde kalan modülleri aşağıdaki sıralı test planına göre doğrula: panel aç/kapat; arama/filtre; modül aç-kapat; her modülün kendi işlevi; sayfa yenileme ve SPA gezinmesi; dar ekran; desteklenen YouTube hostları.
