@@ -65,6 +65,7 @@ The candidate is isolated on `dev/master-hub-2.3.4-lifecycle-security`; the defa
 - Added in-place teardown for Speed Control: its navigation listener, MutationObserver, timers, video `ratechange` listeners and injected controls are removed.
 - Added in-place teardown for Members-only Hide: both observers, navigation/DOMContentLoaded listeners, injected style and hidden-card markers are cleaned up.
 - Added in-place teardown for Compact View: its interval and style are removed, and inline thumbnail widths are restored.
+- Autoplay Off now bounds its DOM-element waits, treats route-specific preview/Shorts elements as optional and returns cleanup for its observers, listeners, button and changed playback settings.
 - Rainbow Theme now owns its style element and returns a cleanup callback.
 - Turning off a bundled module uses its cleanup callback when available; otherwise the existing reload fallback is retained.
 - Startup errors arriving after a module instance has already been removed are ignored instead of generating a misleading failure notification.
