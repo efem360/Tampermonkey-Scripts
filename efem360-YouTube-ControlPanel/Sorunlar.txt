@@ -169,7 +169,7 @@ Gereken: Her runner'ın başlatma Promise'ini dışarı döndürmesi; event call
 
 [TEST-003] 2.3.4 ADAYI SÖZDİZİMİ
 Durum: BAŞARILI — GITHUB ACTIONS RUN #12
-Run ID 47006775912, commit a807d31196593f0993d80409998c09d40ddb649d. Projedeki tüm JavaScript dosyaları için node --check başarılı. Bu statik sözdizimi kontrolüdür; modül teardown davranışını veya canlı YouTube uyumluluğunu kanıtlamaz. Alan adı kontrollerini ekleyen son commit için yeni CI çalıştırması bekleniyor.
+Run ID 47006836569, commit 9eaeb39e1d5f8850bfea13497de1675c87a36d65. Projedeki tüm JavaScript dosyaları için node --check başarılı. Bu statik sözdizimi kontrolüdür; modül teardown davranışını veya canlı YouTube uyumluluğunu kanıtlamaz.
 
 [TEST-004] 2.3.4 ADAYI YEDEĞİ
 Durum: SHA EŞLEŞMESİ DOĞRULANDI
