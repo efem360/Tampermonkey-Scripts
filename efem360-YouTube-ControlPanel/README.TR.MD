@@ -69,9 +69,10 @@ Aday sürüm `dev/master-hub-2.3.4-lifecycle-security` dalında ayrı tutuluyor;
 - Gökkuşağı Teması artık kendi stil öğesini yönetiyor ve temizleme geri çağrısı döndürüyor.
 - Entegre modül kapatılırken varsa temizleme geri çağrısı kullanılıyor; yoksa mevcut sayfa yenileme yöntemi korunuyor.
 - Modül örneği kaldırıldıktan sonra gelen geç başlatma hataları, yanıltıcı hata bildirimi üretmemesi için yok sayılıyor.
+- Entegre modüllere, özgün betiklerin @match tanımlarıyla eşleşen alan adı kontrolleri eklendi; desteklenmeyen YouTube alt alan adlarında modül başlatılması engellendi.
 - Userscript başlığındaki modül sayısı açıklaması 19 olarak düzeltildi.
 
-Adayın GitHub Actions 12. çalıştırması projedeki tüm JavaScript dosyalarında `node --check` kontrolünü geçti (run ID 47005974564). Bu yalnızca sözdizimi kontrolüdür. Canlı tarayıcı testi yapılmadı. Trusted Types geçiş politikası ve diğer entegre modüllerin temizliği açık işler olarak duruyor.
+Otomatik Oynatmayı Kapat temizleme değişikliklerinden sonraki GitHub Actions 17. çalıştırması projedeki tüm JavaScript dosyalarında `node --check` kontrolünü geçti (run ID 47006775912). İlk yaşam döngüsü adayı için 12. çalıştırma da başarılıydı (run ID 47005974564). Bu yalnızca sözdizimi kontrolüdür. Canlı tarayıcı testi yapılmadı. Trusted Types geçiş politikası ve diğer entegre modüllerin temizliği açık işler olarak duruyor.
 
 ## İzinler ve gizlilik
 
