@@ -4,7 +4,8 @@ A Tampermonkey userscript that combines selected YouTube enhancements in one con
 
 ## Current release
 
-- **Master Hub:** 2.3.3
+- **Master Hub:** 2.3.3 (current main release)
+- **Next candidate:** 2.3.4 on `dev/master-hub-2.3.4-lifecycle-security` (not released)
 - **Modules:** 19 (6 built-in and 13 bundled)
 - **Userscript manager:** [Tampermonkey](https://www.tampermonkey.net/)
 - **Maintainer:** [Kemal Kalender (@efem360)](https://github.com/efem360)
@@ -42,7 +43,7 @@ The six built-in modules are Automatic Like, Blacklist, Auto-skip Shorts, Hide T
 
 ## Usage and compatibility
 
-Module states are stored through Tampermonkey storage. Built-in modules start and stop directly. Bundled modules currently use a page reload when their state is changed; the reload tears down the previous page context, including its page-scoped timers, observers and event listeners. The runner now stores an optional cleanup callback when a module returns one and handles late startup completion, but the bundled source modules do not all expose an in-place teardown callback yet. Do not interpret this as proof that each bundled module supports live teardown without a reload.
+Module states are stored through Tampermonkey storage. Built-in modules start and stop directly. The 2.3.4 development candidate can stop Speed Control, Members-only Hide, Compact View and Rainbow Theme in place after their cleanup callbacks have been registered. For bundled modules without a cleanup callback, changing state still uses a page reload to terminate the old page context. If a module is stopped while its asynchronous startup is still pending, the safe fallback remains a reload.
 
 Rainbow Theme is enabled on www.youtube.com. YouTube Music Control Center is intended for music.youtube.com. The commenter-name module is configured for YouTube, YouTube Music and YouTube Studio. Other modules are subject to their host guards and source-script behavior.
 
@@ -56,6 +57,20 @@ Rainbow Theme is enabled on www.youtube.com. YouTube Music Control Center is int
 - Centralized the visible version string as 2.3.3.
 - Escaped the Blacklist panel's saved search text before interpolating it into the search input's HTML value attribute.
 - Fixed the Blacklist panel's separate drag handler: it now uses scoped Pointer Events and removes its listeners when the panel closes, is recreated or the module stops.
+
+## 2.3.4 development candidate (not released)
+
+The candidate is isolated on `dev/master-hub-2.3.4-lifecycle-security`; the default branch remains on 2.3.3 until the candidate is reviewed and merged.
+
+- Added in-place teardown for Speed Control: its navigation listener, MutationObserver, timers, video `ratechange` listeners and injected controls are removed.
+- Added in-place teardown for Members-only Hide: both observers, navigation/DOMContentLoaded listeners, injected style and hidden-card markers are cleaned up.
+- Added in-place teardown for Compact View: its interval and style are removed, and inline thumbnail widths are restored.
+- Rainbow Theme now owns its style element and returns a cleanup callback.
+- Turning off a bundled module uses its cleanup callback when available; otherwise the existing reload fallback is retained.
+- Startup errors arriving after a module instance has already been removed are ignored instead of generating a misleading failure notification.
+- Corrected the userscript header description to report 19 modules.
+
+The candidate's GitHub Actions run #12 passed `node --check` for all project JavaScript files (run ID 47005974564). This is syntax-only validation. No live browser test has been performed. Trusted Types pass-through policy, and cleanup for the other bundled modules, remain open work.
 
 ## Permissions and privacy
 
