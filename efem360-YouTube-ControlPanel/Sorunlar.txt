@@ -105,3 +105,28 @@ Kullanıcının talimatına göre Security, Tests, Docs, Contributing ve LICENSE
 
 NOT:
 Bu kayıt kaynak incelemesi ve depo işlemlerini açıklar. Canlı tarayıcı testi veya kullanıcı ortamında doğrulanmış çalışma iddiası içermez.
+
+============================================================
+[PREVIEW-001] 2.4.0 KOMPAKT PANEL ÖNİZLEMESİ
+Durum: AYRI ÖNİZLEME DOSYASINDA UYGULANDI; STATİK SÖZDİZİMİ KONTROLÜ BAŞARILI
+Dosya: Master-Hub-2.4.0-preview.user.js
+Taban: Master-Hub.user.js 2.3.3
+Commit: 6b7f7f57a2e132d6f44bbf70c91669be17fd2b60
+
+Değişiklikler:
+- Ana panel 320 px kompakt düzene geçirildi.
+- Modül adı/anahtarı araması ve yalnızca aktif modülleri gösterme filtresi eklendi.
+- Toplam/aktif modül sayaçları ile modül başına bilgi/ayar kontrolleri eklendi.
+- Önizleme düzenlemesinde mevcut modül tanımlayıcıları ve kayıtlı ayar anahtarları korundu.
+- Kararlı Master-Hub.user.js 2.3.3 sürümünde bırakıldı; önizleme yayımlanmış sürüm değildir.
+
+Doğrulama:
+- GitHub Actions 24. çalıştırması başarıyla tamamlandı; node --check geçti (run ID 47111486436).
+- Canlı tarayıcı, mobil görünüm veya alan adına özel davranış testi yapılmadı.
+
+İncelenmesi gereken önizleme riskleri:
+- Modül görünürlüğünü/alan adı filtresini gerçek @match ve modül kontrolleriyle karşılaştır.
+- Dar/mobil ekranlarda kompakt paneli test et; ayar pencerelerinin ekrana sığdığını doğrula.
+- Her modül için bilgi/ayar eylemlerini ve aç/kapat davranışını test et.
+- Önizleme kararlı ilan edilmeden önce ISSUE-001, ISSUE-004 ve ISSUE-005'i ele al.
+
