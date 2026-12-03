@@ -2,6 +2,16 @@
 
 All notable released changes are recorded here. Planned work is tracked in ROADMAP.md. Keep this file synchronized with CHANGELOG.TR.MD.
 
+## [2.3.3] - 2026-12-03
+
+### Fixed
+- Escaped the Blacklist panel's remembered search text before inserting it into an HTML attribute, preventing markup/attribute injection when the panel is reopened.
+
+### Verification
+- GitHub Actions run #10 passed node --check for all JavaScript files in the project (run ID 47000458063).
+- No live Chrome + Tampermonkey end-to-end test was performed.
+- A pass-through default Trusted Types policy remains a design risk for further review; see Sorunlar.EN.txt.
+
 ## [2.3.2] - 2026-12-03
 
 ### Fixed
