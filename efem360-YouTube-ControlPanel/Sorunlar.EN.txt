@@ -142,7 +142,7 @@ OPEN TECHNICAL ISSUES
 
 [ISSUE-006] OTHER BUNDLED MODULES STILL LACK CLEANUP CALLBACKS
 Status: VERIFIED FROM SOURCE
-The 2.3.4 candidate adds cleanup only for Speed Control, Members-only Hide, Compact View and Rainbow Theme. Subscriber Highlight, Subscription Filter, Live Chat Hide by Default, Premium Logo, YouTube Music Control Center, Autoplay Off, Auto Summarize, AI Filter and Commenter Names still lack complete in-place cleanup. Disabling these modules uses the page-reload fallback.
+The 2.3.4 candidate adds cleanup for Speed Control, Members-only Hide, Compact View, Autoplay Off and Rainbow Theme. Subscriber Highlight, Subscription Filter, Live Chat Hide by Default, Premium Logo, YouTube Music Control Center, Auto Summarize, AI Filter and Commenter Names still lack complete in-place cleanup. Disabling these eight modules uses the page-reload fallback.
 Required: Each module must own and release its timers, observers, listeners, DOM nodes, styles and any network requests.
 
 [ISSUE-007] TRUSTED TYPES PASS-THROUGH DEFAULT POLICY
@@ -150,10 +150,13 @@ Status: VERIFIED IN SOURCE — NO SAFE MIGRATION APPLIED
 The main userscript creates a default policy that returns createHTML/createScript/createScriptURL inputs unchanged. The Premium Logo source contains the same legacy compatibility approach. The W3C Trusted Types specification explicitly warns that a no-op/pass-through default policy can defeat the benefits of Trusted Types: https://www.w3.org/TR/trusted-types/ .
 Solution direction: Inventory every HTML/script/scriptURL injection sink; build static UI with DOM APIs; write dynamic text with textContent/setAttribute; create TrustedHTML with a reviewed sanitizer only where HTML is required; then remove the pass-through default policy. Do not remove it blindly before testing Tampermonkey's @sandbox/execution context and YouTube CSP behavior. Official Tampermonkey sandbox documentation: https://www.tampermonkey.net/documentation.php#sandbox .
 
-[ISSUE-008] AUTOPLAY OFF CAN WAIT FOREVER FOR OPTIONAL ELEMENTS
-Status: VERIFIED FROM SOURCE
-querySelectorAsync() inside runAutoplayOff() has no timeout or AbortSignal. Selectors such as #video-preview and #shorts-player video may not exist on every page type. The runner can remain in 'starting' state and never return cleanup.
-Required: Add timeout/abort support; distinguish required from optional selectors; continue safely when optional elements are absent; allow startup cancellation.
+[FIX-014] AUTOPLAY OFF ELEMENT WAIT AND TEARDOWN
+Status: IMPLEMENTED IN 2.3.4 CANDIDATE SOURCE — NO LIVE TEST
+querySelectorAsync() now has a timeout. The required yt-playlist-manager wait rejects after 10 seconds; route-specific #video-preview and #shorts-player video elements use optional 2.5-second waits. Their absence no longer leaves the runner pending indefinitely. The cleanup callback removes the button/listeners, disconnects the Shorts observer, restores preview visibility and Shorts loop state, and restores the playlist manager's previous canAutoAdvance_ value.
+
+[ISSUE-008] AUTOPLAY OFF COULD WAIT FOREVER FOR OPTIONAL ELEMENTS
+Status: FIXED IN 2.3.4 CANDIDATE SOURCE — LIVE TEST REQUIRED
+The previous querySelectorAsync() waited indefinitely when a selector never appeared. The 2.3.4 candidate adds required/optional selector handling and timeouts; the module no longer waits forever for route-specific preview/Shorts elements. Timing and DOM behavior across real YouTube page types still need browser verification.
 
 [ISSUE-009] NOT ALL BUNDLED ASYNC ERRORS REACH THE OUTER RUNNER
 Status: PARTIALLY IMPROVED — NOT FULLY FIXED
