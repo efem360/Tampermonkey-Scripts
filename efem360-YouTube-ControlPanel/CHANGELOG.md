@@ -12,6 +12,7 @@ All notable released changes are recorded here. Planned work is tracked in ROADM
 - Speed Control now removes its navigation listener, MutationObserver, timers, video rate-change listeners and injected controls when stopped.
 - Members-only Hide now disconnects both observers, aborts its event listeners, removes its style and restores hidden cards when stopped.
 - Compact View now clears its interval, removes its style and restores modified thumbnail widths when stopped.
+- Autoplay Off now applies timeouts to DOM-element waits, treats route-specific preview/Shorts elements as optional, and returns cleanup for its observers, listeners, button and changed playback settings.
 - Rainbow Theme now owns and removes its injected style element.
 - Late startup rejections from a module instance that has already been removed no longer emit a stale failure notification.
 
