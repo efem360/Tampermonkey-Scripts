@@ -2,7 +2,11 @@
 
 This file tracks future work and current priorities. It is not proof that an item is complete. Keep it synchronized with ROADMAP.TR.MD.
 
-## Current release: 2.3.1
+## Current release: 2.3.2
+
+### Completed in 2.3.2
+- [x] Replace the Blacklist panel's global document mouse-handler assignments with scoped Pointer Events.
+- [x] Remove Blacklist panel drag listeners on close, recreate and module cleanup.
 
 ### Completed in 2.3.1
 - [x] Add Rainbow Theme as a separate panel module.
