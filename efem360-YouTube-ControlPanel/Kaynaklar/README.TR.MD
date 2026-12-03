@@ -58,7 +58,7 @@ Dosya adı veya klasör konumu değiştirilirse dört URL alanı da yeniden kont
 - Sekmeli Görünüm dosyasının gövdesi Yaş Sınırı Atlama dosyasıyla bayt düzeyinde aynıdır. Sekmeli Görünüm olarak yayımlanmamalı veya panele eklenmemelidir.
 - Yaş Sınırı Atlama betiği üçüncü taraf proxy uç noktalarına bağlıdır; entegre edilmemiştir.
 - YouTube Music Kontrol Merkezi music.youtube.com alanı için tasarlanmıştır.
-- 2.3.4 adayı (`dev/master-hub-2.3.4-lifecycle-security`) beş modülde yerinde temizleme sağlar. Diğer entegre modüller kapatılırken hâlâ sayfa yenilemesine dayanır.
+- 2.3.4 adayı (`dev/master-hub-2.3.4-lifecycle-security`) beş modülde yerinde temizleme sağlar ve kaynak @match metadata bilgisine göre modül bazında alan adı denetimi uygular. Diğer entegre modüller kapatılırken hâlâ sayfa yenilemesine dayanır.
 
 ## Teknik notlar
 
