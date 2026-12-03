@@ -4,13 +4,13 @@ A Tampermonkey userscript that combines selected YouTube enhancements in one con
 
 ## Current release
 
-- **Master Hub:** 2.3.2
+- **Master Hub:** 2.3.3
 - **Modules:** 19 (6 built-in and 13 bundled)
 - **Userscript manager:** [Tampermonkey](https://www.tampermonkey.net/)
 - **Maintainer:** [Kemal Kalender (@efem360)](https://github.com/efem360)
 - **License:** GPL-3.0
 
-**[Install or update Master Hub 2.3.2](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
+**[Install or update Master Hub 2.3.3](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
 
 Open the panel with **Ctrl + Alt + Y**, or use the command registered in the Tampermonkey menu.
 
@@ -46,14 +46,15 @@ Module states are stored through Tampermonkey storage. Built-in modules start an
 
 Rainbow Theme is enabled on www.youtube.com. YouTube Music Control Center is intended for music.youtube.com. The commenter-name module is configured for YouTube, YouTube Music and YouTube Studio. Other modules are subject to their host guards and source-script behavior.
 
-## 2.3.2 changes
+## 2.3.3 changes
 
 - Added Rainbow Theme and Animations as the 19th panel module. Its global focus-outline removal was changed to outline: revert, and a prefers-reduced-motion rule was added.
 - Replaced panel dragging based on document.onmousemove and document.onmouseup with scoped Pointer Events listeners managed by an AbortController. Closing the panel removes those listeners and no longer overwrites page-level handlers.
 - Made module cleanup exception-safe so a thrown cleanup callback does not leave a stale module instance or style registry entry.
 - Added explicit bundled-module startup state and optional late-cleanup handling.
 - Made notifications tolerate document-start execution before document.body exists.
-- Centralized the visible version string as 2.3.2.
+- Centralized the visible version string as 2.3.3.
+- Escaped the Blacklist panel's saved search text before interpolating it into the search input's HTML value attribute.
 - Fixed the Blacklist panel's separate drag handler: it now uses scoped Pointer Events and removes its listeners when the panel closes, is recreated or the module stops.
 
 ## Permissions and privacy
@@ -77,14 +78,15 @@ See [Kaynaklar/README.md](./Kaynaklar/README.md) for the complete inventory and 
 
 ## Verification status
 
-The 2.3.1 source has been updated in the repository. A repository GitHub Actions workflow runs node --check against JavaScript files under this project directory. GitHub Actions run #8 for 2.3.2 completed successfully (run ID 47000099457). It ran node --check against all JavaScript files under this project directory. [View the 2.3.2 workflow run](https://github.com/efem360/Tampermonkey-Scripts/actions/runs/47000099457).
+The 2.3.1 source has been updated in the repository. A repository GitHub Actions workflow runs node --check against JavaScript files under this project directory. GitHub Actions run #10 for 2.3.3 completed successfully (run ID 47000458063). It ran node --check against all JavaScript files under this project directory. [View the 2.3.3 workflow run](https://github.com/efem360/Tampermonkey-Scripts/actions/runs/47000458063).
 
 A syntax check is static validation only. It does not prove that YouTube DOM selectors, internal APIs, account-dependent behavior, SPA navigation or module behavior work in a live browser. No live Chrome + Tampermonkey end-to-end test was performed as part of this update.
 
 ## Version history and backups
 
-- **2.3.2:** Current release — [Master-Hub.user.js](./Master-Hub.user.js)
-- **2.3.1:** Previous release — [Backup/Master-Hub-2.3.1-backup.user.js](./Backup/Master-Hub-2.3.1-backup.user.js)
+- **2.3.3:** Current release — [Master-Hub.user.js](./Master-Hub.user.js)
+- **2.3.2:** [Backup/Master-Hub-2.3.2-backup.user.js](./Backup/Master-Hub-2.3.2-backup.user.js)
+- **2.3.1:** [Backup/Master-Hub-2.3.1-backup.user.js](./Backup/Master-Hub-2.3.1-backup.user.js)
 - **2.3.0:** [Backup/Master-Hub-2.3.0-backup.user.js](./Backup/Master-Hub-2.3.0-backup.user.js)
 - **2.2.0:** [Backup/Master-Hub-2.2.0-backup.user.js](./Backup/Master-Hub-2.2.0-backup.user.js)
 
