@@ -2,6 +2,21 @@
 
 Yayımlanan sürümlerdeki önemli değişiklikler burada kaydedilir. Planlanan işler ROADMAP.TR.MD dosyasında tutulur. Bu dosya CHANGELOG.md ile eş zamanlı güncellenmelidir.
 
+## [2.4.0] - Geliştirme aşamasında
+
+### Eklenenler
+- Modül ve etkin modül sayaçlarına sahip, kompakt ve aranabilir yeni panelin başlangıcı.
+- Panel kontrolleri ve Esc ile kapatma için AbortController kapsamlı dinleyici yönetimi.
+- Dar ekranlara uyumlu panel düzeni ve modül adlarında textContent kullanımı.
+
+### Değiştirilenler
+- 2.4.0 ayrı `develop/master-hub-2.4.0` dalında geliştirilirken kararlı `main` sürümü 2.3.3 olarak korunuyor.
+
+### Henüz çözülmeyenler
+- Cleanup geri çağrısı bulunmayan entegre modüller güvenli kapatma için hâlâ sayfa yenilemesi gerektiriyor.
+- Trusted Types geçiş yapan varsayılan politika incelemesi açık.
+- Tarayıcı çalışma zamanı/uçtan uca testi yapılmadı.
+
 ## [2.3.3] - 2026-12-03
 
 ### Düzeltilenler
