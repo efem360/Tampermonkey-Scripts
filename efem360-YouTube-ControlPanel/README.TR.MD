@@ -65,6 +65,7 @@ Aday sürüm `dev/master-hub-2.3.4-lifecycle-security` dalında ayrı tutuluyor;
 - Hız Kontrol Paneli için yerinde temizleme eklendi: gezinme dinleyicisi, MutationObserver, zamanlayıcılar, video `ratechange` dinleyicileri ve eklenen kontroller kaldırılıyor.
 - Katıla Özel Videoları Gizle için iki gözlemci, gezinme/DOMContentLoaded dinleyicileri, eklenen stil ve gizli kart işaretleri temizleniyor.
 - Kompakt Görünüm için interval ve stil kaldırılıyor; küçük resimlerin önceki satır içi genişlikleri geri yükleniyor.
+- Otomatik Oynatmayı Kapat modülünün DOM elemanı bekleyişlerine zaman aşımı eklendi; sayfaya özgü önizleme/Shorts öğeleri isteğe bağlı hale getirildi ve gözlemci, dinleyici, düğme ile değiştirilen oynatma ayarları için temizleme eklendi.
 - Gökkuşağı Teması artık kendi stil öğesini yönetiyor ve temizleme geri çağrısı döndürüyor.
 - Entegre modül kapatılırken varsa temizleme geri çağrısı kullanılıyor; yoksa mevcut sayfa yenileme yöntemi korunuyor.
 - Modül örneği kaldırıldıktan sonra gelen geç başlatma hataları, yanıltıcı hata bildirimi üretmemesi için yok sayılıyor.
