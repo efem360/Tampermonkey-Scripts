@@ -12,7 +12,7 @@ This file tracks future work and current priorities. It is not proof that an ite
 - [x] Ignore stale startup rejections after a module instance has been removed.
 - [x] Correct the userscript header module count to 19.
 - [x] Match bundled module host guards to their source userscript @match declarations.
-- [x] GitHub Actions run #12 passed syntax validation for all project JavaScript files (run ID 47005974564).
+- [x] GitHub Actions run #18 passed syntax validation for all project JavaScript files (run ID 47006836569).
 - [ ] Review and test the candidate in a real Chrome + Tampermonkey session before merging.
 
 ### 2.3.3 verification
