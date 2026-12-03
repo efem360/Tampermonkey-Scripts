@@ -105,3 +105,28 @@ Per user instruction, Security, Tests, Docs, Contributing and LICENSE.TR.MD have
 
 NOTE:
 This log records source review and repository operations. It does not claim live browser testing or verified behavior in the user's environment.
+
+============================================================
+[PREVIEW-001] 2.4.0 COMPACT PANEL PREVIEW
+Status: IMPLEMENTED IN SEPARATE PREVIEW FILE; STATIC SYNTAX CHECK PASSED
+File: Master-Hub-2.4.0-preview.user.js
+Base: Master-Hub.user.js 2.3.3
+Commit: 6b7f7f57a2e132d6f44bbf70c91669be17fd2b60
+
+Changes:
+- Main panel replaced with a compact 320 px layout.
+- Added module-name/key search and active-only filtering.
+- Added total/active module counters and per-module info/settings controls.
+- Existing module identifiers and stored setting keys were retained in the preview edit.
+- Stable Master-Hub.user.js remains at 2.3.3; preview is not a release.
+
+Verification:
+- GitHub Actions run #24 completed successfully; node --check passed (run ID 47111486436).
+- No live browser, mobile viewport or host-specific behavior test was performed.
+
+Known preview risks requiring review:
+- Confirm module visibility/host filtering against actual @match and module guards.
+- Test compact panel on narrow/mobile viewports and ensure dialogs fit.
+- Confirm every info/settings action and toggle works for every module.
+- Complete ISSUE-001, ISSUE-004 and ISSUE-005 before calling the build stable.
+
