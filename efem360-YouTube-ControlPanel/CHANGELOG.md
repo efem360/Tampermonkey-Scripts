@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.4.0-preview] - 2026-12-03
+
+### Added
+- Added a separate preview userscript based on the 2.3.3 source; the stable userscript was not replaced.
+- Reworked the main panel into a compact 320 px layout with module search, active-only filtering, module counts and per-module info/settings controls.
+- Kept existing module identifiers and stored setting keys in the preview edit.
+
+### Verification and limitations
+- GitHub Actions run #24 passed `node --check` for project JavaScript files (run ID 47111486436).
+- No live Chrome + Tampermonkey test was performed.
+- This is a development preview, not a stable release. Module teardown, async error boundaries, Trusted Types, host behavior and mobile layout still require review.
+
 All notable released changes are recorded here. Planned work is tracked in ROADMAP.md. Keep this file synchronized with CHANGELOG.TR.MD.
 
 ## [2.3.3] - 2026-12-03
