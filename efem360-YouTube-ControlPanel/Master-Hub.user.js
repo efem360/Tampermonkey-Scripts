@@ -14318,7 +14318,6 @@ switch (true) {
         updateSummary();
         renderModules('');
         mainPanelDragCleanup = makeDraggable(mainPanel, mainPanel.querySelector('.ytmh24-head'));
-        search.focus({ preventScroll: true });
     }
 
     function closeMainPanel() {
