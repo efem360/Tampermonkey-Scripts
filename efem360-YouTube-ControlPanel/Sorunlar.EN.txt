@@ -177,3 +177,18 @@ Backup/Master-Hub-2.3.3-backup.user.js Git blob SHA: f0994900dab12f84a431c86cb02
 
 NOTE:
 2.3.4 exists only on the development branch and has not been released to the default branch. No live Chrome + Tampermonkey test was performed.
+[TEST-005] FIRST AUTOPLAY TEARDOWN CI RUN
+Status: FAILED — FIXED IN A SUBSEQUENT COMMIT
+GitHub Actions run #15, ID 47006471558, commit b2798fabe9e9e0f82eba6c83767586d59860b611. node --check reported an unexpected ')' at the final IIFE close in Master-Hub.user.js. Cause: the closing brace for runAutoplayOff() had not been added.
+
+[TEST-006] AUTOPLAY FUNCTION CLOSURE
+Status: PASSED
+GitHub Actions run #16, ID 47006739806, commit 5228b28ea2407acf1f98de8b699d21317016edc0. After adding the missing function close, node --check passed for every project JavaScript file.
+
+[TEST-007] RESTORING THE PREVIEW NODE
+Status: PASSED
+GitHub Actions run #17, ID 47006775912, commit a807d31196593f0993d80409998c09d40ddb649d. After changing Autoplay Off cleanup to reinsert the removed preview node at its former DOM position, node --check passed for every project JavaScript file.
+
+[TEST-008] MODULE HOST GUARDS
+Status: PASSED
+GitHub Actions run #18, ID 47006836569, commit 9eaeb39e1d5f8850bfea13497de1675c87a36d65. After adding module host guards aligned with source @match scopes, node --check passed for every project JavaScript file.
