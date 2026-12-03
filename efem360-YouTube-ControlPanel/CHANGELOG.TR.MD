@@ -2,6 +2,17 @@
 
 Yayımlanan sürümlerdeki önemli değişiklikler burada kaydedilir. Planlanan işler ROADMAP.TR.MD dosyasında tutulur. Bu dosya CHANGELOG.md ile eş zamanlı güncellenmelidir.
 
+## [2.3.2] - 2026-12-03
+
+### Düzeltilenler
+- Karaliste modülünün ayrı document.onmousemove/document.onmouseup sürükleme işleyicileri AbortController ile yönetilen Pointer Events sistemine taşındı.
+- Karaliste sürükleme dinleyicileri panel kapatıldığında, yeniden oluşturulduğunda veya modül durdurulduğunda kaldırılır.
+- Aktif userscript artık document.onmousemove veya document.onmouseup özelliğine atama yapmıyor.
+
+### Doğrulama
+- Bu sürümün depo sözdizimi kontrolü GitHub Actions 8. çalıştırması tamamlandıktan sonra kaydedilecek.
+- Gerçek Chrome + Tampermonkey uçtan uca testi yapılmadı.
+
 ## [2.3.1] - 2026-12-03
 
 ### Eklenenler
