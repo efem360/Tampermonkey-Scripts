@@ -4,7 +4,8 @@ Seçili YouTube geliştirmelerini tek bir merkezi kontrol panelinde birleştiren
 
 ## Güncel sürüm
 
-- **Master Hub:** 2.3.3
+- **Master Hub:** 2.3.3 (ana daldaki güncel sürüm)
+- **Sonraki aday:** `dev/master-hub-2.3.4-lifecycle-security` dalında 2.3.4 (henüz yayımlanmadı)
 - **Modül sayısı:** 19 (6 yerleşik ve 13 entegre kaynak modülü)
 - **Userscript yöneticisi:** [Tampermonkey](https://www.tampermonkey.net/)
 - **Bakım ve geliştirme:** [Kemal Kalender (@efem360)](https://github.com/efem360)
@@ -42,7 +43,7 @@ Altı yerleşik modül; Otomatik Beğeni, Karaliste, Shorts'ları Oto Geç, Üst
 
 ## Kullanım ve uyumluluk
 
-Modül durumları Tampermonkey depolama alanında saklanır. Yerleşik modüller doğrudan başlatılıp durdurulur. Entegre modüllerin durumu değiştirildiğinde mevcut uygulama sayfayı yeniler; bu yenileme önceki sayfa bağlamını, o bağlama ait zamanlayıcıları, gözlemcileri ve olay dinleyicilerini sonlandırır. Çalıştırıcı artık bir modül temizleme işlevi döndürürse bunu saklar ve geç tamamlanan başlatma işlemini yönetir; ancak entegre kaynak modüllerin tamamı henüz sayfa yenilemeden bağımsız, yerinde temizleme geri çağrısı sunmuyor. KAPALI durumunu sayfa yenilemesi olmadan tam temizliğin kanıtı olarak değerlendirmeyin.
+Modül durumları Tampermonkey depolama alanında saklanır. Yerleşik modüller doğrudan başlatılıp durdurulur. 2.3.4 geliştirme adayı, temizleme geri çağrıları kaydedildikten sonra Hız Kontrol Paneli, Katıla Özel Videoları Gizle, Kompakt Görünüm ve Gökkuşağı Teması modüllerini sayfayı yenilemeden kapatabilir. Temizleme geri çağrısı bulunmayan entegre modüllerde eski sayfa bağlamını sonlandırmak için yenileme kullanılır. Asenkron başlatma tamamlanmadan modül kapatılırsa güvenli geri dönüş yine sayfa yenilemesidir.
 
 Gökkuşağı Teması www.youtube.com üzerinde etkinleştirilir. YouTube Music Kontrol Merkezi music.youtube.com alanı için tasarlanmıştır. Yorumcu isimleri modülü YouTube, YouTube Music ve YouTube Studio için yapılandırılmıştır. Diğer modüller kendi alan adı kontrollerine ve kaynak betik davranışlarına tabidir.
 
@@ -56,6 +57,20 @@ Gökkuşağı Teması www.youtube.com üzerinde etkinleştirilir. YouTube Music 
 - Görünen sürüm bilgisi 2.3.3 olarak tek kaynaktan yönetilecek şekilde düzenlendi.
 - Karaliste panelinde saklanan arama metni, arama kutusunun HTML value niteliğine eklenmeden önce escapeHtml ile kaçırıldı.
 - Karaliste panelinin ayrı sürükleme işleyicisi de Pointer Events ve AbortController kullanacak şekilde değiştirildi; panel kapanınca, yeniden oluşturulunca veya modül durdurulunca dinleyiciler kaldırılır.
+
+## 2.3.4 geliştirme adayı (henüz yayımlanmadı)
+
+Aday sürüm `dev/master-hub-2.3.4-lifecycle-security` dalında ayrı tutuluyor; aday incelenip birleştirilene kadar varsayılan dal 2.3.3 olarak kalacak.
+
+- Hız Kontrol Paneli için yerinde temizleme eklendi: gezinme dinleyicisi, MutationObserver, zamanlayıcılar, video `ratechange` dinleyicileri ve eklenen kontroller kaldırılıyor.
+- Katıla Özel Videoları Gizle için iki gözlemci, gezinme/DOMContentLoaded dinleyicileri, eklenen stil ve gizli kart işaretleri temizleniyor.
+- Kompakt Görünüm için interval ve stil kaldırılıyor; küçük resimlerin önceki satır içi genişlikleri geri yükleniyor.
+- Gökkuşağı Teması artık kendi stil öğesini yönetiyor ve temizleme geri çağrısı döndürüyor.
+- Entegre modül kapatılırken varsa temizleme geri çağrısı kullanılıyor; yoksa mevcut sayfa yenileme yöntemi korunuyor.
+- Modül örneği kaldırıldıktan sonra gelen geç başlatma hataları, yanıltıcı hata bildirimi üretmemesi için yok sayılıyor.
+- Userscript başlığındaki modül sayısı açıklaması 19 olarak düzeltildi.
+
+Adayın GitHub Actions 12. çalıştırması projedeki tüm JavaScript dosyalarında `node --check` kontrolünü geçti (run ID 47005974564). Bu yalnızca sözdizimi kontrolüdür. Canlı tarayıcı testi yapılmadı. Trusted Types geçiş politikası ve diğer entegre modüllerin temizliği açık işler olarak duruyor.
 
 ## İzinler ve gizlilik
 
