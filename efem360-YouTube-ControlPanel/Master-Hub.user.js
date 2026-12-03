@@ -5873,7 +5873,7 @@ function startBlacklist() {
 // @run-at       document-idle
 // ==/UserScript==
 
-(function () {
+return (function () {
     'use strict';
 
     const SPEEDS = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
@@ -6040,7 +6040,7 @@ function startBlacklist() {
 // @run-at       document-start
 // ==/UserScript==
 
-(() => {
+return (() => {
     'use strict';
 
     const contentSelector = 'ytd-page-manager, #page-manager.ytd-app, ytm-app';
@@ -6172,7 +6172,7 @@ function startBlacklist() {
 // @run-at       document-idle
 // ==/UserScript==
 
-(function() {
+return (function() {
     'use strict';
 
     // now they decided to make the titles larger as well...
