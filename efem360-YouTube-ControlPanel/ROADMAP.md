@@ -28,6 +28,8 @@ This file tracks future work and current priorities. It is not proof that an ite
 - [ ] Check YouTube, YouTube Music and Studio host-specific behavior after YouTube UI changes.
 
 ### Priority 2 — Verification
+
+- [x] Run the 2.3.1 repository syntax workflow: GitHub Actions run #6 passed for all project JavaScript files (run ID 46999841926).
 - [ ] Run the repository JavaScript syntax workflow after every code update.
 - [ ] Perform real Chrome + Tampermonkey tests for each module.
 - [ ] Test enable, disable, re-enable, page reload, SPA navigation and cleanup for every module.
