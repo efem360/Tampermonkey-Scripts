@@ -61,7 +61,7 @@ Rainbow Theme is enabled on www.youtube.com. YouTube Music Control Center is int
 
 The userscript requests Tampermonkey APIs for storage, styles, menu commands, notifications, XMLHttpRequest, unsafeWindow, value-change listeners and script metadata. Network permissions in the active header include Return YouTube Dislike, YouTube and GitHub Gist endpoints. Review the permissions shown by Tampermonkey before installation.
 
-The Rainbow Theme module itself adds CSS and does not introduce a new network endpoint. Some standalone sources in Kaynaklar have additional requirements. The User Blocker source loads an external GM4 polyfill; the Age Restriction Bypass source sends requests through third-party proxy hosts. Neither source is integrated into Master Hub 2.3.1.
+The Rainbow Theme module itself adds CSS and does not introduce a new network endpoint. The active source currently creates a pass-through default Trusted Types policy for compatibility. Depending on the Tampermonkey execution world, this may weaken Trusted Types enforcement; a scoped replacement is tracked as an open issue and has not been browser-verified. Some standalone sources in Kaynaklar have additional requirements. The User Blocker source loads an external GM4 polyfill; the Age Restriction Bypass source sends requests through third-party proxy hosts. Neither source is integrated into Master Hub 2.3.1.
 
 ## Source scripts and integration decisions
 
