@@ -7,12 +7,13 @@ This directory stores immutable, versioned snapshots of released Master Hub user
 
 | Version | File | Git blob SHA |
 |---|---|---|
+| 2.3.3 | [Master-Hub-2.3.3-backup.user.js](./Master-Hub-2.3.3-backup.user.js) | 7eb48918f547706d524b69139574ee2489057a58 |
 | 2.2.0 | [Master-Hub-2.2.0-backup.user.js](./Master-Hub-2.2.0-backup.user.js) | 4a6d8e45a93331bba2c4017a9979885bac876910 |
 | 2.3.2 | [Master-Hub-2.3.2-backup.user.js](./Master-Hub-2.3.2-backup.user.js) | ffc31d1c03b8be62ec99e2f5486085493b3278e1 |
 | 2.3.1 | [Master-Hub-2.3.1-backup.user.js](./Master-Hub-2.3.1-backup.user.js) | da8b238da9add49059750ae5cf057e4a29d1db9e |
 | 2.3.0 | [Master-Hub-2.3.0-backup.user.js](./Master-Hub-2.3.0-backup.user.js) | b86626519af7e0f12d80a5f62be02c06b3aca781 |
 
-The active release is 2.3.3 in the project root as Master-Hub.user.js. The 2.2.0 snapshot was moved from the project root into this directory without changing its Git blob SHA. The 2.3.0, 2.3.1 and 2.3.2 snapshots were each copied here before the next release replaced the active file. Every copy was fetched again and its Git blob SHA matched the former active file.
+The default branch still has active release 2.3.3 in the project root as Master-Hub.user.js. The 2.3.3 snapshot was copied to this directory on the 2.3.4 development branch before candidate changes; its Git blob SHA matches the active 2.3.3 source. The 2.3.4 candidate is not a released version. The 2.2.0 snapshot was moved from the project root into this directory without changing its Git blob SHA. The 2.3.0, 2.3.1 and 2.3.2 snapshots were each copied here before the next release replaced the active file. Every copy was fetched again and its Git blob SHA matched the former active file.
 
 ## Mandatory procedure for every future release
 
