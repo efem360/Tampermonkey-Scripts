@@ -6,7 +6,8 @@ This file tracks future work and current priorities. It is not proof that an ite
 
 ### 2.3.4 development candidate — branch only
 - [x] Archive the exact 2.3.3 source in Backup and verify the Git blob SHA.
-- [x] Add teardown callbacks for Speed Control, Members-only Hide, Compact View and Rainbow Theme.
+- [x] Add teardown callbacks for Speed Control, Members-only Hide, Compact View, Autoplay Off and Rainbow Theme.
+- [x] Bound Autoplay Off's DOM waits and make route-specific elements optional.
 - [x] Use available teardown callbacks when disabling bundled modules; preserve reload fallback when no callback exists.
 - [x] Ignore stale startup rejections after a module instance has been removed.
 - [x] Correct the userscript header module count to 19.
