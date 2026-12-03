@@ -20,7 +20,7 @@ All notable released changes are recorded here. Planned work is tracked in ROADM
 
 ### Known limitations
 - Bundled modules do not all return an in-place cleanup callback. Their state toggle currently reloads the page to tear down the old page context.
-- No live Chrome + Tampermonkey end-to-end test was performed for this release. Syntax validation is not runtime validation.
+- GitHub Actions run #6 passed node --check for all project JavaScript files (run ID 46999841926). No live Chrome + Tampermonkey end-to-end test was performed; syntax validation is not runtime validation.
 - Smart Automatic Like and User Blocker overlap with built-in modules; Tabbed View duplicates the Age Restriction Bypass body; Age Restriction Bypass uses third-party proxies.
 
 ## [2.3.0] - 2026-12-03
