@@ -61,7 +61,7 @@ Gökkuşağı Teması www.youtube.com üzerinde etkinleştirilir. YouTube Music 
 
 Userscript; depolama, stil, menü komutları, bildirimler, XMLHttpRequest, unsafeWindow, değer değişikliği dinleyicileri ve script metadata bilgisi için Tampermonkey API'leri ister. Aktif başlıktaki ağ izinleri Return YouTube Dislike, YouTube ve GitHub Gist uç noktalarını kapsar. Kurulumdan önce Tampermonkey'in gösterdiği izinleri inceleyin.
 
-Gökkuşağı Teması modülü CSS ekler ve yeni bir ağ uç noktası kullanmaz. Kaynaklar altındaki bazı bağımsız betiklerin ek gereksinimleri vardır. Kullanıcı Engelleyici kaynağı harici GM4 polyfill yükler; Yaş Sınırı Atlama kaynağı üçüncü taraf proxy sunucularına istek gönderir. Bu iki kaynak Master Hub 2.3.1'e entegre edilmemiştir.
+Gökkuşağı Teması modülü CSS ekler ve yeni bir ağ uç noktası kullanmaz. Aktif kaynak, uyumluluk amacıyla şu anda girdileri değiştirmeden kabul eden bir varsayılan Trusted Types politikası oluşturuyor. Tampermonkey çalıştırma bağlamına bağlı olarak bu politika Trusted Types korumasını zayıflatabilir; kapsamı sınırlı bir alternatif açık iş olarak kaydedildi ve tarayıcıda doğrulanmadı. Kaynaklar altındaki bazı bağımsız betiklerin ek gereksinimleri vardır. Kullanıcı Engelleyici kaynağı harici GM4 polyfill yükler; Yaş Sınırı Atlama kaynağı üçüncü taraf proxy sunucularına istek gönderir. Bu iki kaynak Master Hub 2.3.1'e entegre edilmemiştir.
 
 ## Kaynak betikler ve entegrasyon kararları
 
