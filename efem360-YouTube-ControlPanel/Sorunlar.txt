@@ -1,5 +1,7 @@
 efem360 YouTube Control Panel — 2.3.3 KOD İNCELEME VE SORUN KAYDI
 Tarih: 2026-12-03
+Geliştirme dalı: develop/master-hub-2.4.0
+2.4.0 ilk değişiklik: minimal/aranabilir panel; 2.3.3 kararlı main dalında korunuyor.
 Kapsam: Master-Hub.user.js 2.3.3, Kaynaklar envanteri, sürüm arşivi ve proje dokümantasyonu.
 Doğrulama: GitHub kaynak dosyalarının incelenmesi ve repository değişikliklerinin kontrolü.
 Canlı Chrome + Tampermonkey uçtan uca testi YAPILMADI.
@@ -39,6 +41,10 @@ Karaliste modülünün kendi makeDraggable() işlevi de document.onmousemove ve 
 [FIX-007] KARALİSTE ARAMA METNİ HTML NİTELİĞİNE KAÇIRILMADAN EKLENİYORDU
 Durum: 2.3.3 KODDA DÜZELTİLDİ
 Karaliste paneli yeniden oluşturulurken searchQuery doğrudan input value HTML niteliğine ekleniyordu. Arama metni escapeHtml() ile kaçırılacak şekilde değiştirildi.
+
+[PANEL-001] ANA PANELİN GEREKSİZ GÖRSEL YOĞUNLUĞU
+Durum: 2.4.0 GELİŞTİRME DALINDA KODDA İYİLEŞTİRİLDİ — CANLI TARAYICI TESTİ YOK
+Eski panel; büyük başlık, yoğun satır boşlukları ve her modülde belirgin bilgi/ayar kontrolleri kullanıyordu. Yeni panel kompakt satırlar, arama, aktif/modül sayaçları, dar ekran uyumu ve AbortController ile panel dinleyicisi temizliği içeriyor.
 
 DEVAM EDEN TASARIM EKSİKLERİ
 ============================================================
@@ -105,3 +111,10 @@ Kullanıcının talimatına göre Security, Tests, Docs, Contributing ve LICENSE
 
 NOT:
 Bu kayıt kaynak incelemesi ve depo işlemlerini açıklar. Canlı tarayıcı testi veya kullanıcı ortamında doğrulanmış çalışma iddiası içermez.
+
+[2.4.0 GELİŞTİRME DURUMU]
+- Yeni panelin ilk sürümü `develop/master-hub-2.4.0` dalında.
+- 2.3.3 dosyası Backup/Master-Hub-2.3.3-backup.user.js olarak aynı dalda korundu.
+- Panelde arama, sayaçlar, kompakt modül satırları ve Esc ile kapatma eklendi.
+- Entegre modüllerin cleanup eksikliği, Trusted Types politikası ve gerçek tarayıcı testi çözülmedi.
+- 2.4.0 henüz kararlı sürüm veya main dalı yayını değildir.

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Kontrol Merkezi • Master Hub
 // @namespace    https://github.com/efem360
-// @version      2.3.3
+// @version      2.4.0
 // @description  YouTube özelliklerini 18 modüllü merkezi panelden yönetin; yerleşik araçlar ve entegre özellik betikleri.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Master-Hub.user.js
@@ -49,8 +49,9 @@
     const moduleStates = {};
     const moduleInstances = {};
     const styleElements = {};
-    const VERSION = '2.3.3';
+    const VERSION = '2.4.0';
     let mainPanelDragCleanup = null;
+    let mainPanelUiAbortController = null;
 
     // ==================== MODÜL TANIMLARI ====================
     const MODULES = {
@@ -14187,111 +14188,151 @@ switch (true) {
     // ==================== ANA PANEL ====================
     function createMainPanel() {
         if (mainPanel) {
-            if (mainPanelDragCleanup) { mainPanelDragCleanup(); mainPanelDragCleanup = null; }
-            mainPanel.remove();
-            mainPanel = null;
+            closeMainPanel();
             return;
         }
 
-        mainPanel = document.createElement('div');
-        mainPanel.id = 'yt-master-hub';
-        mainPanel.style.cssText = `
-            position: fixed; top: 70px; right: 20px; width: 380px; max-height: 600px;
-            background: #0f0f0f; color: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.5);
-            z-index: 100000; font-family: 'Roboto', Arial, sans-serif; font-size: 13px;
-            overflow: hidden; display: flex; flex-direction: column; border: 1px solid #272727;
-        `;
-
-        let header = document.createElement('div');
-        header.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#ff0000;cursor:move;';
-        header.innerHTML = `
-            <span style="font-weight:600;">🎬 YouTube Master Control - Giriş</span>
-            <button id="hub-close" style="background:none;border:none;color:#fff;cursor:pointer;font-size:18px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px;">✕</button>
-        `;
-        mainPanel.appendChild(header);
-
-        let stats = document.createElement('div');
-        stats.style.cssText = 'display:flex;justify-content:space-around;padding:12px;background:#1a1a1a;border-bottom:1px solid #272727;';
-        let enabledCount = Object.values(moduleStates).filter(v => v).length;
-        stats.innerHTML = `
-            <span>📦 ${Object.keys(MODULES).length} Modül</span>
-            <span>✅ ${enabledCount} Aktif</span>
-            <span>⚡ v${VERSION}</span>
-        `;
-        mainPanel.appendChild(stats);
-
-        let list = document.createElement('div');
-        list.style.cssText = 'flex:1;overflow-y:auto;padding:8px;max-height:450px;';
-
-        for (let key in MODULES) {
-            let mod = MODULES[key];
-            let item = document.createElement('div');
-            item.style.cssText = 'display:flex;align-items:center;padding:12px;margin:2px 0;border-radius:10px;background:#1a1a1a;transition:background 0.2s;';
-            item.onmouseenter = () => item.style.background = '#222';
-            item.onmouseleave = () => item.style.background = '#1a1a1a';
-
-            let left = document.createElement('div');
-            left.style.cssText = 'flex:1;display:flex;align-items:center;gap:12px;';
-
-            let checkbox = document.createElement('input');
-            checkbox.type = 'checkbox';
-            checkbox.checked = moduleStates[key];
-            checkbox.style.cssText = 'width:18px;height:18px;cursor:pointer;accent-color:#ff0000;';
-            checkbox.onchange = (e) => {
-                e.stopPropagation();
-                toggleModule(key, checkbox.checked);
-                stats.querySelector('span:nth-child(2)').innerHTML = `✅ ${Object.values(moduleStates).filter(v => v).length} Aktif`;
-            };
-
-            let nameSpan = document.createElement('span');
-            nameSpan.style.cssText = 'font-size:14px;';
-            nameSpan.innerHTML = `${mod.icon} ${mod.name}`;
-
-            let infoBtn = document.createElement('button');
-            infoBtn.innerHTML = 'ℹ️';
-            infoBtn.title = 'Hakkında';
-            infoBtn.style.cssText = 'background:none;border:none;color:#666;cursor:pointer;font-size:16px;padding:4px 8px;transition:color 0.2s;';
-            infoBtn.onmouseenter = () => infoBtn.style.color = '#fff';
-            infoBtn.onmouseleave = () => infoBtn.style.color = '#666';
-            infoBtn.onclick = (e) => { e.stopPropagation(); showModuleInfo(key); };
-
-            left.appendChild(checkbox);
-            left.appendChild(nameSpan);
-            left.appendChild(infoBtn);
-
-            let right = document.createElement('div');
-            if (mod.hasSettings) {
-                let settingsBtn = document.createElement('button');
-                settingsBtn.innerHTML = '⚙️';
-                settingsBtn.title = 'Ayarlar';
-                settingsBtn.style.cssText = 'background:none;border:none;color:#3ea6ff;cursor:pointer;font-size:18px;padding:4px 8px;opacity:0.8;transition:opacity 0.2s;';
-                settingsBtn.onmouseenter = () => settingsBtn.style.opacity = '1';
-                settingsBtn.onmouseleave = () => settingsBtn.style.opacity = '0.8';
-                settingsBtn.onclick = (e) => { e.stopPropagation(); openModuleSettings(key); };
-                right.appendChild(settingsBtn);
-            }
-
-            item.appendChild(left);
-            item.appendChild(right);
-            list.appendChild(item);
+        const styleId = 'yt-master-hub-v24-style';
+        if (!document.getElementById(styleId)) {
+            const style = document.createElement('style');
+            style.id = styleId;
+            style.textContent = [
+                '#yt-master-hub.ytmh24{position:fixed;top:70px;right:18px;width:min(360px,calc(100vw - 24px));max-height:min(72vh,680px);z-index:100000;display:flex;flex-direction:column;overflow:hidden;color:var(--yt-spec-text-primary,#f1f1f1);background:var(--yt-spec-raised-background,#202020);border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,.12));border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.38);font:13px/1.4 Roboto,Arial,sans-serif}',
+                '#yt-master-hub .ytmh24-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;cursor:move;border-bottom:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,.12))}',
+                '#yt-master-hub .ytmh24-title{font-size:14px;font-weight:600}',
+                '#yt-master-hub .ytmh24-sub{margin-top:2px;color:var(--yt-spec-text-secondary,#aaa);font-size:11px}',
+                '#yt-master-hub .ytmh24-iconbtn{width:30px;height:30px;border:0;border-radius:8px;color:inherit;background:transparent;cursor:pointer;font-size:17px}',
+                '#yt-master-hub .ytmh24-iconbtn:hover{background:rgba(255,255,255,.09)}',
+                '#yt-master-hub .ytmh24-summary{display:flex;gap:7px;padding:9px 12px;border-bottom:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,.12))}',
+                '#yt-master-hub .ytmh24-pill{padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.07);color:var(--yt-spec-text-secondary,#bbb);font-size:11px}',
+                '#yt-master-hub .ytmh24-search{padding:10px 12px 8px}',
+                '#yt-master-hub .ytmh24-search input{box-sizing:border-box;width:100%;padding:9px 11px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,.16));border-radius:9px;outline:none;color:inherit;background:rgba(255,255,255,.05);font:inherit}',
+                '#yt-master-hub .ytmh24-search input:focus{border-color:var(--yt-spec-call-to-action,#3ea6ff)}',
+                '#yt-master-hub .ytmh24-list{overflow:auto;min-height:80px;padding:2px 8px 9px}',
+                '#yt-master-hub .ytmh24-row{display:flex;align-items:center;gap:9px;min-height:40px;padding:5px 7px;border-radius:8px}',
+                '#yt-master-hub .ytmh24-row:hover{background:rgba(255,255,255,.055)}',
+                '#yt-master-hub .ytmh24-toggle{flex:0 0 auto;width:16px;height:16px;margin:0;accent-color:#3ea6ff;cursor:pointer}',
+                '#yt-master-hub .ytmh24-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}',
+                '#yt-master-hub .ytmh24-actions{display:flex;gap:2px}',
+                '#yt-master-hub .ytmh24-empty{padding:24px 10px;color:var(--yt-spec-text-secondary,#aaa);text-align:center}',
+                '#yt-master-hub .ytmh24-foot{padding:8px 12px;border-top:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,.12));color:var(--yt-spec-text-secondary,#999);font-size:10px;text-align:center}',
+                '@media(max-width:480px){#yt-master-hub.ytmh24{top:54px;right:8px;width:calc(100vw - 16px);max-height:78vh}}'
+            ].join('');
+            (document.head || document.documentElement).appendChild(style);
         }
 
-        mainPanel.appendChild(list);
+        mainPanel = document.createElement('section');
+        mainPanel.id = 'yt-master-hub';
+        mainPanel.className = 'ytmh24';
+        mainPanel.innerHTML =
+            '<header class="ytmh24-head">' +
+                '<div><div class="ytmh24-title">YouTube Kontrol Merkezi</div><div class="ytmh24-sub">Master Hub · v' + VERSION + '</div></div>' +
+                '<button type="button" class="ytmh24-iconbtn" data-action="close" aria-label="Paneli kapat" title="Kapat">×</button>' +
+            '</header>' +
+            '<div class="ytmh24-summary"><span class="ytmh24-pill" data-role="module-count"></span><span class="ytmh24-pill" data-role="active-count"></span></div>' +
+            '<div class="ytmh24-search"><input type="search" data-role="search" placeholder="Modül ara..." aria-label="Modül ara"></div>' +
+            '<div class="ytmh24-list" data-role="list"></div>' +
+            '<footer class="ytmh24-foot">Ctrl + Alt + Y · Kapatmak için Esc</footer>';
 
-        let footer = document.createElement('div');
-        footer.style.cssText = 'padding:12px 16px;border-top:1px solid #272727;font-size:11px;color:#666;text-align:center;';
-        footer.innerHTML = `Ctrl+Alt+Y ile aç/kapat • Sürüklenebilir • v${VERSION}`;
-        mainPanel.appendChild(footer);
+        const list = mainPanel.querySelector('[data-role="list"]');
+        const search = mainPanel.querySelector('[data-role="search"]');
+        const moduleCount = mainPanel.querySelector('[data-role="module-count"]');
+        const activeCount = mainPanel.querySelector('[data-role="active-count"]');
+        mainPanelUiAbortController = new AbortController();
+        const signal = mainPanelUiAbortController.signal;
 
-        document.body.appendChild(mainPanel);
-
-        mainPanel.querySelector('#hub-close').onclick = () => {
-            if (mainPanelDragCleanup) { mainPanelDragCleanup(); mainPanelDragCleanup = null; }
-            mainPanel.remove();
-            mainPanel = null;
+        const updateSummary = () => {
+            moduleCount.textContent = Object.keys(MODULES).length + ' modül';
+            activeCount.textContent = Object.values(moduleStates).filter(Boolean).length + ' aktif';
         };
 
-        mainPanelDragCleanup = makeDraggable(mainPanel, header);
+        const renderModules = (query) => {
+            const normalized = String(query || '').trim().toLocaleLowerCase('tr-TR');
+            list.replaceChildren();
+            let visibleCount = 0;
+
+            for (const [key, mod] of Object.entries(MODULES)) {
+                const label = (mod.name + ' ' + key).toLocaleLowerCase('tr-TR');
+                if (normalized && !label.includes(normalized)) continue;
+                visibleCount++;
+
+                const row = document.createElement('div');
+                row.className = 'ytmh24-row';
+
+                const toggle = document.createElement('input');
+                toggle.type = 'checkbox';
+                toggle.className = 'ytmh24-toggle';
+                toggle.checked = Boolean(moduleStates[key]);
+                toggle.setAttribute('aria-label', mod.name + ' modülünü etkinleştir');
+                toggle.addEventListener('change', () => {
+                    toggleModule(key, toggle.checked);
+                    updateSummary();
+                }, { signal });
+
+                const name = document.createElement('span');
+                name.className = 'ytmh24-name';
+                name.textContent = (mod.icon || '•') + ' ' + mod.name;
+
+                const actions = document.createElement('div');
+                actions.className = 'ytmh24-actions';
+
+                const info = document.createElement('button');
+                info.type = 'button';
+                info.className = 'ytmh24-iconbtn';
+                info.textContent = 'ⓘ';
+                info.title = 'Modül bilgisi';
+                info.setAttribute('aria-label', mod.name + ' hakkında');
+                info.addEventListener('click', () => showModuleInfo(key), { signal });
+                actions.appendChild(info);
+
+                if (mod.hasSettings) {
+                    const settings = document.createElement('button');
+                    settings.type = 'button';
+                    settings.className = 'ytmh24-iconbtn';
+                    settings.textContent = '⚙';
+                    settings.title = 'Ayarlar';
+                    settings.setAttribute('aria-label', mod.name + ' ayarları');
+                    settings.addEventListener('click', () => openModuleSettings(key), { signal });
+                    actions.appendChild(settings);
+                }
+
+                row.append(toggle, name, actions);
+                list.appendChild(row);
+            }
+
+            if (!visibleCount) {
+                const empty = document.createElement('div');
+                empty.className = 'ytmh24-empty';
+                empty.textContent = 'Eşleşen modül bulunamadı.';
+                list.appendChild(empty);
+            }
+        };
+
+        search.addEventListener('input', () => renderModules(search.value), { signal });
+        mainPanel.querySelector('[data-action="close"]').addEventListener('click', closeMainPanel, { signal });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && mainPanel) closeMainPanel();
+        }, { signal });
+
+        (document.body || document.documentElement).appendChild(mainPanel);
+        updateSummary();
+        renderModules('');
+        mainPanelDragCleanup = makeDraggable(mainPanel, mainPanel.querySelector('.ytmh24-head'));
+    }
+
+    function closeMainPanel() {
+        if (mainPanelUiAbortController) {
+            mainPanelUiAbortController.abort();
+            mainPanelUiAbortController = null;
+        }
+        if (mainPanelDragCleanup) {
+            mainPanelDragCleanup();
+            mainPanelDragCleanup = null;
+        }
+        if (mainPanel) {
+            mainPanel.remove();
+            mainPanel = null;
+        }
     }
 
     function showModuleInfo(key) {

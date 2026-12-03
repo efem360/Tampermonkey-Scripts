@@ -2,7 +2,16 @@
 
 This file tracks future work and current priorities. It is not proof that an item is complete. Keep it synchronized with ROADMAP.TR.MD.
 
-## Current release: 2.3.3
+## Current stable release: 2.3.3
+
+## 2.4.0 — in development
+- [x] Start the compact, searchable panel redesign on an isolated development branch.
+- [x] Add panel-local listener cleanup and Escape-to-close behavior.
+- [ ] Add and verify cleanup callbacks for bundled modules.
+- [ ] Resolve the incorrect Tabbed View source and verify the intended implementation before integration.
+- [ ] Audit Slopout/AI filter provenance and behavior against the supplied source; do not treat a similar label as proof of equivalence.
+- [ ] Review the Trusted Types pass-through policy.
+- [ ] Run syntax validation and browser runtime/E2E tests before merging.
 
 ### 2.3.3 verification
 - [x] Escape remembered Blacklist search text before inserting it into an HTML attribute.

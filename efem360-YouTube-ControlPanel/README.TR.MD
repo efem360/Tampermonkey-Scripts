@@ -14,6 +14,9 @@ Seçili YouTube geliştirmelerini tek bir merkezi kontrol panelinde birleştiren
 
 Paneli **Ctrl + Alt + Y** kısayoluyla veya Tampermonkey menüsüne kaydedilen komutla açabilirsiniz.
 
+### 2.4.0 geliştirme başlangıcı
+2.3.3 temel alınarak ayrı bir geliştirme dalında çalışılmaktadır. İlk arayüz değişikliği; daha kompakt ve aranabilir panel, modül/aktif sayaçları ve panel kapanırken kapsamı belirli olay dinleyicilerinin temizlenmesidir. 2.4.0 doğrulanıp birleştirilene kadar kararlı `main` indirme bağlantısı 2.3.3 olarak kalır.
+
 ## Dahil edilen modüller
 
 | Modül | İşlev |

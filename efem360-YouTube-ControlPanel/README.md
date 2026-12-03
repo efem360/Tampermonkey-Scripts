@@ -14,6 +14,9 @@ A Tampermonkey userscript that combines selected YouTube enhancements in one con
 
 Open the panel with **Ctrl + Alt + Y**, or use the command registered in the Tampermonkey menu.
 
+### 2.4.0 development snapshot
+A development branch is being prepared from 2.3.3. Its first UI change is a compact, searchable panel with a reduced visual footprint, module counters, and scoped listener cleanup when the panel closes. The stable `main` download remains 2.3.3 until the 2.4.0 work is validated and merged.
+
 ## Included modules
 
 | Module | Function |
