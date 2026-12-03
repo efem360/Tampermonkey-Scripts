@@ -10181,36 +10181,31 @@ const querySelectorAsync = (function () {
 	const observer = new MutationObserver((mutations) => {
 		for (const mutation of mutations) {
 			for (const node of mutation.addedNodes) {
-				if (node.nodeType !== Node.ELEMENT_NODE)
-					continue;
-				for (const {selector, callback, self} of callbacks) {
-					if (!node.matches(selector))
-						continue;
-					callback(node);
-					callbacks.delete(self);
+				if (node.nodeType !== Node.ELEMENT_NODE) continue;
+				for (const entry of Array.from(callbacks)) {
+					const match = node.matches(entry.selector) ? node : node.querySelector(entry.selector);
+					if (!match) continue;
+					clearTimeout(entry.timer);
+					callbacks.delete(entry);
+					entry.resolve(match);
 				}
-				if (!callbacks.size) {
-					observer.disconnect();
-					return;
-				}
+				if (!callbacks.size) observer.disconnect();
 			}
 		}
 	});
 
-	return function (selector) {
-		return new Promise((resolve) => {
-			const elm = document.querySelector(selector);
-			if (elm) {
-				resolve(elm);
-				return;
-			}
-			if (!callbacks.size)
-				observer.observe(document, {childList: true, subtree: true});
-			callbacks.add({
-				selector,
-				callback: resolve,
-				get self() { return this; },
-			});
+	return function (selector, timeoutMs = 10000) {
+		const existing = document.querySelector(selector);
+		if (existing) return Promise.resolve(existing);
+		return new Promise((resolve, reject) => {
+			const entry = { selector, resolve, timer: null };
+			entry.timer = setTimeout(() => {
+				callbacks.delete(entry);
+				if (!callbacks.size) observer.disconnect();
+				reject(new Error('Element wait timed out: ' + selector));
+			}, timeoutMs);
+			callbacks.add(entry);
+			observer.observe(document, { childList: true, subtree: true });
 		});
 	};
 })();
@@ -10226,53 +10221,81 @@ inner.classList.add("ytp-autonav-toggle-button");
 inner.style.margin = "0 auto";
 button.appendChild(container).appendChild(inner);
 
-const manager = await querySelectorAsync("yt-playlist-manager");
+const manager = await querySelectorAsync("yt-playlist-manager", 10000);
+const originalAutoAdvance = manager.canAutoAdvance_;
 let state = false;
+const channelPlayers = new Map();
+let preview = null;
+let previewDisplay = "";
+let shorts = null;
+let originalShortsLoop = null;
+let shortsObserver = null;
+
 function setState(newState) {
 	state = newState;
 	manager.set("canAutoAdvance_", state);
 	inner.setAttribute("aria-checked", state.toString());
 }
-button.addEventListener("click", () => setState(!state));
 
-document.addEventListener("yt-page-data-updated", (ev) => {
+const onButtonClick = () => setState(!state);
+const onPageDataUpdated = (ev) => {
 	// For miniplayer, the URL doesn't reflect it's a playlist.
 	setState(state);
-	if (ev.detail.pageType === "watch" && location.search.match(/\?(?:.*&)?list=.*/)) {
-		document.querySelector("#playlist-actions #end-actions #flexible-item-buttons")
-			.replaceChildren(button);
-	} else if (ev.detail.pageType === "channel") {
-		document.querySelector("ytd-channel-video-player-renderer")
-			?.player
-			.addEventListener("play", function callback(ev) {
-				ev.currentTarget.pause();
-				ev.currentTarget.removeEventListener("play", callback, true);
-			}, true);
+	if (ev.detail?.pageType === "watch" && /\?(?:.*&)?list=.*/.test(location.search)) {
+		document.querySelector("#playlist-actions #end-actions #flexible-item-buttons")?.replaceChildren(button);
+	} else if (ev.detail?.pageType === "channel") {
+		const player = document.querySelector("ytd-channel-video-player-renderer")?.player;
+		if (player && !channelPlayers.has(player)) {
+			const onChannelPlay = (event) => {
+				event.currentTarget.pause();
+				event.currentTarget.removeEventListener("play", onChannelPlay, true);
+				channelPlayers.delete(event.currentTarget);
+			};
+			player.addEventListener("play", onChannelPlay, true);
+			channelPlayers.set(player, onChannelPlay);
+		}
 	}
-});
+};
+const onPopupOpened = (ev) => {
+	if (ev.target?.is !== "ytd-sponsorships-offer-renderer") return;
+	ev.target.playerElement?.pause();
+};
+button.addEventListener("click", onButtonClick);
+document.addEventListener("yt-page-data-updated", onPageDataUpdated);
+document.addEventListener("yt-popup-opened", onPopupOpened);
 
-document.addEventListener("yt-popup-opened", (ev) => {
-	if (ev.target.is !== "ytd-sponsorships-offer-renderer")
-		return;
-	ev.target.playerElement.pause();
-});
+// These are route-specific optional elements. A missing element must not leave
+// the module runner pending forever.
+preview = await querySelectorAsync("#video-preview", 2500).catch(() => null);
+if (preview) {
+	previewDisplay = preview.style.display;
+	preview.style.display = "none";
+}
 
-// Prevent home page videos from autoplaying.
-const preview = await querySelectorAsync("#video-preview");
-preview.remove();
+// The Shorts player is lazily created until watching a Shorts.
+shorts = await querySelectorAsync("#shorts-player video", 2500).catch(() => null);
+if (shorts) {
+	originalShortsLoop = shorts.loop;
+	shortsObserver = new MutationObserver((mutations) => {
+		for (const mutation of mutations) {
+			if (!mutation.removedNodes.length) mutation.target.loop = false;
+		}
+	});
+	shortsObserver.observe(shorts, { attributes: true, attributeFilter: ["loop"] });
+}
 
-// The shorts player is lazily created until watching a shorts.
-const shorts = await querySelectorAsync("#shorts-player video");
-const shortsObserver = new MutationObserver((mutations) => {
-	for (const mutation of mutations) {
-		if (mutation.removedNodes.length)
-			continue;
-		mutation.target.loop = false;
-	}
-});
-shortsObserver.observe(shorts, {attributes: true});
-
-    }
+return () => {
+	button.removeEventListener("click", onButtonClick);
+	document.removeEventListener("yt-page-data-updated", onPageDataUpdated);
+	document.removeEventListener("yt-popup-opened", onPopupOpened);
+	for (const [player, listener] of channelPlayers) player.removeEventListener("play", listener, true);
+	channelPlayers.clear();
+	shortsObserver?.disconnect();
+	if (shorts && originalShortsLoop !== null) shorts.loop = originalShortsLoop;
+	if (preview?.isConnected) preview.style.display = previewDisplay;
+	button.remove();
+	manager.set("canAutoAdvance_", originalAutoAdvance);
+};
 
     async function runAutoSummarize() {
 // ==UserScript==
