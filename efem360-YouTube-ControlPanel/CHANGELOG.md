@@ -2,6 +2,17 @@
 
 All notable released changes are recorded here. Planned work is tracked in ROADMAP.md. Keep this file synchronized with CHANGELOG.TR.MD.
 
+## [2.3.2] - 2026-12-03
+
+### Fixed
+- Replaced the Blacklist module panel's separate document.onmousemove/document.onmouseup drag handlers with Pointer Events managed by an AbortController.
+- Blacklist drag listeners are removed when the panel closes, is recreated, or the module is stopped.
+- The active userscript no longer assigns to document.onmousemove or document.onmouseup.
+
+### Verification
+- Repository syntax validation for this release is recorded after GitHub Actions run #8 completes.
+- No live Chrome + Tampermonkey end-to-end test was performed.
+
 ## [2.3.1] - 2026-12-03
 
 ### Added
