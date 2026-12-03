@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Kontrol Merkezi • Master Hub
 // @namespace    https://github.com/efem360
-// @version      2.3.1
+// @version      2.3.2
 // @description  YouTube özelliklerini 18 modüllü merkezi panelden yönetin; yerleşik araçlar ve entegre özellik betikleri.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Master-Hub.user.js
@@ -49,7 +49,7 @@
     const moduleStates = {};
     const moduleInstances = {};
     const styleElements = {};
-    const VERSION = '2.3.1';
+    const VERSION = '2.3.2';
     let mainPanelDragCleanup = null;
 
     // ==================== MODÜL TANIMLARI ====================
@@ -444,6 +444,7 @@ function startBlacklist() {
 
     let totalStats = { video: 0, short: 0, comment: 0, other: 0 };
     let panel = null;
+    let panelDragCleanup = null;
     let activeTab = 'blacklist';
     let searchQuery = '';
 
@@ -736,6 +737,7 @@ function startBlacklist() {
     // ==================== PANEL ====================
     function createPanel() {
         if (panel) {
+            if (panelDragCleanup) { panelDragCleanup(); panelDragCleanup = null; }
             panel.remove();
             panel = null;
         }
@@ -782,7 +784,7 @@ function startBlacklist() {
 
         document.body.appendChild(panel);
         bindPanelEvents();
-        makeDraggable(panel);
+        panelDragCleanup = makeDraggable(panel);
         search();
     }
 
@@ -888,6 +890,7 @@ function startBlacklist() {
 
     function bindPanelEvents() {
         panel.querySelector('.byu-pro-close').onclick = () => {
+            if (panelDragCleanup) { panelDragCleanup(); panelDragCleanup = null; }
             panel.remove();
             panel = null;
             Values.menuOpen = false;
@@ -1378,23 +1381,44 @@ function startBlacklist() {
 
     function makeDraggable(el) {
         const header = el.querySelector('.byu-pro-header');
-        let ox, oy, dragging = false;
+        const controller = new AbortController();
+        let ox = 0, oy = 0, dragging = false, activePointerId = null;
 
-        header.onmousedown = (e) => {
-            if (e.target === header.querySelector('.byu-pro-close')) return;
+        const onPointerDown = (e) => {
+            if (e.button !== 0 || e.target.closest('.byu-pro-close')) return;
             dragging = true;
+            activePointerId = e.pointerId;
             ox = e.clientX - el.offsetLeft;
             oy = e.clientY - el.offsetTop;
+            el.style.cursor = 'grabbing';
+            e.preventDefault();
         };
 
-        document.onmousemove = (e) => {
-            if (!dragging) return;
+        const onPointerMove = (e) => {
+            if (!dragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
             el.style.left = Math.max(0, Math.min(window.innerWidth - el.offsetWidth, e.clientX - ox)) + 'px';
             el.style.top = Math.max(0, Math.min(window.innerHeight - el.offsetHeight, e.clientY - oy)) + 'px';
             el.style.right = 'auto';
         };
 
-        document.onmouseup = () => dragging = false;
+        const onPointerEnd = (e) => {
+            if (!dragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+            dragging = false;
+            activePointerId = null;
+            el.style.cursor = '';
+        };
+
+        header.addEventListener('pointerdown', onPointerDown, { signal: controller.signal });
+        document.addEventListener('pointermove', onPointerMove, { signal: controller.signal });
+        document.addEventListener('pointerup', onPointerEnd, { signal: controller.signal });
+        document.addEventListener('pointercancel', onPointerEnd, { signal: controller.signal });
+
+        return () => {
+            controller.abort();
+            dragging = false;
+            activePointerId = null;
+            el.style.cursor = '';
+        };
     }
 
     // ==================== BAŞLATMA ====================
@@ -1432,6 +1456,7 @@ function startBlacklist() {
             clearInterval(searchInterval);
             clearInterval(urlInterval);
             observer.disconnect();
+            if (panelDragCleanup) { panelDragCleanup(); panelDragCleanup = null; }
             if (panel) panel.remove();
             document.querySelectorAll('.byu-pro-add').forEach(el => el.remove());
             const shortsStyle = document.getElementById('byu-pro-shorts');
