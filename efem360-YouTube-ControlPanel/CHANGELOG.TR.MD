@@ -1,5 +1,17 @@
 # Sürüm Değişiklik Günlüğü
 
+## [2.4.0-önizleme] - 2026-12-03
+
+### Eklenenler
+- 2.3.3 kaynak kodunu temel alan ayrı bir önizleme userscript'i oluşturuldu; kararlı userscript değiştirilmedi.
+- Ana panel 320 px kompakt düzene geçirildi; modül arama, yalnızca aktif modülleri gösterme, modül sayacı ve modül başına bilgi/ayar kontrolleri eklendi.
+- Önizleme düzenlemesinde mevcut modül tanımlayıcıları ve kayıtlı ayar anahtarları korundu.
+
+### Doğrulama ve sınırlamalar
+- GitHub Actions 24. çalıştırması proje JavaScript dosyaları için `node --check` kontrolünü geçti (run ID 47111486436).
+- Gerçek Chrome + Tampermonkey testi yapılmadı.
+- Bu dosya geliştirme önizlemesidir, kararlı sürüm değildir. Modül temizliği, asenkron hata sınırları, Trusted Types, alan adı davranışları ve mobil düzen hâlâ incelenmelidir.
+
 Yayımlanan sürümlerdeki önemli değişiklikler burada kaydedilir. Planlanan işler ROADMAP.TR.MD dosyasında tutulur. Bu dosya CHANGELOG.md ile eş zamanlı güncellenmelidir.
 
 ## [2.3.3] - 2026-12-03
