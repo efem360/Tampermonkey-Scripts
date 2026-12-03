@@ -75,8 +75,10 @@ Status: NOT TESTED
 The user's Chrome/Tampermonkey session was not controlled in this environment. Module behavior, live DOM, account-dependent APIs, YouTube Music, Studio and SPA navigation were not verified in a live session.
 
 [TEST-002] JAVASCRIPT SYNTAX
-Status: PASSED — GITHUB ACTIONS RUN #6
-GitHub Actions run ID 46999841926 successfully ran node --check against every JavaScript file in the project directory. This is parsing/syntax validation only; it is not runtime or end-to-end testing.
+Status: PASSED FOR 2.3.1 AND 2.3.2
+- 2.3.1: GitHub Actions run #6, ID 46999841926 — node --check passed for all project JavaScript files.
+- 2.3.2: GitHub Actions run #8, ID 47000099457 — node --check passed for all project JavaScript files.
+These checks validate parsing/syntax only; they are not runtime or end-to-end tests.
 
 ============================================================
 REPOSITORY LAYOUT
