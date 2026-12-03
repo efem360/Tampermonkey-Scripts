@@ -72,7 +72,7 @@ The candidate is isolated on `dev/master-hub-2.3.4-lifecycle-security`; the defa
 - Added per-module host guards matching the original bundled scripts' @match declarations, preventing modules from starting on unsupported YouTube subdomains.
 - Corrected the userscript header description to report 19 modules.
 
-The candidate's GitHub Actions run #17 passed `node --check` for all project JavaScript files after the Autoplay Off teardown changes (run ID 47006775912). Earlier run #12 also passed the initial lifecycle candidate (run ID 47005974564). This is syntax-only validation. No live browser test has been performed. Trusted Types pass-through policy, and cleanup for the other bundled modules, remain open work.
+The candidate's GitHub Actions run #18 passed `node --check` for all project JavaScript files after the host-guard changes (run ID 47006836569). Run #17 had also passed after the Autoplay Off teardown changes (run ID 47006775912). This is syntax-only validation. No live browser test has been performed. Trusted Types pass-through policy, and cleanup for the other bundled modules, remain open work.
 
 ## Permissions and privacy
 
