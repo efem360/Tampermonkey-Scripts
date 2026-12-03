@@ -4,13 +4,13 @@ A Tampermonkey userscript that combines selected YouTube enhancements in one con
 
 ## Current release
 
-- **Master Hub:** 2.3.1
+- **Master Hub:** 2.3.2
 - **Modules:** 19 (6 built-in and 13 bundled)
 - **Userscript manager:** [Tampermonkey](https://www.tampermonkey.net/)
 - **Maintainer:** [Kemal Kalender (@efem360)](https://github.com/efem360)
 - **License:** GPL-3.0
 
-**[Install or update Master Hub 2.3.1](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
+**[Install or update Master Hub 2.3.2](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
 
 Open the panel with **Ctrl + Alt + Y**, or use the command registered in the Tampermonkey menu.
 
@@ -46,14 +46,15 @@ Module states are stored through Tampermonkey storage. Built-in modules start an
 
 Rainbow Theme is enabled on www.youtube.com. YouTube Music Control Center is intended for music.youtube.com. The commenter-name module is configured for YouTube, YouTube Music and YouTube Studio. Other modules are subject to their host guards and source-script behavior.
 
-## 2.3.1 changes
+## 2.3.2 changes
 
 - Added Rainbow Theme and Animations as the 19th panel module. Its global focus-outline removal was changed to outline: revert, and a prefers-reduced-motion rule was added.
 - Replaced panel dragging based on document.onmousemove and document.onmouseup with scoped Pointer Events listeners managed by an AbortController. Closing the panel removes those listeners and no longer overwrites page-level handlers.
 - Made module cleanup exception-safe so a thrown cleanup callback does not leave a stale module instance or style registry entry.
 - Added explicit bundled-module startup state and optional late-cleanup handling.
 - Made notifications tolerate document-start execution before document.body exists.
-- Centralized the visible version string as 2.3.1.
+- Centralized the visible version string as 2.3.2.
+- Fixed the Blacklist panel's separate drag handler: it now uses scoped Pointer Events and removes its listeners when the panel closes, is recreated or the module stops.
 
 ## Permissions and privacy
 
@@ -82,9 +83,10 @@ A syntax check is static validation only. It does not prove that YouTube DOM sel
 
 ## Version history and backups
 
-- **2.3.1:** Current release — [Master-Hub.user.js](./Master-Hub.user.js)
-- **2.3.0:** Previous release — [Backup/Master-Hub-2.3.0-backup.user.js](./Backup/Master-Hub-2.3.0-backup.user.js)
-- **2.2.0:** Preserved initial backup — [Backup/Master-Hub-2.2.0-backup.user.js](./Backup/Master-Hub-2.2.0-backup.user.js)
+- **2.3.2:** Current release — [Master-Hub.user.js](./Master-Hub.user.js)
+- **2.3.1:** Previous release — [Backup/Master-Hub-2.3.1-backup.user.js](./Backup/Master-Hub-2.3.1-backup.user.js)
+- **2.3.0:** [Backup/Master-Hub-2.3.0-backup.user.js](./Backup/Master-Hub-2.3.0-backup.user.js)
+- **2.2.0:** [Backup/Master-Hub-2.2.0-backup.user.js](./Backup/Master-Hub-2.2.0-backup.user.js)
 
 Before publishing each future release, copy the exact currently released userscript into Backup, verify the copy by Git blob SHA (and SHA-256 when available), and only then replace the active file. Backups are immutable and must never be edited in place. See [Backup/README.md](./Backup/README.md).
 
