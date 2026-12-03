@@ -10,7 +10,7 @@ All notable released changes are recorded here. Planned work is tracked in ROADM
 - The active userscript no longer assigns to document.onmousemove or document.onmouseup.
 
 ### Verification
-- Repository syntax validation for this release is recorded after GitHub Actions run #8 completes.
+- GitHub Actions run #8 passed node --check for every JavaScript file in the project (run ID 47000099457).
 - No live Chrome + Tampermonkey end-to-end test was performed.
 
 ## [2.3.1] - 2026-12-03
