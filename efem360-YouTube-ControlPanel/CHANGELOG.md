@@ -78,3 +78,13 @@ All notable released changes are recorded here. Planned work is tracked in ROADM
 - Describe user-visible behavior and migration impact.
 - Do not list planned or unverified work as completed.
 - Record the exact static/CI checks performed and explicitly state when browser tests were not performed.
+
+
+## [2.4.0-preview] First user test feedback — 2026-12-03
+
+### Reported
+- During the first Chrome + Tampermonkey use, the user reported that the members-only video feature did not work (GitHub Issue #2). Root cause is not yet confirmed.
+- The 320 px panel was still considered too tall and vertical; a redesign for denser information layout was opened (GitHub Issue #3).
+
+### Test boundary
+- The user opened the panel with Ctrl+Alt+Y and tried some features. This is first live user feedback, not a claim that every module has been tested.
