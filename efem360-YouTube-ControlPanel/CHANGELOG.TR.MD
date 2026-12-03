@@ -10,7 +10,7 @@ Yayımlanan sürümlerdeki önemli değişiklikler burada kaydedilir. Planlanan 
 - Aktif userscript artık document.onmousemove veya document.onmouseup özelliğine atama yapmıyor.
 
 ### Doğrulama
-- Bu sürümün depo sözdizimi kontrolü GitHub Actions 8. çalıştırması tamamlandıktan sonra kaydedilecek.
+- GitHub Actions 8. çalıştırması projedeki tüm JavaScript dosyaları için node --check kontrolünü geçti (run ID 47000099457).
 - Gerçek Chrome + Tampermonkey uçtan uca testi yapılmadı.
 
 ## [2.3.1] - 2026-12-03
