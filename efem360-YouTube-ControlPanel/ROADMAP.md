@@ -4,6 +4,15 @@ This file tracks future work and current priorities. It is not proof that an ite
 
 ## Current release: 2.3.3
 
+### 2.3.4 development candidate — branch only
+- [x] Archive the exact 2.3.3 source in Backup and verify the Git blob SHA.
+- [x] Add teardown callbacks for Speed Control, Members-only Hide, Compact View and Rainbow Theme.
+- [x] Use available teardown callbacks when disabling bundled modules; preserve reload fallback when no callback exists.
+- [x] Ignore stale startup rejections after a module instance has been removed.
+- [x] Correct the userscript header module count to 19.
+- [x] GitHub Actions run #12 passed syntax validation for all project JavaScript files (run ID 47005974564).
+- [ ] Review and test the candidate in a real Chrome + Tampermonkey session before merging.
+
 ### 2.3.3 verification
 - [x] Escape remembered Blacklist search text before inserting it into an HTML attribute.
 - [x] GitHub Actions run #10 passed syntax validation for all project JavaScript files (run ID 47000458063).
