@@ -10226,7 +10226,8 @@ const originalAutoAdvance = manager.canAutoAdvance_;
 let state = false;
 const channelPlayers = new Map();
 let preview = null;
-let previewDisplay = "";
+let previewParent = null;
+let previewNextSibling = null;
 let shorts = null;
 let originalShortsLoop = null;
 let shortsObserver = null;
@@ -10268,8 +10269,9 @@ document.addEventListener("yt-popup-opened", onPopupOpened);
 // the module runner pending forever.
 preview = await querySelectorAsync("#video-preview", 2500).catch(() => null);
 if (preview) {
-	previewDisplay = preview.style.display;
-	preview.style.display = "none";
+	previewParent = preview.parentNode;
+	previewNextSibling = preview.nextSibling;
+	preview.remove();
 }
 
 // The Shorts player is lazily created until watching a Shorts.
@@ -10292,7 +10294,10 @@ return () => {
 	channelPlayers.clear();
 	shortsObserver?.disconnect();
 	if (shorts && originalShortsLoop !== null) shorts.loop = originalShortsLoop;
-	if (preview?.isConnected) preview.style.display = previewDisplay;
+	if (preview && previewParent?.isConnected) {
+		if (previewNextSibling?.parentNode === previewParent) previewParent.insertBefore(preview, previewNextSibling);
+		else previewParent.appendChild(preview);
+	}
 	button.remove();
 	manager.set("canAutoAdvance_", originalAutoAdvance);
 };
