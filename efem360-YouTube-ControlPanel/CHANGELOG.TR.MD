@@ -2,6 +2,16 @@
 
 Yayımlanan sürümlerdeki önemli değişiklikler burada kaydedilir. Planlanan işler ROADMAP.TR.MD dosyasında tutulur. Bu dosya CHANGELOG.md ile eş zamanlı güncellenmelidir.
 
+## [2.3.3] - 2026-12-03
+
+### Düzeltilenler
+- Karaliste panelinde hatırlanan arama metni HTML niteliğine eklenmeden önce kaçırıldı; panel yeniden açıldığında markup/nitelik enjeksiyonu riski engellendi.
+
+### Doğrulama
+- GitHub Actions 10. çalıştırması projedeki tüm JavaScript dosyaları için node --check kontrolünü geçti (run ID 47000458063).
+- Gerçek Chrome + Tampermonkey uçtan uca testi yapılmadı.
+- Geçiş yapan varsayılan Trusted Types politikası ileri inceleme gerektiren bir tasarım riski olarak duruyor; Sorunlar.txt kaydına bakın.
+
 ## [2.3.2] - 2026-12-03
 
 ### Düzeltilenler
