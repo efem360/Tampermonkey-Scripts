@@ -10296,6 +10296,7 @@ return () => {
 	button.remove();
 	manager.set("canAutoAdvance_", originalAutoAdvance);
 };
+    }
 
     async function runAutoSummarize() {
 // ==UserScript==
