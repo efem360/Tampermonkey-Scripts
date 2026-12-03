@@ -166,7 +166,7 @@ Run ID 47005974564, commit d33c7ba4bf7c4c11a90b70804c74267379b5468b. node --chec
 
 [TEST-004] 2.3.4 CANDIDATE BACKUP
 Status: SHA MATCH VERIFIED
-Backup/Master-Hub-2.3.3-backup.user.js Git blob SHA: 7eb48918f547706d524b69139574ee2489057a58. The backup was added to the development branch as an exact copy of the 2.3.3 active source.
+Backup/Master-Hub-2.3.3-backup.user.js Git blob SHA: f0994900dab12f84a431c86cb0273995e0b2839e. The backup was added to the development branch as an exact copy of the 2.3.3 active source.
 
 NOTE:
 2.3.4 exists only on the development branch and has not been released to the default branch. No live Chrome + Tampermonkey test was performed.
