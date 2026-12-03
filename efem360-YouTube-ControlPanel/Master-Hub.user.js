@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Kontrol Merkezi • Master Hub
 // @namespace    https://github.com/efem360
-// @version      2.3.2
+// @version      2.3.3
 // @description  YouTube özelliklerini 18 modüllü merkezi panelden yönetin; yerleşik araçlar ve entegre özellik betikleri.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Master-Hub.user.js
@@ -49,7 +49,7 @@
     const moduleStates = {};
     const moduleInstances = {};
     const styleElements = {};
-    const VERSION = '2.3.2';
+    const VERSION = '2.3.3';
     let mainPanelDragCleanup = null;
 
     // ==================== MODÜL TANIMLARI ====================
@@ -771,7 +771,7 @@ function startBlacklist() {
                 <button class="byu-pro-tab ${activeTab === 'settings' ? 'active' : ''}" data-tab="settings">⚙️</button>
             </div>
             <div class="byu-pro-search">
-                <input type="text" id="byu-pro-search" placeholder="🔍 Kanal ara..." value="${searchQuery}">
+                <input type="text" id="byu-pro-search" placeholder="🔍 Kanal ara..." value="${escapeHtml(searchQuery)}">
             </div>
             <div class="byu-pro-content" id="byu-pro-content">
                 ${renderContent()}
