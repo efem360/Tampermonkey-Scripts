@@ -177,3 +177,18 @@ Backup/Master-Hub-2.3.3-backup.user.js Git blob SHA: f0994900dab12f84a431c86cb02
 
 NOT:
 2.3.4 yalnızca geliştirme dalındadır; varsayılan dala yayımlanmadı. Gerçek Chrome + Tampermonkey testi yapılmadı.
+[TEST-005] İLK OTOMATİK OYNATMA TEMİZLİĞİ CI ÇALIŞTIRMASI
+Durum: BAŞARISIZ — SONRAKİ COMMITTE DÜZELTİLDİ
+GitHub Actions run #15, ID 47006471558, commit b2798fabe9e9e0f82eba6c83767586d59860b611. node --check, Master-Hub.user.js dosyasının son IIFE kapanışında beklenmeyen ')' hatası verdi. Neden: runAutoplayOff() fonksiyonunun kapanış süslü parantezi eklenmemişti.
+
+[TEST-006] OTOMATİK OYNATMA FONKSİYON KAPANIŞI
+Durum: BAŞARILI
+GitHub Actions run #16, ID 47006739806, commit 5228b28ea2407acf1f98de8b699d21317016edc0. Eksik fonksiyon kapanışı eklendikten sonra tüm proje JavaScript dosyalarında node --check başarılı oldu.
+
+[TEST-007] ÖNİZLEME DÜĞÜMÜNÜN GERİ YÜKLENMESİ
+Durum: BAŞARILI
+GitHub Actions run #17, ID 47006775912, commit a807d31196593f0993d80409998c09d40ddb649d. Autoplay Off cleanup sırasında kaldırılan preview öğesini eski DOM konumuna geri ekleyen değişiklikten sonra tüm proje JavaScript dosyalarında node --check başarılı oldu.
+
+[TEST-008] MODÜL HOST GUARD KONTROLLERİ
+Durum: BAŞARILI
+GitHub Actions run #18, ID 47006836569, commit 9eaeb39e1d5f8850bfea13497de1675c87a36d65. Kaynak @match kapsamlarıyla eşleşen modül host kontrollerinden sonra tüm proje JavaScript dosyalarında node --check başarılı oldu.
