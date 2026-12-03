@@ -20,7 +20,7 @@ Yayımlanan sürümlerdeki önemli değişiklikler burada kaydedilir. Planlanan 
 
 ### Bilinen sınırlamalar
 - Entegre modüllerin tamamı yerinde temizleme geri çağrısı döndürmüyor. Durum değiştirme işlemi eski sayfa bağlamını sonlandırmak için şu anda sayfayı yeniliyor.
-- Bu sürüm için gerçek Chrome + Tampermonkey uçtan uca testi yapılmadı. Sözdizimi doğrulaması çalışma zamanı doğrulaması değildir.
+- GitHub Actions 6. çalıştırması projedeki tüm JavaScript dosyalarında node --check kontrolünü geçti (run ID 46999841926). Gerçek Chrome + Tampermonkey uçtan uca testi yapılmadı; sözdizimi doğrulaması çalışma zamanı doğrulaması değildir.
 - Akıllı Otomatik Beğeni ve Kullanıcı Engelleyici yerleşik modüllerle örtüşür; Sekmeli Görünüm, Yaş Sınırı Atlama kod gövdesini kopyalar; Yaş Sınırı Atlama üçüncü taraf proxy kullanır.
 
 ## [2.3.0] - 2026-12-03
