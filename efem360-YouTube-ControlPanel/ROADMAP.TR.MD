@@ -2,7 +2,11 @@
 
 Bu dosya gelecekteki işleri ve mevcut öncelikleri izler. Bir işin tamamlandığının kanıtı değildir. ROADMAP.md ile eş zamanlı güncellenmelidir.
 
-## Güncel sürüm: 2.3.1
+## Güncel sürüm: 2.3.2
+
+### 2.3.2 sürümünde tamamlananlar
+- [x] Karaliste panelinin genel document mouse handler atamalarını kapsamı belirli Pointer Events ile değiştir.
+- [x] Karaliste paneli kapanırken, yeniden oluşturulurken ve modül temizlenirken sürükleme dinleyicilerini kaldır.
 
 ### 2.3.1 sürümünde tamamlananlar
 - [x] Gökkuşağı Teması'nı ayrı bir panel modülü olarak ekle.
