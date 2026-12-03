@@ -117,6 +117,23 @@
         commenterNames: { name: 'Yorumcu İsimlerini Göster', icon: '👤', hasSettings: false, defaultEnabled: false, external: true }
     };
 
+    // Host restrictions mirror the original bundled userscript @match metadata.
+    const BUNDLED_MODULE_HOSTS = {
+        premiumIcon: ['www.youtube.com'],
+        rainbowTheme: ['www.youtube.com'],
+        subscriberHighlight: ['www.youtube.com'],
+        subscriptionFilter: ['www.youtube.com', 'm.youtube.com'],
+        liveChatHide: ['www.youtube.com'],
+        speedControl: ['www.youtube.com'],
+        membersOnlyHide: ['www.youtube.com', 'm.youtube.com'],
+        compactView: ['www.youtube.com'],
+        musicControl: ['music.youtube.com'],
+        autoplayOff: ['www.youtube.com'],
+        autoSummarize: ['www.youtube.com', 'm.youtube.com'],
+        aiFilter: ['www.youtube.com', 'm.youtube.com'],
+        commenterNames: ['www.youtube.com', 'music.youtube.com', 'studio.youtube.com']
+    };
+
     // ==================== YARDIMCI FONKSİYONLAR ====================
     function escapeHtml(str) {
         return String(str || '').replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);
@@ -188,7 +205,8 @@
 
     function startModule(key) {
         const host = location.hostname;
-        if (key === 'rainbowTheme' && host !== 'www.youtube.com') return;
+        const allowedHosts = BUNDLED_MODULE_HOSTS[key];
+        if (allowedHosts && !allowedHosts.includes(host)) return;
         if (host === 'studio.youtube.com' && key !== 'commenterNames') return;
         if (host === 'music.youtube.com' && key !== 'musicControl' && key !== 'commenterNames') return;
         if (!['www.youtube.com', 'm.youtube.com', 'music.youtube.com', 'studio.youtube.com'].includes(host)) return;
