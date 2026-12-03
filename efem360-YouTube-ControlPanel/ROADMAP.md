@@ -1,8 +1,16 @@
 # Development Roadmap
 
+## 2.4.0 preview status
+- [x] Create a separate preview userscript from the 2.3.3 baseline; leave the stable userscript unchanged.
+- [x] Add compact panel layout, module search, active-only filter, module counts and info/settings controls.
+- [x] Preserve module identifiers and stored setting keys in the preview edit.
+- [x] GitHub Actions run #24 passed JavaScript syntax validation (run ID 47111486436).
+- [ ] Validate panel behavior on desktop and mobile YouTube layouts.
+- [ ] Review host filtering and module availability on YouTube, YouTube Music and Studio.
+
 This file tracks future work and current priorities. It is not proof that an item is complete. Keep it synchronized with ROADMAP.TR.MD.
 
-## Current release: 2.3.3
+## Stable release: 2.3.3 · Development preview: 2.4.0
 
 ### 2.3.3 verification
 - [x] Escape remembered Blacklist search text before inserting it into an HTML attribute.
