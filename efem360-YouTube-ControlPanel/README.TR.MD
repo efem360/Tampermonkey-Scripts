@@ -4,13 +4,13 @@ Seçili YouTube geliştirmelerini tek bir merkezi kontrol panelinde birleştiren
 
 ## Güncel sürüm
 
-- **Master Hub:** 2.3.2
+- **Master Hub:** 2.3.3
 - **Modül sayısı:** 19 (6 yerleşik ve 13 entegre kaynak modülü)
 - **Userscript yöneticisi:** [Tampermonkey](https://www.tampermonkey.net/)
 - **Bakım ve geliştirme:** [Kemal Kalender (@efem360)](https://github.com/efem360)
 - **Lisans:** GPL-3.0
 
-**[Master Hub 2.3.2 sürümünü kur veya güncelle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
+**[Master Hub 2.3.3 sürümünü kur veya güncelle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
 
 Paneli **Ctrl + Alt + Y** kısayoluyla veya Tampermonkey menüsüne kaydedilen komutla açabilirsiniz.
 
@@ -46,14 +46,15 @@ Modül durumları Tampermonkey depolama alanında saklanır. Yerleşik modüller
 
 Gökkuşağı Teması www.youtube.com üzerinde etkinleştirilir. YouTube Music Kontrol Merkezi music.youtube.com alanı için tasarlanmıştır. Yorumcu isimleri modülü YouTube, YouTube Music ve YouTube Studio için yapılandırılmıştır. Diğer modüller kendi alan adı kontrollerine ve kaynak betik davranışlarına tabidir.
 
-## 2.3.2 değişiklikleri
+## 2.3.3 değişiklikleri
 
 - Gökkuşağı Teması ve Animasyonlar 19. panel modülü olarak eklendi. Genel odak çerçevesini kaldıran outline:none kuralı outline:revert ile değiştirildi ve prefers-reduced-motion desteği eklendi.
 - Panel sürüklemesi, document.onmousemove / document.onmouseup atamaları yerine AbortController ile yönetilen Pointer Events dinleyicilerine taşındı. Panel kapatılınca bu dinleyiciler kaldırılır ve sayfanın mevcut olay işleyicileri ezilmez.
 - Modül temizleme geri çağrısı hata verse bile modül örneğinin ve stil kaydının geride kalmaması sağlandı.
 - Entegre modül başlatma durumu ve geç tamamlanan başlatma için isteğe bağlı temizleme yönetimi eklendi.
 - document.body henüz oluşmadan çalışan bildirimler için güvenli kök seçimi eklendi.
-- Görünen sürüm bilgisi 2.3.2 olarak tek kaynaktan yönetilecek şekilde düzenlendi.
+- Görünen sürüm bilgisi 2.3.3 olarak tek kaynaktan yönetilecek şekilde düzenlendi.
+- Karaliste panelinde saklanan arama metni, arama kutusunun HTML value niteliğine eklenmeden önce escapeHtml ile kaçırıldı.
 - Karaliste panelinin ayrı sürükleme işleyicisi de Pointer Events ve AbortController kullanacak şekilde değiştirildi; panel kapanınca, yeniden oluşturulunca veya modül durdurulunca dinleyiciler kaldırılır.
 
 ## İzinler ve gizlilik
@@ -77,14 +78,15 @@ Tam envanter ve kaynak düzeyindeki notlar için [Kaynaklar/README.TR.MD](./Kayn
 
 ## Doğrulama durumu
 
-2.3.1 kaynak kodu depoda güncellendi. Depo GitHub Actions iş akışı bu proje klasöründeki JavaScript dosyalarına node --check uygular. 2.3.2 için GitHub Actions 8. çalıştırması başarıyla tamamlandı (run ID 47000099457). Proje klasöründeki tüm JavaScript dosyalarına node --check uygulandı. [2.3.2 iş akışı sonucunu görüntüle](https://github.com/efem360/Tampermonkey-Scripts/actions/runs/47000099457).
+2.3.1 kaynak kodu depoda güncellendi. Depo GitHub Actions iş akışı bu proje klasöründeki JavaScript dosyalarına node --check uygular. 2.3.3 için GitHub Actions 10. çalıştırması başarıyla tamamlandı (run ID 47000458063). Proje klasöründeki tüm JavaScript dosyalarına node --check uygulandı. [2.3.3 iş akışı sonucunu görüntüle](https://github.com/efem360/Tampermonkey-Scripts/actions/runs/47000458063).
 
 Sözdizimi kontrolü yalnızca statik doğrulamadır. YouTube DOM seçicilerinin, dahili API'lerin, hesaba bağlı davranışların, SPA gezinmesinin veya modüllerin canlı tarayıcıdaki davranışının doğru olduğunu kanıtlamaz. Bu güncelleme kapsamında gerçek Chrome + Tampermonkey oturumunda uçtan uca test yapılmadı.
 
 ## Sürüm geçmişi ve yedekler
 
-- **2.3.2:** Güncel sürüm — [Master-Hub.user.js](./Master-Hub.user.js)
-- **2.3.1:** Önceki sürüm — [Backup/Master-Hub-2.3.1-backup.user.js](./Backup/Master-Hub-2.3.1-backup.user.js)
+- **2.3.3:** Güncel sürüm — [Master-Hub.user.js](./Master-Hub.user.js)
+- **2.3.2:** [Backup/Master-Hub-2.3.2-backup.user.js](./Backup/Master-Hub-2.3.2-backup.user.js)
+- **2.3.1:** [Backup/Master-Hub-2.3.1-backup.user.js](./Backup/Master-Hub-2.3.1-backup.user.js)
 - **2.3.0:** [Backup/Master-Hub-2.3.0-backup.user.js](./Backup/Master-Hub-2.3.0-backup.user.js)
 - **2.2.0:** [Backup/Master-Hub-2.2.0-backup.user.js](./Backup/Master-Hub-2.2.0-backup.user.js)
 
