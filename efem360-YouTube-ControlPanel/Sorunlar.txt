@@ -130,3 +130,33 @@ Doğrulama:
 - Her modül için bilgi/ayar eylemlerini ve aç/kapat davranışını test et.
 - Önizleme kararlı ilan edilmeden önce ISSUE-001, ISSUE-004 ve ISSUE-005'i ele al.
 
+
+
+============================================================
+[TEST-003] 2.4.0 ÖNİZLEME — İLK KULLANICI TESTİ GERİ BİLDİRİMİ
+============================================================
+Tarih: 2026-12-03
+Durum: KULLANICI TARAFINDAN CANLI TESTTE BİLDİRİLDİ
+
+Test kapsamı:
+- Kullanıcı Ctrl+Alt+Y kısayoluyla kontrol panelini açtı.
+- Paneli kısa süre kullandı ve bazı özellikleri denedi.
+- Katıl üyelerine özel videolarla ilgili modülün çalışmadığını bildirdi.
+- Panelin 320 px genişliğe rağmen hâlâ gereğinden uzun/dikey olduğunu, daha minimal bir yerleşim istediğini bildirdi.
+
+Kayıtlar:
+- GitHub Issue #2: Katıl'a özel videoları gizleme modülü çalışmıyor.
+- GitHub Issue #3: Ana panelin dikey liste yerine daha kompakt düzene yeniden tasarlanması.
+
+Teknik inceleme notu:
+- İlgili modül anahtarı membersOnlyHide; kaynak fonksiyon runMembersOnlyHide().
+- Kod, rozet metni/aria-label eşleştirmesi ve MutationObserver ile kart gizleme yapıyor.
+- Kök neden henüz doğrulanmadı. Rozet seçicileri/metinleri, SPA gezinmesi ve DOM yaşam döngüsü incelenecek.
+- Modül kaynağında oluşturulan ikinci MutationObserver ve gezinme event listener'ları için görünür bir cleanup yolu bulunmuyor; bu da yaşam döngüsü incelemesine dahil edilecek.
+- Kullanıcının test ettiği sayfa türü ve YouTube arayüz dili henüz bilinmiyor; kök neden tespitinde bu ayrıntılar gerekirse istenecek.
+
+Önemli ayrım:
+Bu, ilk canlı kullanıcı testinden gelen gözlem kaydıdır; modülün tüm sayfa türlerinde bozuk olduğu veya kök nedenin kesin bulunduğu anlamına gelmez.
+
+Panel tasarım kararı:
+320 px genişlik tek başına yeterli minimalleşme sağlamadı. Alt alta uzayan liste yeniden tasarlanacak; modül tarama ve kontrol yoğunluğu artırılacak. Mevcut modül anahtarları ve ayar anahtarları korunacak.
