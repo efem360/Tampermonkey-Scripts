@@ -18,7 +18,7 @@ Yayımlanan sürümlerdeki önemli değişiklikler burada kaydedilir. Planlanan 
 - Entegre modüllere, özgün userscript @match tanımlarıyla eşleşen ayrı alan adı kontrolleri eklendi.
 
 ### Doğrulama ve bilinen sınırlamalar
-- Otomatik Oynatmayı Kapat temizleme değişikliklerinden sonra GitHub Actions 17. çalıştırması projedeki tüm JavaScript dosyalarında `node --check` kontrolünü geçti (run ID 47006775912).
+- Alan adı kontrollerini içeren son değişikliklerden sonra GitHub Actions 18. çalıştırması projedeki tüm JavaScript dosyalarında `node --check` kontrolünü geçti (run ID 47006836569). Otomatik Oynatmayı Kapat temizleme değişikliklerinden sonra 17. çalıştırma da başarılıydı (run ID 47006775912).
 - Bu sürüm yayımlanmamış geliştirme adayıdır; varsayılan dal hâlâ 2.3.3'tür.
 - Gerçek Chrome + Tampermonkey testi yapılmadı.
 - Diğer entegre modüllerin temizleme işlevleri henüz tamamlanmadı. Pass-through Trusted Types varsayılan politikası inceleme altındadır.
