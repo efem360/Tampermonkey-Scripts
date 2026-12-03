@@ -169,7 +169,7 @@ Required: Return each runner's startup Promise; add try/catch or a central repor
 
 [TEST-003] 2.3.4 CANDIDATE SYNTAX
 Status: PASSED — GITHUB ACTIONS RUN #12
-Run ID 47006775912, commit a807d31196593f0993d80409998c09d40ddb649d. node --check passed for every JavaScript file in the project. This is static syntax validation; it does not prove module teardown behavior or live YouTube compatibility. A new CI run is pending for the subsequent host-guard commit.
+Run ID 47006836569, commit 9eaeb39e1d5f8850bfea13497de1675c87a36d65. node --check passed for every JavaScript file in the project. This is static syntax validation; it does not prove module teardown behavior or live YouTube compatibility.
 
 [TEST-004] 2.3.4 CANDIDATE BACKUP
 Status: SHA MATCH VERIFIED
