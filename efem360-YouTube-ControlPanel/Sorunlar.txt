@@ -75,8 +75,10 @@ Durum: TEST EDİLMEDİ
 Bu ortamda kullanıcının Chrome/Tampermonkey oturumu kontrol edilmedi. Modül davranışı, gerçek DOM, hesap bağımlı API'ler, YouTube Music, Studio ve SPA gezinmesi canlı oturumda doğrulanmadı.
 
 [TEST-002] JAVASCRIPT SÖZDİZİMİ
-Durum: BAŞARILI — GITHUB ACTIONS RUN #6
-GitHub Actions run ID 46999841926, proje klasöründeki tüm JavaScript dosyalarında node --check kontrolünü başarıyla tamamladı. Bu kontrol yalnızca parse/sözdizimi denetimidir; runtime veya E2E testi değildir.
+Durum: 2.3.1 VE 2.3.2 İÇİN BAŞARILI
+- 2.3.1: GitHub Actions run #6, ID 46999841926 — tüm proje JavaScript dosyalarında node --check başarılı.
+- 2.3.2: GitHub Actions run #8, ID 47000099457 — tüm proje JavaScript dosyalarında node --check başarılı.
+Bu kontroller yalnızca parse/sözdizimi denetimidir; runtime veya E2E testi değildir.
 
 ============================================================
 DEPO DÜZENİ
