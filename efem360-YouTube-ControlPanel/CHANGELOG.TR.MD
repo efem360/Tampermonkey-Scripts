@@ -78,3 +78,13 @@ Yayımlanan sürümlerdeki önemli değişiklikler burada kaydedilir. Planlanan 
 - Kullanıcıya görünen davranışı ve geçiş etkilerini açıklayın.
 - Planlanan veya doğrulanmamış işleri tamamlanmış gibi yazmayın.
 - Gerçekleştirilen statik/CI kontrollerini kaydedin; tarayıcı testi yapılmadıysa bunu açıkça belirtin.
+
+
+## [2.4.0-önizleme] İlk kullanıcı testi geri bildirimi — 2026-12-03
+
+### Bildirilenler
+- İlk Chrome + Tampermonkey kullanımında Katıl üyelerine özel videolarla ilgili modülün çalışmadığı bildirildi (GitHub Issue #2). Kök neden henüz doğrulanmadı.
+- 320 px panelin hâlâ fazla uzun ve dikey olduğu bildirildi; daha kompakt bilgi mimarisi için yeniden tasarım açıldı (GitHub Issue #3).
+
+### Test sınırı
+- Kullanıcı paneli Ctrl+Alt+Y ile açtı ve bazı özellikleri denedi. Bu, ilk canlı kullanıcı testi geri bildirimidir; tüm modüllerin test edildiği anlamına gelmez.
