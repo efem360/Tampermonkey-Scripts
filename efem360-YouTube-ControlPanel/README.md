@@ -4,7 +4,8 @@ A Tampermonkey userscript that combines selected YouTube enhancements in one con
 
 ## Current release
 
-- **Master Hub:** 2.3.3
+- **Stable Master Hub:** 2.3.3
+- **2.4.0:** Preview available; not a stable release
 - **Modules:** 19 (6 built-in and 13 bundled)
 - **Userscript manager:** [Tampermonkey](https://www.tampermonkey.net/)
 - **Maintainer:** [Kemal Kalender (@efem360)](https://github.com/efem360)
@@ -13,6 +14,15 @@ A Tampermonkey userscript that combines selected YouTube enhancements in one con
 **[Install or update Master Hub 2.3.3](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
 
 Open the panel with **Ctrl + Alt + Y**, or use the command registered in the Tampermonkey menu.
+
+
+## 2.4.0 preview (in development)
+
+A separate preview file is available; the stable `Master-Hub.user.js` remains at 2.3.3 and has not been replaced. The preview is based on the 2.3.3 source and introduces a compact 320 px panel with module search, an active-module-only filter, active/total counts, and per-module information/settings controls. Existing module keys and stored settings were retained in this preview edit.
+
+- [Open the 2.4.0 preview userscript](./Master-Hub-2.4.0-preview.user.js)
+- [Preview syntax workflow run #24](https://github.com/efem360/Tampermonkey-Scripts/actions/runs/47111486436) — passed `node --check`.
+- No live browser test has been performed. Full bundled-module teardown, async error handling, Trusted Types review, host-specific behavior and mobile layout remain open work. See ROADMAP and the issue log.
 
 ## Included modules
 
