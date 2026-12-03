@@ -152,7 +152,7 @@ Solution direction: Inventory every HTML/script/scriptURL injection sink; build 
 
 [FIX-014] AUTOPLAY OFF ELEMENT WAIT AND TEARDOWN
 Status: IMPLEMENTED IN 2.3.4 CANDIDATE SOURCE — NO LIVE TEST
-querySelectorAsync() now has a timeout. The required yt-playlist-manager wait rejects after 10 seconds; route-specific #video-preview and #shorts-player video elements use optional 2.5-second waits. Their absence no longer leaves the runner pending indefinitely. The cleanup callback removes the button/listeners, disconnects the Shorts observer, restores preview visibility and Shorts loop state, and restores the playlist manager's previous canAutoAdvance_ value.
+querySelectorAsync() now has a timeout. The required yt-playlist-manager wait rejects after 10 seconds; route-specific #video-preview and #shorts-player video elements use optional 2.5-second waits. Their absence no longer leaves the runner pending indefinitely. The cleanup callback removes the button/listeners, disconnects the Shorts observer, reinserts the removed preview node at its former parent/position and restores Shorts loop state, and restores the playlist manager's previous canAutoAdvance_ value.
 
 [ISSUE-008] AUTOPLAY OFF COULD WAIT FOREVER FOR OPTIONAL ELEMENTS
 Status: FIXED IN 2.3.4 CANDIDATE SOURCE — LIVE TEST REQUIRED
