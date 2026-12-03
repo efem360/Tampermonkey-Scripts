@@ -140,6 +140,10 @@ Asenkron başlangıç reddi geldiğinde moduleInstances kaydı artık aynı örn
 AÇIK KALAN TEKNİK SORUNLAR
 ============================================================
 
+[FIX-015] ENTEGRE MODÜLLERİN ALAN ADI KONTROLLERİ KAYNAK METADATA İLE EŞLEŞTİRİLDİ
+Durum: 2.3.4 ADAY KODUNDA UYGULANDI
+BUNDLED_MODULE_HOSTS tablosu, her entegre modülün özgün @match kapsamını tanımlar. Böylece yalnızca www.youtube.com üzerinde çalışması gereken Hız Kontrol Paneli, Premium Logo, Canlı Sohbeti Varsayılan Gizle vb. modüller m.youtube.com gibi desteklenmeyen alt alan adlarında başlatılmaz. YouTube Music ve Studio modüllerinin host kapsamı da açıkça tanımlandı.
+
 [ISSUE-006] DİĞER ENTEGRE MODÜLLERDE TEMİZLEME GERİ ÇAĞRISI EKSİK
 Durum: KAYNAK KODDAN DOĞRULANDI
 2.3.4 adayı Hız Kontrol Paneli, Katıla Özel Videoları Gizle, Kompakt Görünüm, Otomatik Oynatmayı Kapat ve Gökkuşağı Teması için cleanup sağlar. Abone Kanal Vurgulayıcı, Abonelik Filtresi, Canlı Sohbeti Varsayılan Gizle, Premium Logo, YouTube Music Kontrol Merkezi, Otomatik Video Özetleyici, Yapay Zekâ İçerik Filtresi ve Yorumcu İsimlerini Göster modüllerinde tam yerinde cleanup henüz sağlanmadı. Bu sekiz modülün kapatılması sayfa yenileme geri dönüşünü kullanır.
@@ -165,7 +169,7 @@ Gereken: Her runner'ın başlatma Promise'ini dışarı döndürmesi; event call
 
 [TEST-003] 2.3.4 ADAYI SÖZDİZİMİ
 Durum: BAŞARILI — GITHUB ACTIONS RUN #12
-Run ID 47005974564, commit d33c7ba4bf7c4c11a90b70804c74267379b5468b. Projedeki tüm JavaScript dosyaları için node --check başarılı. Bu statik sözdizimi kontrolüdür; modül teardown davranışını veya canlı YouTube uyumluluğunu kanıtlamaz.
+Run ID 47006775912, commit a807d31196593f0993d80409998c09d40ddb649d. Projedeki tüm JavaScript dosyaları için node --check başarılı. Bu statik sözdizimi kontrolüdür; modül teardown davranışını veya canlı YouTube uyumluluğunu kanıtlamaz. Alan adı kontrollerini ekleyen son commit için yeni CI çalıştırması bekleniyor.
 
 [TEST-004] 2.3.4 ADAYI YEDEĞİ
 Durum: SHA EŞLEŞMESİ DOĞRULANDI
