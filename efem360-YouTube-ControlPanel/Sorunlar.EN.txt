@@ -1,6 +1,6 @@
-efem360 YouTube Control Panel — 2.3.1 CODE REVIEW AND ISSUE LOG
+efem360 YouTube Control Panel — 2.3.2 CODE REVIEW AND ISSUE LOG
 Date: 2026-12-03
-Scope: Master-Hub.user.js 2.3.1, source inventory, release backups and project documentation.
+Scope: Master-Hub.user.js 2.3.2, source inventory, release backups and project documentation.
 Verification: GitHub source inspection and repository change checks.
 Live Chrome + Tampermonkey end-to-end testing WAS NOT PERFORMED.
 
@@ -32,6 +32,10 @@ Status: FIXED IN SOURCE
 The source CSS rule * { outline: none } was changed to outline: revert. A reduced-animation rule was added for prefers-reduced-motion.
 
 ============================================================
+[FIX-006] BLACKLIST PANEL DRAG LISTENERS WERE NOT CLEANED UP
+Status: FIXED IN 2.3.2 SOURCE
+The Blacklist module had its own makeDraggable() function assigning document.onmousemove and document.onmouseup. Those handlers could remain after panel close/recreation and overwrite page handlers. Pointer Events with AbortController are now used, and cleanup is called on panel close, recreation and module cleanup. The active source no longer assigns document.onmousemove/document.onmouseup.
+
 OPEN DESIGN LIMITATIONS
 ============================================================
 
@@ -80,6 +84,7 @@ REPOSITORY LAYOUT
 
 [REPO-001] RELEASE BACKUPS MOVED INTO BACKUP
 - Backup/Master-Hub-2.2.0-backup.user.js SHA: 4a6d8e45a93331bba2c4017a9979885bac876910
+- Backup/Master-Hub-2.3.1-backup.user.js SHA: da8b238da9add49059750ae5cf057e4a29d1db9e
 - Backup/Master-Hub-2.3.0-backup.user.js SHA: b86626519af7e0f12d80a5f62be02c06b3aca781
 Both copies were verified against their source files using Git blob SHA.
 
