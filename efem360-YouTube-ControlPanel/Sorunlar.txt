@@ -1,6 +1,6 @@
-efem360 YouTube Control Panel — 2.3.1 KOD İNCELEME VE SORUN KAYDI
+efem360 YouTube Control Panel — 2.3.2 KOD İNCELEME VE SORUN KAYDI
 Tarih: 2026-12-03
-Kapsam: Master-Hub.user.js 2.3.1, Kaynaklar envanteri, sürüm arşivi ve proje dokümantasyonu.
+Kapsam: Master-Hub.user.js 2.3.2, Kaynaklar envanteri, sürüm arşivi ve proje dokümantasyonu.
 Doğrulama: GitHub kaynak dosyalarının incelenmesi ve repository değişikliklerinin kontrolü.
 Canlı Chrome + Tampermonkey uçtan uca testi YAPILMADI.
 
@@ -32,6 +32,10 @@ Durum: KODDA DÜZELTİLDİ
 Kaynak CSS içindeki genel * { outline: none } kuralı outline: revert olarak değiştirildi. prefers-reduced-motion tercihi için animasyon/geçiş azaltma kuralı eklendi.
 
 ============================================================
+[FIX-006] KARALİSTE PANELİ SÜRÜKLEME DİNLEYİCİLERİ TEMİZLENMİYORDU
+Durum: 2.3.2 KODDA DÜZELTİLDİ
+Karaliste modülünün kendi makeDraggable() işlevi de document.onmousemove ve document.onmouseup özelliklerini atıyordu. Panel kapatıldığında veya yeniden oluşturulduğunda bu handler'lar kalabiliyor ve sayfanın mevcut handler'larını ezebiliyordu. Pointer Events + AbortController kullanıldı; panel kapatma, yeniden oluşturma ve modül cleanup yollarına dinleyici temizliği eklendi. Aktif dosyada artık document.onmousemove/document.onmouseup ataması yok.
+
 DEVAM EDEN TASARIM EKSİKLERİ
 ============================================================
 
@@ -80,6 +84,7 @@ DEPO DÜZENİ
 
 [REPO-001] YEDEKLER BACKUP KLASÖRÜNE TAŞINDI
 - Backup/Master-Hub-2.2.0-backup.user.js SHA: 4a6d8e45a93331bba2c4017a9979885bac876910
+- Backup/Master-Hub-2.3.1-backup.user.js SHA: da8b238da9add49059750ae5cf057e4a29d1db9e
 - Backup/Master-Hub-2.3.0-backup.user.js SHA: b86626519af7e0f12d80a5f62be02c06b3aca781
 Her iki yedek, kaynak dosyalarıyla Git blob SHA karşılaştırılarak doğrulandı.
 
