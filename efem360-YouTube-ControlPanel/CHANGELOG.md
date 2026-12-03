@@ -18,7 +18,7 @@ All notable released changes are recorded here. Planned work is tracked in ROADM
 - Bundled modules now have per-module host guards matching their original userscript @match declarations.
 
 ### Verification and known limitations
-- GitHub Actions run #17 passed `node --check` for all project JavaScript files after the Autoplay Off teardown changes (run ID 47006775912).
+- GitHub Actions run #18 passed `node --check` for all project JavaScript files after the host-guard changes (run ID 47006836569). Run #17 had also passed after the Autoplay Off teardown changes (run ID 47006775912).
 - This is an unreleased development candidate; the default branch remains at 2.3.3.
 - No live Chrome + Tampermonkey test was performed.
 - Cleanup is still missing from other bundled modules. The pass-through Trusted Types default policy remains under review.
