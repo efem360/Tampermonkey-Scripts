@@ -2,7 +2,11 @@
 
 This file tracks future work and current priorities. It is not proof that an item is complete. Keep it synchronized with ROADMAP.TR.MD.
 
-## Current release: 2.3.2
+## Current release: 2.3.3
+
+### 2.3.3 verification
+- [x] Escape remembered Blacklist search text before inserting it into an HTML attribute.
+- [x] GitHub Actions run #10 passed syntax validation for all project JavaScript files (run ID 47000458063).
 
 ### 2.3.2 verification
 - [x] GitHub Actions run #8 passed node --check for all project JavaScript files (run ID 47000099457).
@@ -24,6 +28,7 @@ This file tracks future work and current priorities. It is not proof that an ite
 - [ ] Audit asynchronous startup and cancellation paths in every bundled source module.
 - [ ] Verify that all observers, intervals, timeouts, event listeners, injected styles and UI nodes are released.
 - [ ] Add module-specific failure reporting and state recovery.
+- [ ] Review the pass-through default Trusted Types policy and replace it with a scoped approach without breaking YouTube compatibility.
 
 ### Priority 1 — Consolidation and compatibility
 - [x] Integrate Rainbow Theme without its original global focus-outline suppression.
