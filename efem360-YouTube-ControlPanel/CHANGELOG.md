@@ -2,6 +2,25 @@
 
 All notable released changes are recorded here. Planned work is tracked in ROADMAP.md. Keep this file synchronized with CHANGELOG.TR.MD.
 
+## [2.3.4] - Unreleased development candidate
+
+### Changed
+- The userscript header now reports 19 modules.
+- Bundled module shutdown uses an in-place cleanup callback when that module provides one; modules without cleanup retain the page-reload fallback.
+
+### Fixed
+- Speed Control now removes its navigation listener, MutationObserver, timers, video rate-change listeners and injected controls when stopped.
+- Members-only Hide now disconnects both observers, aborts its event listeners, removes its style and restores hidden cards when stopped.
+- Compact View now clears its interval, removes its style and restores modified thumbnail widths when stopped.
+- Rainbow Theme now owns and removes its injected style element.
+- Late startup rejections from a module instance that has already been removed no longer emit a stale failure notification.
+
+### Verification and known limitations
+- GitHub Actions run #12 passed `node --check` for all project JavaScript files (run ID 47005974564).
+- This is an unreleased development candidate; the default branch remains at 2.3.3.
+- No live Chrome + Tampermonkey test was performed.
+- Cleanup is still missing from other bundled modules. The pass-through Trusted Types default policy remains under review.
+
 ## [2.3.3] - 2026-12-03
 
 ### Fixed
