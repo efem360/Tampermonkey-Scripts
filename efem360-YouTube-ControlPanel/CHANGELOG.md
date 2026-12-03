@@ -2,6 +2,21 @@
 
 All notable released changes are recorded here. Planned work is tracked in ROADMAP.md. Keep this file synchronized with CHANGELOG.TR.MD.
 
+## [2.4.0] - In development
+
+### Added
+- Begin a compact, searchable control panel with module and enabled counters.
+- Use scoped `AbortController` listeners for panel controls and Escape-to-close behavior.
+- Keep the panel responsive on narrow viewports and use text nodes for module labels.
+
+### Changed
+- Preserve 2.3.3 as the stable `main` release while 2.4.0 is developed on `develop/master-hub-2.4.0`.
+
+### Not yet resolved
+- Bundled modules without cleanup callbacks still require a page reload to switch off safely.
+- Trusted Types pass-through policy review remains open.
+- Browser runtime/E2E validation has not been performed.
+
 ## [2.3.3] - 2026-12-03
 
 ### Fixed
