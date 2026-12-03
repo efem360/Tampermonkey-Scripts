@@ -15,9 +15,10 @@ All notable released changes are recorded here. Planned work is tracked in ROADM
 - Autoplay Off now applies timeouts to DOM-element waits, treats route-specific preview/Shorts elements as optional, and returns cleanup for its observers, listeners, button and changed playback settings.
 - Rainbow Theme now owns and removes its injected style element.
 - Late startup rejections from a module instance that has already been removed no longer emit a stale failure notification.
+- Bundled modules now have per-module host guards matching their original userscript @match declarations.
 
 ### Verification and known limitations
-- GitHub Actions run #12 passed `node --check` for all project JavaScript files (run ID 47005974564).
+- GitHub Actions run #17 passed `node --check` for all project JavaScript files after the Autoplay Off teardown changes (run ID 47006775912).
 - This is an unreleased development candidate; the default branch remains at 2.3.3.
 - No live Chrome + Tampermonkey test was performed.
 - Cleanup is still missing from other bundled modules. The pass-through Trusted Types default policy remains under review.
