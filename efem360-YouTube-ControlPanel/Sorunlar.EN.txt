@@ -130,3 +130,32 @@ Known preview risks requiring review:
 - Confirm every info/settings action and toggle works for every module.
 - Complete ISSUE-001, ISSUE-004 and ISSUE-005 before calling the build stable.
 
+
+
+============================================================
+[TEST-003] 2.4.0 PREVIEW — FIRST USER TEST FEEDBACK
+============================================================
+Date: 2026-12-03
+Status: REPORTED BY USER DURING LIVE TEST
+
+Test scope:
+- User opened the control panel with Ctrl+Alt+Y.
+- User briefly used the panel and tried several features.
+- User reported that the feature related to members-only videos did not work.
+- User reported that the panel still feels too tall/vertical despite its 320 px width and requested a more minimal layout.
+
+Tracking:
+- GitHub Issue #2: Members-only video hiding module does not work.
+- GitHub Issue #3: Redesign the main panel into a more compact layout instead of a tall vertical list.
+
+Technical review notes:
+- Related module key: membersOnlyHide; source function: runMembersOnlyHide().
+- The implementation matches badge text/aria-label and hides cards through MutationObservers.
+- Root cause is not confirmed. Badge selectors/text, SPA navigation and DOM lifecycle must be investigated.
+- The module source creates a second MutationObserver and navigation event listeners without an evident cleanup path; include this in lifecycle review.
+- The exact page type and YouTube UI language used in the test are not yet known.
+
+This is an observation from the first live user test, not proof that the module fails on every page type or that the root cause has been identified.
+
+Panel design decision:
+A 320 px width alone did not make the panel sufficiently minimal. Redesign the tall vertical list to improve information density while preserving module identifiers and stored setting keys.
