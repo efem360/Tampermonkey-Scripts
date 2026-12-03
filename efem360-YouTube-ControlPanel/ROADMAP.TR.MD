@@ -11,6 +11,7 @@ Bu dosya gelecekteki işleri ve mevcut öncelikleri izler. Bir işin tamamlandı
 - [x] Entegre modül kapatılırken varsa temizleme geri çağrısını kullan; yoksa sayfa yenileme geri dönüşünü koru.
 - [x] Modül örneği kaldırıldıktan sonra gelen geç başlatma hatalarını yok say.
 - [x] Userscript başlığındaki modül sayısını 19 olarak düzelt.
+- [x] Entegre modüllerin alan adı kontrollerini kaynak userscript @match tanımlarıyla eşleştir.
 - [x] GitHub Actions 12. çalıştırması tüm proje JavaScript dosyalarında sözdizimi kontrolünü geçti (run ID 47005974564).
 - [ ] Birleştirmeden önce adayı gerçek Chrome + Tampermonkey oturumunda incele ve test et.
 
