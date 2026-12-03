@@ -50,8 +50,8 @@ Dosya adı veya klasör konumu değiştirilirse dört URL alanı da yeniden kont
 
 ## Master Hub entegrasyon durumu
 
-- Proje kökündeki Master Hub 2.3.1, altı yerleşik ve 13 entegre modül içerir.
-- Gökkuşağı Teması ve Animasyonlar 2.3.1'e entegre edildi.
+- Proje kökündeki Master Hub 2.3.3, altı yerleşik ve 13 entegre modül içerir.
+- Gökkuşağı Teması ve Animasyonlar 2.3.3'e entegre edildi.
 - Akıllı Otomatik Beğeni, yerleşik Otomatik Beğeni ile örtüşür; ikinci bir motor olarak entegre edilmemiştir.
 - Kullanıcı Engelleyici, yerleşik Karaliste ile örtüşür ve harici GM4 polyfill yükler; entegre edilmemiştir.
 - Yorum Sütunu ve Temizlik Düzeni, mevcut Yorumları Yana Taşı CSS'siyle örtüşür; yinelenen modül olarak entegre edilmemiştir.
