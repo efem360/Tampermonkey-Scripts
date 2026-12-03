@@ -1,8 +1,16 @@
 # Geliştirme Yol Haritası
 
+## 2.4.0 önizleme durumu
+- [x] 2.3.3 tabanından ayrı önizleme userscript'i oluştur; kararlı userscript'i değiştirme.
+- [x] Kompakt panel, modül arama, yalnızca aktif modül filtresi, modül sayacı ve bilgi/ayar kontrollerini ekle.
+- [x] Önizleme düzenlemesinde modül tanımlayıcılarını ve kayıtlı ayar anahtarlarını koru.
+- [x] GitHub Actions 24. çalıştırması JavaScript sözdizimi kontrolünü geçti (run ID 47111486436).
+- [ ] Panel davranışını masaüstü ve mobil YouTube düzenlerinde doğrula.
+- [ ] YouTube, YouTube Music ve Studio üzerinde alan adı filtrelemesini ve modül kullanılabilirliğini incele.
+
 Bu dosya gelecekteki işleri ve mevcut öncelikleri izler. Bir işin tamamlandığının kanıtı değildir. ROADMAP.md ile eş zamanlı güncellenmelidir.
 
-## Güncel sürüm: 2.3.3
+## Kararlı sürüm: 2.3.3 · Geliştirme önizlemesi: 2.4.0
 
 ### 2.3.3 doğrulaması
 - [x] Hatırlanan Karaliste arama metnini HTML niteliğine eklemeden önce kaçır.
