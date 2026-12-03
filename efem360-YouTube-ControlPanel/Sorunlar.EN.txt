@@ -71,8 +71,8 @@ Status: NOT TESTED
 The user's Chrome/Tampermonkey session was not controlled in this environment. Module behavior, live DOM, account-dependent APIs, YouTube Music, Studio and SPA navigation were not verified in a live session.
 
 [TEST-002] JAVASCRIPT SYNTAX
-Status: POST-2.3.1 GITHUB ACTIONS RESULT MUST BE CHECKED
-The repository workflow runs node --check. This is parsing/syntax validation only; it is not runtime or end-to-end testing.
+Status: PASSED — GITHUB ACTIONS RUN #6
+GitHub Actions run ID 46999841926 successfully ran node --check against every JavaScript file in the project directory. This is parsing/syntax validation only; it is not runtime or end-to-end testing.
 
 ============================================================
 REPOSITORY LAYOUT
@@ -84,7 +84,7 @@ REPOSITORY LAYOUT
 Both copies were verified against their source files using Git blob SHA.
 
 [REPO-002] DOCUMENTATION STRUCTURE SIMPLIFIED
-Per user instruction, Security, Tests, Docs, Contributing and LICENSE.TR.MD are being removed. LICENSE (GPL-3.0), paired README files, CHANGELOG, ROADMAP, issue logs, source inventory and Backup guides are retained.
+Per user instruction, Security, Tests, Docs, Contributing and LICENSE.TR.MD have been removed. LICENSE (GPL-3.0), paired README files, CHANGELOG, ROADMAP, issue logs, source inventory and Backup guides are retained.
 
 NOTE:
 This log records source review and repository operations. It does not claim live browser testing or verified behavior in the user's environment.
