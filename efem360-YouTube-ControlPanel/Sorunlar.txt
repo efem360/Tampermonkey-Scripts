@@ -152,7 +152,7 @@ Ana betik createHTML/createScript/createScriptURL girdilerini aynen döndüren d
 
 [FIX-014] OTOMATİK OYNATMAYI KAPAT ELEMENT BEKLEYİŞİ VE TEMİZLİĞİ
 Durum: 2.3.4 ADAY KODUNDA UYGULANDI — CANLI TEST YOK
-querySelectorAsync() artık zaman aşımıyla çalışıyor. Zorunlu yt-playlist-manager 10 saniyede bulunmazsa başlangıç reddediliyor; sayfaya özgü #video-preview ve #shorts-player video öğeleri 2,5 saniyelik isteğe bağlı bekleyişle aranıyor. Bulunmamaları runner'ı süresiz 'starting' durumunda bırakmıyor. Modül cleanup geri çağrısı; düğme ve event listener'ları kaldırıyor, Shorts gözlemcisini ayırıyor, preview görünürlüğünü ve Shorts loop değerini geri yüklüyor, playlist manager'ın önceki canAutoAdvance_ değerini geri koyuyor.
+querySelectorAsync() artık zaman aşımıyla çalışıyor. Zorunlu yt-playlist-manager 10 saniyede bulunmazsa başlangıç reddediliyor; sayfaya özgü #video-preview ve #shorts-player video öğeleri 2,5 saniyelik isteğe bağlı bekleyişle aranıyor. Bulunmamaları runner'ı süresiz 'starting' durumunda bırakmıyor. Modül cleanup geri çağrısı; düğme ve event listener'ları kaldırıyor, Shorts gözlemcisini ayırıyor, DOM'dan çıkarılan preview öğesini eski ebeveyn/konumuna geri ekliyor ve Shorts loop değerini geri yüklüyor, playlist manager'ın önceki canAutoAdvance_ değerini geri koyuyor.
 
 [ISSUE-008] OTOMATİK OYNATMAYI KAPAT MODÜLÜNDE SONSUZ BEKLEYEBİLEN ELEMENT BEKLEYİCİSİ
 Durum: 2.3.4 ADAYINDA KOD DÜZEYİNDE ÇÖZÜLDÜ — CANLI TEST GEREKLİ
