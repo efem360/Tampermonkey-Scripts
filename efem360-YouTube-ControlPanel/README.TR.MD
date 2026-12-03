@@ -76,7 +76,7 @@ Tam envanter ve kaynak düzeyindeki notlar için [Kaynaklar/README.TR.MD](./Kayn
 
 ## Doğrulama durumu
 
-2.3.1 kaynak kodu depoda güncellendi. Depo GitHub Actions iş akışı bu proje klasöründeki JavaScript dosyalarına node --check uygular. Sözdizimi kontrolünün başarılı olduğu ancak bu sürümü tetikleyen iş akışı tamamlanıp sonucu doğrulandıktan sonra yazılacaktır.
+2.3.1 kaynak kodu depoda güncellendi. Depo GitHub Actions iş akışı bu proje klasöründeki JavaScript dosyalarına node --check uygular. GitHub Actions 6. çalıştırması başarıyla tamamlandı (run ID 46999841926). Proje klasöründeki tüm JavaScript dosyalarına node --check uygulandı. [İş akışı sonucunu görüntüle](https://github.com/efem360/Tampermonkey-Scripts/actions/runs/46999841926).
 
 Sözdizimi kontrolü yalnızca statik doğrulamadır. YouTube DOM seçicilerinin, dahili API'lerin, hesaba bağlı davranışların, SPA gezinmesinin veya modüllerin canlı tarayıcıdaki davranışının doğru olduğunu kanıtlamaz. Bu güncelleme kapsamında gerçek Chrome + Tampermonkey oturumunda uçtan uca test yapılmadı.
 
