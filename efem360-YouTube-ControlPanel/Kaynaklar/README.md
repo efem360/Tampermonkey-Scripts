@@ -52,7 +52,8 @@ If a filename or directory location changes, all four URL fields must be reviewe
 
 - The project-root **Master Hub 2.3.1** contains six built-in modules and 13 bundled modules.
 - The later-added feature scripts were reviewed for 2.3.1. Rainbow Theme is integrated; overlapping or unsafe sources remain standalone.
-- Smart Automatic Like overlaps with the built-in Automatic Like module; User Blocker overlaps with the built-in Blacklist module and loads an external GM4 polyfill; it is not integrated. Running both separately before consolidation may cause duplicate behavior.
+- Smart Automatic Like overlaps with the built-in Automatic Like module; it is not integrated as a second engine.
+- User Blocker overlaps with the built-in Blacklist module and loads an external GM4 polyfill; it is not integrated.
 - The Tabbed View file has the same JavaScript body as the Age Restriction Bypass file. It does not implement tabs and is not integrated.
 - The Age Restriction Bypass script uses third-party proxy endpoints and is not integrated.
 - Comment Column and Layout Cleanup overlaps with the existing Move Comments to Side CSS and is not integrated as a duplicate module.\n- YouTube Music Control Center is intended for the `music.youtube.com` host.
