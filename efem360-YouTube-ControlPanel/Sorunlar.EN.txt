@@ -140,6 +140,10 @@ If an asynchronous startup rejection arrives after moduleInstances no longer con
 OPEN TECHNICAL ISSUES
 ============================================================
 
+[FIX-015] BUNDLED MODULE HOST GUARDS NOW MATCH SOURCE METADATA
+Status: IMPLEMENTED IN 2.3.4 CANDIDATE SOURCE
+The BUNDLED_MODULE_HOSTS table records each integrated module's original @match scope. Modules intended only for www.youtube.com (such as Speed Control, Premium Logo and Live Chat Hide) are no longer started on unsupported subdomains such as m.youtube.com. YouTube Music and Studio module host scopes are explicitly defined.
+
 [ISSUE-006] OTHER BUNDLED MODULES STILL LACK CLEANUP CALLBACKS
 Status: VERIFIED FROM SOURCE
 The 2.3.4 candidate adds cleanup for Speed Control, Members-only Hide, Compact View, Autoplay Off and Rainbow Theme. Subscriber Highlight, Subscription Filter, Live Chat Hide by Default, Premium Logo, YouTube Music Control Center, Auto Summarize, AI Filter and Commenter Names still lack complete in-place cleanup. Disabling these eight modules uses the page-reload fallback.
@@ -165,7 +169,7 @@ Required: Return each runner's startup Promise; add try/catch or a central repor
 
 [TEST-003] 2.3.4 CANDIDATE SYNTAX
 Status: PASSED — GITHUB ACTIONS RUN #12
-Run ID 47005974564, commit d33c7ba4bf7c4c11a90b70804c74267379b5468b. node --check passed for every JavaScript file in the project. This is static syntax validation; it does not prove module teardown behavior or live YouTube compatibility.
+Run ID 47006775912, commit a807d31196593f0993d80409998c09d40ddb649d. node --check passed for every JavaScript file in the project. This is static syntax validation; it does not prove module teardown behavior or live YouTube compatibility. A new CI run is pending for the subsequent host-guard commit.
 
 [TEST-004] 2.3.4 CANDIDATE BACKUP
 Status: SHA MATCH VERIFIED
