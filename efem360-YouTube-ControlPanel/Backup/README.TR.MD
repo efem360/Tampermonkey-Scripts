@@ -12,7 +12,7 @@ Bu klasör, yayımlanmış Master Hub userscript sürümlerinin değiştirilemez
 | 2.3.1 | [Master-Hub-2.3.1-backup.user.js](./Master-Hub-2.3.1-backup.user.js) | da8b238da9add49059750ae5cf057e4a29d1db9e |
 | 2.3.0 | [Master-Hub-2.3.0-backup.user.js](./Master-Hub-2.3.0-backup.user.js) | b86626519af7e0f12d80a5f62be02c06b3aca781 |
 
-Aktif sürüm, proje kökündeki Master-Hub.user.js dosyasında 2.3.3'tür. 2.2.0 yedeği proje kökünden bu klasöre taşındı ve Git blob SHA değeri değişmedi. 2.3.0 dosyası, aktif dosyanın yerine 2.3.1 konmadan önce buraya kopyalandı; Git blob SHA değeri önceki aktif dosyayla aynıdır.
+Aktif sürüm, proje kökündeki Master-Hub.user.js dosyasında 2.3.3'tür. 2.2.0 yedeği proje kökünden bu klasöre taşındı ve Git blob SHA değeri değişmedi. 2.3.0, 2.3.1 ve 2.3.2 sürümleri, sonraki sürüm aktif dosyanın yerini almadan önce buraya kopyalandı. Her kopya yeniden alınarak Git blob SHA değerinin önceki aktif dosyayla aynı olduğu doğrulandı.
 
 ## Her yeni sürüm için zorunlu prosedür
 
