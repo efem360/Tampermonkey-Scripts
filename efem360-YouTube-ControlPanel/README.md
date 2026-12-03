@@ -77,7 +77,7 @@ See [Kaynaklar/README.md](./Kaynaklar/README.md) for the complete inventory and 
 
 ## Verification status
 
-The 2.3.1 source has been updated in the repository. A repository GitHub Actions workflow runs node --check against JavaScript files under this project directory. GitHub Actions run #6 completed successfully (run ID 46999841926). It ran node --check against all JavaScript files under this project directory. [View the workflow run](https://github.com/efem360/Tampermonkey-Scripts/actions/runs/46999841926).
+The 2.3.1 source has been updated in the repository. A repository GitHub Actions workflow runs node --check against JavaScript files under this project directory. GitHub Actions run #8 for 2.3.2 completed successfully (run ID 47000099457). It ran node --check against all JavaScript files under this project directory. [View the 2.3.2 workflow run](https://github.com/efem360/Tampermonkey-Scripts/actions/runs/47000099457).
 
 A syntax check is static validation only. It does not prove that YouTube DOM selectors, internal APIs, account-dependent behavior, SPA navigation or module behavior work in a live browser. No live Chrome + Tampermonkey end-to-end test was performed as part of this update.
 
