@@ -58,7 +58,7 @@ If a filename or directory location changes, all four URL fields must be reviewe
 - The Age Restriction Bypass script uses third-party proxy endpoints and is not integrated.
 - Comment Column and Layout Cleanup overlaps with the existing Move Comments to Side CSS and is not integrated as a duplicate module.
 - YouTube Music Control Center is intended for the `music.youtube.com` host.
-- The 2.3.4 candidate branch (`dev/master-hub-2.3.4-lifecycle-security`) uses in-place cleanup for five modules only. Other bundled modules still rely on page reload when disabled.
+- The 2.3.4 candidate branch (`dev/master-hub-2.3.4-lifecycle-security`) uses in-place cleanup for five modules only and enforces per-module host guards based on source @match metadata. Other bundled modules still rely on page reload when disabled.
 
 ## Technical notes
 
