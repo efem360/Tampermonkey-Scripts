@@ -1,6 +1,6 @@
-efem360 YouTube Control Panel — 2.3.2 CODE REVIEW AND ISSUE LOG
+efem360 YouTube Control Panel — 2.3.3 CODE REVIEW AND ISSUE LOG
 Date: 2026-12-03
-Scope: Master-Hub.user.js 2.3.2, source inventory, release backups and project documentation.
+Scope: Master-Hub.user.js 2.3.3, source inventory, release backups and project documentation.
 Verification: GitHub source inspection and repository change checks.
 Live Chrome + Tampermonkey end-to-end testing WAS NOT PERFORMED.
 
@@ -36,6 +36,10 @@ The source CSS rule * { outline: none } was changed to outline: revert. A reduce
 Status: FIXED IN 2.3.2 SOURCE
 The Blacklist module had its own makeDraggable() function assigning document.onmousemove and document.onmouseup. Those handlers could remain after panel close/recreation and overwrite page handlers. Pointer Events with AbortController are now used, and cleanup is called on panel close, recreation and module cleanup. The active source no longer assigns document.onmousemove/document.onmouseup.
 
+[FIX-007] BLACKLIST SEARCH TEXT WAS INSERTED INTO AN HTML ATTRIBUTE WITHOUT ESCAPING
+Status: FIXED IN 2.3.3 SOURCE
+When the Blacklist panel was recreated, searchQuery was interpolated directly into the search input's value attribute. It is now escaped with escapeHtml() before insertion.
+
 OPEN DESIGN LIMITATIONS
 ============================================================
 
@@ -67,6 +71,10 @@ Status: REQUIRES DEEP RUNTIME TESTING
 Some source modules start their own IIFE/async flows. The outer runner's Promise handling cannot automatically catch every asynchronous error launched internally without being awaited. Error boundaries and cleanup need to be handled module by module.
 
 ============================================================
+[ISSUE-005] TRUSTED TYPES DEFAULT POLICY IS A PASS-THROUGH
+Status: SOURCE-LEVEL RISK OBSERVED — RUNTIME EFFECT NOT TESTED
+The main userscript creates a default Trusted Types policy that returns createHTML/createScript/createScriptURL inputs unchanged. A similar second check exists in the Premium Logo source block. Depending on the Tampermonkey execution world, this may broadly weaken Trusted Types enforcement. The current innerHTML usages and YouTube CSP behavior have not been tested in a live browser, so the policy was not removed blindly. A scoped policy/DOM API migration should be handled as a separate task.
+
 TEST / VERIFICATION LIMITS
 ============================================================
 
@@ -75,9 +83,10 @@ Status: NOT TESTED
 The user's Chrome/Tampermonkey session was not controlled in this environment. Module behavior, live DOM, account-dependent APIs, YouTube Music, Studio and SPA navigation were not verified in a live session.
 
 [TEST-002] JAVASCRIPT SYNTAX
-Status: PASSED FOR 2.3.1 AND 2.3.2
+Status: PASSED FOR 2.3.1, 2.3.2 AND 2.3.3
 - 2.3.1: GitHub Actions run #6, ID 46999841926 — node --check passed for all project JavaScript files.
 - 2.3.2: GitHub Actions run #8, ID 47000099457 — node --check passed for all project JavaScript files.
+- 2.3.3: GitHub Actions run #10, ID 47000458063 — node --check passed for all project JavaScript files.
 These checks validate parsing/syntax only; they are not runtime or end-to-end tests.
 
 ============================================================
@@ -86,6 +95,7 @@ REPOSITORY LAYOUT
 
 [REPO-001] RELEASE BACKUPS MOVED INTO BACKUP
 - Backup/Master-Hub-2.2.0-backup.user.js SHA: 4a6d8e45a93331bba2c4017a9979885bac876910
+- Backup/Master-Hub-2.3.2-backup.user.js SHA: ffc31d1c03b8be62ec99e2f5486085493b3278e1
 - Backup/Master-Hub-2.3.1-backup.user.js SHA: da8b238da9add49059750ae5cf057e4a29d1db9e
 - Backup/Master-Hub-2.3.0-backup.user.js SHA: b86626519af7e0f12d80a5f62be02c06b3aca781
 Both copies were verified against their source files using Git blob SHA.
