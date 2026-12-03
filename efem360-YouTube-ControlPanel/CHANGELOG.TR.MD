@@ -12,7 +12,8 @@ Yayımlanan sürümlerdeki önemli değişiklikler burada kaydedilir. Planlanan 
 - Hız Kontrol Paneli kapatıldığında gezinme dinleyicisi, MutationObserver, zamanlayıcılar, video ratechange dinleyicileri ve eklenen kontroller kaldırılıyor.
 - Katıla Özel Videoları Gizle kapatıldığında iki gözlemci ayrılıyor, olay dinleyicileri iptal ediliyor, stil kaldırılıyor ve gizlenen kartlar geri yükleniyor.
 - Kompakt Görünüm kapatıldığında interval ve stil kaldırılıyor; değiştirilen küçük resim genişlikleri eski değerlerine döndürülüyor.
-- Gökkuşağı Teması kendi stil öğesini yönetiyor ve kapatıldığında kaldırıyor.
+- Otomatik Oynatmayı Kapat modülünün DOM elemanı bekleyişlerine zaman aşımı eklendi; sayfaya özgü önizleme/Shorts öğeleri isteğe bağlı hale getirildi ve gözlemci, dinleyici, düğme ile değiştirilen oynatma ayarları için temizleme eklendi.
+- Gökkuşağı Teması kendi stil öğesini yönetiyor ve kapatıldığında kaldırılıyor.
 - Modül örneği kaldırıldıktan sonra gelen geç başlatma reddi artık eski bir hata bildirimi üretmiyor.
 
 ### Doğrulama ve bilinen sınırlamalar
