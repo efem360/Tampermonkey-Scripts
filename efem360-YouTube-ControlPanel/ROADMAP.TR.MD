@@ -2,7 +2,16 @@
 
 Bu dosya gelecekteki işleri ve mevcut öncelikleri izler. Bir işin tamamlandığının kanıtı değildir. ROADMAP.md ile eş zamanlı güncellenmelidir.
 
-## Güncel sürüm: 2.3.3
+## Güncel kararlı sürüm: 2.3.3
+
+## 2.4.0 — geliştirme aşamasında
+- [x] Ayrı geliştirme dalında kompakt ve aranabilir panel tasarımını başlat.
+- [x] Panel kapsamındaki olay dinleyicilerini temizle ve Esc ile kapatmayı ekle.
+- [ ] Entegre modüllere cleanup geri çağrıları ekle ve doğrula.
+- [ ] Hatalı Sekmeli Görünüm kaynağını düzelt; amaçlanan uygulamayı doğrulamadan entegre etme.
+- [ ] Slopout/Yapay Zekâ filtresinin kaynağını ve davranışını verilen kaynakla karşılaştır; benzer adları eşdeğerlik kanıtı sayma.
+- [ ] Trusted Types geçiş yapan varsayılan politikayı gözden geçir.
+- [ ] Birleştirmeden önce sözdizimi ve tarayıcı çalışma zamanı/uçtan uca testlerini çalıştır.
 
 ### 2.3.3 doğrulaması
 - [x] Hatırlanan Karaliste arama metnini HTML niteliğine eklemeden önce kaçır.
