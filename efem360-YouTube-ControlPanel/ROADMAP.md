@@ -4,6 +4,9 @@ This file tracks future work and current priorities. It is not proof that an ite
 
 ## Current release: 2.3.2
 
+### 2.3.2 verification
+- [x] GitHub Actions run #8 passed node --check for all project JavaScript files (run ID 47000099457).
+
 ### Completed in 2.3.2
 - [x] Replace the Blacklist panel's global document mouse-handler assignments with scoped Pointer Events.
 - [x] Remove Blacklist panel drag listeners on close, recreate and module cleanup.
