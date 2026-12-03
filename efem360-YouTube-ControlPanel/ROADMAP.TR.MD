@@ -2,7 +2,11 @@
 
 Bu dosya gelecekteki işleri ve mevcut öncelikleri izler. Bir işin tamamlandığının kanıtı değildir. ROADMAP.md ile eş zamanlı güncellenmelidir.
 
-## Güncel sürüm: 2.3.2
+## Güncel sürüm: 2.3.3
+
+### 2.3.3 doğrulaması
+- [x] Hatırlanan Karaliste arama metnini HTML niteliğine eklemeden önce kaçır.
+- [x] GitHub Actions 10. çalıştırması tüm proje JavaScript dosyalarında sözdizimi kontrolünü geçti (run ID 47000458063).
 
 ### 2.3.2 doğrulaması
 - [x] GitHub Actions 8. çalıştırması tüm proje JavaScript dosyaları için node --check kontrolünü geçti (run ID 47000099457).
@@ -24,6 +28,7 @@ Bu dosya gelecekteki işleri ve mevcut öncelikleri izler. Bir işin tamamlandı
 - [ ] Tüm entegre kaynak modüllerde asenkron başlatma ve iptal yollarını denetle.
 - [ ] Tüm gözlemci, interval, timeout, olay dinleyicisi, stil ve arayüz öğelerinin kaldırıldığını doğrula.
 - [ ] Modül bazında hata raporlama ve durum kurtarma ekle.
+- [ ] Geçiş yapan varsayılan Trusted Types politikasını incele ve YouTube uyumluluğunu bozmadan kapsamı sınırlı bir yaklaşımla değiştir.
 
 ### Öncelik 1 — Birleştirme ve uyumluluk
 - [x] Gökkuşağı Teması'nı orijinal genel odak çerçevesi engellemesi olmadan entegre et.
