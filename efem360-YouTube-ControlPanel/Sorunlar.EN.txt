@@ -1,6 +1,7 @@
-efem360 YouTube Control Panel — 2.3.3 CODE REVIEW AND ISSUE LOG
+efem360 YouTube Control Panel — 2.3.4 DEVELOPMENT CANDIDATE ISSUE LOG
 Date: 2026-12-03
-Scope: Master-Hub.user.js 2.3.3, source inventory, release backups and project documentation.
+Scope: Master-Hub.user.js 2.3.4 development candidate; branch: dev/master-hub-2.3.4-lifecycle-security.
+The candidate has not been merged into the default branch; 2.3.3 remains the released version.
 Verification: GitHub source inspection and repository change checks.
 Live Chrome + Tampermonkey end-to-end testing WAS NOT PERFORMED.
 
@@ -105,3 +106,67 @@ Per user instruction, Security, Tests, Docs, Contributing and LICENSE.TR.MD have
 
 NOTE:
 This log records source review and repository operations. It does not claim live browser testing or verified behavior in the user's environment.
+
+
+============================================================
+IMPLEMENTED IN THE 2.3.4 DEVELOPMENT CANDIDATE
+============================================================
+
+[FIX-008] SPEED CONTROL TEARDOWN
+Status: IMPLEMENTED IN SOURCE — NO LIVE BROWSER TEST
+Stopping the module removes its yt-navigate-finish listener, MutationObserver, navigation/initial-injection/rate-restore timeouts, video ratechange listeners and injected controls.
+
+[FIX-009] MEMBERS-ONLY HIDE TEARDOWN
+Status: IMPLEMENTED IN SOURCE — NO LIVE BROWSER TEST
+The content and root DOM observers are disconnected; DOMContentLoaded and YouTube navigation listeners are removed through AbortController; injected CSS and hidden-card markers are cleaned up.
+
+[FIX-010] COMPACT VIEW TEARDOWN
+Status: IMPLEMENTED IN SOURCE — NO LIVE BROWSER TEST
+The five-second interval and style element are removed, and modified thumbnail inline width values are restored.
+
+[FIX-011] RAINBOW THEME STYLE OWNERSHIP
+Status: IMPLEMENTED IN SOURCE — NO LIVE BROWSER TEST
+The theme now creates its own style element and returns a cleanup callback that removes it.
+
+[FIX-012] STOP BUNDLED MODULES IN PLACE WHEN CLEANUP EXISTS
+Status: IMPLEMENTED IN SOURCE
+When a bundled module is disabled, stopModule() is used if a cleanup callback has been registered. If no callback exists or startup has not completed, the safe page-reload fallback remains. This does not mean all modules now support in-place shutdown.
+
+[FIX-013] SUPPRESS LATE STARTUP ERRORS FROM REMOVED MODULE INSTANCES
+Status: IMPLEMENTED IN SOURCE
+If an asynchronous startup rejection arrives after moduleInstances no longer contains the same instance, no stale failure notification is emitted.
+
+============================================================
+OPEN TECHNICAL ISSUES
+============================================================
+
+[ISSUE-006] OTHER BUNDLED MODULES STILL LACK CLEANUP CALLBACKS
+Status: VERIFIED FROM SOURCE
+The 2.3.4 candidate adds cleanup only for Speed Control, Members-only Hide, Compact View and Rainbow Theme. Subscriber Highlight, Subscription Filter, Live Chat Hide by Default, Premium Logo, YouTube Music Control Center, Autoplay Off, Auto Summarize, AI Filter and Commenter Names still lack complete in-place cleanup. Disabling these modules uses the page-reload fallback.
+Required: Each module must own and release its timers, observers, listeners, DOM nodes, styles and any network requests.
+
+[ISSUE-007] TRUSTED TYPES PASS-THROUGH DEFAULT POLICY
+Status: VERIFIED IN SOURCE — NO SAFE MIGRATION APPLIED
+The main userscript creates a default policy that returns createHTML/createScript/createScriptURL inputs unchanged. The Premium Logo source contains the same legacy compatibility approach. The W3C Trusted Types specification explicitly warns that a no-op/pass-through default policy can defeat the benefits of Trusted Types: https://www.w3.org/TR/trusted-types/ .
+Solution direction: Inventory every HTML/script/scriptURL injection sink; build static UI with DOM APIs; write dynamic text with textContent/setAttribute; create TrustedHTML with a reviewed sanitizer only where HTML is required; then remove the pass-through default policy. Do not remove it blindly before testing Tampermonkey's @sandbox/execution context and YouTube CSP behavior. Official Tampermonkey sandbox documentation: https://www.tampermonkey.net/documentation.php#sandbox .
+
+[ISSUE-008] AUTOPLAY OFF CAN WAIT FOREVER FOR OPTIONAL ELEMENTS
+Status: VERIFIED FROM SOURCE
+querySelectorAsync() inside runAutoplayOff() has no timeout or AbortSignal. Selectors such as #video-preview and #shorts-player video may not exist on every page type. The runner can remain in 'starting' state and never return cleanup.
+Required: Add timeout/abort support; distinguish required from optional selectors; continue safely when optional elements are absent; allow startup cancellation.
+
+[ISSUE-009] NOT ALL BUNDLED ASYNC ERRORS REACH THE OUTER RUNNER
+Status: PARTIALLY IMPROVED — NOT FULLY FIXED
+The runner now catches Promise rejections returned to it. Some bundled sources still invoke their own IIFEs without returning the Promise to the outer runner; async event-listener callbacks also need their own error boundaries.
+Required: Return each runner's startup Promise; add try/catch or a central reporting boundary around asynchronous event callbacks.
+
+[TEST-003] 2.3.4 CANDIDATE SYNTAX
+Status: PASSED — GITHUB ACTIONS RUN #12
+Run ID 47005974564, commit d33c7ba4bf7c4c11a90b70804c74267379b5468b. node --check passed for every JavaScript file in the project. This is static syntax validation; it does not prove module teardown behavior or live YouTube compatibility.
+
+[TEST-004] 2.3.4 CANDIDATE BACKUP
+Status: SHA MATCH VERIFIED
+Backup/Master-Hub-2.3.3-backup.user.js Git blob SHA: 7eb48918f547706d524b69139574ee2489057a58. The backup was added to the development branch as an exact copy of the 2.3.3 active source.
+
+NOTE:
+2.3.4 exists only on the development branch and has not been released to the default branch. No live Chrome + Tampermonkey test was performed.
