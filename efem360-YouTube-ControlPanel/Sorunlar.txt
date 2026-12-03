@@ -1,6 +1,6 @@
-efem360 YouTube Control Panel — 2.3.2 KOD İNCELEME VE SORUN KAYDI
+efem360 YouTube Control Panel — 2.3.3 KOD İNCELEME VE SORUN KAYDI
 Tarih: 2026-12-03
-Kapsam: Master-Hub.user.js 2.3.2, Kaynaklar envanteri, sürüm arşivi ve proje dokümantasyonu.
+Kapsam: Master-Hub.user.js 2.3.3, Kaynaklar envanteri, sürüm arşivi ve proje dokümantasyonu.
 Doğrulama: GitHub kaynak dosyalarının incelenmesi ve repository değişikliklerinin kontrolü.
 Canlı Chrome + Tampermonkey uçtan uca testi YAPILMADI.
 
@@ -36,6 +36,10 @@ Kaynak CSS içindeki genel * { outline: none } kuralı outline: revert olarak de
 Durum: 2.3.2 KODDA DÜZELTİLDİ
 Karaliste modülünün kendi makeDraggable() işlevi de document.onmousemove ve document.onmouseup özelliklerini atıyordu. Panel kapatıldığında veya yeniden oluşturulduğunda bu handler'lar kalabiliyor ve sayfanın mevcut handler'larını ezebiliyordu. Pointer Events + AbortController kullanıldı; panel kapatma, yeniden oluşturma ve modül cleanup yollarına dinleyici temizliği eklendi. Aktif dosyada artık document.onmousemove/document.onmouseup ataması yok.
 
+[FIX-007] KARALİSTE ARAMA METNİ HTML NİTELİĞİNE KAÇIRILMADAN EKLENİYORDU
+Durum: 2.3.3 KODDA DÜZELTİLDİ
+Karaliste paneli yeniden oluşturulurken searchQuery doğrudan input value HTML niteliğine ekleniyordu. Arama metni escapeHtml() ile kaçırılacak şekilde değiştirildi.
+
 DEVAM EDEN TASARIM EKSİKLERİ
 ============================================================
 
@@ -67,6 +71,10 @@ Durum: DERİN ÇALIŞMA ZAMANI TESTİ GEREKLİ
 Bazı kaynaklar kendi IIFE/async akışlarını çalıştırıyor. Dış runner'ın Promise yakalaması, içte başlatılan ve await edilmeyen tüm asenkron hataları otomatik olarak yakalayamaz. Her modül için hata sınırları ve cleanup ayrı ele alınmalı.
 
 ============================================================
+[ISSUE-005] TRUSTED TYPES VARSAYILAN POLİTİKASI PASS-THROUGH DAVRANIYOR
+Durum: KAYNAK KODDA GÖRÜLDÜ — ÇALIŞMA ZAMANI ETKİSİ TEST EDİLMEDİ
+Ana betik, createHTML/createScript/createScriptURL girdilerini değiştirmeden kabul eden bir default Trusted Types policy oluşturuyor. Premium Logo kaynak bloğunda benzer ikinci bir kontrol daha var. Bu yaklaşım, Tampermonkey'in çalıştırma bağlamına bağlı olarak Trusted Types korumasını geniş ölçüde zayıflatabilir. Mevcut innerHTML kullanımlarının tamamı ve YouTube CSP davranışı canlı tarayıcıda incelenmeden politika kaldırılmadı. Kapsamı sınırlı politika/DOM API geçişi ayrı iş olarak ele alınmalı.
+
 TEST / DOĞRULAMA SINIRLARI
 ============================================================
 
@@ -75,9 +83,10 @@ Durum: TEST EDİLMEDİ
 Bu ortamda kullanıcının Chrome/Tampermonkey oturumu kontrol edilmedi. Modül davranışı, gerçek DOM, hesap bağımlı API'ler, YouTube Music, Studio ve SPA gezinmesi canlı oturumda doğrulanmadı.
 
 [TEST-002] JAVASCRIPT SÖZDİZİMİ
-Durum: 2.3.1 VE 2.3.2 İÇİN BAŞARILI
+Durum: 2.3.1, 2.3.2 VE 2.3.3 İÇİN BAŞARILI
 - 2.3.1: GitHub Actions run #6, ID 46999841926 — tüm proje JavaScript dosyalarında node --check başarılı.
 - 2.3.2: GitHub Actions run #8, ID 47000099457 — tüm proje JavaScript dosyalarında node --check başarılı.
+- 2.3.3: GitHub Actions run #10, ID 47000458063 — tüm proje JavaScript dosyalarında node --check başarılı.
 Bu kontroller yalnızca parse/sözdizimi denetimidir; runtime veya E2E testi değildir.
 
 ============================================================
@@ -86,6 +95,7 @@ DEPO DÜZENİ
 
 [REPO-001] YEDEKLER BACKUP KLASÖRÜNE TAŞINDI
 - Backup/Master-Hub-2.2.0-backup.user.js SHA: 4a6d8e45a93331bba2c4017a9979885bac876910
+- Backup/Master-Hub-2.3.2-backup.user.js SHA: ffc31d1c03b8be62ec99e2f5486085493b3278e1
 - Backup/Master-Hub-2.3.1-backup.user.js SHA: da8b238da9add49059750ae5cf057e4a29d1db9e
 - Backup/Master-Hub-2.3.0-backup.user.js SHA: b86626519af7e0f12d80a5f62be02c06b3aca781
 Her iki yedek, kaynak dosyalarıyla Git blob SHA karşılaştırılarak doğrulandı.
