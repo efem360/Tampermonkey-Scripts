@@ -4,6 +4,9 @@ Bu dosya gelecekteki işleri ve mevcut öncelikleri izler. Bir işin tamamlandı
 
 ## Güncel sürüm: 2.3.2
 
+### 2.3.2 doğrulaması
+- [x] GitHub Actions 8. çalıştırması tüm proje JavaScript dosyaları için node --check kontrolünü geçti (run ID 47000099457).
+
 ### 2.3.2 sürümünde tamamlananlar
 - [x] Karaliste panelinin genel document mouse handler atamalarını kapsamı belirli Pointer Events ile değiştir.
 - [x] Karaliste paneli kapanırken, yeniden oluşturulurken ve modül temizlenirken sürükleme dinleyicilerini kaldır.
