@@ -61,3 +61,10 @@ This file tracks future work and current priorities. It is not proof that an ite
 - Verify backup identity with a cryptographic hash.
 - Update version metadata, UI version, changelog and both README language versions together.
 - Keep backups immutable and retain all released versions.
+
+
+## First 2.4.0 user test — 2026-12-03
+- [ ] Investigate and fix the user-reported failure in the members-only video hiding module (GitHub Issue #2).
+- [ ] Redesign the main panel into a shorter, denser layout instead of a tall vertical list (GitHub Issue #3).
+- [ ] Verify search, active-only filtering, module state and preservation of stored setting keys in the redesigned panel.
+- [ ] Continue user validation in this order: panel open/close; search/filter; module toggles; each module's primary behavior; reload and SPA navigation; narrow viewport; supported YouTube hosts.
