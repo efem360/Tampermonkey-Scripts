@@ -6,7 +6,8 @@ Bu dosya gelecekteki işleri ve mevcut öncelikleri izler. Bir işin tamamlandı
 
 ### 2.3.4 geliştirme adayı — yalnızca dalda
 - [x] 2.3.3 kaynak dosyasını Backup içine al ve Git blob SHA değerini doğrula.
-- [x] Hız Kontrol Paneli, Katıla Özel Videoları Gizle, Kompakt Görünüm ve Gökkuşağı Teması için temizleme geri çağrıları ekle.
+- [x] Hız Kontrol Paneli, Katıla Özel Videoları Gizle, Kompakt Görünüm, Otomatik Oynatmayı Kapat ve Gökkuşağı Teması için temizleme geri çağrıları ekle.
+- [x] Otomatik Oynatmayı Kapat modülünün DOM bekleyişlerine zaman aşımı ekle ve sayfaya özgü öğeleri isteğe bağlı hale getir.
 - [x] Entegre modül kapatılırken varsa temizleme geri çağrısını kullan; yoksa sayfa yenileme geri dönüşünü koru.
 - [x] Modül örneği kaldırıldıktan sonra gelen geç başlatma hatalarını yok say.
 - [x] Userscript başlığındaki modül sayısını 19 olarak düzelt.
