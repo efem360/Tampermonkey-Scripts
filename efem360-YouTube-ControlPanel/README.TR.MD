@@ -4,7 +4,8 @@ Seçili YouTube geliştirmelerini tek bir merkezi kontrol panelinde birleştiren
 
 ## Güncel sürüm
 
-- **Master Hub:** 2.3.3
+- **Stable Master Hub:** 2.3.3
+- **2.4.0:** Preview available; not a stable release
 - **Modül sayısı:** 19 (6 yerleşik ve 13 entegre kaynak modülü)
 - **Userscript yöneticisi:** [Tampermonkey](https://www.tampermonkey.net/)
 - **Bakım ve geliştirme:** [Kemal Kalender (@efem360)](https://github.com/efem360)
@@ -13,6 +14,15 @@ Seçili YouTube geliştirmelerini tek bir merkezi kontrol panelinde birleştiren
 **[Master Hub 2.3.3 sürümünü kur veya güncelle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
 
 Paneli **Ctrl + Alt + Y** kısayoluyla veya Tampermonkey menüsüne kaydedilen komutla açabilirsiniz.
+
+
+## 2.4.0 önizlemesi (geliştirme aşamasında)
+
+Ayrı bir önizleme dosyası oluşturuldu; kararlı `Master-Hub.user.js` dosyası 2.3.3 sürümünde bırakıldı ve değiştirilmedi. Önizleme 2.3.3 kaynak kodunu temel alır. 320 px kompakt panel, modül arama, yalnızca aktif modülleri gösterme filtresi, aktif/toplam modül sayacı ve modül başına bilgi/ayar kontrolleri sunar. Bu önizleme düzenlemesinde mevcut modül anahtarları ve kayıtlı ayar anahtarları korundu.
+
+- [2.4.0 önizleme userscript dosyasını aç](./Master-Hub-2.4.0-preview.user.js)
+- [Önizleme sözdizimi iş akışı 24. çalıştırma](https://github.com/efem360/Tampermonkey-Scripts/actions/runs/47111486436) — `node --check` başarılı.
+- Canlı tarayıcı testi yapılmadı. Entegre modüllerin tam temizliği, asenkron hata yönetimi, Trusted Types incelemesi, alan adına özel davranışlar ve mobil düzen hâlâ açık işlerdir. ROADMAP ve sorun kaydına bakın.
 
 ## Dahil edilen modüller
 
