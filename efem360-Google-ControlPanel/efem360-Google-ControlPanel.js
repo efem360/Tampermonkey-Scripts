@@ -4,6 +4,7 @@
 // @version      4.1.9
 // @description  Google arama ve OSINT deneyiminizi tek panelden yönetin. Gelişmiş operatörler, yerel dil paketleri, çeviri ve döviz araçlarıyla aramalarınızı özelleştirin.
 // @author       Kemal Kalender
+// @copyright    2026, Kemal Kalender (efem360)
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-ControlPanel
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-ControlPanel/issues
 // @match        *://www.google.com/*
@@ -12,7 +13,7 @@
 // @exclude      *://*.google.com/recaptcha/*
 // @exclude      *://*.google.com/sorry/*
 // @icon         https://www.google.com/favicon.ico
-// @license      GPL 3.0
+// @license      GPL-3.0-only
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_addStyle
