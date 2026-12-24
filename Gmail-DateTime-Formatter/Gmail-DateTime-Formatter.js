@@ -4,13 +4,14 @@
 // @version      2.5.0
 // @description  Gmail tarih ve saatlerini otomatik olarak DD.MM.YY HH:MM formatında görüntüler. Çok dilli ay tanıma ve dinamik içerik desteği sunar.
 // @author       Kemal Kalender
+// @copyright    2026, Kemal Kalender (efem360)
 // @homepageURL  https://github.com/efem360/efem360/Tampermonkey-Scripts/main/Gmail-DateTime-Formatter
 // @supportURL   https://github.com/efem360/efem360/Tampermonkey-Scripts/main/Gmail-DateTime-Formatter/issues
 // @match        https://mail.google.com/mail/*
 // @exclude      https://mail.google.com/mail/*/blank
 // @exclude      https://mail.google.com/mail/*/help
 // @icon         https://mail.google.com/favicon.ico
-// @license      GPL 3.0
+// @license      GPL-3.0-only
 // @grant        none
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
