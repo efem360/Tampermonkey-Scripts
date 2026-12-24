@@ -4,10 +4,11 @@
 // @version      6.6.0
 // @description  LinkedIN Dışarıdan Görüntüleme, LinkedIN'in izin verdiği süre ve koşullar dâhilinde, kullanıcı adı ve şifre girişi yapmadan profilleri görüntülemenizi sağlar. Sürekli kullanıma uygun değildir; erişim, LinkedIn'in uyguladığı kısıtlamalara ve izin verdiği görüntüleme süresine bağlıdır.
 // @author       Kemal Kalender
+// @copyright    2026, Kemal Kalender (efem360)
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Linkedin-Externa-Viewer
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/Linkedin-Externa-Viewer/issues
 // @icon         https://www.linkedin.com/favicon.ico
-// @license      GPL-3.0
+// @license      GPL-3.0-only
 // @match        https://www.linkedin.com/*
 // @match        https://linkedin.com/*
 // @match        http://www.linkedin.com/*
