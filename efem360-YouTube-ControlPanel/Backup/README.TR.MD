@@ -30,3 +30,8 @@ Aktif sürüm, proje kökündeki Master-Hub.user.js dosyasında 2.3.3'tür. 2.2.
 ## Dil eşleşmesi
 
 Bu dosya Türkçe yedek rehberidir. İngilizce eşleniği README.md dosyasıdır. Yedek envanteri veya prosedürü değiştiğinde iki dosya birlikte güncellenmelidir.
+
+
+## Lisans kapsamı ve kaynak hakları
+
+Kemal Kalender (efem360) tarafından hakları sahip olunan özgün kod [GPL-3.0-only](../LICENSE) kapsamındadır. Üçüncü taraf kaynakları kendi lisans ve telif bildirimlerini korur. Önceden MIT ile yayımlanan arşiv sürümlerinin hakları geriye dönük değiştirilmez. YouTube kaynaklarının köken incelemesi için [lisans denetimine](https://github.com/efem360/YouTube-Master-Hub/blob/main/docs/LICENSING.md) bakın.
