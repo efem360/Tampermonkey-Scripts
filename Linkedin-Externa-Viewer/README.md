@@ -15,7 +15,7 @@
     <img src="https://img.shields.io/badge/JavaScript-Native-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
   </a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.html">
-    <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge&logo=gnu" alt="GPL-3.0">
+    <img src="https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge&logo=gnu" alt="GPL-3.0">
   </a>
 </p>
 
@@ -983,7 +983,7 @@ Confirm that the userscript header contains:
 @name         LinkedIN Dışarıdan Görüntüleme
 @version      6.6.0
 @author       Kemal Kalender
-@license      GPL-3.0
+@license      GPL-3.0-only
 @run-at       document-idle
 @grant        none
 ```
@@ -1140,6 +1140,8 @@ The project is provided as-is. Compatibility may vary by browser, LinkedIn page 
 
 # 📄 26. License and Third-Party Components
 
+**Copyright:** © 2026 Kemal Kalender (efem360). Original project code is licensed under [GPL-3.0-only](./LICENSE). Distributed derivatives must comply with GPL terms; private modifications need not be published. Third-party components retain their respective licenses.
+
 This project is released under the **GNU General Public License v3.0 (GPL-3.0)**.
 
 The GPL-3.0 license permits use, study, modification, and redistribution under the terms of the license.
@@ -1203,7 +1205,7 @@ Developed by **Kemal Kalender**
 // @namespace    https://github.com/efem360
 // @version      6.6.0
 // @author       Kemal Kalender
-// @license      GPL-3.0
+// @license      GPL-3.0-only
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==
