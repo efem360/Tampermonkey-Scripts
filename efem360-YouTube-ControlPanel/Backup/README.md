@@ -30,3 +30,8 @@ Select the required version, verify its hash, inspect its metadata and install i
 ## Language pair
 
 This is the English backup guide. Its Turkish counterpart is README.TR.MD. Both files must be updated together whenever the backup inventory or procedure changes.
+
+
+## License scope and source rights
+
+Original code for which Kemal Kalender (efem360) holds the rights is licensed under [GPL-3.0-only](../LICENSE). Third-party sources retain their respective licenses and copyright notices. Previously granted MIT rights for archived versions are not revoked. See the [YouTube source provenance audit](https://github.com/efem360/YouTube-Master-Hub/blob/main/docs/LICENSING.md).
