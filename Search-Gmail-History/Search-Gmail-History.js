@@ -4,10 +4,11 @@
 // @version      4.2.1
 // @description  Gmail'de e-posta adreslerinin yanına mektup butonu ekler. Tek-tıkla tüm geçmiş yazışmaları bulun.
 // @author       Kemal Kalender
+// @copyright    2026, Kemal Kalender (efem360)
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History/issues
 // @icon         https://mail.google.com/favicon.ico
-// @license      GPL-3.0
+// @license      GPL-3.0-only
 // @match        *://mail.google.com/*
 // @match        *://contacts.google.com/*
 // @match        *://gmail.com/*
