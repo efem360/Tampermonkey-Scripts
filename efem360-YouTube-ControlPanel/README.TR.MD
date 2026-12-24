@@ -118,3 +118,8 @@ Her yeni sürüm yayımlanmadan önce o anda yayımlanmış sürümün tam kopya
 - [Geliştirici: @efem360](https://github.com/efem360)
 
 Her proje güncellemesinde README.md ve README.TR.MD eş zamanlı güncellenmelidir.
+
+
+## Lisans kapsamı ve kaynak hakları
+
+Kemal Kalender (efem360) tarafından hakları sahip olunan özgün kod [GPL-3.0-only](./LICENSE) kapsamındadır. Üçüncü taraf kaynakları kendi lisans ve telif bildirimlerini korur. Önceden MIT ile yayımlanan arşiv sürümlerinin hakları geriye dönük değiştirilmez. YouTube kaynaklarının köken incelemesi için [lisans denetimine](https://github.com/efem360/YouTube-Master-Hub/blob/main/docs/LICENSING.md) bakın.
