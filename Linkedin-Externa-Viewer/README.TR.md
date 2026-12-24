@@ -16,7 +16,7 @@
     <img src="https://img.shields.io/badge/JavaScript-Native-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
   </a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.html">
-    <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge&logo=gnu" alt="GPL-3.0">
+    <img src="https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge&logo=gnu" alt="GPL-3.0">
   </a>
 </p>
 
@@ -49,7 +49,7 @@ efem360 Google CP, karmaşık arama işlemlerini kolaylaştırmak ve farklı ara
 
 [![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
 [![Version](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP)
-[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-Google-CP/LICENSE)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-Google-CP/LICENSE)
 [![Languages](https://img.shields.io/badge/Languages-130%2B-DC2626?style=for-the-badge)](#dil-sistemi)
 [![Platform](https://img.shields.io/badge/Platform-Google%20Search-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://www.google.com/)
 
@@ -1012,7 +1012,7 @@ Confirm that the userscript header contains:
 @name         LinkedIN Dışarıdan Görüntüleme
 @version      6.6.0
 @author       Kemal Kalender
-@license      GPL-3.0
+@license      GPL-3.0-only
 @run-at       document-idle
 @grant        none
 ```
@@ -1232,7 +1232,7 @@ Developed by **Kemal Kalender**
 // @namespace    https://github.com/efem360
 // @version      6.6.0
 // @author       Kemal Kalender
-// @license      GPL-3.0
+// @license      GPL-3.0-only
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==
@@ -2372,6 +2372,8 @@ Projeyi geliştirmek, hata bildirmek veya yeni özellik önermek isteyen herkes 
 ---
 
 # 📄 Lisans
+
+**Telif:** Copyright © 2026 Kemal Kalender (efem360). Özgün proje kodu [GPL-3.0-only](./LICENSE) kapsamındadır. Dağıtılan türevler GPL koşullarına tabidir; özel değişikliklerin yayımlanması zorunlu değildir. Üçüncü taraf bileşenleri kendi lisanslarını korur.
 
 Bu proje **GNU Genel Kamu Lisansı v3.0 (GPL-3.0)** kapsamında lisanslanmıştır.
 
