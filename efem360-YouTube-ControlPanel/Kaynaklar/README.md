@@ -71,3 +71,8 @@ If a filename or directory location changes, all four URL fields must be reviewe
 - **Project directory:** [efem360-YouTube-ControlPanel](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-ControlPanel)
 - **Issue reporting:** [GitHub Issues](https://github.com/efem360/Tampermonkey-Scripts/issues)
 - **Maintainer:** [Kemal Kalender (@efem360)](https://github.com/efem360)
+
+
+## License scope and source rights
+
+Original code for which Kemal Kalender (efem360) holds the rights is licensed under [GPL-3.0-only](../LICENSE). Third-party sources retain their respective licenses and copyright notices. Previously granted MIT rights for archived versions are not revoked. See the [YouTube source provenance audit](https://github.com/efem360/YouTube-Master-Hub/blob/main/docs/LICENSING.md).
