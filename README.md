@@ -14,7 +14,7 @@ Designed to simplify complex search workflows, efem360 Google CP brings search m
 
 [![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
 [![Version](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-CP)
-[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-Google-CP/LICENSE)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](./LICENSE)
 [![Languages](https://img.shields.io/badge/Languages-130%2B-DC2626?style=for-the-badge)](#language-system)
 [![Platform](https://img.shields.io/badge/Platform-Google%20Search-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://www.google.com/)
 
@@ -1140,3 +1140,8 @@ Developer: **Kemal Kalender**
 Bring your Google search experience together in one panel.
 
 </div>
+
+
+## License scope and source rights
+
+Original code for which Kemal Kalender (efem360) holds the rights is licensed under [GPL-3.0-only](./LICENSE). Third-party sources retain their respective licenses and copyright notices. Previously granted MIT rights for archived versions are not revoked. See the [YouTube source provenance audit](https://github.com/efem360/YouTube-Master-Hub/blob/main/docs/LICENSING.md).
