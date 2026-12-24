@@ -14,7 +14,7 @@ efem360 Google Control Panel, karmaşık arama işlemlerini kolaylaştırmak ve 
 
 [![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
 [![Version](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel)
-[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-Google-ControlPanel/LICENSE)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-Google-ControlPanel/LICENSE)
 [![Languages](https://img.shields.io/badge/Languages-130%2B-DC2626?style=for-the-badge)](#dil-sistemi)
 [![Platform](https://img.shields.io/badge/Platform-Google%20Search-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://www.google.com/)
 
@@ -1148,6 +1148,8 @@ Projeyi geliştirmek, hata bildirmek veya yeni özellik önermek isteyen herkes 
 ---
 
 # 📄 Lisans
+
+**Telif:** Copyright © 2026 Kemal Kalender (efem360). Özgün proje kodu [GPL-3.0-only](./LICENSE) kapsamındadır. Dağıtılan türevler GPL koşullarına tabidir; özel değişikliklerin yayımlanması zorunlu değildir. Üçüncü taraf bileşenleri kendi lisanslarını korur.
 
 Bu proje **GNU Genel Kamu Lisansı v3.0 (GPL-3.0)** kapsamında lisanslanmıştır.
 
