@@ -21,8 +21,10 @@ Tampermonkey-Scripts/
 │   └── Search-Gmail-History/
 ├── LinkedIn/
 │   └── Linkedin-Externa-Viewer/
-└── Instagram/
-    └── (yeni projeler için hazır)
+├── Instagram/
+│   └── ... bağımsız Instagram betikleri
+└── WhatsApp/
+    └── efem360_Kayitsiz_Kisilere_Mesaj_Gonder/
 ```
 
 Klasörler ve içlerindeki projeler zamanla yeni betikler eklendikçe genişletilir. Bir platform klasöründe henüz proje bulunmaması, o alanın yeni çalışmalar için ayrıldığı anlamına gelir.
@@ -34,7 +36,8 @@ Klasörler ve içlerindeki projeler zamanla yeni betikler eklendikçe genişleti
 | [YouTube](./YouTube/) | YouTube için bağımsız kullanıcı betikleri ve YouTube Control Panel projesi |
 | [Google](./Google/) | Google arama, Gmail ve diğer Google servisleri için betikler |
 | [LinkedIn](./LinkedIn/) | LinkedIn üzerinde çalışan bağımsız betikler |
-| [Instagram](./Instagram/) | Instagram için bağımsız kullanıcı betikleri |\n| [WhatsApp](./WhatsApp/) | WhatsApp Web için bağımsız kullanıcı betikleri |
+| [Instagram](./Instagram/) | Instagram için bağımsız kullanıcı betikleri |
+| [WhatsApp](./WhatsApp/) | WhatsApp Web için bağımsız kullanıcı betikleri |
 
 ## Betikler nasıl bulunur ve kurulur?
 

@@ -21,8 +21,10 @@ Tampermonkey-Scripts/
 │   └── Search-Gmail-History/
 ├── LinkedIn/
 │   └── Linkedin-Externa-Viewer/
-└── Instagram/
-    └── (ready for new projects)
+├── Instagram/
+│   └── ... independent Instagram userscripts
+└── WhatsApp/
+    └── efem360_Kayitsiz_Kisilere_Mesaj_Gonder/
 ```
 
 The directory tree will grow as new scripts and projects are added. A platform folder with no project yet is reserved for future work.
@@ -34,7 +36,8 @@ The directory tree will grow as new scripts and projects are added. A platform f
 | [YouTube](./YouTube/) | Independent YouTube userscripts and the YouTube Control Panel project |
 | [Google](./Google/) | Scripts for Google Search, Gmail, and other Google services |
 | [LinkedIn](./LinkedIn/) | Independent userscripts that operate on LinkedIn |
-| [Instagram](./Instagram/) | Independent Instagram userscripts |\n| [WhatsApp](./WhatsApp/) | Independent userscripts for WhatsApp Web |
+| [Instagram](./Instagram/) | Independent Instagram userscripts |
+| [WhatsApp](./WhatsApp/) | Independent userscripts for WhatsApp Web |
 
 ## Finding and installing a script
 
