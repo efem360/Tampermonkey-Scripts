@@ -34,7 +34,7 @@ Klasörler ve içlerindeki projeler zamanla yeni betikler eklendikçe genişleti
 | [YouTube](./YouTube/) | YouTube için bağımsız kullanıcı betikleri ve YouTube Control Panel projesi |
 | [Google](./Google/) | Google arama, Gmail ve diğer Google servisleri için betikler |
 | [LinkedIn](./LinkedIn/) | LinkedIn üzerinde çalışan bağımsız betikler |
-| [Instagram](./Instagram/) | Instagram betikleri için ayrılmış proje alanı |
+| [Instagram](./Instagram/) | Instagram için bağımsız kullanıcı betikleri |\n| [WhatsApp](./WhatsApp/) | WhatsApp Web için bağımsız kullanıcı betikleri |
 
 ## Betikler nasıl bulunur ve kurulur?
 
