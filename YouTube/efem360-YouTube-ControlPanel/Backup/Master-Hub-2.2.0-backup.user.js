@@ -1,4 +1,8 @@
 // ==UserScript==
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.2.0-backup.user.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.2.0-backup.user.js
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/Backup
 // @name         YouTube Kontrol Merkezi • Master Hub
 // @namespace    https://github.com/efem360
 // @version      2.2.0

@@ -53,8 +53,8 @@ Her modülün kendi kaynaklarını kapatan cleanup işlevi sağlaması ve sayfa 
 [ISSUE-002] SEKMEli GÖRÜNÜM DOSYASI YANLIŞ KOD İÇERİYOR
 Durum: KOD GÖVDESİ KARŞILAŞTIRMASIYLA DOĞRULANDI
 Dosyalar:
-Kaynaklar/efem360 YouTube Sekmeli Görünüm.js
-Kaynaklar/efem360 YouTube Yaş Sınırı Atlama.js
+Kaynaklar/efem360-YouTube-Sekmeli-Gorunum.js
+Kaynaklar/efem360-YouTube-Yas-Siniri-Atlama.js
 İki dosyanın metadata başlığından sonraki JavaScript gövdeleri bayt düzeyinde aynıdır. Sekmeli Görünüm betiği sekmeli arayüz uygulamıyor. Düzeltilene kadar entegre edilmeyecek.
 
 [ISSUE-003] ALTI SONRADAN EKLENEN KAYNAK BETİĞİNİN ENTEGRASYON DURUMU

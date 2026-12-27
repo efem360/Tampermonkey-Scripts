@@ -53,8 +53,8 @@ Each module should provide cleanup for its own resources, and shutdown without a
 [ISSUE-002] TABBED VIEW FILE CONTAINS THE WRONG SOURCE
 Status: CONFIRMED BY BODY COMPARISON
 Files:
-Kaynaklar/efem360 YouTube Sekmeli Görünüm.js
-Kaynaklar/efem360 YouTube Yaş Sınırı Atlama.js
+Kaynaklar/efem360-YouTube-Sekmeli-Gorunum.js
+Kaynaklar/efem360-YouTube-Yas-Siniri-Atlama.js
 The JavaScript bodies after the metadata headers are byte-for-byte identical. The Tabbed View script does not implement a tabbed interface. It will not be integrated until corrected.
 
 [ISSUE-003] INTEGRATION STATUS OF THE SIX LATER SOURCE SCRIPTS

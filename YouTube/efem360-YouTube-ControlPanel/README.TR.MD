@@ -11,7 +11,7 @@ Seçili YouTube geliştirmelerini tek bir merkezi kontrol panelinde birleştiren
 - **Bakım ve geliştirme:** [Kemal Kalender (@efem360)](https://github.com/efem360)
 - **Lisans:** GPL-3.0
 
-**[Master Hub 2.3.3 sürümünü kur veya güncelle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
+**[Master Hub 2.3.3 sürümünü kur veya güncelle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
 
 Paneli **Ctrl + Alt + Y** kısayoluyla veya Tampermonkey menüsüne kaydedilen komutla açabilirsiniz.
 

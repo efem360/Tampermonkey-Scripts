@@ -10,8 +10,8 @@ Each platform has its own top-level directory. Within a platform directory, each
 Tampermonkey-Scripts/
 ├── YouTube/
 │   ├── efem360-YouTube-ControlPanel/
-│   ├── efem360 YouTube Premium Logo/
-│   ├── efem360 YouTube Kullanıcı Engelleyici/
+│   ├── efem360_YouTube_Premium_Logo/
+│   ├── efem360_YouTube_Kullanici_Engelleyici/
 │   ├── ... other independent YouTube scripts
 │   └── ...
 ├── Google/

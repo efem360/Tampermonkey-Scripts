@@ -11,7 +11,7 @@ A Tampermonkey userscript that combines selected YouTube enhancements in one con
 - **Maintainer:** [Kemal Kalender (@efem360)](https://github.com/efem360)
 - **License:** GPL-3.0
 
-**[Install or update Master Hub 2.3.3](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
+**[Install or update Master Hub 2.3.3](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
 
 Open the panel with **Ctrl + Alt + Y**, or use the command registered in the Tampermonkey menu.
 
