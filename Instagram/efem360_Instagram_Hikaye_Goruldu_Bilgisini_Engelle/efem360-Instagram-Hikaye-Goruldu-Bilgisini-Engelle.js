@@ -1,13 +1,13 @@
 // ==UserScript==
-// @name         efem360 Instagram Görüldü Bilgisini Engelle
+// @name         efem360 Instagram Hikaye Görüldü Bilgisini Engelle
 // @namespace    https://github.com/efem360
 // @version      1.0.0
-// @description  Instagram hikâye görüntülendi bildirimini gönderen belirli fetch ve XHR isteklerini engeller.
+// @description  Instagram hikâyelerinin görüldü bilgisini gönderen belirli fetch ve XHR isteklerini engeller.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Instagram_Goruldu_Bilgisini_Engelle
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Instagram_Goruldu_Bilgisini_Engelle/efem360-Instagram-Goruldu-Bilgisini-Engelle.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Instagram_Goruldu_Bilgisini_Engelle/efem360-Instagram-Goruldu-Bilgisini-Engelle.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Instagram_Hikaye_Goruldu_Bilgisini_Engelle/efem360-Instagram-Hikaye-Goruldu-Bilgisini-Engelle.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Instagram_Hikaye_Goruldu_Bilgisini_Engelle/efem360-Instagram-Hikaye-Goruldu-Bilgisini-Engelle.js
 // @match        https://www.instagram.com/*
 // @match        https://instagram.com/*
 // @icon         https://www.instagram.com/favicon.ico

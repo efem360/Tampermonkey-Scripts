@@ -1,4 +1,4 @@
-# Instagram Block Seen Story
+# Instagram Block Instagram Story Seen Status
 
 Intercepts selected GraphQL mutation requests used by Instagram to report that a story has been seen.
 
@@ -12,7 +12,7 @@ Intercepts selected GraphQL mutation requests used by Instagram to report that a
 
 ## Installation
 
-[Open the JavaScript userscript](./efem360-Instagram-Goruldu-Bilgisini-Engelle.js) and install it with Tampermonkey.
+[Open the JavaScript userscript](./efem360-Instagram-Hikaye-Goruldu-Bilgisini-Engelle.js) and install it with Tampermonkey.
 
 ## Technical details
 

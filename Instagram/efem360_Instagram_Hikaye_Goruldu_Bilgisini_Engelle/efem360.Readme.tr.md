@@ -1,4 +1,4 @@
-# Instagram Görüldü Bilgisini Engelle
+# Instagram Hikâye Görüldü Bilgisini Engelle
 
 Instagram hikâyelerinin görüntülendi bilgisini göndermek için kullanılan belirli GraphQL mutation isteklerini yakalar ve engeller.
 
@@ -12,7 +12,7 @@ Instagram hikâyelerinin görüntülendi bilgisini göndermek için kullanılan 
 
 ## Kurulum
 
-[JavaScript dosyasını aç](./efem360-Instagram-Goruldu-Bilgisini-Engelle.js) ve Tampermonkey üzerinden yükle.
+[JavaScript dosyasını aç](./efem360-Instagram-Hikaye-Goruldu-Bilgisini-Engelle.js) ve Tampermonkey üzerinden yükle.
 
 ## Teknik bilgiler
 
