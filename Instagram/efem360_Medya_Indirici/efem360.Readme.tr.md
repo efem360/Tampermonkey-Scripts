@@ -2,46 +2,45 @@
 
 **Betik:** `efem360-Instagram-Medya-Indirici.js`  
 **Platform:** Instagram  
-**Sürüm:** 2.4.0
+**Sürüm:** 2.5.0
 
 ## Hangi sorunu çözer?
 
-Instagram gönderilerindeki fotoğraf ve videoları, Reels içeriklerini, çoklu medya gönderilerindeki öğeleri ve profil görsellerini doğrudan sayfa üzerinden indirmeyi kolaylaştırır.
+Instagram gönderilerindeki ve Reels içeriklerindeki fotoğraf ve videoları, ayrıca çoklu medya gönderilerindeki öğeleri sayfadan ayrılmadan indirmeyi kolaylaştırır.
 
 ## Platformda tam olarak neyi değiştirir?
 
-- Gönderi ve Reels içeriklerinin beğenme/yorum/paylaşım işlemlerinin bulunduğu satıra indirme simgeli bir düğme ekler.
-- Düğmeye basıldığında ilgili gönderinin video veya görsel kaynağını bulup indirmeyi dener.
-- Çoklu medya gönderilerinde görüntülenen slaytın medyasını seçer.
-- **Alt+O** kısayoluyla ekranda etkin olan gönderinin medyasını indirmeyi dener.
-- **Alt+P** kısayoluyla mevcut profilin profil görselini indirmeyi dener.
-- İndirme tamamlandığında sayfanın altında kısa bir durum bildirimi gösterir.
+- Gönderi ve Reels içeriklerinin beğenme, yorum ve paylaşım işlemlerinin bulunduğu işlem satırına indirme simgesi ekler.
+- Düğmeye basıldığında ilgili gönderinin medya adresini yakalanmış Instagram verilerinden bulmaya çalışır.
+- Çoklu medya gönderilerinde geçerli gönderiye ait yakalanmış medya öğelerini ve ekrandaki görsel/video öğesini değerlendirir.
+- Medya adresi çözümlenemezse mevcut sayfa adresini panoya kopyalar.
 
 ## Nasıl çalışır?
 
-Betik, Instagram sayfasının `fetch` ve `XMLHttpRequest` yanıtlarındaki medya bilgilerini izler. JSON yanıtlarında bulunan video sürümlerini, görsel adaylarını, gönderi kısa kodlarını ve profil görseli adreslerini sayfa belleğindeki geçici haritalarda tutar. İndirme sırasında mevcut video kaynağını veya yakalanmış medya adreslerini değerlendirir; görsellerde mümkün olan en yüksek çözünürlüklü adayı seçer.
+Betik, ilk yüklemede sayfadaki uygun başlangıç verilerini tarar. Ardından sayfanın `fetch` ve `XMLHttpRequest` yanıtlarını izleyerek JSON verilerindeki gönderi kısa kodlarını, video sürümlerini ve görsel adaylarını yakalar. Bulunan medya adreslerini sayfa belleğinde gönderi kısa koduna göre saklar.
 
-İndirme için öncelikle Tampermonkey'in `GM_download` API'sini kullanır. Bu yöntem başarısız olursa CORS üzerinden Blob indirmeyi dener. Tarayıcı indirmeyi engellerse medya URL'sini panoya kopyalar ve yeni sekmede açar.
+İndirme sırasında önce yakalanmış medya adresi kullanılır. Bu bilgi bulunamazsa gönderi içindeki görünür video kaynağı veya yüksek çözünürlüklü görselin `srcset` adresi değerlendirilir. İndirme için öncelikle Tampermonkey'in `GM_download` API'si kullanılır. Bu yöntem başarısız olursa medya adresi panoya kopyalanır ve yeni sekmede açılır.
 
 ## Nasıl kullanılır?
 
 1. Betiği Tampermonkey'e ekleyin ve Instagram sayfasını yenileyin.
-2. Bir gönderi veya Reels içeriğinin işlem düğmelerinin bulunduğu satırdaki indirme simgesine tıklayın.
-3. Alternatif olarak, metin giriş alanı odakta değilken **Alt+O** tuşlarına basarak etkin gönderinin medyasını indirin.
-4. Profil görselini indirmek için profil sayfasında **Alt+P** tuşlarına basın.
+2. Bir gönderi veya Reels içeriğinin beğenme/yorum/paylaşım düğmelerinin bulunduğu satırdaki indirme simgesine tıklayın.
+3. İndirme tamamlanamazsa medya adresi panoya kopyalanır ve yeni sekmede açılır.
+4. Medya bulunamazsa gönderi sayfasının adresi panoya kopyalanır.
 
 ## Kapsam ve sınırlamalar
 
-- Betik Instagram'ın masaüstü web alan adlarında çalışacak şekilde eşleştirilmiştir.
-- Medya bilgileri Instagram'ın sayfa içinde döndürdüğü ağ yanıtlarından yakalanır; henüz yüklenmemiş veya yanıtlarında bulunmayan medya her zaman çözümlenemeyebilir.
-- Çoklu medya gönderilerinde indirme düğmesi görüntülenen slayta göre seçim yapar.
+- Betik `www.instagram.com` ve `instagram.com` masaüstü web adreslerinde çalışacak şekilde eşleştirilmiştir.
+- İndirme düğmesi, Instagram arayüzünde beğenme/Like simgesi bulunan gönderi işlem satırına eklenir. Instagram arayüzündeki DOM veya erişilebilirlik etiketi değişirse düğme eklenmeyebilir.
+- Ağ yanıtlarında bulunmayan veya henüz yüklenmemiş medya her zaman çözümlenemez.
+- Çoklu medya gönderilerinde seçim, yakalanan gönderi verisi ve sayfada görünen medya öğeleri üzerinden yapılır; her Instagram arayüz sürümünde doğru slaytın seçileceği garanti edilmez.
 - İndirme davranışı Tampermonkey izinlerine, tarayıcı indirme ayarlarına ve Instagram/CDN erişilebilirliğine bağlıdır.
-- `unsafeWindow`, `GM_download`, `GM_openInTab`, `GM_setClipboard` ve `GM_addStyle` izinlerini kullanır. Instagram ve medya CDN alan adlarına bağlantı izni tanımlıdır.
-- Harici bir üçüncü taraf API veya ayrı bir uzak betik kullanmaz. Instagram'ın kendi ağ yanıtlarını izler.
-- Kalıcı ayar veya ayar paneli bulunmaz; yakalanan medya bilgileri sayfa belleğinde tutulur.
+- `unsafeWindow`, `GM_download`, `GM_openInTab` ve `GM_setClipboard` izinlerini kullanır. Instagram ve medya CDN alan adları için bağlantı izni tanımlıdır.
+- Klavye kısayolu, profil fotoğrafı indirme düğmesi, kalıcı ayar veya ayar paneli bulunmaz.
+- Harici üçüncü taraf API veya uzaktan yüklenen betik kullanmaz; Instagram sayfasının kendi ağ yanıtlarını izler.
 
 ## Kurulum ve güncelleme
 
-Tampermonkey'in kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-Instagram-Medya-Indirici.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey'in kurulu ve etkin olduğundan emin olun. Bu klasördeki `efem360-Instagram-Medya-Indirici.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler metadata başlığındaki `@updateURL` adresinden alınır.
 
 [Kaynak dosyası](./efem360-Instagram-Medya-Indirici.js)
