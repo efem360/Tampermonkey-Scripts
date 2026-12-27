@@ -9,3 +9,5 @@ Yeni Instagram çalışmaları bu dizin altında ayrı proje klasörleri olarak 
 ## Projeler
 
 - [Instagram Sürükleme Çubuğu](./efem360_Instagram_Surukleme_Cubugu/efem360.Readme.tr.md) — Akış ve Reels videolarına sürüklenebilir zaman çubuğu ve oynatma hızı kontrolleri ekler.
+
+- [Instagram Medya İndirici](./efem360_Instagram_Medya_Indirici/efem360.Readme.tr.md) — Gönderi, Reels ve profil görsellerindeki fotoğraf ve videoları indirmeyi sağlar.
