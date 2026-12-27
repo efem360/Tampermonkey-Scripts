@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         efem360 Instagram Medya İndirici
 // @namespace    https://github.com/efem360
-// @version      2.5.0
-// @description  Instagram gönderileri, Reels ve çoklu medya içeriklerindeki fotoğraf ve videoları sayfa üzerindeki indirme düğmesiyle indirmenizi sağlar.
+// @version      2.6.0
+// @description  Instagram gönderileri ve Reels içeriklerindeki fotoğraf ve videoları sayfa içi indirme düğmeleriyle indirmenizi sağlar.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Medya_Indirici
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
@@ -76,9 +76,17 @@
     openUrl(url);
   }
 
+  function pickBestVideoUrl(versions) {
+    if (!Array.isArray(versions) || !versions.length) return null;
+    const valid = versions
+      .filter((v) => v?.url && !String(v.url).startsWith('blob:'))
+      .sort((a, b) => (b.width || 0) * (b.height || 0) - (a.width || 0) * (a.height || 0));
+    return valid[0]?.url || null;
+  }
+
   function ParseMediaObjFromAPI(item, save = true, parentPostID = null) {
     if (!item || typeof item !== 'object') return null;
-    const postID = parentPostID ?? item.code ?? '';
+    const postID = parentPostID ?? item.code ?? item.shortcode ?? '';
 
     if (Array.isArray(item.carousel_media)) {
       const links = [];
@@ -90,20 +98,20 @@
       return null;
     }
 
-    if (Array.isArray(item.video_versions) && item.video_versions.length) {
-      const src = item.video_versions[0]?.url || item.video_versions[item.video_versions.length - 1]?.url;
-      if (src) {
-        if (save && postID) CapturedMediaURLs[postID] = { src };
-        return { src };
-      }
+    const videoUrl = pickBestVideoUrl(item.video_versions);
+    if (videoUrl) {
+      if (save && postID) CapturedMediaURLs[postID] = { src: videoUrl, isVideo: true };
+      return { src: videoUrl, isVideo: true };
     }
 
     const candidates = item.image_versions2?.candidates;
     if (Array.isArray(candidates) && candidates.length) {
-      const src = candidates[0]?.url;
-      if (src) {
-        if (save && postID) CapturedMediaURLs[postID] = { src };
-        return { src };
+      const bestImg = [...candidates]
+        .filter((c) => c?.url && !String(c.url).startsWith('blob:'))
+        .sort((a, b) => (b.width || 0) * (b.height || 0) - (a.width || 0) * (a.height || 0))[0]?.url;
+      if (bestImg) {
+        if (save && postID) CapturedMediaURLs[postID] = { src: bestImg, isVideo: false };
+        return { src: bestImg, isVideo: false };
       }
     }
     return null;
@@ -115,8 +123,7 @@
     if (!storyID) return;
 
     const src =
-      item.video_versions?.[0]?.url ||
-      item.video_versions?.[item.video_versions.length - 1]?.url ||
+      pickBestVideoUrl(item.video_versions) ||
       item.image_versions2?.candidates?.[0]?.url;
 
     if (src) CapturedStoriesURLs[storyID] = { src };
@@ -172,7 +179,6 @@
     });
   }
 
-  // Network hooks
   const origXHROpen = PAGE_WIN.XMLHttpRequest.prototype.open;
   const origXHRSend = PAGE_WIN.XMLHttpRequest.prototype.send;
   const origFetch = PAGE_WIN.fetch;
@@ -210,9 +216,12 @@
     const likeSvg = root.querySelector('svg[aria-label="Beğen"], svg[aria-label="Like"]');
     if (!likeSvg) return null;
 
+    const isReelsPage = /^\/reels?\//.test(location.pathname);
     const candidates = [...root.querySelectorAll('div.x6s0dn4.x78zum5.x1a02dak, section, div')].filter((el) => {
       if (!el.contains(likeSvg)) return false;
-      if (el.offsetHeight < 24 || el.offsetHeight > 76) return false;
+      const h = el.offsetHeight;
+      if (!isReelsPage && (h < 24 || h > 76)) return false;
+      if (isReelsPage && (h < 24 || h > 520)) return false;
       const buttons = el.querySelectorAll('[role="button"], button');
       const svgs = el.querySelectorAll('svg');
       return buttons.length >= 2 && svgs.length >= 2;
@@ -226,22 +235,28 @@
   }
 
   function getPostShortcode(root) {
-    const link = root.querySelector('a[href*="/p/"], a[href*="/reel/"], a[href*="/reels/"], a[href*="/tv/"]');
+    const pageMatch = location.pathname.match(/\/(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/);
+    if (pageMatch?.[1] && (!root || root.matches?.('main') || root === document.body)) {
+      return pageMatch[1];
+    }
+    const link = root?.querySelector?.('a[href*="/p/"], a[href*="/reel/"], a[href*="/reels/"], a[href*="/tv/"]');
     const href = link?.getAttribute('href') || location.pathname;
     const m = href.match(/\/(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/);
-    return m ? m[1] : null;
+    return m?.[1] || pageMatch?.[1] || null;
   }
 
-  function getDomFallbackMedia(root) {
-    const video = [...root.querySelectorAll('video')].find((v) => {
+  function getDomFallbackMedia(root, allowImage) {
+    const scope = root || document;
+    const video = [...scope.querySelectorAll('video')].find((v) => {
       const r = v.getBoundingClientRect();
       return r.width > 120 && r.height > 120;
     });
     if (video?.currentSrc && !video.currentSrc.startsWith('blob:')) {
       return { url: video.currentSrc, ext: 'mp4' };
     }
+    if (!allowImage) return null;
 
-    const img = [...root.querySelectorAll('img')]
+    const img = [...scope.querySelectorAll('img')]
       .filter((i) => !i.closest('header') && i.naturalWidth >= 240)
       .sort((a, b) => b.naturalWidth * b.naturalHeight - a.naturalWidth * a.naturalHeight)[0];
     if (!img) return null;
@@ -260,49 +275,74 @@
   }
 
   function resolveMedia(root) {
+    const isReelsPage = /^\/reels?\//.test(location.pathname);
     const code = getPostShortcode(root);
     const entry = code ? CapturedMediaURLs[code] : null;
     const captured = entry?.src || entry?.srcs?.[0];
+
     if (captured && !captured.startsWith('blob:')) {
-      const ext = captured.includes('.mp4') ? 'mp4' : 'jpg';
+      const ext = entry?.isVideo || captured.includes('.mp4') ? 'mp4' : 'jpg';
+      if (isReelsPage && ext !== 'mp4') return null;
       return { url: captured, name: `ig_${code}.${ext}` };
     }
 
-    const dom = getDomFallbackMedia(root);
+    const dom = getDomFallbackMedia(root, !isReelsPage);
     if (dom) {
       return { url: dom.url, name: `ig_${code || 'media'}.${dom.ext}` };
     }
     return null;
   }
 
+  function createDownloadButton(root, floating = false) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ig_clean_dl';
+    btn.title = 'İndir';
+    btn.style.cssText = floating
+      ? 'position:fixed;right:20px;bottom:24px;z-index:9999;width:40px;height:40px;border:0;border-radius:999px;background:rgba(24,24,27,0.88);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,0.35);'
+      : 'margin-left:auto;align-self:center;width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:currentColor;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;';
+    btn.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>';
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const media = resolveMedia(root);
+      if (!media) {
+        copyText(location.href);
+        return;
+      }
+      triggerDownload(media.url, media.name);
+    }, true);
+
+    return btn;
+  }
+
   function attachButtons() {
     const roots = [...document.querySelectorAll('article, [role="dialog"]')];
+    let attachedInline = false;
+
     for (const root of roots) {
       const bar = findActionBar(root);
       if (!bar || boundBars.has(bar) || bar.querySelector('.ig_clean_dl')) continue;
       boundBars.add(bar);
+      bar.appendChild(createDownloadButton(root, false));
+      attachedInline = true;
+    }
 
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ig_clean_dl';
-      btn.title = 'İndir';
-      btn.style.cssText =
-        'margin-left:auto;align-self:center;width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:currentColor;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;';
-      btn.innerHTML =
-        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>';
-
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        const media = resolveMedia(root);
-        if (!media) {
-          copyText(location.href);
-          return;
-        }
-        triggerDownload(media.url, media.name);
-      }, true);
-
-      bar.appendChild(btn);
+    const isReelsPage = /^\/reels?\//.test(location.pathname);
+    const existingFloat = document.querySelector('.ig_clean_dl_float');
+    if (isReelsPage) {
+      const main = document.querySelector('main') || document.body;
+      if (!attachedInline && main && !existingFloat) {
+        const floatBtn = createDownloadButton(main, true);
+        floatBtn.classList.add('ig_clean_dl_float');
+        document.body.appendChild(floatBtn);
+      } else if (attachedInline && existingFloat) {
+        existingFloat.remove();
+      }
+    } else if (existingFloat) {
+      existingFloat.remove();
     }
   }
 
