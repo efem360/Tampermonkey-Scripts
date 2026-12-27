@@ -32,12 +32,12 @@
         parent.querySelector(selector);
 
     function addStyles() {
-        if ($(\`#${STYLE_ID}\`)) return;
+        if ($(`#${STYLE_ID}`)) return;
 
         const style = document.createElement('style');
         style.id = STYLE_ID;
 
-        style.textContent = \`
+        style.textContent = `
             #${WRAPPER_ID} {
                 position: relative !important;
                 z-index: 2147483000 !important;
@@ -91,14 +91,14 @@
                 box-shadow: 0 0 0 2px rgba(0,168,132,.18),
                             0 4px 18px rgba(0,0,0,.25) !important;
             }
-        \`;
+        `;
 
         document.head.appendChild(style);
     }
 
     function positionInput() {
-        const button = $(\`#${BUTTON_ID}\`);
-        const input = $(\`#${INPUT_ID}\`);
+        const button = $(`#${BUTTON_ID}`);
+        const input = $(`#${INPUT_ID}`);
 
         if (!button || !input || input.style.display === 'none') return;
 
@@ -118,12 +118,12 @@
         let top = rect.top + (rect.height - inputHeight) / 2;
         top = Math.max(8, Math.min(top, window.innerHeight - inputHeight - 8));
 
-        input.style.left = \`${left}px\`;
-        input.style.top = \`${top}px\`;
+        input.style.left = `${left}px`;
+        input.style.top = `${top}px`;
     }
 
     function closeInput() {
-        const input = $(\`#${INPUT_ID}\`);
+        const input = $(`#${INPUT_ID}`);
         if (!input) return;
 
         input.style.display = 'none';
@@ -131,7 +131,7 @@
     }
 
     function toggleInput() {
-        const input = $(\`#${INPUT_ID}\`);
+        const input = $(`#${INPUT_ID}`);
         if (!input) return;
 
         const isVisible = input.style.display !== 'none';
@@ -147,7 +147,7 @@
     }
 
     function openChat() {
-        const input = $(\`#${INPUT_ID}\`);
+        const input = $(`#${INPUT_ID}`);
         if (!input) return;
 
         const phone = input.value.replace(/\D/g, '');
@@ -162,7 +162,7 @@
         input.setCustomValidity('');
 
         window.location.href =
-            \`https://web.whatsapp.com/send/?phone=${phone}&text&type=phone_number&app_absent=0\`;
+            `https://web.whatsapp.com/send/?phone=${phone}&text&type=phone_number&app_absent=0`;
     }
 
     function createElements() {
@@ -175,7 +175,7 @@
         button.title = 'Kayıtlı olmayan numaraya mesaj gönder';
         button.setAttribute('aria-label', 'Kayıtsız kişiye mesaj gönder');
 
-        button.innerHTML = \`
+        button.innerHTML = `
             <svg viewBox="0 0 24 24"
                  width="22"
                  height="22"
@@ -200,7 +200,7 @@
                 <path d="M16 2v6"/>
                 <path d="M13 5h6"/>
             </svg>
-        \`;
+        `;
 
         button.addEventListener('click', toggleInput);
         wrapper.appendChild(button);
@@ -240,7 +240,7 @@
 
         if (!header || !footer) return;
 
-        if ($(\`#${WRAPPER_ID}\`)) return;
+        if ($(`#${WRAPPER_ID}`)) return;
 
         const mediaButton = footer.querySelector('button[aria-label="Medya"]');
 
@@ -276,8 +276,8 @@
         window.addEventListener('scroll', positionInput, true);
 
         document.addEventListener('click', event => {
-            const input = $(\`#${INPUT_ID}\`);
-            const button = $(\`#${BUTTON_ID}\`);
+            const input = $(`#${INPUT_ID}`);
+            const button = $(`#${BUTTON_ID}`);
 
             if (!input || input.style.display === 'none') return;
 
