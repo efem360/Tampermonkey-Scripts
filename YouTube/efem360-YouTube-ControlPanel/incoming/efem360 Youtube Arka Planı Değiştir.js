@@ -4,16 +4,16 @@
 // @version      1.0.0
 // @description  YouTube arayüzüne özel arka plan görseli, koyu renk düzeni ve mavi oynatıcı vurgu renkleri uygular.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-TR
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-TR/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @match        *://youtube.com/*
 // @match        *://*.youtube.com/*
 // @icon         https://www.youtube.com/favicon.ico
 // @license      GPL 3.0
 // @grant        none
 // @run-at       document-start
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-TR/efem360-YouTube-TR.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-TR/efem360-YouTube-TR.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360%20Youtube%20Arka%20Plan%C4%B1%20De%C4%9Fi%C5%9Ftir.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360%20Youtube%20Arka%20Plan%C4%B1%20De%C4%9Fi%C5%9Ftir.js
 // ==/UserScript==
 
 (function() {var css = "";

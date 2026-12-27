@@ -4,8 +4,8 @@
 // @version      1.0.0
 // @description  Dış kaynak gerektirmeden YouTube videolarında açıklama, yorumlar ve önerilen videoları sağ panel sekmelerinde sunar ve durum penceresi sağlar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Sekmeli-Gorunum-Bagimsiz
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Sekmeli-Gorunum-Bagimsiz/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360%20YouTube%20Sekmeli%20G%C3%B6r%C3%BCn%C3%BCm
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @match        https://www.youtube.com/*
 // @match        https://www.youtube.com/embed/*
 // @match        https://www.youtube-nocookie.com/embed/*
@@ -23,8 +23,8 @@
 // @grant        GM_deleteValue
 // @grant        GM_listValues
 // @grant        GM_addValueChangeListener
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Sekmeli-Gorunum-Bagimsiz/efem360-YouTube-Sekmeli-Gorunum-Bagimsiz.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Sekmeli-Gorunum-Bagimsiz/efem360-YouTube-Sekmeli-Gorunum-Bagimsiz.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20Sekmeli%20G%C3%B6r%C3%BCn%C3%BCm/efem360%20YouTube%20Sekmeli%20G%C3%B6r%C3%BCn%C3%BCm.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20Sekmeli%20G%C3%B6r%C3%BCn%C3%BCm/efem360%20YouTube%20Sekmeli%20G%C3%B6r%C3%BCn%C3%BCm.js
 // @run-at       document-start
 // @inject-into  page
 // @unwrap

@@ -5,8 +5,8 @@
 // @description  Gmail'de e-posta adreslerinin yanına mektup butonu ekler. Tek-tıkla tüm geçmiş yazışmaları bulun.
 // @author       Kemal Kalender
 // @copyright    2026, Kemal Kalender (efem360)
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Search-Gmail-History
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @icon         https://mail.google.com/favicon.ico
 // @license      GPL-3.0-only
 // @match        *://mail.google.com/*
@@ -14,8 +14,8 @@
 // @match        *://gmail.com/*
 // @exclude      *://mail.google.com/mail/*/blank
 // @exclude      *://mail.google.com/mail/*/help
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js
 // @run-at       document-idle
 // @grant        GM_addStyle
 // ==/UserScript==

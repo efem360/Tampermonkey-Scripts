@@ -4,8 +4,8 @@
 // @version      1.0.0
 // @description  Kara listedeki kanalların videolarını ve yorumlarını gizler, beyaz liste ve Shorts gizleme seçenekleri sunar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Kullanici-Engelleyici
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Kullanici-Engelleyici/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360%20YouTube%20Kullan%C4%B1c%C4%B1%20Engelleyici
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @match        https://www.youtube.com/*
 // @exclude      *://*.youtube.com/embed/*
 // @exclude      *://*.youtube.com/live_chat*
@@ -17,8 +17,8 @@
 // @grant        GM.getValue
 // @grant        GM.setValue
 // @grant        GM.notification
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Kullanici-Engelleyici/efem360-YouTube-Kullanici-Engelleyici.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Kullanici-Engelleyici/efem360-YouTube-Kullanici-Engelleyici.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20Kullan%C4%B1c%C4%B1%20Engelleyici/efem360%20YouTube%20Kullan%C4%B1c%C4%B1%20Engelleyici.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20Kullan%C4%B1c%C4%B1%20Engelleyici/efem360%20YouTube%20Kullan%C4%B1c%C4%B1%20Engelleyici.js
 // @run-at       document-end
 // ==/UserScript==
 

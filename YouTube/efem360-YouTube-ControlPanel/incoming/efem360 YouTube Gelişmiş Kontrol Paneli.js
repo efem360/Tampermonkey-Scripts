@@ -4,8 +4,8 @@
 // @version      1.0.0
 // @description  YouTube videolarında yorum sıralama, filtreleme, açılır yorum penceresi ve gelişmiş oynatıcı/arayüz kontrol eklentileri sunar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Gelismis-Kontrol-Paneli
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Gelismis-Kontrol-Paneli/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @match        *://www.youtube.com/*
 // @match        *://m.youtube.com/*
 // @match        *://*.youtube-nocookie.com/embed/*
@@ -29,8 +29,8 @@
 // @grant        GM_openInTab
 // @grant        unsafeWindow
 // @run-at       document-start
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Gelismis-Kontrol-Paneli/efem360-YouTube-Gelismis-Kontrol-Paneli.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Gelismis-Kontrol-Paneli/efem360-YouTube-Gelismis-Kontrol-Paneli.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360%20YouTube%20Geli%C5%9Fmi%C5%9F%20Kontrol%20Paneli.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360%20YouTube%20Geli%C5%9Fmi%C5%9F%20Kontrol%20Paneli.js
 // ==/UserScript==
 
 /*jshint esversion: 6 */

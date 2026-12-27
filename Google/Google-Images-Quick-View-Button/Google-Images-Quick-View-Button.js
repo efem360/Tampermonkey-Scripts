@@ -5,8 +5,8 @@
 // @description  Google Görseller'e F1 tuşuyla hızlı görüntüleme butonları ekler. Tek tıkla orijinal görseli açın.
 // @author       Kemal Kalender
 // @copyright    2026, Kemal Kalender (efem360)
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Google-Images-Quick-View-Button
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @icon         https://www.google.com/favicon.ico
 // @license      GPL-3.0-only
 // @match        *://www.google.com/*
@@ -14,8 +14,8 @@
 // @match        *://google.com/*
 // @match        *://google.com.tr/*
 // @match        *://*.google.*/search*
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==

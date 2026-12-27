@@ -4,8 +4,8 @@
 // @version      1.0.0
 // @description  YouTube önerilerini yalnızca abone olunan kanallarla sınırlar, abonelikleri senkronize eder ve özel kanal filtreleri sunar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Abonelik-Filtresi
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Abonelik-Filtresi/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube%20%C3%B6nerilerini%20yaln%C4%B1zca%20abone%20olunan%20kanallarla%20s%C4%B1n%C4%B1rland%C4%B1r%C4%B1n
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @match        *://*.youtube.com/*
 // @match        *://*.youtube-nocookie.com/*
 // @icon         https://www.youtube.com/favicon.ico
@@ -14,8 +14,8 @@
 // @grant        GM_getValue
 // @grant        unsafeWindow
 // @run-at       document-idle
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Abonelik-Filtresi/efem360-YouTube-Abonelik-Filtresi.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Abonelik-Filtresi/efem360-YouTube-Abonelik-Filtresi.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube%20%C3%B6nerilerini%20yaln%C4%B1zca%20abone%20olunan%20kanallarla%20s%C4%B1n%C4%B1rland%C4%B1r%C4%B1n/YouTube%20%C3%B6nerilerini%20yaln%C4%B1zca%20abone%20olunan%20kanallarla%20s%C4%B1n%C4%B1rland%C4%B1r%C4%B1n.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube%20%C3%B6nerilerini%20yaln%C4%B1zca%20abone%20olunan%20kanallarla%20s%C4%B1n%C4%B1rland%C4%B1r%C4%B1n/YouTube%20%C3%B6nerilerini%20yaln%C4%B1zca%20abone%20olunan%20kanallarla%20s%C4%B1n%C4%B1rland%C4%B1r%C4%B1n.js
 // ==/UserScript==
 
 (function() {

@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  Abone olunan YouTube kanallarını kanal kimliği, kullanıcı adı ve kanal adına göre takip eder ve sayfadaki bağlantıları yeşil renkle vurgular.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Abone%20Kanal%20Vurgulay%C4%B1c%C4%B1.js
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360%20YouTube%20Abone%20Kanal%20Vurgulay%C4%B1c%C4%B1
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @match        https://www.youtube.com/*
 // @noframes
@@ -18,8 +18,8 @@
 // @grant        GM_info
 // @connect      gist.github.com
 // @connect      gist.githubusercontent.com
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Abone%20Kanal%20Vurgulay%C4%B1c%C4%B1.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Abone%20Kanal%20Vurgulay%C4%B1c%C4%B1.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20Abone%20Kanal%20Vurgulay%C4%B1c%C4%B1/efem360%20YouTube%20Abone%20Kanal%20Vurgulay%C4%B1c%C4%B1.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20Abone%20Kanal%20Vurgulay%C4%B1c%C4%B1/efem360%20YouTube%20Abone%20Kanal%20Vurgulay%C4%B1c%C4%B1.js
 // @run-at       document-idle
 // ==/UserScript==
 
