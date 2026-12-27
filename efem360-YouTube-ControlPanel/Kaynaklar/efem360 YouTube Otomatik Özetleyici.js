@@ -79,8 +79,12 @@
         // ---- multilingual labels (best effort; loose roots cover the rest) ----
         // Labels: English + Japanese exact forms. Other locales are covered by
         // generic roots, learned labels, and English fallback prompts.
-        const ASK = ['Soru', '質問する'];
+        const ASK = ['Soru', 'Soru sor', 'Soru sorun', 'Yapay zekaya sor',
+            'Yapay zekâya sor', 'Yapay zekaya sorun', 'Yapay zekâya sorun',
+            'Ask', 'Ask AI', 'Ask a question', '質問する'];
         const SUMMARIZE = ['Summarize the video', 'Summarize this video', 'Summarize',
+            'Videoyu özetle', 'Bu videoyu özetle', 'Videonun özetini çıkar',
+            'Video özeti', 'Kısa özet oluştur', 'Özetle', 'Özet oluştur',
             '動画を要約', '動画を要約して', 'この動画を要約して', '動画の要約', '要約する'];
         const SUM_ROOTS = ['summar', '要約', 'resumen', 'resuma', 'resumir', 'résumer', 'resumer',
             'resume el', 'resume este', 'zusammenfass', 'samenvat', 'riassum', 'podsum',
@@ -96,7 +100,11 @@
         // Japanese UI gets Japanese; English UI gets English; anything else gets
         // an English prompt asking for a response in the page language
         // (resolved via Intl.DisplayNames, no table needed).
-        const PROMPTS = { ja: 'この動画を要約して', en: 'Summarize this video' };
+        const PROMPTS = {
+            ja: 'この動画を要約して',
+            en: 'Summarize this video',
+            tr: 'Bu videoyu Türkçe olarak özetle. Ana noktaları, önemli ayrıntıları ve varsa sonuçları kısa ve anlaşılır maddeler halinde açıkla.'
+        };
         const SEND_LABELS = ['send', '送信', '投稿', 'enviar', 'envoyer', 'senden', 'invia', 'verzenden',
             'wyślij', 'отправить', 'gönder', 'إرسال', 'भेजें', 'kirim', 'ส่ง', 'gửi', '보내기', '发送', '發送',
             'skicka', 'lähetä', 'odeslat', 'odeslať', 'trimite', 'надіслати', 'изпрати',
@@ -130,21 +138,29 @@
                 return cs.visibility !== 'hidden' && cs.display !== 'none';
             } catch { return false; }
         };
-        const labelOf = el => {
-            const aria = norm(el.getAttribute?.('aria-label'));
-            if (aria) return aria;
-            const leaf = el.querySelector?.('yt-formatted-string');
-            if (leaf && norm(leaf.textContent)) return norm(leaf.textContent);
-            // Polymer icon buttons often keep the label on the inner <button>.
-            // Stay in the light DOM / host shadow root; never enter an iframe.
+        const labelTexts = el => {
+            const values = [];
+            const add = value => {
+                const normalized = norm(value);
+                if (normalized && !values.includes(normalized)) values.push(normalized);
+            };
             try {
+                add(el.getAttribute?.('aria-label'));
+                add(el.getAttribute?.('title'));
+                add(el.getAttribute?.('data-tooltip-text'));
+                add(el.querySelector?.('yt-formatted-string')?.textContent);
+                add(el.textContent);
+                // Polymer buttons can expose their accessible name inside a shadow root.
                 const inner = el.shadowRoot?.querySelector?.('button, [role="button"]');
-                const innerAria = norm(inner?.getAttribute?.('aria-label'));
-                if (innerAria) return innerAria;
+                add(inner?.getAttribute?.('aria-label'));
+                add(inner?.getAttribute?.('title'));
+                add(inner?.textContent);
             } catch {}
-            return norm(el.textContent);
+            return values;
         };
-        const matchList = (el, list) => list.some(t => labelOf(el) === norm(t));
+        const labelOf = el => labelTexts(el)[0] || '';
+        const matchList = (el, list) => labelTexts(el).some(label =>
+            list.some(value => label === norm(value)));
         // Official Ask button first, document-wide fallback (extensions excluded)
         function isThirdParty(el) {
             try {
@@ -245,10 +261,13 @@
                 || null;
         }
         function matchAskLoose(el) {
-            const label = labelOf(el);
-            if (!label || label.length > 48 || label.startsWith('#')) return false;
-            if (label.includes('質問')) return true;
-            return /(^|[^a-z])ask([^a-z]|$)/.test(label);
+            return labelTexts(el).some(label => {
+                if (!label || label.length > 80 || label.startsWith('#')) return false;
+                if (label.includes('質問')) return true;
+                if (/(^|[^a-z])ask([^a-z]|$)/.test(label)) return true;
+                return /(?:yapay zekaya|soruya)\s+sor(?:u)?(?:\s+(?:sor|sorun))?/.test(label)
+                    || /\bsoru\s+sor(?:un)?\b/.test(label);
+            });
         }
         async function revealHiddenAsk() {
             // Reveal is only a hint for lazy renderers. Do nothing when a usable
@@ -680,8 +699,13 @@
             const hit = deepest(vis.filter(el => matchList(el, SUMMARIZE)))
                 || (learned.length ? deepest(vis.filter(el => isChipLike(el) && learned.some(t => labelOf(el) === t))) : null)
                 || (() => {
-                    const loose = deepest(vis.filter(el => isChipLike(el) && SUM_NORMS.some(r => labelOf(el).includes(r))));
-                    if (loose && learnLabel(labelOf(loose))) dbg('chip label learned:', norm(labelOf(loose)));
+                    // Turkish YouTube may render the summary action as a regular
+                    // button rather than a chip. Search every visible panel control
+                    // by its accessible name, title and visible text.
+                    const loose = deepest(vis.filter(el => labelTexts(el).some(label =>
+                        label.length <= 100 && SUM_NORMS.some(root => root.length >= 3 && label.includes(root)))));
+                    if (loose && isChipLike(loose) && learnLabel(labelOf(loose)))
+                        dbg('chip label learned:', norm(labelOf(loose)));
                     return loose;
                 })()
                 || null;
@@ -781,6 +805,7 @@
             if (custom) return custom;
             const lang = uiLang();
             if (lang.startsWith('ja')) return PROMPTS.ja;
+            if (lang.startsWith('tr')) return PROMPTS.tr;
             if (lang.startsWith('en')) return PROMPTS.en;
             const name = langName(lang);
             if (!name) return PROMPTS.en;

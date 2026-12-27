@@ -4,8 +4,8 @@
 // @version      1.0.0
 // @description  Kara listedeki kanalların videolarını ve yorumlarını gizler, beyaz liste ve Shorts gizleme seçenekleri sunar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Kullan%C4%B1c%C4%B1%20Engelleyici.js
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Kullanici-Engelleyici
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-YouTube-Kullanici-Engelleyici/issues
 // @match        https://www.youtube.com/*
 // @exclude      *://*.youtube.com/embed/*
 // @exclude      *://*.youtube.com/live_chat*
@@ -17,16 +17,54 @@
 // @grant        GM.getValue
 // @grant        GM.setValue
 // @grant        GM.notification
-// @require      https://greasemonkey.github.io/gm4-polyfill/gm4-polyfill.js
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Kullan%C4%B1c%C4%B1%20Engelleyici.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Kullan%C4%B1c%C4%B1%20Engelleyici.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Kullanici-Engelleyici/efem360-YouTube-Kullanici-Engelleyici.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-Kullanici-Engelleyici/efem360-YouTube-Kullanici-Engelleyici.js
 // @run-at       document-end
 // ==/UserScript==
+
+// Dahili GM4 uyumluluk saricisi
+(function initGMWrapper(globalScope) {
+   const root = typeof globalThis !== 'undefined' ? globalThis : globalScope;
+   if (!root.GM || typeof root.GM !== 'object') {
+      root.GM = {};
+   }
+   if (typeof GM_info !== 'undefined' && !root.GM.info) {
+      root.GM.info = GM_info;
+   }
+
+   const apiMap = {
+      GM_getValue: 'getValue',
+      GM_setValue: 'setValue',
+      GM_notification: 'notification'
+   };
+
+   Object.entries(apiMap).forEach(([legacyName, modernName]) => {
+      if (typeof root.GM[modernName] !== 'function' && typeof root[legacyName] === 'function') {
+         root.GM[modernName] = function(...args) {
+            return new Promise((resolve, reject) => {
+               try {
+                  resolve(root[legacyName](...args));
+               } catch (err) {
+                  reject(err);
+               }
+            });
+         };
+      }
+   });
+})(this);
 
 // fix trusted-types
 if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy' in window.trustedTypes) &&
    (typeof window.trustedTypes.createPolicy == "function") && !window.trustedTypes.defaultPolicy) {
-   window.trustedTypes.createPolicy('default', {createScriptURL: s => s, createScript: s => s, createHTML: s => s});
+   try {
+      window.trustedTypes.createPolicy('default', {
+         createScriptURL: s => s,
+         createScript: s => s,
+         createHTML: s => s
+      });
+   } catch (_) {
+      // Politika zaten mevcutsa yoksay
+   }
 }
 
 (async function() {
@@ -86,19 +124,6 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
          ${Values.storageVideoOwner ? ', ytd-video-owner-renderer' : ''}
          ${Values.storageComment ? ', yt-sub-thread, ytd-comment-thread-renderer' : ''}`,
 
-      // home, related and page playlist: #metadata > :not([hidden]) #text.ytd-channel-name
-      //    ^ not hidden because of search video
-      // search video: #channel-info #text.ytd-channel-name
-      // search channel: #channel-title.ytd-channel-renderer span.ytd-channel-renderer, #info #text.ytd-channel-name, #metadata #subscribers.ytd-channel-renderer
-      // videos playlist: #byline.ytd-playlist-panel-video-renderer
-      // user video: #owner #upload-info #channel-name #text.ytd-channel-name
-      // comment: [id*="author"] yt-formatted-string#text[title], #author-text span.ytd-comment-view-model, #name #text.ytd-channel-name
-      // > view-model selectors
-      // home: yt-content-metadata-view-model a
-      // playlists: .yt-content-metadata-view-model-wiz__metadata-row a[href^="/@"], .yt-content-metadata-view-model-wiz__metadata-row a[href^="/channel/"]
-      // side recs: yt-content-metadata-view-model .ytContentMetadataViewModelMetadataRow:first-of-type span, yt-content-metadata-view-model .yt-content-metadata-view-model__metadata-row:first-of-type span, .yt-content-metadata-view-model-wiz__metadata-text:first-of-type
-      // ?: .yt-content-metadata-view-model-wiz__metadata-row a[href^="/@"], .yt-content-metadata-view-model-wiz__metadata-row a[href^="/channel/"],
-      // videowall: .ytp-modern-videowall-still-info-author
       user: `#metadata > :not([hidden]) #text.ytd-channel-name,
          #channel-info #text.ytd-channel-name,
          #channel-title.ytd-channel-renderer span.ytd-channel-renderer,
@@ -116,7 +141,6 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
          ${Values.storageVideoOwner ? ', #owner #upload-info #channel-name #text.ytd-channel-name' : ''}
          ${Values.storageComment ? ', [id*="author"] yt-formatted-string#text[title], #author-text span.ytd-comment-view-model, #name #text.ytd-channel-name' : ''}`,
 
-      // if the above aren't found
       userFailSafe: 'a[href^="/@"], a[href^="/channel/"], .ytd-channel-name a',
 
       videoPage: {
@@ -170,8 +194,10 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
             let username = document.querySelector(Where.videoPage.channel).textContent.trim();
             if (ifMatch(username.toLowerCase())) {
                let video = document.querySelector(Where.videoPage.video);
-               video.pause();
-               video.currentTime = 0;
+               if (video) {
+                  video.pause();
+                  video.currentTime = 0;
+               }
 
                let divBlack = document.createElement('div');
                divBlack.id = 'byu-video-page-black';
@@ -217,9 +243,10 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
       if (document.getElementById(Where.masthead.buttonsId)) {
          clearInterval(waitButton);
          document.getElementById(Where.masthead.buttonsId).insertAdjacentElement('beforebegin', buttonB);
-         document.head.insertAdjacentHTML('beforeend', `<style>#byu-options { top:${
-            document.querySelector(Where.masthead.parent).offsetHeight
-         }px; }</style>`);
+         const mastheadEl = document.querySelector(Where.masthead.parent);
+         if (mastheadEl) {
+            document.head.insertAdjacentHTML('beforeend', `<style>#byu-options { top:${mastheadEl.offsetHeight}px; }</style>`);
+         }
       }
    }, 1000);
 
@@ -233,7 +260,7 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
 
    function openMenu() {
       let byuOpts = document.getElementById('byu-options');
-      byuOpts.style = byuOpts.style.display === 'none' ? '' : 'display: none;';
+      byuOpts.style.display = byuOpts.style.display === 'none' ? '' : 'none';
       buttonB.style.fontWeight = buttonB.style.fontWeight === '500' ? '' : '500';
 
       Values.menuOpen = !Values.menuOpen;
@@ -249,7 +276,7 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
    // save changes
    document.getElementById('byu-save').addEventListener('click', function() {
       if (/[*"]|^$/.test(document.getElementById('byu-sep').value)) {
-         this.text('ERROR! separator');
+         this.textContent = 'ERROR! separator';
       } else {
          Values.storageSep = document.getElementById('byu-sep').value;
          Values.storageTimer = Math.max(parseInt(document.getElementById('byu-timer').value, 10), 500) || 1000;
@@ -294,7 +321,6 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
    // global search
    function search(blacklistChanged = false) {
       for (let el of document.querySelectorAll(Where.renderer)) {
-         // check if blacklisted
          findMatch(el, blacklistChanged);
       }
    }
@@ -303,19 +329,15 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
    function findMatch(el, blacklistChanged) {
       let addButton = true;
 
-      // retrieve current username
       let userEl = el.querySelector(Where.user);
       let username = userEl?.textContent?.trim();
       if (!username) {
-         // to try to not make the script completely break if yt changes
-         // search with broader classes but don't add "x" buttons
          username = el.querySelector(Where.userFailSafe)?.textContent?.trim();
          if (!username) return;
          addButton = false;
       }
       username = username.toLowerCase();
 
-      // add "x" when menu is open or always add selected
       if (addButton &&
          (Values.menuOpen || Values.storageAdd) &&
          !el.querySelector('.byu-add')) {
@@ -328,17 +350,13 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
          userEl.insertAdjacentElement('beforebegin', addBtn);
       }
 
-      // if blacklist is paused, stop
       if (Values.menuPause) return;
 
-      // if blacklist or content are changed
       if (blacklistChanged || el.dataset.username !== username) {
          el.dataset.username = username;
 
-         // hide if match
          if (ifMatch(username)) {
             el.dataset.block = 'yes';
-         // show if it was hidden with another username or deleted username from blacklist
          } else if (el.dataset.block) {
             el.dataset.block = '';
          }
@@ -383,7 +401,7 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
          ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
          a[title="Shorts"],
          ytd-rich-item-renderer:has(a[href^="/shorts/"]),
-         ytd-compact-video-renderer:has(a[href^="/shorts/"]), 
+         ytd-compact-video-renderer:has(a[href^="/shorts/"]),
          ytd-video-renderer:has(a.yt-simple-endpoint[href*="shorts"]),
          grid-shelf-view-model:has(ytm-shorts-lockup-view-model) {
             display: none !important;
@@ -401,11 +419,6 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
    if (Values.storageVer !== '2.6.2.7') {
       Values.storageVer = '2.6.2.7';
       GM.setValue('byuver', Values.storageVer);
-
-      /*GM.notification({
-         text: '\nFor more details, see the script description on Greasy Fork.',
-         title: 'BLOCK YOUTUBE USERS [2.6.2]'
-      });*/
    }
 
 })();
