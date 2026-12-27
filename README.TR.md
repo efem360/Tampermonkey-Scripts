@@ -24,7 +24,8 @@ Tampermonkey-Scripts/
 ├── Instagram/
 │   └── ... bağımsız Instagram betikleri
 └── WhatsApp/
-    └── efem360_Kayitsiz_Kisilere_Mesaj_Gonder/
+    ├── efem360_Kayitsiz_Kisilere_Mesaj_Gonder/
+    └── efem360_Ceviri_Merkezi/
 ```
 
 Klasörler ve içlerindeki projeler zamanla yeni betikler eklendikçe genişletilir. Bir platform klasöründe henüz proje bulunmaması, o alanın yeni çalışmalar için ayrıldığı anlamına gelir.

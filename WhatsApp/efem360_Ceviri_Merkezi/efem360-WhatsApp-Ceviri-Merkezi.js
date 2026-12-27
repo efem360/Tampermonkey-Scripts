@@ -242,7 +242,7 @@
 
     function languageOptions(selected) {
         return LANGUAGES.map(([id, name]) =>
-            \`<option value="\${id}" \${id === selected ? 'selected' : ''}>\${escapeHTML(name)}</option>\`
+            `<option value="${id}" ${id === selected ? 'selected' : ''}>${escapeHTML(name)}</option>`
         ).join('');
     }
 
@@ -252,8 +252,8 @@
         const style = document.createElement('style');
         style.id = IDS.style;
 
-        style.textContent = \`
-            #\${IDS.root} {
+        style.textContent = `
+            #${IDS.root} {
                 position: relative;
                 display: inline-flex;
                 align-items: center;
@@ -264,7 +264,7 @@
                 font-family: inherit;
             }
 
-            #\${IDS.button} {
+            #${IDS.button} {
                 width: 40px;
                 height: 40px;
                 min-width: 40px;
@@ -280,18 +280,18 @@
                 transition: background .15s ease;
             }
 
-            #\${IDS.button}:hover,
-            #\${IDS.button}[aria-expanded="true"] {
+            #${IDS.button}:hover,
+            #${IDS.button}[aria-expanded="true"] {
                 background: var(--background-hover, rgba(128,128,128,.15));
             }
 
-            #\${IDS.button} svg {
+            #${IDS.button} svg {
                 width: 22px;
                 height: 22px;
                 pointer-events: none;
             }
 
-            #\${IDS.menu} {
+            #${IDS.menu} {
                 position: fixed;
                 top: 0;
                 left: 0;
@@ -314,11 +314,11 @@
                 isolation: isolate;
             }
 
-            #\${IDS.menu}.open {
+            #${IDS.menu}.open {
                 display: flex;
             }
 
-            #\${IDS.menu} .ef-title {
+            #${IDS.menu} .ef-title {
                 font-size: 15px;
                 font-weight: 600;
                 display: flex;
@@ -326,14 +326,14 @@
                 align-items: center;
             }
 
-            #\${IDS.menu} .ef-label {
+            #${IDS.menu} .ef-label {
                 display: block;
                 font-size: 12px;
                 color: var(--secondary, #667781);
                 margin-bottom: 6px;
             }
 
-            #\${IDS.menu} select {
+            #${IDS.menu} select {
                 width: 100%;
                 height: 38px;
                 padding: 0 10px;
@@ -346,25 +346,25 @@
                 cursor: pointer;
             }
 
-            #\${IDS.menu} select:focus {
+            #${IDS.menu} select:focus {
                 border-color: #00a884;
             }
 
-            #\${IDS.menu} .ef-toggle {
+            #${IDS.menu} .ef-toggle {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 font-size: 13px;
             }
 
-            #\${IDS.menu} .ef-toggle input {
+            #${IDS.menu} .ef-toggle input {
                 accent-color: #00a884;
                 width: 17px;
                 height: 17px;
                 cursor: pointer;
             }
 
-            #\${IDS.menu} .ef-footer {
+            #${IDS.menu} .ef-footer {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
@@ -374,13 +374,13 @@
                 color: var(--secondary, #667781);
             }
 
-            #\${IDS.menu} .ef-help {
+            #${IDS.menu} .ef-help {
                 color: #00a884;
                 text-decoration: none;
                 cursor: pointer;
             }
 
-            #\${IDS.composer} {
+            #${IDS.composer} {
                 width: 100%;
                 box-sizing: border-box;
                 padding: 10px 14px;
@@ -391,7 +391,7 @@
                 font-family: inherit;
             }
 
-            #\${IDS.composer} .ef-input-wrap {
+            #${IDS.composer} .ef-input-wrap {
                 display: flex;
                 align-items: center;
                 gap: 10px;
@@ -402,11 +402,11 @@
                 border: 1px solid transparent;
             }
 
-            #\${IDS.composer} .ef-input-wrap:focus-within {
+            #${IDS.composer} .ef-input-wrap:focus-within {
                 border-color: #00a884;
             }
 
-            #\${IDS.text} {
+            #${IDS.text} {
                 flex: 1;
                 min-width: 0;
                 height: 32px;
@@ -421,11 +421,11 @@
                 box-sizing: border-box;
             }
 
-            #\${IDS.text}::placeholder {
+            #${IDS.text}::placeholder {
                 color: var(--secondary, #667781);
             }
 
-            #\${IDS.result} {
+            #${IDS.result} {
                 display: none;
                 margin: 8px 3px 0;
                 padding: 9px 11px;
@@ -436,11 +436,11 @@
                 overflow-wrap: anywhere;
             }
 
-            #\${IDS.result}.visible {
+            #${IDS.result}.visible {
                 display: block;
             }
 
-            #\${IDS.result} .ef-result-label {
+            #${IDS.result} .ef-result-label {
                 display: inline-flex;
                 align-items: center;
                 color: #00a884;
@@ -450,7 +450,7 @@
                 text-transform: uppercase;
             }
 
-            #\${IDS.result} .ef-copy-button {
+            #${IDS.result} .ef-copy-button {
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -466,17 +466,17 @@
                 vertical-align: middle;
             }
 
-            #\${IDS.result} .ef-copy-button:hover {
+            #${IDS.result} .ef-copy-button:hover {
                 background: rgba(0,168,132,.13);
             }
 
-            #\${IDS.result} .ef-copy-button svg {
+            #${IDS.result} .ef-copy-button svg {
                 width: 15px;
                 height: 15px;
                 pointer-events: none;
             }
 
-            #\${IDS.result} .ef-result-text {
+            #${IDS.result} .ef-result-text {
                 display: block;
                 margin-top: 5px;
             }
@@ -503,7 +503,7 @@
                 font-weight: 600;
                 margin-bottom: 2px;
             }
-        \`;
+        `;
 
         document.head.appendChild(style);
     }
@@ -622,8 +622,8 @@
             root = document.createElement('div');
             root.id = IDS.root;
 
-            root.innerHTML = \`
-                <button id="\${IDS.button}"
+            root.innerHTML = `
+                <button id="${IDS.button}"
                         type="button"
                         title="Çeviri ayarları"
                         aria-label="Çeviri ayarları"
@@ -638,7 +638,7 @@
                     </svg>
                 </button>
 
-                <div id="\${IDS.menu}">
+                <div id="${IDS.menu}">
                     <div class="ef-title">
                         <span>Çeviri ayarları</span>
                         <span style="color:#00a884;font-size:11px">efem360</span>
@@ -647,7 +647,7 @@
                     <div>
                         <label class="ef-label" for="ef360-source">Kaynak dil</label>
                         <select id="ef360-source">
-                            \${languageOptions(state.source)}
+                            ${languageOptions(state.source)}
                         </select>
                     </div>
 
@@ -655,7 +655,7 @@
                         <label class="ef-label" for="ef360-target">Hedef dil</label>
                         <select id="ef360-target">
                             <option value="off">OFF - Çeviriyi kapat</option>
-                            \${languageOptions(state.target)}
+                            ${languageOptions(state.target)}
                         </select>
                     </div>
 
@@ -671,7 +671,7 @@
                            target="_blank" rel="noopener">Yardım</a>
                     </div>
                 </div>
-            \`;
+            `;
 
             const button = root.querySelector('#' + IDS.button);
 
@@ -795,14 +795,14 @@
         panel = document.createElement('div');
         panel.id = IDS.composer;
 
-        panel.innerHTML = \`
+        panel.innerHTML = `
             <div class="ef-input-wrap">
-                <textarea id="\${IDS.text}"
+                <textarea id="${IDS.text}"
                           rows="1"
                           placeholder="Mesajınızı yazın ve çevrilmesini bekleyin..."
                           autocomplete="off"></textarea>
             </div>
-            <div id="\${IDS.result}">
+            <div id="${IDS.result}">
                 <span class="ef-result-label">ÇEVİRİ</span>
                 <button type="button"
                         class="ef-copy-button"
@@ -820,7 +820,7 @@
                 </button>
                 <span class="ef-result-text"></span>
             </div>
-        \`;
+        `;
 
         footer.appendChild(panel);
 

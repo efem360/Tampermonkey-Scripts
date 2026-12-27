@@ -24,7 +24,8 @@ Tampermonkey-Scripts/
 ├── Instagram/
 │   └── ... independent Instagram userscripts
 └── WhatsApp/
-    └── efem360_Kayitsiz_Kisilere_Mesaj_Gonder/
+    ├── efem360_Kayitsiz_Kisilere_Mesaj_Gonder/
+    └── efem360_Ceviri_Merkezi/
 ```
 
 The directory tree will grow as new scripts and projects are added. A platform folder with no project yet is reserved for future work.
