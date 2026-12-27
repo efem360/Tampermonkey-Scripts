@@ -32,13 +32,13 @@
         parent.querySelector(selector);
 
     function addStyles() {
-        if ($(\`#\${STYLE_ID}\`)) return;
+        if ($(\`#${STYLE_ID}\`)) return;
 
         const style = document.createElement('style');
         style.id = STYLE_ID;
 
         style.textContent = \`
-            #\${WRAPPER_ID} {
+            #${WRAPPER_ID} {
                 position: relative !important;
                 z-index: 2147483000 !important;
                 width: 100% !important;
@@ -50,7 +50,7 @@
                 flex-shrink: 0 !important;
             }
 
-            #\${BUTTON_ID} {
+            #${BUTTON_ID} {
                 width: 40px !important;
                 height: 40px !important;
                 min-width: 40px !important;
@@ -65,11 +65,11 @@
                 cursor: pointer !important;
             }
 
-            #\${BUTTON_ID}:hover {
+            #${BUTTON_ID}:hover {
                 background: var(--background-hover, rgba(128,128,128,.15)) !important;
             }
 
-            #\${INPUT_ID} {
+            #${INPUT_ID} {
                 position: fixed !important;
                 z-index: 2147483647 !important;
                 display: none;
@@ -86,7 +86,7 @@
                 box-shadow: 0 4px 18px rgba(0,0,0,.25) !important;
             }
 
-            #\${INPUT_ID}:focus {
+            #${INPUT_ID}:focus {
                 border-color: #00a884 !important;
                 box-shadow: 0 0 0 2px rgba(0,168,132,.18),
                             0 4px 18px rgba(0,0,0,.25) !important;
@@ -97,8 +97,8 @@
     }
 
     function positionInput() {
-        const button = $(\`#\${BUTTON_ID}\`);
-        const input = $(\`#\${INPUT_ID}\`);
+        const button = $(\`#${BUTTON_ID}\`);
+        const input = $(\`#${INPUT_ID}\`);
 
         if (!button || !input || input.style.display === 'none') return;
 
@@ -118,12 +118,12 @@
         let top = rect.top + (rect.height - inputHeight) / 2;
         top = Math.max(8, Math.min(top, window.innerHeight - inputHeight - 8));
 
-        input.style.left = \`\${left}px\`;
-        input.style.top = \`\${top}px\`;
+        input.style.left = \`${left}px\`;
+        input.style.top = \`${top}px\`;
     }
 
     function closeInput() {
-        const input = $(\`#\${INPUT_ID}\`);
+        const input = $(\`#${INPUT_ID}\`);
         if (!input) return;
 
         input.style.display = 'none';
@@ -131,7 +131,7 @@
     }
 
     function toggleInput() {
-        const input = $(\`#\${INPUT_ID}\`);
+        const input = $(\`#${INPUT_ID}\`);
         if (!input) return;
 
         const isVisible = input.style.display !== 'none';
@@ -147,10 +147,10 @@
     }
 
     function openChat() {
-        const input = $(\`#\${INPUT_ID}\`);
+        const input = $(\`#${INPUT_ID}\`);
         if (!input) return;
 
-        const phone = input.value.replace(/\\D/g, '');
+        const phone = input.value.replace(/\D/g, '');
 
         if (!phone || phone.length < 7 || phone.length > 15) {
             input.setCustomValidity('Geçerli bir telefon numarası girin. Ülke kodunu eklemeyi unutmayın.');
@@ -162,7 +162,7 @@
         input.setCustomValidity('');
 
         window.location.href =
-            \`https://web.whatsapp.com/send/?phone=\${phone}&text&type=phone_number&app_absent=0\`;
+            \`https://web.whatsapp.com/send/?phone=${phone}&text&type=phone_number&app_absent=0\`;
     }
 
     function createElements() {
@@ -240,7 +240,7 @@
 
         if (!header || !footer) return;
 
-        if ($(\`#\${WRAPPER_ID}\`)) return;
+        if ($(\`#${WRAPPER_ID}\`)) return;
 
         const mediaButton = footer.querySelector('button[aria-label="Medya"]');
 
@@ -276,8 +276,8 @@
         window.addEventListener('scroll', positionInput, true);
 
         document.addEventListener('click', event => {
-            const input = $(\`#\${INPUT_ID}\`);
-            const button = $(\`#\${BUTTON_ID}\`);
+            const input = $(\`#${INPUT_ID}\`);
+            const button = $(\`#${BUTTON_ID}\`);
 
             if (!input || input.style.display === 'none') return;
 
