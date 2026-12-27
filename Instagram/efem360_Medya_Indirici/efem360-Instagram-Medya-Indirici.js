@@ -6,8 +6,8 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Instagram_Medya_Indirici
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Instagram_Medya_Indirici/efem360-Instagram-Medya-Indirici.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Instagram_Medya_Indirici/efem360-Instagram-Medya-Indirici.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Medya_Indirici/efem360-Instagram-Medya-Indirici.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Medya_Indirici/efem360-Instagram-Medya-Indirici.js
 // @match        https://www.instagram.com/*
 // @match        https://instagram.com/*
 // @icon         https://www.instagram.com/favicon.ico

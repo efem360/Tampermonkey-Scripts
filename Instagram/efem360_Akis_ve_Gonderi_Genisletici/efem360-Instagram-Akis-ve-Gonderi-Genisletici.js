@@ -6,8 +6,8 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Instagram_Akis_ve_Gonderi_Genisletici
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Instagram_Akis_ve_Gonderi_Genisletici/efem360-Instagram-Akis-ve-Gonderi-Genisletici.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Instagram_Akis_ve_Gonderi_Genisletici/efem360-Instagram-Akis-ve-Gonderi-Genisletici.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Akis_ve_Gonderi_Genisletici/efem360-Instagram-Akis-ve-Gonderi-Genisletici.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Akis_ve_Gonderi_Genisletici/efem360-Instagram-Akis-ve-Gonderi-Genisletici.js
 // @match        https://www.instagram.com/*
 // @match        https://instagram.com/*
 // @icon         https://www.instagram.com/favicon.ico

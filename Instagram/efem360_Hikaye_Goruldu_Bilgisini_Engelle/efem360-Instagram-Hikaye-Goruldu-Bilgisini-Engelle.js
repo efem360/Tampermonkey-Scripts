@@ -6,8 +6,8 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Instagram_Goruldu_Bilgisini_Engelle
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Instagram_Hikaye_Goruldu_Bilgisini_Engelle/efem360-Instagram-Hikaye-Goruldu-Bilgisini-Engelle.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Instagram_Hikaye_Goruldu_Bilgisini_Engelle/efem360-Instagram-Hikaye-Goruldu-Bilgisini-Engelle.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Hikaye_Goruldu_Bilgisini_Engelle/efem360-Instagram-Hikaye-Goruldu-Bilgisini-Engelle.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Hikaye_Goruldu_Bilgisini_Engelle/efem360-Instagram-Hikaye-Goruldu-Bilgisini-Engelle.js
 // @match        https://www.instagram.com/*
 // @match        https://instagram.com/*
 // @icon         https://www.instagram.com/favicon.ico

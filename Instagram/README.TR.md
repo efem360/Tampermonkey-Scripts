@@ -6,7 +6,7 @@ Her çalışma kendi proje klasöründe bulunur; JavaScript dosyası ve projeye 
 
 ## Projeler
 
-- [Sürükleme Çubuğu](./efem360_Instagram_Surukleme_Cubugu/efem360.Readme.tr.md) — Akış ve Reels videolarına sürüklenebilir zaman çubuğu ve oynatma hızı kontrolleri ekler.
-- [Medya İndirici](./efem360_Instagram_Medya_Indirici/efem360.Readme.tr.md) — Gönderi, Reels ve profil görsellerindeki fotoğraf ve videoları indirmeyi sağlar.
-- [Akış ve Gönderi Genişletici](./efem360_Instagram_Akis_ve_Gonderi_Genisletici/efem360.Readme.tr.md) — Akış, tekil gönderi ve profil içerik alanlarının genişliğini CSS ile artırır.
-- [Hikâye Görüldü Bilgisini Engelle](./efem360_Instagram_Hikaye_Goruldu_Bilgisini_Engelle/efem360.Readme.tr.md) — Instagram hikâyelerinin görüldü bilgisini gönderen belirli mutation isteklerini fetch ve XHR üzerinden engellemeyi amaçlar.
+- [Sürükleme Çubuğu](./efem360_Surukleme_Cubugu/efem360.Readme.tr.md) — Akış ve Reels videolarına sürüklenebilir zaman çubuğu ve oynatma hızı kontrolleri ekler.
+- [Medya İndirici](./efem360_Medya_Indirici/efem360.Readme.tr.md) — Gönderi, Reels ve profil görsellerindeki fotoğraf ve videoları indirmeyi sağlar.
+- [Akış ve Gönderi Genişletici](./efem360_Akis_ve_Gonderi_Genisletici/efem360.Readme.tr.md) — Akış, tekil gönderi ve profil içerik alanlarının genişliğini CSS ile artırır.
+- [Hikâye Görüldü Bilgisini Engelle](./efem360_Hikaye_Goruldu_Bilgisini_Engelle/efem360.Readme.tr.md) — Instagram hikâyelerinin görüldü bilgisini gönderen belirli mutation isteklerini fetch ve XHR üzerinden engellemeyi amaçlar.
