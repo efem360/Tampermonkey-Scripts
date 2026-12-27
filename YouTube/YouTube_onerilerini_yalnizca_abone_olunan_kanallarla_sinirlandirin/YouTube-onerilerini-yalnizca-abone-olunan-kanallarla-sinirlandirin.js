@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         efem360 efem360 YouTube Önerilerini Yalnızca Abone Olunan Kanallarla Sınırla
+// @name         efem360 YouTube Önerilerini Yalnızca Abone Olunan Kanallarla Sınırla
 // @namespace    https://github.com/efem360
 // @version      1.0.0
 // @description  YouTube önerilerini yalnızca abone olunan kanallarla sınırlar, abonelikleri senkronize eder ve özel kanal filtreleri sunar.
