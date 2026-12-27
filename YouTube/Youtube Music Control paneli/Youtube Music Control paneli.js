@@ -1,4 +1,8 @@
 // ==UserScript==
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Youtube%20Music%20Control%20paneli
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube%20Music%20Control%20paneli/Youtube%20Music%20Control%20paneli.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube%20Music%20Control%20paneli/Youtube%20Music%20Control%20paneli.js
 // @name         YouTube Music 终极增强套件
 // @namespace    https://gist.github.com/Berumic/a51aead5f7ce4461e23e876c9fa4990b
 // @version      7.0.0

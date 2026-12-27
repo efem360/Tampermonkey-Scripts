@@ -1,4 +1,8 @@
 // ==UserScript==
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360%20YouTube%20Dil%20Se%C3%A7imi
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20Dil%20Se%C3%A7imi/efem360%20YouTube%20Dil%20Se%C3%A7imi.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20Dil%20Se%C3%A7imi/efem360%20YouTube%20Dil%20Se%C3%A7imi.js
 // @name         efem360 YouTube Dil Seçimi
 // @namespace    https://github.com/efem360
 // @version      1.0.0

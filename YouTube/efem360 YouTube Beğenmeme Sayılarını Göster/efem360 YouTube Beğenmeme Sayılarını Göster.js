@@ -1,4 +1,8 @@
 // ==UserScript==
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360%20YouTube%20Be%C4%9Fenmeme%20Say%C4%B1lar%C4%B1n%C4%B1%20G%C3%B6ster
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20Be%C4%9Fenmeme%20Say%C4%B1lar%C4%B1n%C4%B1%20G%C3%B6ster/efem360%20YouTube%20Be%C4%9Fenmeme%20Say%C4%B1lar%C4%B1n%C4%B1%20G%C3%B6ster.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20Be%C4%9Fenmeme%20Say%C4%B1lar%C4%B1n%C4%B1%20G%C3%B6ster/efem360%20YouTube%20Be%C4%9Fenmeme%20Say%C4%B1lar%C4%B1n%C4%B1%20G%C3%B6ster.js
 // @name         efem360 YouTube Beğenmeme Sayılarını Göster
 // @namespace    https://github.com/efem360
 // @version      1.0.0

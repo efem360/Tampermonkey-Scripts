@@ -1,4 +1,8 @@
 // ==UserScript==
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360%20YouTube%20Duvarka%C4%9F%C4%B1d%C4%B1%20Olu%C5%9Ftur
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20Duvarka%C4%9F%C4%B1d%C4%B1%20Olu%C5%9Ftur/efem360%20YouTube%20Duvarka%C4%9F%C4%B1d%C4%B1%20Olu%C5%9Ftur.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20Duvarka%C4%9F%C4%B1d%C4%B1%20Olu%C5%9Ftur/efem360%20YouTube%20Duvarka%C4%9F%C4%B1d%C4%B1%20Olu%C5%9Ftur.js
 // @name         efem360 YouTube Duvarkağıdı Oluştur
 // @namespace    https://github.com/efem360
 // @version      1.0.0

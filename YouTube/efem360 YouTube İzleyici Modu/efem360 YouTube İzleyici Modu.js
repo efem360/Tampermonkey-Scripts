@@ -1,4 +1,8 @@
 // ==UserScript==
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360%20YouTube%20%C4%B0zleyici%20Modu
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20%C4%B0zleyici%20Modu/efem360%20YouTube%20%C4%B0zleyici%20Modu.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360%20YouTube%20%C4%B0zleyici%20Modu/efem360%20YouTube%20%C4%B0zleyici%20Modu.js
 // @name         efem360 YouTube İzleyici Modu
 // @namespace    https://github.com/efem360
 // @version      1.0.0

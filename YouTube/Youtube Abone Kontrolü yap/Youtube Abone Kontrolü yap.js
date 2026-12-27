@@ -1,4 +1,8 @@
 // ==UserScript==
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Youtube%20Abone%20Kontrol%C3%BC%20yap
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube%20Abone%20Kontrol%C3%BC%20yap/Youtube%20Abone%20Kontrol%C3%BC%20yap.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube%20Abone%20Kontrol%C3%BC%20yap/Youtube%20Abone%20Kontrol%C3%BC%20yap.js
 // @name         Youtube Subscribed Checker
 // @namespace    http://tampermonkey.net
 // @version      36.19
