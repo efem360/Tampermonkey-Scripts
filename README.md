@@ -44,9 +44,42 @@ The directory tree will grow as new scripts and projects are added. A platform f
 4. Open the `.js` or `.user.js` file you want to install. On GitHub, select **Raw** to open the raw script.
 5. If Tampermonkey is installed, the browser should open its userscript installation screen. Review the script details and select **Install**.
 
-**General requirement:** A compatible browser and the Tampermonkey extension. Supported websites, permissions, and additional requirements vary by script. Before installing, review the project documentation and metadata such as `@match` and `@grant` in the userscript header.
+**General requirement:** A compatible browser and a supported userscript manager. Supported websites, permissions, and additional requirements vary by script. Before installing, review the project documentation and metadata such as `@match` and `@grant` in the userscript header.
 
-[Official Tampermonkey website](https://www.tampermonkey.net/)
+## Which userscript managers are supported?
+
+The files in this repository are **userscripts**. They may also work in managers such as **Greasemonkey** and **Violentmonkey**, not only Tampermonkey. However, this does not mean that every script has been tested in all three managers or that every feature is guaranteed to behave identically.
+
+| Manager | Overview | Compatibility notes |
+|---|---|---|
+| [Tampermonkey](https://www.tampermonkey.net/) | A widely used userscript manager for Chrome, Firefox, Edge, and other supported browsers. | The baseline/reference installation option for this repository. |
+| [Greasemonkey](https://www.greasespot.net/) | A userscript manager developed for Firefox. | Greasemonkey 4 changed API names and execution behavior. It uses APIs such as `GM.getValue()`, `GM.setValue()`, and `GM.xmlHttpRequest()` instead of legacy calls such as `GM_getValue`, `GM_setValue`, and `GM_xmlhttpRequest`. Scripts relying on older APIs may need adaptation. |
+| [Violentmonkey](https://violentmonkey.github.io/) | An open-source manager for Firefox, Chrome, and various browsers supporting WebExtensions. | Supports most Greasemonkey and Tampermonkey scripts. It provides legacy `GM_*` APIs and, in supported versions, Greasemonkey 4-compatible `GM.*` APIs. Not every API or injection behavior is identical. |
+
+### Installation
+
+Install the manager compatible with your browser only from its official store or developer website:
+
+- **Tampermonkey:** [Official website](https://www.tampermonkey.net/)
+- **Greasemonkey:** [Official website](https://www.greasespot.net/)
+- **Violentmonkey:** [Official website and installation links](https://violentmonkey.github.io/)
+
+After installing a manager, follow the GitHub Raw steps in [Finding and installing a script](#finding-and-installing-a-script). The raw script link should open the installation screen of the compatible userscript manager you have installed.
+
+### Technical differences that affect compatibility
+
+Although these managers serve the same basic purpose, their APIs and script-injection behavior can differ:
+
+- **GM APIs:** Legacy calls such as `GM_getValue`, `GM_setValue`, and `GM_xmlhttpRequest` do not have exactly the same names or return behavior as Greasemonkey 4 APIs such as `GM.getValue()`, `GM.setValue()`, and `GM.xmlHttpRequest()`. The newer APIs are generally asynchronous and return a `Promise`.
+- **Page context and `unsafeWindow`:** Scripts that access page JavaScript variables, functions, or internal objects may depend on the manager's injection and sandbox model. Such scripts can behave differently across managers.
+- **Permissions and metadata:** Support and interpretation of fields such as `@grant`, `@connect`, `@require`, `@resource`, `@run-at`, and `@match` can vary by manager.
+- **Browser and website changes:** Browser versions, extension restrictions, and changes to the target website can also affect execution.
+
+### Compatibility status of this repository
+
+The scripts in this repository have not been individually verified in Greasemonkey and Violentmonkey. Tampermonkey is therefore the safest starting point. You can try the other managers, but successful installation alone does not prove that every feature works correctly. If a problem occurs, check the project's README, the script's `@grant` and other metadata fields, and errors in the browser console.
+
+Do not enable the same script in multiple userscript managers at the same time. Otherwise, it may run twice on the same page and cause duplicate interface elements, event listeners, or automation conflicts.
 
 ## Updates
 
