@@ -7,6 +7,8 @@
 // @copyright    2026, Kemal Kalender (efem360)
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
 // @match        *://www.google.com/*
 // @match        *://www.google.com.tr/*
 // @match        *://www.google.*/*
@@ -24,8 +26,6 @@
 // @connect      www.piyasadoviz.com
 // @connect      piyasadoviz.com
 // @connect      translate.googleapis.com
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
 // @run-at       document-idle
 // ==/UserScript==
 

@@ -1,15 +1,15 @@
 // ==UserScript==
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Youtube_Abone_Kontrolu_yap
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube_Abone_Kontrolu_yap/Youtube-Abone-Kontrolu-yap.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube_Abone_Kontrolu_yap/Youtube-Abone-Kontrolu-yap.js
 // @name         Youtube Subscribed Checker
 // @namespace    http://tampermonkey.net
 // @version      36.19
 // @description  登録チャンネルをチャンネルID中心で管理し、YouTube上のチャンネル表示を緑色にします。
 // @author       nagomi
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Youtube_Abone_Kontrolu_yap
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube_Abone_Kontrolu_yap/Youtube-Abone-Kontrolu-yap.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube_Abone_Kontrolu_yap/Youtube-Abone-Kontrolu-yap.js
 // @match        https://www.youtube.com/*
-// @noframes
+// @icon         https://www.youtube.com/favicon.ico
 // @grant        GM_setValue
 // @grant        GM_getValue
 // @grant        GM_addValueChangeListener
@@ -19,6 +19,7 @@
 // @connect      gist.github.com
 // @connect      gist.githubusercontent.com
 // @run-at       document-idle
+// @noframes     
 // ==/UserScript==
 
 (function () {

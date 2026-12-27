@@ -1,14 +1,15 @@
 // ==UserScript==
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Izleyici_Modu
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Izleyici_Modu/efem360-YouTube-Izleyici-Modu.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Izleyici_Modu/efem360-YouTube-Izleyici-Modu.js
 // @name         efem360 YouTube İzleyici Modu
 // @namespace    https://github.com/efem360
 // @version      1.0.0
 // @description  YouTube içerik üretici arayüzü girişlerini gizler.
 // @author       Kemal Kalender
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Izleyici_Modu
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Izleyici_Modu/efem360-YouTube-Izleyici-Modu.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Izleyici_Modu/efem360-YouTube-Izleyici-Modu.js
 // @match        https://www.youtube.com/*
+// @icon         https://www.youtube.com/favicon.ico
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==

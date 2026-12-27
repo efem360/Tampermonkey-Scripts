@@ -6,6 +6,8 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Akilli-Otomatik-Begeni.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Akilli-Otomatik-Begeni.js
 // @match        https://www.youtube.com/watch?v=*
 // @match        https://m.youtube.com/watch?v=*
 // @icon         https://www.youtube.com/favicon.ico
@@ -13,8 +15,6 @@
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Akilli-Otomatik-Begeni.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Akilli-Otomatik-Begeni.js
 // @run-at       document-end
 // ==/UserScript==
 

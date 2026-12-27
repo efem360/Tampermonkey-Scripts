@@ -7,17 +7,17 @@
 // @copyright    2026, Kemal Kalender (efem360)
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Google-Images-Quick-View-Button
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @icon         https://www.google.com/favicon.ico
-// @license      GPL-3.0-only
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
 // @match        *://www.google.com/*
 // @match        *://www.google.com.tr/*
 // @match        *://google.com/*
 // @match        *://google.com.tr/*
 // @match        *://*.google.*/search*
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
-// @run-at       document-idle
+// @icon         https://www.google.com/favicon.ico
+// @license      GPL-3.0-only
 // @grant        none
+// @run-at       document-idle
 // ==/UserScript==
 
 (function() {

@@ -6,14 +6,14 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-Youtube-Arka-Plani-Degistir.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-Youtube-Arka-Plani-Degistir.js
 // @match        *://youtube.com/*
 // @match        *://*.youtube.com/*
 // @icon         https://www.youtube.com/favicon.ico
 // @license      GPL 3.0
 // @grant        none
 // @run-at       document-start
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-Youtube-Arka-Plani-Degistir.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-Youtube-Arka-Plani-Degistir.js
 // ==/UserScript==
 
 (function() {var css = "";

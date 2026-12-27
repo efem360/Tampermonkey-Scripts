@@ -6,6 +6,8 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Sekmeli_Gorunum
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Sekmeli_Gorunum/efem360-YouTube-Sekmeli-Gorunum.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Sekmeli_Gorunum/efem360-YouTube-Sekmeli-Gorunum.js
 // @match        https://www.youtube.com/*
 // @match        https://www.youtube.com/embed/*
 // @match        https://www.youtube-nocookie.com/embed/*
@@ -23,11 +25,9 @@
 // @grant        GM_deleteValue
 // @grant        GM_listValues
 // @grant        GM_addValueChangeListener
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Sekmeli_Gorunum/efem360-YouTube-Sekmeli-Gorunum.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Sekmeli_Gorunum/efem360-YouTube-Sekmeli-Gorunum.js
 // @run-at       document-start
 // @inject-into  page
-// @unwrap
+// @unwrap       
 // @allFrames    true
 // ==/UserScript==
 

@@ -6,14 +6,14 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js
 // @match        *://www.youtube.com/*
 // @match        *://*.www.youtube.com/*
 // @icon         https://www.youtube.com/favicon.ico
 // @license      GPL 3.0
 // @grant        none
 // @run-at       document-start
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js
 // ==/UserScript==
 
 

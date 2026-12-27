@@ -6,12 +6,12 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Otomatik_Oynatmayi_Kapat
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Otomatik_Oynatmayi_Kapat/efem360-YouTube-Otomatik-Oynatmayi-Kapat.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Otomatik_Oynatmayi_Kapat/efem360-YouTube-Otomatik-Oynatmayi-Kapat.js
 // @match        https://www.youtube.com/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=youtube.com
 // @license      GPL 3.0
 // @grant        none
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Otomatik_Oynatmayi_Kapat/efem360-YouTube-Otomatik-Oynatmayi-Kapat.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Otomatik_Oynatmayi_Kapat/efem360-YouTube-Otomatik-Oynatmayi-Kapat.js
 // @run-at       document-idle
 // ==/UserScript==
 

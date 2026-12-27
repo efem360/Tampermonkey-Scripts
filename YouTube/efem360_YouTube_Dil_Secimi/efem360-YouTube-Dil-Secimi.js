@@ -1,14 +1,15 @@
 // ==UserScript==
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Dil_Secimi
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Dil_Secimi/efem360-YouTube-Dil-Secimi.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Dil_Secimi/efem360-YouTube-Dil-Secimi.js
 // @name         efem360 YouTube Dil Seçimi
 // @namespace    https://github.com/efem360
 // @version      1.0.0
 // @description  YouTube arayüz dilini hl tercihi üzerinden değiştirir.
 // @author       Kemal Kalender
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Dil_Secimi
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Dil_Secimi/efem360-YouTube-Dil-Secimi.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Dil_Secimi/efem360-YouTube-Dil-Secimi.js
 // @match        https://www.youtube.com/*
+// @icon         https://www.youtube.com/favicon.ico
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==

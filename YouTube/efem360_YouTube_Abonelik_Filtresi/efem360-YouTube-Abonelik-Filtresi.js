@@ -6,6 +6,8 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Abonelik_Filtresi
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Abonelik_Filtresi/efem360-YouTube-Abonelik-Filtresi.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Abonelik_Filtresi/efem360-YouTube-Abonelik-Filtresi.js
 // @match        *://*.youtube.com/*
 // @match        *://*.youtube-nocookie.com/*
 // @icon         https://www.youtube.com/favicon.ico
@@ -13,8 +15,6 @@
 // @grant        GM_setValue
 // @grant        GM_getValue
 // @grant        unsafeWindow
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Abonelik_Filtresi/efem360-YouTube-Abonelik-Filtresi.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Abonelik_Filtresi/efem360-YouTube-Abonelik-Filtresi.js
 // @run-at       document-idle
 // ==/UserScript==
 

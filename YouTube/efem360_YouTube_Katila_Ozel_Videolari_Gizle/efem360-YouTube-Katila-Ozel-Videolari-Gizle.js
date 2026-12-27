@@ -6,13 +6,13 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Katila_Ozel_Videolari_Gizle
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Katila_Ozel_Videolari_Gizle/efem360-YouTube-Katila-Ozel-Videolari-Gizle.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Katila_Ozel_Videolari_Gizle/efem360-YouTube-Katila-Ozel-Videolari-Gizle.js
 // @match        https://www.youtube.com/*
 // @match        https://m.youtube.com/*
 // @icon         https://www.youtube.com/img/favicon_32.png
 // @license      GPL 3.0
 // @grant        none
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Katila_Ozel_Videolari_Gizle/efem360-YouTube-Katila-Ozel-Videolari-Gizle.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Katila_Ozel_Videolari_Gizle/efem360-YouTube-Katila-Ozel-Videolari-Gizle.js
 // @run-at       document-start
 // ==/UserScript==
 

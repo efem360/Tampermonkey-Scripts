@@ -6,12 +6,12 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Hiz_Kontrol_Paneli
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hiz_Kontrol_Paneli/efem360-YouTube-Hiz-Kontrol-Paneli.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hiz_Kontrol_Paneli/efem360-YouTube-Hiz-Kontrol-Paneli.js
 // @match        https://www.youtube.com/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=youtube.com
 // @license      GPL 3.0
 // @grant        none
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hiz_Kontrol_Paneli/efem360-YouTube-Hiz-Kontrol-Paneli.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hiz_Kontrol_Paneli/efem360-YouTube-Hiz-Kontrol-Paneli.js
 // @run-at       document-idle
 // ==/UserScript==
 

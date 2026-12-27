@@ -6,17 +6,18 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Yapay_Zeka_Icerik_Filtresi
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Yapay_Zeka_Icerik_Filtresi/efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Yapay_Zeka_Icerik_Filtresi/efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js
 // @match        https://www.youtube.com/*
 // @match        https://m.youtube.com/*
+// @icon         https://www.youtube.com/favicon.ico
+// @license      GPL 3.0
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
 // @grant        GM_addStyle
 // @run-at       document-start
-// @noframes
-// @license      GPL 3.0
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Yapay_Zeka_Icerik_Filtresi/efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Yapay_Zeka_Icerik_Filtresi/efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js
+// @noframes     
 // ==/UserScript==
 
 /* Slopout for YouTube — silently filters videos YouTube doesn't label as "Made with AI".

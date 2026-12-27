@@ -1,19 +1,20 @@
 // ==UserScript==
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Youtube_Otomatik_Soru_Sordur
 // @name         YouTube Auto Summarize
 // @namespace    https://github.com/JoichiroAkimoto
 // @version      0.19
 // @description  YouTube の Ask を自動で開いて要約プロンプトを送信。ホットキーと機能の一覧は下記のコメントを参照。
 // @author       JoichiroAkimoto
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Youtube_Otomatik_Soru_Sordur
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube_Otomatik_Soru_Sordur/Youtube-Otomatik-Soru-Sordur.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube_Otomatik_Soru_Sordur/Youtube-Otomatik-Soru-Sordur.js
 // @match        *://www.youtube.com/*
 // @match        *://youtube.com/*
 // @match        *://m.youtube.com/*
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube_Otomatik_Soru_Sordur/Youtube-Otomatik-Soru-Sordur.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube_Otomatik_Soru_Sordur/Youtube-Otomatik-Soru-Sordur.js
-// @run-at       document-idle
-// @noframes
+// @icon         https://www.youtube.com/favicon.ico
 // @grant        none
+// @run-at       document-idle
+// @noframes     
 // ==/UserScript==
 
 // youtu.be needs no @match: it redirect-navigates to www.youtube.com/watch,

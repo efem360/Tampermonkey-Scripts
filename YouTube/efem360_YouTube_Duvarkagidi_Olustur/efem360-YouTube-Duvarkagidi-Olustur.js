@@ -1,15 +1,16 @@
 // ==UserScript==
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Duvarkagidi_Olustur
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Duvarkagidi_Olustur/efem360-YouTube-Duvarkagidi-Olustur.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Duvarkagidi_Olustur/efem360-YouTube-Duvarkagidi-Olustur.js
 // @name         efem360 YouTube Duvarkağıdı Oluştur
 // @namespace    https://github.com/efem360
 // @version      1.0.0
 // @description  Bilgisayarından seçtiğin görseli YouTube arka planı olarak kullanır; görseli uzaktaki bir sunucuya yüklemez.
 // @author       Kemal Kalender
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Duvarkagidi_Olustur
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Duvarkagidi_Olustur/efem360-YouTube-Duvarkagidi-Olustur.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Duvarkagidi_Olustur/efem360-YouTube-Duvarkagidi-Olustur.js
 // @match        https://www.youtube.com/*
 // @match        https://m.youtube.com/*
+// @icon         https://www.youtube.com/favicon.ico
 // @grant        GM.getValue
 // @grant        GM.setValue
 // @grant        GM.registerMenuCommand

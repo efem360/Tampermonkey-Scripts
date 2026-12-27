@@ -6,6 +6,8 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_onerilerini_yalnizca_abone_olunan_kanallarla_sinirlandirin
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_onerilerini_yalnizca_abone_olunan_kanallarla_sinirlandirin/YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_onerilerini_yalnizca_abone_olunan_kanallarla_sinirlandirin/YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js
 // @match        *://*.youtube.com/*
 // @match        *://*.youtube-nocookie.com/*
 // @icon         https://www.youtube.com/favicon.ico
@@ -14,8 +16,6 @@
 // @grant        GM_getValue
 // @grant        unsafeWindow
 // @run-at       document-idle
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_onerilerini_yalnizca_abone_olunan_kanallarla_sinirlandirin/YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_onerilerini_yalnizca_abone_olunan_kanallarla_sinirlandirin/YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js
 // ==/UserScript==
 
 (function() {

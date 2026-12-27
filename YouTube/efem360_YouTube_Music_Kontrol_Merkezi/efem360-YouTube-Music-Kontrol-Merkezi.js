@@ -6,14 +6,14 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Music_Kontrol_Merkezi
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Music_Kontrol_Merkezi/efem360-YouTube-Music-Kontrol-Merkezi.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Music_Kontrol_Merkezi/efem360-YouTube-Music-Kontrol-Merkezi.js
 // @match        https://music.youtube.com/*
 // @icon         https://music.youtube.com/img/favicon_144.png
 // @license      GPL 3.0
 // @grant        none
-// @inject-into  page
 // @run-at       document-start
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Music_Kontrol_Merkezi/efem360-YouTube-Music-Kontrol-Merkezi.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Music_Kontrol_Merkezi/efem360-YouTube-Music-Kontrol-Merkezi.js
+// @inject-into  page
 // ==/UserScript==
 (function () {
     'use strict';

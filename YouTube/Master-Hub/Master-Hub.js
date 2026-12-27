@@ -1,13 +1,13 @@
 // ==UserScript==
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Master-Hub
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Master-Hub/Master-Hub.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Master-Hub/Master-Hub.js
 // @name         YouTube Kontrol Merkezi • Master Hub
 // @namespace    https://github.com/efem360
 // @version      2.2.0
 // @description  YouTube deneyiminizi tek panel üzerinden yönetin. Tüm scriptleri merkezi bir arayüzde kontrol edin, ayarları özelleştirin ve gelişmiş yönetim özelliklerinden yararlanın.
 // @author       Kemal Kalender
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Master-Hub
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Master-Hub/Master-Hub.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Master-Hub/Master-Hub.js
 // @match        https://www.youtube.com/*
 // @match        https://m.youtube.com/*
 // @exclude      *://*.youtube.com/embed/*

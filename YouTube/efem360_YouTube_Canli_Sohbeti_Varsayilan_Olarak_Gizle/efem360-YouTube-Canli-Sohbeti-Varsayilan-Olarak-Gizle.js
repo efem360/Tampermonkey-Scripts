@@ -6,13 +6,13 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Canli_Sohbeti_Varsayilan_Olarak_Gizle
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Canli_Sohbeti_Varsayilan_Olarak_Gizle/efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Canli_Sohbeti_Varsayilan_Olarak_Gizle/efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js
 // @match        https://www.youtube.com/*
 // @exclude      https://www.youtube.com/embed/*
 // @icon         https://www.youtube.com/favicon.ico
 // @license      GPL 3.0
 // @grant        none
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Canli_Sohbeti_Varsayilan_Olarak_Gizle/efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Canli_Sohbeti_Varsayilan_Olarak_Gizle/efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js
 // @run-at       document-start
 // ==/UserScript==
 

@@ -1,14 +1,15 @@
 // ==UserScript==
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Ulke_Secimi
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Ulke_Secimi/efem360-YouTube-Ulke-Secimi.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Ulke_Secimi/efem360-YouTube-Ulke-Secimi.js
 // @name         efem360 YouTube Ülke Seçimi
 // @namespace    https://github.com/efem360
 // @version      1.0.0
 // @description  YouTube bölgesini gl tercihi üzerinden değiştirir.
 // @author       Kemal Kalender
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Ulke_Secimi
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Ulke_Secimi/efem360-YouTube-Ulke-Secimi.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Ulke_Secimi/efem360-YouTube-Ulke-Secimi.js
 // @match        https://www.youtube.com/*
+// @icon         https://www.youtube.com/favicon.ico
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==

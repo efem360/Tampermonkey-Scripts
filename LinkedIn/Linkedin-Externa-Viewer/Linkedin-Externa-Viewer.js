@@ -7,16 +7,16 @@
 // @copyright    2026, Kemal Kalender (efem360)
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/LinkedIn/Linkedin-Externa-Viewer
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @icon         https://www.linkedin.com/favicon.ico
-// @license      GPL-3.0-only
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/Linkedin-Externa-Viewer/Linkedin-Externa-Viewer.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/Linkedin-Externa-Viewer/Linkedin-Externa-Viewer.js
 // @match        https://www.linkedin.com/*
 // @match        https://linkedin.com/*
 // @match        http://www.linkedin.com/*
 // @match        http://linkedin.com/*
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/Linkedin-Externa-Viewer/Linkedin-Externa-Viewer.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/Linkedin-Externa-Viewer/Linkedin-Externa-Viewer.js
-// @run-at       document-idle
+// @icon         https://www.linkedin.com/favicon.ico
+// @license      GPL-3.0-only
 // @grant        none
+// @run-at       document-idle
 // ==/UserScript==
 
 (function () {

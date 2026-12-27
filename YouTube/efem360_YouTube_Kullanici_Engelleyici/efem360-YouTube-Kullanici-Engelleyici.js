@@ -6,6 +6,8 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Kullanici_Engelleyici
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Kullanici_Engelleyici/efem360-YouTube-Kullanici-Engelleyici.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Kullanici_Engelleyici/efem360-YouTube-Kullanici-Engelleyici.js
 // @match        https://www.youtube.com/*
 // @exclude      *://*.youtube.com/embed/*
 // @exclude      *://*.youtube.com/live_chat*
@@ -17,8 +19,6 @@
 // @grant        GM.getValue
 // @grant        GM.setValue
 // @grant        GM.notification
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Kullanici_Engelleyici/efem360-YouTube-Kullanici-Engelleyici.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Kullanici_Engelleyici/efem360-YouTube-Kullanici-Engelleyici.js
 // @run-at       document-end
 // ==/UserScript==
 

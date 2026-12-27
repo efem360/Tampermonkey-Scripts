@@ -6,8 +6,9 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Abone_Kanal_Vurgulayici
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Abone_Kanal_Vurgulayici/efem360-YouTube-Abone-Kanal-Vurgulayici.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Abone_Kanal_Vurgulayici/efem360-YouTube-Abone-Kanal-Vurgulayici.js
 // @match        https://www.youtube.com/*
-// @noframes
 // @icon         https://www.youtube.com/favicon.ico
 // @license      GPL 3.0
 // @grant        GM_setValue
@@ -18,9 +19,8 @@
 // @grant        GM_info
 // @connect      gist.github.com
 // @connect      gist.githubusercontent.com
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Abone_Kanal_Vurgulayici/efem360-YouTube-Abone-Kanal-Vurgulayici.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Abone_Kanal_Vurgulayici/efem360-YouTube-Abone-Kanal-Vurgulayici.js
 // @run-at       document-idle
+// @noframes     
 // ==/UserScript==
 
 (function () {

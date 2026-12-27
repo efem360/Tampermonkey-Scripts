@@ -6,16 +6,16 @@
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Otomatik_Ozetleyici
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Otomatik_Ozetleyici/efem360-YouTube-Otomatik-Ozetleyici.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Otomatik_Ozetleyici/efem360-YouTube-Otomatik-Ozetleyici.js
 // @match        *://www.youtube.com/*
 // @match        *://youtube.com/*
 // @match        *://m.youtube.com/*
 // @icon         https://www.youtube.com/favicon.ico
 // @license      GPL 3.0
 // @grant        none
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Otomatik_Ozetleyici/efem360-YouTube-Otomatik-Ozetleyici.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Otomatik_Ozetleyici/efem360-YouTube-Otomatik-Ozetleyici.js
 // @run-at       document-idle
-// @noframes
+// @noframes     
 // ==/UserScript==
 
 // youtu.be needs no @match: it redirect-navigates to www.youtube.com/watch,
