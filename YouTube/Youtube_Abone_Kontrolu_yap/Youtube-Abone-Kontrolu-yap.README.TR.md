@@ -1,0 +1,61 @@
+# Abone Olunan Kanal Denetleyicisi
+
+**Abone olunan kanalları kanal kimlikleri üzerinden izler ve YouTube arayüzünde eşleşen kanal bağlantılarını yeşil renkle vurgular. Gist tabanlı senkronizasyon ve durum arayüzü içerir.**
+
+| Bilgi | Değer |
+|---|---|
+| Betik dosyası | [Youtube-Abone-Kontrolu-yap.js](./Youtube-Abone-Kontrolu-yap.js) |
+| Geliştirici | Kemal Kalender (efem360) |
+| Sürüm | Kaynak dosyanın `@version` alanı |
+| Platform | Kaynak dosyanın `@match` alanları |
+| Kullanıcı betiği yöneticisi | Tampermonkey veya metadata'daki GM API'lerini destekleyen uyumlu yönetici |
+
+## Amaç ve çalışma biçimi
+
+Abone olunan kanalları kanal kimlikleri üzerinden izler ve YouTube arayüzünde eşleşen kanal bağlantılarını yeşil renkle vurgular. Gist tabanlı senkronizasyon ve durum arayüzü içerir.
+
+YouTube sayfasında betiği çalıştırın. Betik abonelik kayıtlarını yerel userscript depolamasından okur; yapılandırılmış Gist bağlantısı üzerinden senkronizasyon yapabilir. Sağ alttaki durum/işlem arayüzü ve Tampermonkey menü komutları kullanılabilir.
+
+## Öne çıkan işlevler
+
+- Kanal kimliğine göre takip
+- yeşil bağlantı vurgusu
+- kayıt senkronizasyonu
+- durum paneli
+- GM depolama ve Gist erişimi.
+
+## Kısayollar ve kontroller
+
+**Klavye kısayolu:** Kaynakta kullanıcıya atanmış özel bir kısayol belgelenmemiştir; betik otomatik çalışır veya sayfa/menü kontrollerini kullanır.
+
+
+
+## Kurulum ve güncelleme
+
+1. [Tampermonkey](https://www.tampermonkey.net/) gibi bir userscript yöneticisi kurun.
+2. [Betik dosyasını açıp yükleyin](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube_Abone_Kontrolu_yap/Youtube-Abone-Kontrolu-yap.js).
+3. Betiğin yalnızca kaynak metadata'sında tanımlanan alan adlarında çalıştığını kontrol edin.
+4. Güncelleme için aynı betik yöneticisinin güncelleme mekanizmasını kullanın; proje dosyasını doğrudan değiştirmeyin.
+
+## İzinler, veri ve dış bağlantılar
+
+Gerekli `@grant`, `@connect`, `@require` ve benzeri izinlerin kesin listesi [betik başlığında](./Youtube-Abone-Kontrolu-yap.js) tutulur. İzinler bu dosyanın gerçek metadata'sından okunmalıdır; bu belge izin kapsamını genişletmez. Betiğin sakladığı tercihler ve kullandığı servisler yukarıdaki işlev açıklamasında belirtilmiştir.
+
+## Uyumluluk ve sınırlar
+
+- Hedef sitenin arayüzü veya dahili API'leri değişirse betiğin bazı seçicileri/akışları güncelleme gerektirebilir.
+- Harici servis kullanan özellikler ilgili servisin erişilebilirliğine bağlıdır.
+- Kurulu başka userscript'lerle aynı DOM alanını değiştiren özellikler görsel veya işlevsel çakışma oluşturabilir.
+
+
+
+## Bağlantılar
+
+- [Kaynak kod](./Youtube-Abone-Kontrolu-yap.js)
+- [GitHub proje klasörü](https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Youtube_Abone_Kontrolu_yap)
+- [Sorun bildirimi](https://github.com/efem360/Tampermonkey-Scripts/issues)
+- [Raw kurulum bağlantısı](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube_Abone_Kontrolu_yap/Youtube-Abone-Kontrolu-yap.js)
+
+---
+
+*Bu belge, Youtube-Abone-Kontrolu-yap.js dosyasına özeldir. Betiğin gerçek davranışı ve izinleri için kaynak kodu esas alınır.*
