@@ -11,7 +11,7 @@ A Tampermonkey userscript that combines selected YouTube enhancements in one con
 - **Maintainer:** [Kemal Kalender (@efem360)](https://github.com/efem360)
 - **License:** GPL-3.0
 
-**[Install or update Master Hub 2.3.3](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
+**[Install or update Master Hub 2.3.3](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/releases/Master-Hub-2.3.3/Master-Hub.user.js)**
 
 Open the panel with **Ctrl + Alt + Y**, or use the command registered in the Tampermonkey menu.
 
@@ -20,7 +20,7 @@ Open the panel with **Ctrl + Alt + Y**, or use the command registered in the Tam
 
 A separate preview file is available; the stable `Master-Hub.user.js` remains at 2.3.3 and has not been replaced. The preview is based on the 2.3.3 source and introduces a compact 320 px panel with module search, an active-module-only filter, active/total counts, and per-module information/settings controls. Existing module keys and stored settings were retained in this preview edit.
 
-- [Open the 2.4.0 preview userscript](./Master-Hub-2.4.0-preview.user.js)
+- [Open the 2.4.0 preview userscript](./releases/Master-Hub-2.4.0-preview/Master-Hub-2.4.0-preview.user.js)
 - [Preview syntax workflow run #24](https://github.com/efem360/Tampermonkey-Scripts/actions/runs/47111486436) — passed `node --check`.
 - No live browser test has been performed. Full bundled-module teardown, async error handling, Trusted Types review, host-specific behavior and mobile layout remain open work. See ROADMAP and the issue log.
 
@@ -94,11 +94,11 @@ A syntax check is static validation only. It does not prove that YouTube DOM sel
 
 ## Version history and backups
 
-- **2.3.3:** Current release — [Master-Hub.user.js](./Master-Hub.user.js)
-- **2.3.2:** [Backup/Master-Hub-2.3.2-backup.user.js](./Backup/Master-Hub-2.3.2-backup.user.js)
-- **2.3.1:** [Backup/Master-Hub-2.3.1-backup.user.js](./Backup/Master-Hub-2.3.1-backup.user.js)
-- **2.3.0:** [Backup/Master-Hub-2.3.0-backup.user.js](./Backup/Master-Hub-2.3.0-backup.user.js)
-- **2.2.0:** [Backup/Master-Hub-2.2.0-backup.user.js](./Backup/Master-Hub-2.2.0-backup.user.js)
+- **2.3.3:** Current release — [Master-Hub.user.js](./releases/Master-Hub-2.3.3/Master-Hub.user.js)
+- **2.3.2:** [Backup/Master-Hub-2.3.2-backup.user/Master-Hub-2.3.2-backup.user.js](./Backup/Master-Hub-2.3.2-backup.user/Master-Hub-2.3.2-backup.user.js)
+- **2.3.1:** [Backup/Master-Hub-2.3.1-backup.user/Master-Hub-2.3.1-backup.user.js](./Backup/Master-Hub-2.3.1-backup.user/Master-Hub-2.3.1-backup.user.js)
+- **2.3.0:** [Backup/Master-Hub-2.3.0-backup.user/Master-Hub-2.3.0-backup.user.js](./Backup/Master-Hub-2.3.0-backup.user/Master-Hub-2.3.0-backup.user.js)
+- **2.2.0:** [Backup/Master-Hub-2.2.0-backup.user/Master-Hub-2.2.0-backup.user.js](./Backup/Master-Hub-2.2.0-backup.user/Master-Hub-2.2.0-backup.user.js)
 
 Before publishing each future release, copy the exact currently released userscript into Backup, verify the copy by Git blob SHA (and SHA-256 when available), and only then replace the active file. Backups are immutable and must never be edited in place. See [Backup/README.md](./Backup/README.md).
 

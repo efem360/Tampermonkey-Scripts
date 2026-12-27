@@ -11,7 +11,7 @@ Seçili YouTube geliştirmelerini tek bir merkezi kontrol panelinde birleştiren
 - **Bakım ve geliştirme:** [Kemal Kalender (@efem360)](https://github.com/efem360)
 - **Lisans:** GPL-3.0
 
-**[Master Hub 2.3.3 sürümünü kur veya güncelle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Master-Hub.user.js)**
+**[Master Hub 2.3.3 sürümünü kur veya güncelle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/releases/Master-Hub-2.3.3/Master-Hub.user.js)**
 
 Paneli **Ctrl + Alt + Y** kısayoluyla veya Tampermonkey menüsüne kaydedilen komutla açabilirsiniz.
 
@@ -20,7 +20,7 @@ Paneli **Ctrl + Alt + Y** kısayoluyla veya Tampermonkey menüsüne kaydedilen k
 
 Ayrı bir önizleme dosyası oluşturuldu; kararlı `Master-Hub.user.js` dosyası 2.3.3 sürümünde bırakıldı ve değiştirilmedi. Önizleme 2.3.3 kaynak kodunu temel alır. 320 px kompakt panel, modül arama, yalnızca aktif modülleri gösterme filtresi, aktif/toplam modül sayacı ve modül başına bilgi/ayar kontrolleri sunar. Bu önizleme düzenlemesinde mevcut modül anahtarları ve kayıtlı ayar anahtarları korundu.
 
-- [2.4.0 önizleme userscript dosyasını aç](./Master-Hub-2.4.0-preview.user.js)
+- [2.4.0 önizleme userscript dosyasını aç](./releases/Master-Hub-2.4.0-preview/Master-Hub-2.4.0-preview.user.js)
 - [Önizleme sözdizimi iş akışı 24. çalıştırma](https://github.com/efem360/Tampermonkey-Scripts/actions/runs/47111486436) — `node --check` başarılı.
 - Canlı tarayıcı testi yapılmadı. Entegre modüllerin tam temizliği, asenkron hata yönetimi, Trusted Types incelemesi, alan adına özel davranışlar ve mobil düzen hâlâ açık işlerdir. ROADMAP ve sorun kaydına bakın.
 
@@ -94,11 +94,11 @@ Sözdizimi kontrolü yalnızca statik doğrulamadır. YouTube DOM seçicilerinin
 
 ## Sürüm geçmişi ve yedekler
 
-- **2.3.3:** Güncel sürüm — [Master-Hub.user.js](./Master-Hub.user.js)
-- **2.3.2:** [Backup/Master-Hub-2.3.2-backup.user.js](./Backup/Master-Hub-2.3.2-backup.user.js)
-- **2.3.1:** [Backup/Master-Hub-2.3.1-backup.user.js](./Backup/Master-Hub-2.3.1-backup.user.js)
-- **2.3.0:** [Backup/Master-Hub-2.3.0-backup.user.js](./Backup/Master-Hub-2.3.0-backup.user.js)
-- **2.2.0:** [Backup/Master-Hub-2.2.0-backup.user.js](./Backup/Master-Hub-2.2.0-backup.user.js)
+- **2.3.3:** Güncel sürüm — [Master-Hub.user.js](./releases/Master-Hub-2.3.3/Master-Hub.user.js)
+- **2.3.2:** [Backup/Master-Hub-2.3.2-backup.user/Master-Hub-2.3.2-backup.user.js](./Backup/Master-Hub-2.3.2-backup.user/Master-Hub-2.3.2-backup.user.js)
+- **2.3.1:** [Backup/Master-Hub-2.3.1-backup.user/Master-Hub-2.3.1-backup.user.js](./Backup/Master-Hub-2.3.1-backup.user/Master-Hub-2.3.1-backup.user.js)
+- **2.3.0:** [Backup/Master-Hub-2.3.0-backup.user/Master-Hub-2.3.0-backup.user.js](./Backup/Master-Hub-2.3.0-backup.user/Master-Hub-2.3.0-backup.user.js)
+- **2.2.0:** [Backup/Master-Hub-2.2.0-backup.user/Master-Hub-2.2.0-backup.user.js](./Backup/Master-Hub-2.2.0-backup.user/Master-Hub-2.2.0-backup.user.js)
 
 Her yeni sürüm yayımlanmadan önce o anda yayımlanmış sürümün tam kopyası Backup klasörüne alınmalı; kopya Git blob SHA (ve mümkünse SHA-256) ile doğrulanmalı ve ancak bundan sonra aktif dosya değiştirilmelidir. Yedekler değiştirilemez; eski yedeğin üzerine yazılmaz. Ayrıntılar için [Backup/README.TR.MD](./Backup/README.TR.MD) dosyasına bakın.
 
