@@ -38,4 +38,4 @@ Once installed, it runs automatically on Instagram pages. No manual action or co
 
 ## Source file
 
-[Open the JavaScript file](./efem360-Instagram-Kalin-Yazi-Kaldirma.js)
+[Open the JavaScript file](./efem360-Instagram-Remove-Bold-Font.js)

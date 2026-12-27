@@ -1,6 +1,6 @@
 # YouTube Katıla Özel Videoları Gizle
 
-**Betik:** `efem360-YouTube-Katila-Ozel-Videolari-Gizle.js`  
+**Betik:** `efem360-YouTube-Hide-Members-Only-Videos.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Algılama YouTube'un rozet metni/etiketine bağlıdır. Rozet bulunmayan veya fa
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Katila-Ozel-Videolari-Gizle.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Hide-Members-Only-Videos.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Katila-Ozel-Videolari-Gizle.js)
+[Kaynak dosyası](./efem360-YouTube-Hide-Members-Only-Videos.js)

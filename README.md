@@ -11,7 +11,7 @@ Tampermonkey-Scripts/
 ├── YouTube/
 │   ├── efem360-YouTube-ControlPanel/
 │   ├── efem360_YouTube_Premium_Logo/
-│   ├── efem360_YouTube_Kullanici_Engelleyici/
+│   ├── efem360_YouTube_User_Blocker/
 │   ├── ... other independent YouTube scripts
 │   └── ...
 ├── Google/
@@ -20,12 +20,12 @@ Tampermonkey-Scripts/
 │   ├── Google-Images-Quick-View-Button/
 │   └── Search-Gmail-History/
 ├── LinkedIn/
-│   └── Linkedin-Externa-Viewer/
+│   └── LinkedIn-External-Viewer/
 ├── Instagram/
 │   └── ... independent Instagram userscripts
 └── WhatsApp/
-    ├── efem360_Kayitsiz_Kisilere_Mesaj_Gonder/
-    └── efem360_Ceviri_Merkezi/
+    ├── efem360_Message_Unsaved_Contacts/
+    └── efem360_Translation_Center/
 ```
 
 The directory tree will grow as new scripts and projects are added. A platform folder with no project yet is reserved for future work.

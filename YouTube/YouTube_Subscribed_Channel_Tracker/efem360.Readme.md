@@ -1,6 +1,6 @@
 # YouTube Subscription Channel Checker
 
-**Script:** `Youtube-Abone-Kontrolu-yap.js`  
+**Script:** `YouTube-Subscribed-Channel-Tracker.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Gist access and userscript API permissions may be required. Channel IDs take pri
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Youtube-Abone-Kontrolu-yap.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `YouTube-Subscribed-Channel-Tracker.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./Youtube-Abone-Kontrolu-yap.js)
+[Source file](./YouTube-Subscribed-Channel-Tracker.js)

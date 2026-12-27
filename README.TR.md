@@ -11,7 +11,7 @@ Tampermonkey-Scripts/
 ├── YouTube/
 │   ├── efem360-YouTube-ControlPanel/
 │   ├── efem360_YouTube_Premium_Logo/
-│   ├── efem360_YouTube_Kullanici_Engelleyici/
+│   ├── efem360_YouTube_User_Blocker/
 │   ├── ... diğer bağımsız YouTube betikleri
 │   └── ...
 ├── Google/
@@ -20,12 +20,12 @@ Tampermonkey-Scripts/
 │   ├── Google-Images-Quick-View-Button/
 │   └── Search-Gmail-History/
 ├── LinkedIn/
-│   └── Linkedin-Externa-Viewer/
+│   └── LinkedIn-External-Viewer/
 ├── Instagram/
 │   └── ... bağımsız Instagram betikleri
 └── WhatsApp/
-    ├── efem360_Kayitsiz_Kisilere_Mesaj_Gonder/
-    └── efem360_Ceviri_Merkezi/
+    ├── efem360_Message_Unsaved_Contacts/
+    └── efem360_Translation_Center/
 ```
 
 Klasörler ve içlerindeki projeler zamanla yeni betikler eklendikçe genişletilir. Bir platform klasöründe henüz proje bulunmaması, o alanın yeni çalışmalar için ayrıldığı anlamına gelir.

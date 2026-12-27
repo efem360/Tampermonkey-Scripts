@@ -1,6 +1,6 @@
 # Change YouTube Background
 
-**Script:** `efem360-Youtube-Arka-Plani-Degistir.js`  
+**Script:** `efem360-YouTube-Background-Changer.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ This build applies fixed theme styles; it should not be described as providing i
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-Youtube-Arka-Plani-Degistir.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Background-Changer.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-Youtube-Arka-Plani-Degistir.js)
+[Source file](./efem360-YouTube-Background-Changer.js)

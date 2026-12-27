@@ -59,4 +59,4 @@ It aims to reduce the need to copy messages into a separate translation tool whe
 
 ## Source file
 
-[Open the JavaScript file](./efem360-WhatsApp-Ceviri-Merkezi.js)
+[Open the JavaScript file](./efem360-WhatsApp-Translation-Center.js)

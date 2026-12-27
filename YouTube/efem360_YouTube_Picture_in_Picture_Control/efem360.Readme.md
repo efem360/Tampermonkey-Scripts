@@ -1,6 +1,6 @@
 # YouTube Picture-in-Picture Control
 
-**Script:** `efem360-YouTube-Resim-Icinde-Resim-Kontrolu.js`  
+**Script:** `efem360-YouTube-Picture-in-Picture-Control.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Matches www.youtube.com only. Browser PiP API behavior and YouTube changes can a
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Resim-Icinde-Resim-Kontrolu.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Picture-in-Picture-Control.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Resim-Icinde-Resim-Kontrolu.js)
+[Source file](./efem360-YouTube-Picture-in-Picture-Control.js)

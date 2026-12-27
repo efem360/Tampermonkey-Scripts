@@ -1,6 +1,6 @@
 # LinkedIn Dışarıdan Görüntüleme
 
-**Betik:** `Linkedin-Externa-Viewer.js`  
+**Betik:** `LinkedIn-External-Viewer.js`  
 **Platform:** LinkedIn
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ LinkedIn'in oturum, bölge ve herkese açık içerik politikaları geçerlidir. 
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `Linkedin-Externa-Viewer.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `LinkedIn-External-Viewer.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./Linkedin-Externa-Viewer.js)
+[Kaynak dosyası](./LinkedIn-External-Viewer.js)

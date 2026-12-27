@@ -1,6 +1,6 @@
 # YouTube Yorumcu İsimlerini Göster
 
-**Betik:** `efem360-YouTube-Yorumcu-Isimlerini-Goster.js`  
+**Betik:** `efem360-YouTube-Show-Commenter-Names.js`  
 **Platform:** YouTube, YouTube Music, YouTube Studio and live chat
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Kanal adı verisi sayfada mevcut olmalıdır. Embed ve bazı kimlik doğrulama s
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Yorumcu-Isimlerini-Goster.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Show-Commenter-Names.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Yorumcu-Isimlerini-Goster.js)
+[Kaynak dosyası](./efem360-YouTube-Show-Commenter-Names.js)

@@ -1,6 +1,6 @@
 # YouTube Otomatik Özetleyici
 
-**Betik:** `efem360-YouTube-Otomatik-Ozetleyici.js`  
+**Betik:** `efem360-YouTube-Auto-Summarizer.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Ask özelliği hesabınızda kullanılabilir olmalıdır. YouTube panelinin DOM/
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Otomatik-Ozetleyici.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Auto-Summarizer.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Otomatik-Ozetleyici.js)
+[Kaynak dosyası](./efem360-YouTube-Auto-Summarizer.js)

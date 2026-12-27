@@ -1,6 +1,6 @@
 # YouTube Arka Planı Değiştir
 
-**Betik:** `efem360-Youtube-Arka-Plani-Degistir.js`  
+**Betik:** `efem360-YouTube-Background-Changer.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Bu sürüm sabit tema stilleri uygular; görsel yükleme veya tema düzenleme ar
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-Youtube-Arka-Plani-Degistir.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Background-Changer.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-Youtube-Arka-Plani-Degistir.js)
+[Kaynak dosyası](./efem360-YouTube-Background-Changer.js)

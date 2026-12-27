@@ -1,6 +1,6 @@
 # YouTube Viewer Mode
 
-**Script:** `efem360-YouTube-Izleyici-Modu.js`  
+**Script:** `efem360-YouTube-Viewer-Mode.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Text matching uses `create`, `oluştur`, `upload` and `video yükle`; other elem
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Izleyici-Modu.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Viewer-Mode.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Izleyici-Modu.js)
+[Source file](./efem360-YouTube-Viewer-Mode.js)

@@ -1,6 +1,6 @@
 # YouTube Rainbow Theme and Animations
 
-**Script:** `efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js`  
+**Script:** `efem360-YouTube-Rainbow-Theme-and-Animations.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ This is a visual interface modification. YouTube CSS-class changes can disable i
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Rainbow-Theme-and-Animations.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js)
+[Source file](./efem360-YouTube-Rainbow-Theme-and-Animations.js)

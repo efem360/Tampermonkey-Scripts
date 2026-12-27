@@ -1,6 +1,6 @@
 # YouTube Language Selector
 
-**Script:** `efem360-YouTube-Dil-Secimi.js`  
+**Script:** `efem360-YouTube-Language-Selector.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Changes interface language only; it does not change audio, subtitles or country/
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Dil-Secimi.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Language-Selector.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Dil-Secimi.js)
+[Source file](./efem360-YouTube-Language-Selector.js)

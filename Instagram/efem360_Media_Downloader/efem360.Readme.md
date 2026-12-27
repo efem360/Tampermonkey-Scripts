@@ -1,6 +1,6 @@
 # Instagram Media Downloader
 
-**Script:** `efem360-Instagram-Medya-Indirici.js`  
+**Script:** `efem360-Instagram-Media-Downloader.js`  
 **Platform:** Instagram  
 **Version:** 2.6.0
 
@@ -47,6 +47,6 @@ The script starts downloads through Tampermonkey's `GM_download` API. If that AP
 
 ## Installation and updates
 
-Make sure Tampermonkey is installed and enabled. Add the `efem360-Instagram-Medya-Indirici.js` file in this folder to your userscript manager. Updates are retrieved from the `@updateURL` in the metadata header.
+Make sure Tampermonkey is installed and enabled. Add the `efem360-Instagram-Media-Downloader.js` file in this folder to your userscript manager. Updates are retrieved from the `@updateURL` in the metadata header.
 
-[Source file](./efem360-Instagram-Medya-Indirici.js)
+[Source file](./efem360-Instagram-Media-Downloader.js)

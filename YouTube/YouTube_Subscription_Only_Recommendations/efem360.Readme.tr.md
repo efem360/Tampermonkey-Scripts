@@ -1,6 +1,6 @@
 # YouTube Önerilerini Abone Olunan Kanallarla Sınırla
 
-**Betik:** `YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js`  
+**Betik:** `YouTube-Subscription-Only-Recommendations.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ YouTube'da betiğin eklediği kontrol alanından abonelikleri eşitleyin ve yaln
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `YouTube-Subscription-Only-Recommendations.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js)
+[Kaynak dosyası](./YouTube-Subscription-Only-Recommendations.js)

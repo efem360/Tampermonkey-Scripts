@@ -1,6 +1,6 @@
 # YouTube AI Content Filter
 
-**Script:** `efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js`  
+**Script:** `efem360-YouTube-AI-Content-Filter.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Detection depends on YouTube exposing the label in the page. Unlabeled AI conten
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-AI-Content-Filter.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js)
+[Source file](./efem360-YouTube-AI-Content-Filter.js)

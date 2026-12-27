@@ -1,6 +1,6 @@
 # YouTube Automatic Summarizer
 
-**Script:** `efem360-YouTube-Otomatik-Ozetleyici.js`  
+**Script:** `efem360-YouTube-Auto-Summarizer.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ The Ask feature must be available in your account. Changes to YouTube's panel ma
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Otomatik-Ozetleyici.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Auto-Summarizer.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Otomatik-Ozetleyici.js)
+[Source file](./efem360-YouTube-Auto-Summarizer.js)

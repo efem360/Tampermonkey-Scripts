@@ -1,6 +1,6 @@
 # YouTube Country Selector
 
-**Script:** `efem360-YouTube-Ulke-Secimi.js`  
+**Script:** `efem360-YouTube-Country-Selector.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ This does not change interface language; `hl` controls language. Regional result
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Ulke-Secimi.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Country-Selector.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Ulke-Secimi.js)
+[Source file](./efem360-YouTube-Country-Selector.js)

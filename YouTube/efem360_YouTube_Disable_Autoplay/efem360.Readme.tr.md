@@ -1,6 +1,6 @@
 # YouTube Otomatik Oynatmayı Kapat
 
-**Betik:** `efem360-YouTube-Otomatik-Oynatmayi-Kapat.js`  
+**Betik:** `efem360-YouTube-Disable-Autoplay.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Yalnızca kaynakta ele alınan otomatik oynatma senaryolarını kapsar. YouTube'
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Otomatik-Oynatmayi-Kapat.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Disable-Autoplay.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Otomatik-Oynatmayi-Kapat.js)
+[Kaynak dosyası](./efem360-YouTube-Disable-Autoplay.js)

@@ -1,6 +1,6 @@
 # YouTube Canlı Sohbeti Varsayılan Olarak Gizle
 
-**Betik:** `efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js`  
+**Betik:** `efem360-YouTube-Hide-Live-Chat-by-Default.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Gömülü oynatıcı kapsam dışıdır. YouTube sohbet bileşeninin yapısı ve
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Hide-Live-Chat-by-Default.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js)
+[Kaynak dosyası](./efem360-YouTube-Hide-Live-Chat-by-Default.js)

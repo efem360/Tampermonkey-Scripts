@@ -1,6 +1,6 @@
 # YouTube Dil Seçimi
 
-**Betik:** `efem360-YouTube-Dil-Secimi.js`  
+**Betik:** `efem360-YouTube-Language-Selector.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Arayüz dilini değiştirir; ses, altyazı veya ülke/bölge tercihini değişti
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Dil-Secimi.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Language-Selector.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Dil-Secimi.js)
+[Kaynak dosyası](./efem360-YouTube-Language-Selector.js)

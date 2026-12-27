@@ -1,6 +1,6 @@
 # Limit YouTube Recommendations to Subscribed Channels
 
-**Script:** `YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js`  
+**Script:** `YouTube-Subscription-Only-Recommendations.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Initial synchronization requires access to your account's subscriptions. Cards w
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `YouTube-Subscription-Only-Recommendations.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js)
+[Source file](./YouTube-Subscription-Only-Recommendations.js)

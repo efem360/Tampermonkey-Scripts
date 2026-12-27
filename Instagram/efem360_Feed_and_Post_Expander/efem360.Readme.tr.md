@@ -12,7 +12,7 @@ Instagram'ın masaüstü arayüzünde akış, tekil gönderi ve profil içerikle
 
 ## Kurulum
 
-[JavaScript dosyasını aç](./efem360-Instagram-Akis-ve-Gonderi-Genisletici.js) ve Tampermonkey üzerinden yükle.
+[JavaScript dosyasını aç](./efem360-Instagram-Feed-and-Post-Expander.js) ve Tampermonkey üzerinden yükle.
 
 ## Teknik bilgiler
 

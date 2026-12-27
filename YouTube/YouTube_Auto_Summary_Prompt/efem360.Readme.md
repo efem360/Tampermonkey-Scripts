@@ -1,6 +1,6 @@
 # YouTube Automatic Summarizer
 
-**Script:** `Youtube-Otomatik-Soru-Sordur.js`  
+**Script:** `YouTube-Auto-Summary-Prompt.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ The Ask feature must be available in your YouTube account. Changes to panel mark
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Youtube-Otomatik-Soru-Sordur.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `YouTube-Auto-Summary-Prompt.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./Youtube-Otomatik-Soru-Sordur.js)
+[Source file](./YouTube-Auto-Summary-Prompt.js)

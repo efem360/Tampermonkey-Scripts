@@ -38,4 +38,4 @@ Kurulumdan sonra Instagram sayfalarında otomatik çalışır. Açma, kapatma ve
 
 ## Kaynak dosya
 
-[JavaScript dosyasını aç](./efem360-Instagram-Kalin-Yazi-Kaldirma.js)
+[JavaScript dosyasını aç](./efem360-Instagram-Remove-Bold-Font.js)

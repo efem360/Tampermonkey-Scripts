@@ -1,6 +1,6 @@
 # YouTube Hız Kontrol Paneli
 
-**Betik:** `efem360-YouTube-Hiz-Kontrol-Paneli.js`  
+**Betik:** `efem360-YouTube-Playback-Speed-Control-Panel.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ YouTube oynatıcı DOM yapısına bağlıdır. Çok yüksek hızlarda ses ve gö
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Hiz-Kontrol-Paneli.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Playback-Speed-Control-Panel.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Hiz-Kontrol-Paneli.js)
+[Kaynak dosyası](./efem360-YouTube-Playback-Speed-Control-Panel.js)

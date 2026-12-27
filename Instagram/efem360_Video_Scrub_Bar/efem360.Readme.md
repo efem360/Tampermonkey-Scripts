@@ -1,6 +1,6 @@
 # Instagram Scrub Bar
 
-**Script:** `efem360-Instagram-Surukleme-Cubugu.js`  
+**Script:** `efem360-Instagram-Video-Scrub-Bar.js`  
 **Platform:** Instagram  
 **Version:** 2.1.11
 
@@ -43,6 +43,6 @@ Pointer events are handled during the capture phase to keep Instagram's native v
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Add the adjacent `efem360-Instagram-Surukleme-Cubugu.js` file to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Add the adjacent `efem360-Instagram-Video-Scrub-Bar.js` file to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-Instagram-Surukleme-Cubugu.js)
+[Source file](./efem360-Instagram-Video-Scrub-Bar.js)

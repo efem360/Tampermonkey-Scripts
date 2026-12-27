@@ -1,6 +1,6 @@
 # YouTube Otomatik Özetleyici
 
-**Betik:** `Youtube-Otomatik-Soru-Sordur.js`  
+**Betik:** `YouTube-Auto-Summary-Prompt.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ YouTube Ask özelliği hesabınızda etkin ve görünür olmalıdır. YouTube pa
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `Youtube-Otomatik-Soru-Sordur.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `YouTube-Auto-Summary-Prompt.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./Youtube-Otomatik-Soru-Sordur.js)
+[Kaynak dosyası](./YouTube-Auto-Summary-Prompt.js)

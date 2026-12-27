@@ -46,4 +46,4 @@ Sohbet açma işlemi şu WhatsApp Web adresine yönlendirme yapar:
 
 ## Kaynak dosya
 
-[JavaScript dosyasını aç](./efem360-WhatsApp-Kayitsiz-Kisilere-Mesaj-Gonder.js)
+[JavaScript dosyasını aç](./efem360-WhatsApp-Message-Unsaved-Contacts.js)

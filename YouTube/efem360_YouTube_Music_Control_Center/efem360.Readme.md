@@ -1,6 +1,6 @@
 # YouTube Music Control Center
 
-**Script:** `efem360-YouTube-Music-Kontrol-Merkezi.js`  
+**Script:** `efem360-YouTube-Music-Control-Center.js`  
 **Platform:** YouTube Music
 
 ## Problem addressed
@@ -25,6 +25,6 @@ The cache uses local disk space. Changes to audio streaming/player internals can
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Music-Kontrol-Merkezi.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Music-Control-Center.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Music-Kontrol-Merkezi.js)
+[Source file](./efem360-YouTube-Music-Control-Center.js)

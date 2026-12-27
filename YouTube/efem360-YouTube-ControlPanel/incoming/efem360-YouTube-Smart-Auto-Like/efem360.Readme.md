@@ -1,6 +1,6 @@
 # YouTube Smart Auto Like
 
-**Script:** `efem360-YouTube-Akilli-Otomatik-Begeni.js`  
+**Script:** `efem360-YouTube-Smart-Auto-Like.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ This performs a real Like on your account. The default threshold is 50%; disable
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Akilli-Otomatik-Begeni.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Smart-Auto-Like.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Akilli-Otomatik-Begeni.js)
+[Source file](./efem360-YouTube-Smart-Auto-Like.js)

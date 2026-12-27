@@ -1,6 +1,6 @@
 # YouTube Duvar Kağıdı Oluştur
 
-**Betik:** `efem360-YouTube-Duvarkagidi-Olustur.js`  
+**Betik:** `efem360-YouTube-Wallpaper-Creator.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Görsel yerel depolama alanı ve tarayıcı belleği kullanır. YouTube ve mobil
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Duvarkagidi-Olustur.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Wallpaper-Creator.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Duvarkagidi-Olustur.js)
+[Kaynak dosyası](./efem360-YouTube-Wallpaper-Creator.js)

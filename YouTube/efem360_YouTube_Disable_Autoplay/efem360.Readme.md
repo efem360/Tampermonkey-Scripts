@@ -1,6 +1,6 @@
 # Disable YouTube Autoplay
 
-**Script:** `efem360-YouTube-Otomatik-Oynatmayi-Kapat.js`  
+**Script:** `efem360-YouTube-Disable-Autoplay.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Covers only the autoplay scenarios handled in the source. Changes to YouTube pla
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Otomatik-Oynatmayi-Kapat.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Disable-Autoplay.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Otomatik-Oynatmayi-Kapat.js)
+[Source file](./efem360-YouTube-Disable-Autoplay.js)

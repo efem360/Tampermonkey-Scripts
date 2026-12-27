@@ -1,6 +1,6 @@
 # YouTube Yapay Zeka İçerik Filtresi
 
-**Betik:** `efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js`  
+**Betik:** `efem360-YouTube-AI-Content-Filter.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Filtre YouTube'un etiketi sayfada sunmasına bağlıdır. Etiketlenmemiş yapay 
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-AI-Content-Filter.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js)
+[Kaynak dosyası](./efem360-YouTube-AI-Content-Filter.js)

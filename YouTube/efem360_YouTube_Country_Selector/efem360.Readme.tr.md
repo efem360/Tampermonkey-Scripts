@@ -1,6 +1,6 @@
 # YouTube Ülke Seçimi
 
-**Betik:** `efem360-YouTube-Ulke-Secimi.js`  
+**Betik:** `efem360-YouTube-Country-Selector.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Bu ayar arayüz dilini değiştirmez; dil için `hl` kullanılır. Bölgesel iç
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Ulke-Secimi.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Country-Selector.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Ulke-Secimi.js)
+[Kaynak dosyası](./efem360-YouTube-Country-Selector.js)

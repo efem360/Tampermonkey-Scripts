@@ -1,6 +1,6 @@
 # YouTube Subscription Filter
 
-**Script:** `efem360-YouTube-Abonelik-Filtresi.js`  
+**Script:** `efem360-YouTube-Subscription-Feed-Filter.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Initial synchronization requires access to your YouTube subscriptions. Cards wit
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Abonelik-Filtresi.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Subscription-Feed-Filter.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Abonelik-Filtresi.js)
+[Source file](./efem360-YouTube-Subscription-Feed-Filter.js)

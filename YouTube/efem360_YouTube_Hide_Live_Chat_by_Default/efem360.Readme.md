@@ -1,6 +1,6 @@
 # Hide YouTube Live Chat by Default
 
-**Script:** `efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js`  
+**Script:** `efem360-YouTube-Hide-Live-Chat-by-Default.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Embedded player pages are excluded. Changes to YouTube's chat component or initi
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Hide-Live-Chat-by-Default.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js)
+[Source file](./efem360-YouTube-Hide-Live-Chat-by-Default.js)

@@ -1,6 +1,6 @@
 # YouTube Age Restriction Bypass
 
-**Script:** `efem360-YouTube-Yas-Siniri-Atlama.js`  
+**Script:** `efem360-YouTube-Age-Restriction-Bypass.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ It cannot guarantee access to every restricted video. Account, region, rights-ho
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Yas-Siniri-Atlama.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Age-Restriction-Bypass.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Yas-Siniri-Atlama.js)
+[Source file](./efem360-YouTube-Age-Restriction-Bypass.js)

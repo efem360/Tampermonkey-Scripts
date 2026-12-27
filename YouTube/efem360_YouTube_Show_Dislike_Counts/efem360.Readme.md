@@ -1,6 +1,6 @@
 # Show YouTube Dislike Counts
 
-**Script:** `efem360-YouTube-Begenmeme-Sayilarini-Goster.js`  
+**Script:** `efem360-YouTube-Show-Dislike-Counts.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ This is not official YouTube data; it is an estimate from Return YouTube Dislike
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Begenmeme-Sayilarini-Goster.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Show-Dislike-Counts.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Begenmeme-Sayilarini-Goster.js)
+[Source file](./efem360-YouTube-Show-Dislike-Counts.js)

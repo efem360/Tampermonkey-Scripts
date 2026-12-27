@@ -1,6 +1,6 @@
 # YouTube Wallpaper Creator
 
-**Script:** `efem360-YouTube-Duvarkagidi-Olustur.js`  
+**Script:** `efem360-YouTube-Wallpaper-Creator.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ The image consumes local storage and browser memory. The script matches YouTube 
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Duvarkagidi-Olustur.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Wallpaper-Creator.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Duvarkagidi-Olustur.js)
+[Source file](./efem360-YouTube-Wallpaper-Creator.js)

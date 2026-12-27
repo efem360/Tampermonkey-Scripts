@@ -1,6 +1,6 @@
 # Show YouTube Commenter Channel Names
 
-**Script:** `efem360-YouTube-Yorumcu-Isimlerini-Goster.js`  
+**Script:** `efem360-YouTube-Show-Commenter-Names.js`  
 **Platform:** YouTube, YouTube Music, YouTube Studio and live chat
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Channel-name data must be present in the page. Embed and some identity pages are
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Yorumcu-Isimlerini-Goster.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Show-Commenter-Names.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Yorumcu-Isimlerini-Goster.js)
+[Source file](./efem360-YouTube-Show-Commenter-Names.js)

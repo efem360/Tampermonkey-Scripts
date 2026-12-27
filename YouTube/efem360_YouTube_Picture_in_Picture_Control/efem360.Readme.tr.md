@@ -1,6 +1,6 @@
 # YouTube Resim İçinde Resim Kontrolü
 
-**Betik:** `efem360-YouTube-Resim-Icinde-Resim-Kontrolu.js`  
+**Betik:** `efem360-YouTube-Picture-in-Picture-Control.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Yalnızca www.youtube.com kapsamındadır. Tarayıcının PiP API davranışı v
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Resim-Icinde-Resim-Kontrolu.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Picture-in-Picture-Control.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Resim-Icinde-Resim-Kontrolu.js)
+[Kaynak dosyası](./efem360-YouTube-Picture-in-Picture-Control.js)

@@ -1,6 +1,6 @@
 # Instagram Sürükleme Çubuğu
 
-**Betik:** `efem360-Instagram-Surukleme-Cubugu.js`  
+**Betik:** `efem360-Instagram-Video-Scrub-Bar.js`  
 **Platform:** Instagram  
 **Sürüm:** 2.1.11
 
@@ -43,6 +43,6 @@ Betik, Instagram sayfasındaki video öğelerini bulur ve her uygun video kapsay
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-Instagram-Surukleme-Cubugu.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-Instagram-Video-Scrub-Bar.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-Instagram-Surukleme-Cubugu.js)
+[Kaynak dosyası](./efem360-Instagram-Video-Scrub-Bar.js)

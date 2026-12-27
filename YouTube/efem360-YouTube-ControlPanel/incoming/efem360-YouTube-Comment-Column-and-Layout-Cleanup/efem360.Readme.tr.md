@@ -1,6 +1,6 @@
 # YouTube Yorum Sütunu ve Temizlik Düzeni
 
-**Betik:** `efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js`  
+**Betik:** `efem360-YouTube-Comment-Column-and-Layout-Cleanup.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Masaüstü izleme sayfası DOM'una bağlıdır. Mobil görünümde veya YouTube 
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Comment-Column-and-Layout-Cleanup.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js)
+[Kaynak dosyası](./efem360-YouTube-Comment-Column-and-Layout-Cleanup.js)

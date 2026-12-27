@@ -1,6 +1,6 @@
 # YouTube Playback Speed Panel
 
-**Script:** `efem360-YouTube-Hiz-Kontrol-Paneli.js`  
+**Script:** `efem360-YouTube-Playback-Speed-Control-Panel.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Depends on YouTube's player DOM. Very high playback speeds are subject to browse
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Hiz-Kontrol-Paneli.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Playback-Speed-Control-Panel.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Hiz-Kontrol-Paneli.js)
+[Source file](./efem360-YouTube-Playback-Speed-Control-Panel.js)

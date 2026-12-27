@@ -1,6 +1,6 @@
 # YouTube Subscribed Channel Highlighter
 
-**Script:** `efem360-YouTube-Abone-Kanal-Vurgulayici.js`  
+**Script:** `efem360-YouTube-Subscribed-Channel-Highlighter.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Gist access and userscript permissions may be required. Channel ID is preferred;
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Abone-Kanal-Vurgulayici.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Subscribed-Channel-Highlighter.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Abone-Kanal-Vurgulayici.js)
+[Source file](./efem360-YouTube-Subscribed-Channel-Highlighter.js)

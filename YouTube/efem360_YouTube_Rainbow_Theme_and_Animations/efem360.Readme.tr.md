@@ -1,6 +1,6 @@
 # YouTube Gökkuşağı Teması ve Animasyonlar
 
-**Betik:** `efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js`  
+**Betik:** `efem360-YouTube-Rainbow-Theme-and-Animations.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Görsel arayüz değişikliğidir; YouTube CSS sınıfları değişirse bazı ef
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Rainbow-Theme-and-Animations.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js)
+[Kaynak dosyası](./efem360-YouTube-Rainbow-Theme-and-Animations.js)

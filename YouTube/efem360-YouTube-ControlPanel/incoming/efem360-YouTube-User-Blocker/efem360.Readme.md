@@ -1,6 +1,6 @@
 # YouTube User Blocker
 
-**Script:** `efem360-YouTube-Kullanici-Engelleyici.js`  
+**Script:** `efem360-YouTube-User-Blocker.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Embed and live-chat pages are excluded. Matching requires channel data to be pre
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Kullanici-Engelleyici.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-User-Blocker.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Kullanici-Engelleyici.js)
+[Source file](./efem360-YouTube-User-Blocker.js)

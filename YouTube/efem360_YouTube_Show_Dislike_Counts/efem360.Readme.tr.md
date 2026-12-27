@@ -1,6 +1,6 @@
 # YouTube Beğenmeme Sayılarını Göster
 
-**Betik:** `efem360-YouTube-Begenmeme-Sayilarini-Goster.js`  
+**Betik:** `efem360-YouTube-Show-Dislike-Counts.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Resmi YouTube verisi değildir; Return YouTube Dislike tahminidir. Servis erişi
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Begenmeme-Sayilarini-Goster.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Show-Dislike-Counts.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Begenmeme-Sayilarini-Goster.js)
+[Kaynak dosyası](./efem360-YouTube-Show-Dislike-Counts.js)

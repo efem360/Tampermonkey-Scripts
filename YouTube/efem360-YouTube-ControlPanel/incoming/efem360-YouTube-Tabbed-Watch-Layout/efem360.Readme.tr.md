@@ -1,6 +1,6 @@
 # YouTube Sekmeli Görünüm (Bağımsız)
 
-**Betik:** `efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js`  
+**Betik:** `efem360-YouTube-Tabbed-Watch-Layout.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Bağımsız sürümdür ve dış kaynak gerektirmez. YouTube sayfa/oynatıcı DO
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Tabbed-Watch-Layout.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js)
+[Kaynak dosyası](./efem360-YouTube-Tabbed-Watch-Layout.js)

@@ -1,6 +1,6 @@
 # YouTube Abone Olunan Kanal Denetleyicisi
 
-**Betik:** `Youtube-Abone-Kontrolu-yap.js`  
+**Betik:** `YouTube-Subscribed-Channel-Tracker.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Gist erişimi ve userscript yöneticisinin API izinleri gerekebilir. Kanal kimli
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `Youtube-Abone-Kontrolu-yap.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `YouTube-Subscribed-Channel-Tracker.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./Youtube-Abone-Kontrolu-yap.js)
+[Kaynak dosyası](./YouTube-Subscribed-Channel-Tracker.js)

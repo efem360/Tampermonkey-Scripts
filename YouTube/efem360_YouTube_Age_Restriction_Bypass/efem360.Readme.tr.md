@@ -1,6 +1,6 @@
 # YouTube Yaş Sınırı Atlama
 
-**Betik:** `efem360-YouTube-Yas-Siniri-Atlama.js`  
+**Betik:** `efem360-YouTube-Age-Restriction-Bypass.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Her kısıtlı video için başarı garantisi yoktur. Hesap, bölge, hak sahibi 
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Yas-Siniri-Atlama.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Age-Restriction-Bypass.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Yas-Siniri-Atlama.js)
+[Kaynak dosyası](./efem360-YouTube-Age-Restriction-Bypass.js)

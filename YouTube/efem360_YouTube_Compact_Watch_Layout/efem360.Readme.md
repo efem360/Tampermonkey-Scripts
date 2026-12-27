@@ -1,6 +1,6 @@
 # YouTube Compact Watch Layout
 
-**Script:** `efem360-YouTube-Kompakt-Izleme-Gorunumu.js`  
+**Script:** `efem360-YouTube-Compact-Watch-Layout.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Designed for the desktop watch page. Changes to YouTube recommendation-card mark
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Kompakt-Izleme-Gorunumu.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Compact-Watch-Layout.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Kompakt-Izleme-Gorunumu.js)
+[Source file](./efem360-YouTube-Compact-Watch-Layout.js)

@@ -1,6 +1,6 @@
 # YouTube Tabbed Watch Layout (Standalone)
 
-**Script:** `efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js`  
+**Script:** `efem360-YouTube-Tabbed-Watch-Layout.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ This standalone build does not require an external resource. Changes to YouTube'
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Tabbed-Watch-Layout.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js)
+[Source file](./efem360-YouTube-Tabbed-Watch-Layout.js)

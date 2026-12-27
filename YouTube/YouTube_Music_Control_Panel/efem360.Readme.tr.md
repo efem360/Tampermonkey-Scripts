@@ -1,6 +1,6 @@
 # YouTube Music Kontrol Merkezi 7.0
 
-**Betik:** `Youtube-Music-Control-paneli.js`  
+**Betik:** `YouTube-Music-Control-Panel.js`  
 **Platform:** YouTube Music
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ IndexedDB yerel disk alanı kullanır. Web Audio, ses akışı, reklam atlama ve
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `Youtube-Music-Control-paneli.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `YouTube-Music-Control-Panel.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./Youtube-Music-Control-paneli.js)
+[Kaynak dosyası](./YouTube-Music-Control-Panel.js)

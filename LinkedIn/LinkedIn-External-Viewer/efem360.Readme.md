@@ -1,6 +1,6 @@
 # LinkedIn External Viewer
 
-**Script:** `Linkedin-Externa-Viewer.js`  
+**Script:** `LinkedIn-External-Viewer.js`  
 **Platform:** LinkedIn
 
 ## Problem addressed
@@ -25,6 +25,6 @@ LinkedIn sign-in, regional and public-content restrictions still apply. It does 
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Linkedin-Externa-Viewer.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `LinkedIn-External-Viewer.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./Linkedin-Externa-Viewer.js)
+[Source file](./LinkedIn-External-Viewer.js)

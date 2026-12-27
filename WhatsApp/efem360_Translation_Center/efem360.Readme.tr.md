@@ -59,4 +59,4 @@ Farklı dillerde yazışırken gelen mesajları ve gönderilecek metinleri ayrı
 
 ## Kaynak dosya
 
-[JavaScript dosyasını aç](./efem360-WhatsApp-Ceviri-Merkezi.js)
+[JavaScript dosyasını aç](./efem360-WhatsApp-Translation-Center.js)

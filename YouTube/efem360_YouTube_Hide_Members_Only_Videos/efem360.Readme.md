@@ -1,6 +1,6 @@
 # Hide YouTube Members-Only Videos
 
-**Script:** `efem360-YouTube-Katila-Ozel-Videolari-Gizle.js`  
+**Script:** `efem360-YouTube-Hide-Members-Only-Videos.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Detection depends on the badge text/label provided by YouTube. Content without a
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Katila-Ozel-Videolari-Gizle.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Hide-Members-Only-Videos.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Katila-Ozel-Videolari-Gizle.js)
+[Source file](./efem360-YouTube-Hide-Members-Only-Videos.js)

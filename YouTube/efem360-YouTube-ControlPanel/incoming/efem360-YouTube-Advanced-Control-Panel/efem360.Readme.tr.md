@@ -1,6 +1,6 @@
 # YouTube Gelişmiş Kontrol Paneli
 
-**Betik:** `efem360-YouTube-Gelismis-Kontrol-Paneli.js`  
+**Betik:** `efem360-YouTube-Advanced-Control-Panel.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ YouTube DOM/API yapısına bağımlıdır. Bazı seçenekler ek kaynak veya API 
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Gelismis-Kontrol-Paneli.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Advanced-Control-Panel.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Gelismis-Kontrol-Paneli.js)
+[Kaynak dosyası](./efem360-YouTube-Advanced-Control-Panel.js)

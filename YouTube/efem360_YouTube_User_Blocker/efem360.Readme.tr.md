@@ -1,6 +1,6 @@
 # YouTube Kullanıcı Engelleyici
 
-**Betik:** `efem360-YouTube-Kullanici-Engelleyici.js`  
+**Betik:** `efem360-YouTube-User-Blocker.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Embed ve canlı sohbet sayfaları kapsam dışıdır. Kanal bilgisi sayfada bulu
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Kullanici-Engelleyici.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-User-Blocker.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Kullanici-Engelleyici.js)
+[Kaynak dosyası](./efem360-YouTube-User-Blocker.js)

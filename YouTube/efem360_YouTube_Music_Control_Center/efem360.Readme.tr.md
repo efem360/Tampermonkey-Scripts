@@ -1,6 +1,6 @@
 # YouTube Music Kontrol Merkezi
 
-**Betik:** `efem360-YouTube-Music-Kontrol-Merkezi.js`  
+**Betik:** `efem360-YouTube-Music-Control-Center.js`  
 **Platform:** YouTube Music
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ music.youtube.com'da yüzen kontrol panelini açın. Tema, EQ, tekrar, önbellek
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Music-Kontrol-Merkezi.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Music-Control-Center.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Music-Kontrol-Merkezi.js)
+[Kaynak dosyası](./efem360-YouTube-Music-Control-Center.js)

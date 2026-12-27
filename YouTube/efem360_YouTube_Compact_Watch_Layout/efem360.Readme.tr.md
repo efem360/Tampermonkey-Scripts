@@ -1,6 +1,6 @@
 # YouTube Kompakt İzleme Görünümü
 
-**Betik:** `efem360-YouTube-Kompakt-Izleme-Gorunumu.js`  
+**Betik:** `efem360-YouTube-Compact-Watch-Layout.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Masaüstü izleme sayfasına yöneliktir. YouTube öneri kartlarının CSS/DOM y
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Kompakt-Izleme-Gorunumu.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Compact-Watch-Layout.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Kompakt-Izleme-Gorunumu.js)
+[Kaynak dosyası](./efem360-YouTube-Compact-Watch-Layout.js)

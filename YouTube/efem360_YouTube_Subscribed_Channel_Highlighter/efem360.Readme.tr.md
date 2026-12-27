@@ -1,6 +1,6 @@
 # YouTube Abone Kanal Vurgulayıcı
 
-**Betik:** `efem360-YouTube-Abone-Kanal-Vurgulayici.js`  
+**Betik:** `efem360-YouTube-Subscribed-Channel-Highlighter.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Gist erişimi ve userscript izinleri gerekebilir. Kanal kimliği önceliklidir; 
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Abone-Kanal-Vurgulayici.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Subscribed-Channel-Highlighter.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Abone-Kanal-Vurgulayici.js)
+[Kaynak dosyası](./efem360-YouTube-Subscribed-Channel-Highlighter.js)

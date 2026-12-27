@@ -1,6 +1,6 @@
 # YouTube Comment Column and Cleanup Layout
 
-**Script:** `efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js`  
+**Script:** `efem360-YouTube-Comment-Column-and-Layout-Cleanup.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Depends on the desktop watch-page DOM. The same layout may not appear on mobile 
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Comment-Column-and-Layout-Cleanup.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js)
+[Source file](./efem360-YouTube-Comment-Column-and-Layout-Cleanup.js)

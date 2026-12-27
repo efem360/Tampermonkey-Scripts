@@ -1,6 +1,6 @@
 # YouTube İzleyici Modu
 
-**Betik:** `efem360-YouTube-Izleyici-Modu.js`  
+**Betik:** `efem360-YouTube-Viewer-Mode.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ Metin eşleştirmesi `create`, `oluştur`, `upload` ve `video yükle` ifadelerin
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Izleyici-Modu.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Viewer-Mode.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Izleyici-Modu.js)
+[Kaynak dosyası](./efem360-YouTube-Viewer-Mode.js)

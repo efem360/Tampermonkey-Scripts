@@ -1,6 +1,6 @@
 # YouTube Music Control Center 7.0
 
-**Script:** `Youtube-Music-Control-paneli.js`  
+**Script:** `YouTube-Music-Control-Panel.js`  
 **Platform:** YouTube Music
 
 ## Problem addressed
@@ -25,6 +25,6 @@ IndexedDB uses local disk space. Web Audio, audio streaming, ad skipping and ant
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Youtube-Music-Control-paneli.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `YouTube-Music-Control-Panel.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./Youtube-Music-Control-paneli.js)
+[Source file](./YouTube-Music-Control-Panel.js)

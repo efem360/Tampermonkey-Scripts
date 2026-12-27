@@ -1,6 +1,6 @@
 # YouTube Tabbed View (Standalone)
 
-**Script:** `efem360-YouTube-Sekmeli-Gorunum.js`  
+**Script:** `efem360-YouTube-Tabbed-Layout.js`  
 **Platform:** YouTube
 
 ## Problem addressed
@@ -25,6 +25,6 @@ Standalone build with no external resource requirement. Changes to YouTube page 
 
 ## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Sekmeli-Gorunum.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Tabbed-Layout.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Sekmeli-Gorunum.js)
+[Source file](./efem360-YouTube-Tabbed-Layout.js)

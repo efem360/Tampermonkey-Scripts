@@ -12,7 +12,7 @@ Applies CSS width rules to reduce the narrow-container layout used by Instagram'
 
 ## Installation
 
-[Open the JavaScript userscript](./efem360-Instagram-Akis-ve-Gonderi-Genisletici.js) and install it with Tampermonkey.
+[Open the JavaScript userscript](./efem360-Instagram-Feed-and-Post-Expander.js) and install it with Tampermonkey.
 
 ## Technical details
 

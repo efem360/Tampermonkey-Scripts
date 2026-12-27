@@ -1,6 +1,6 @@
 # YouTube Abonelik Filtresi
 
-**Betik:** `efem360-YouTube-Abonelik-Filtresi.js`  
+**Betik:** `efem360-YouTube-Subscription-Feed-Filter.js`  
 **Platform:** YouTube
 
 ## Hangi sorunu çözer?
@@ -25,6 +25,6 @@ YouTube'da betiğin kontrol alanından abonelikleri eşitleyin ve filtre modunu 
 
 ## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Abonelik-Filtresi.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Subscription-Feed-Filter.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Abonelik-Filtresi.js)
+[Kaynak dosyası](./efem360-YouTube-Subscription-Feed-Filter.js)

@@ -1,6 +1,6 @@
 # Instagram Medya İndirici
 
-**Betik:** `efem360-Instagram-Medya-Indirici.js`  
+**Betik:** `efem360-Instagram-Media-Downloader.js`  
 **Platform:** Instagram  
 **Sürüm:** 2.6.0
 
@@ -47,6 +47,6 @@ Betik, başlangıçta sayfadaki gömülü verileri tarar. Ardından sayfanın `f
 
 ## Kurulum ve güncelleme
 
-Tampermonkey'in kurulu ve etkin olduğundan emin olun. Bu klasördeki `efem360-Instagram-Medya-Indirici.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler metadata başlığındaki `@updateURL` adresinden alınır.
+Tampermonkey'in kurulu ve etkin olduğundan emin olun. Bu klasördeki `efem360-Instagram-Media-Downloader.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler metadata başlığındaki `@updateURL` adresinden alınır.
 
-[Kaynak dosyası](./efem360-Instagram-Medya-Indirici.js)
+[Kaynak dosyası](./efem360-Instagram-Media-Downloader.js)
