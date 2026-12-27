@@ -3,11 +3,11 @@ name: YouTube Control Panel JavaScript Syntax
 on:
   push:
     paths:
-      - "efem360-YouTube-ControlPanel/**/*.js"
+      - "YouTube/efem360-YouTube-ControlPanel/**/*.js"
       - ".github/workflows/youtube-controlpanel-js-check.yml"
   pull_request:
     paths:
-      - "efem360-YouTube-ControlPanel/**/*.js"
+      - "YouTube/efem360-YouTube-ControlPanel/**/*.js"
       - ".github/workflows/youtube-controlpanel-js-check.yml"
   workflow_dispatch:
 
@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -d '' files < <(find efem360-YouTube-ControlPanel -type f -name '*.js' -print0)
+          mapfile -d '' files < <(find YouTube/efem360-YouTube-ControlPanel -type f -name '*.js' -print0)
           if [ "${#files[@]}" -eq 0 ]; then
             echo "No JavaScript files found."
             exit 1
