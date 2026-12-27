@@ -4,10 +4,10 @@
 // @version      1.0.0
 // @description  İzleme yüzdesi belirlenen seviyeye ulaştığında videoları otomatik olarak beğenir; hedef yüzdesini oynatıcı çubuğunda gösterir ve istatistik paneli sunar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Akilli-Otomatik-Begeni
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Akilli-Otomatik-Begeni.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Akilli-Otomatik-Begeni.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Akilli-Otomatik-Begeni/efem360-YouTube-Akilli-Otomatik-Begeni.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Akilli-Otomatik-Begeni/efem360-YouTube-Akilli-Otomatik-Begeni.js
 // @match        https://www.youtube.com/watch?v=*
 // @match        https://m.youtube.com/watch?v=*
 // @icon         https://www.youtube.com/favicon.ico
