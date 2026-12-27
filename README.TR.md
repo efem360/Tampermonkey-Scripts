@@ -1,6 +1,6 @@
 # efem360 Tampermonkey Scripts
 
-Bu depo, **efem360 tarafından geliştirilen Tampermonkey kullanıcı betiklerinin (userscript)** merkezi arşividir. Depo tek bir uygulamayı veya yalnızca Google Control Panel projesini tanıtmaz; YouTube, Google, LinkedIn ve Instagram gibi platformlara yönelik birbirinden bağımsız betikleri ve projeleri bir arada düzenler.
+Bu depo, **efem360 tarafından geliştirilen Tampermonkey kullanıcı betiklerinin (userscript)** merkezi arşividir. Depo tek bir uygulamayı veya yalnızca Google Control Panel projesini tanıtmaz; YouTube, Google, LinkedIn, Instagram ve WhatsApp gibi platformlara yönelik birbirinden bağımsız betikleri ve projeleri bir arada düzenler.
 
 ## Depo yapısı
 

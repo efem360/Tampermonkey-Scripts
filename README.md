@@ -1,6 +1,6 @@
 # efem360 Tampermonkey Scripts
 
-This repository is the central collection of **Tampermonkey userscripts developed by efem360**. It is not a single application or a showcase for Google Control Panel alone. It organizes independent scripts and projects for platforms such as YouTube, Google, LinkedIn, and Instagram.
+This repository is the central collection of **Tampermonkey userscripts developed by efem360**. It is not a single application or a showcase for Google Control Panel alone. It organizes independent scripts and projects for platforms such as YouTube, Google, LinkedIn, Instagram, and WhatsApp.
 
 ## Repository structure
 
