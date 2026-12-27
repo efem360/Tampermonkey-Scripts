@@ -1,29 +1,30 @@
-# YouTube Music Kontrol Merkezi 7.0
+# YouTube Music Control Center 7.0
 
 **Script:** `Youtube-Music-Control-paneli.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube Music
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube Music'te ses, görünüm, tekrar ve oynatma davranışlarını tek bir yerde özelleştirmek için yerleşik kontroller sınırlıdır.
+YouTube Music offers limited built-in controls for customizing audio, appearance and playback behavior in one place.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Yüzen kontrol paneli; tema/renk seçenekleri, otomatik duraklatmayı engelleme, reklam atlama, 5 bantlı ekolayzır, tek parça tekrarı ve yerel ses parçası önbelleği sunar.
+Provides a floating panel with themes, anti-auto-pause, ad skipping, a five-band equalizer, single-track repeat and an IndexedDB-based local audio cache.
 
-## How does it work?
+## How it works
 
-Betik sayfa yüklenirken YouTube Music arayüzüne müdahale eder. Tercihleri `ytm-pro4-*` anahtarlarıyla localStorage'da saklar; ses parçalarının yerel önbelleği için IndexedDB kullanır. Dinamik arayüz öğelerini gözlemler.
+Stores preferences under `ytm-pro4-*` keys in localStorage and cached audio data in IndexedDB. It modifies the YouTube Music player and dynamic interface elements.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Youtube-Music-Control-paneli.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open music.youtube.com and use the floating panel to manage themes, EQ, repeat, cache and playback options.
 
 ## Scope and limitations
 
-IndexedDB ve Web Audio/MediaSource davranışları tarayıcıya ve YouTube Music'in oynatma altyapısına bağlıdır. Reklam atlama ve otomatik duraklatma müdahaleleri YouTube değişikliklerinden etkilenebilir; yerel önbellek disk alanı kullanır.
+IndexedDB uses local disk space. Web Audio, audio streaming, ad skipping and anti-pause behavior depend on the browser and YouTube Music's current implementation.
 
-## Source
+## Installation and updates
 
-[Youtube-Music-Control-paneli.js](./Youtube-Music-Control-paneli.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Youtube-Music-Control-paneli.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./Youtube-Music-Control-paneli.js)

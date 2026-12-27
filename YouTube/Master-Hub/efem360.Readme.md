@@ -1,29 +1,30 @@
 # YouTube Master Hub 2.2.0
 
 **Script:** `Master-Hub.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube, YouTube Music and Studio
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube üzerindeki birden fazla yardımcı betiği ve arayüz davranışını ayrı ayrı yönetmek yerine tek noktadan kontrol etmek gerekir.
+Managing YouTube helper features separately requires installing and configuring multiple scripts.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube için merkezi kontrol paneli ve birden fazla yerleşik modül sunar. Kaynakta modül etkinleştirme/değer saklama, beğeni otomasyonu, engelleme/filtreleme, Shorts ve yorum kontrolleri ile beğenmeme verisi gösterimi gibi işlevler bulunur.
+Provides a central module panel and several built-in YouTube helpers; module states are stored by the userscript manager.
 
-## How does it work?
+## How it works
 
-Panel modül durumlarını Tampermonkey depolamasında saklar; YouTube'un SPA gezinmesini ve dinamik DOM eklemelerini gözlemleyerek etkin modülleri yeni içeriklerde de uygular. Beğenmeme sayıları için Return YouTube Dislike servisine istek atar.
+The panel enables or disables modules. The script observes YouTube's SPA navigation and dynamic DOM; it connects to Return YouTube Dislike for dislike data.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Master-Hub.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Install it in Tampermonkey and reload YouTube. Open the panel, enable the required module and adjust its settings when available.
 
 ## Scope and limitations
 
-Bu dosya 2.2.0 sürümünün arşivlenmiş/bağımsız kopyasıdır. Bazı özellikler YouTube DOM'una ve harici Return YouTube Dislike servisine bağlıdır; YouTube değişiklikleri uyumluluğu etkileyebilir.
+This is version 2.2.0. YouTube DOM changes and the Return YouTube Dislike service can affect features; do not run it alongside a newer Master Hub version.
 
-## Source
+## Installation and updates
 
-[Master-Hub.js](./Master-Hub.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Master-Hub.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./Master-Hub.js)

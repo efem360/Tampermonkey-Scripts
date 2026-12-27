@@ -1,29 +1,30 @@
 # efem360 Google Control Panel
 
 **Script:** `efem360-Google-ControlPanel.js`  
-**Platform:** Google / Gmail  
-**Version information:** Kaynak dosya başlığı
+**Platform:** Google / Gmail
 
-## What problem does it solve?
+## Problem addressed
 
-Google aramalarında gelişmiş sorguları, yardımcı araçları ve farklı dil/dönüşüm işlemlerini ayrı ayrı açmak zaman alır.
+Using advanced search operators and helper tools separately can slow down Google research workflows.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Google arama sayfasına arama odaklı merkezi bir kontrol paneli ekler. Kaynakta gelişmiş arama/OSINT operatörleri, panel dili, çeviri alanları, döviz dönüştürme ve uçuş bağlantısı hazırlama gibi araçlar bulunur.
+Adds a central panel to Google Search with advanced search/OSINT operators, panel-language controls, translation, currency conversion and flight-link preparation tools.
 
-## How does it work?
+## How it works
 
-Betik Google arama arayüzüne panel ve etkileşimli kontroller ekler; arama metnini oluşturma/kopyalama, dil alanlarını değiştirme ve bazı çevrimiçi servislerden veri alma işlevlerini yürütür. Panel tercihleri userscript depolamasına, destek yoksa yerel depolamaya yazılır.
+Injects the panel and interactive controls into Google Search. It stores preferences through the userscript manager, falling back to localStorage, and can contact external translation and currency services.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-Google-ControlPanel.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open the panel on a Google Search page, choose a tool and fill in its fields. Start search, copy, translation or conversion actions from the corresponding controls.
 
 ## Scope and limitations
 
-Bazı araçlar Google Translate API'sine veya piyasa döviz verisi sağlayan harici alan adına istek gönderir. Ağ erişimi ve servis yanıtları gereklidir; sonuçların doğruluğu ilgili dış servise bağlıdır. Paneldeki özelliklerin kapsamı betiğin mevcut sürümüyle sınırlıdır.
+Some tools require network access to Google Translate and PiyasaDöviz services. External service availability, responses and data freshness affect results.
 
-## Source
+## Installation and updates
 
-[efem360-Google-ControlPanel.js](./efem360-Google-ControlPanel.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-Google-ControlPanel.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-Google-ControlPanel.js)

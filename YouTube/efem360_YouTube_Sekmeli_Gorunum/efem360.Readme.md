@@ -1,29 +1,30 @@
-# YouTube Sekmeli Görünüm
+# YouTube Tabbed View (Standalone)
 
 **Script:** `efem360-YouTube-Sekmeli-Gorunum.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Açıklama, yorum ve önerileri aynı anda sayfada göstermek video alanını daraltır.
+Displaying the description, comments and recommendations at once reduces the available video area.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube video sayfasında açıklama, yorumlar ve önerileri sağ panelde sekmeler halinde sunar; seçilen sekmeyi saklar.
+Presents the description, comments and recommendations as tabs in a right-side panel and remembers the selected tab.
 
-## How does it work?
+## How it works
 
-Mevcut YouTube sayfa bileşenlerini sekmeli bir panel içinde düzenler; aktif sekme değerini userscript depolamasında, yoksa localStorage'da saklar. MutationObserver sayfa geçişlerini takip eder.
+Reorganizes existing YouTube page components into a tabbed panel. Stores the active tab in userscript storage, falling back to localStorage.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Sekmeli-Gorunum.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Choose Description, Comments or Recommendations in the right-side panel on a video page. The last selection is restored on the next visit.
 
 ## Scope and limitations
 
-Bağımsız sürümdür. YouTube'un sayfa bileşenleri ve embed düzeni değişirse panelin yerleşimi/sekme içeriği etkilenebilir.
+Standalone build with no external resource requirement. Changes to YouTube page components can affect panel placement.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Sekmeli-Gorunum.js](./efem360-YouTube-Sekmeli-Gorunum.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Sekmeli-Gorunum.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Sekmeli-Gorunum.js)

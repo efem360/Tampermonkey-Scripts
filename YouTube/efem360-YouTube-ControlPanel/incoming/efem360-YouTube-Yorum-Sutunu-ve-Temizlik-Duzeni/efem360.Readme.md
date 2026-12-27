@@ -1,29 +1,30 @@
-# YouTube Yorum Sütunu ve Temizlik Düzeni
+# YouTube Comment Column and Cleanup Layout
 
 **Script:** `efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Yorumların video ve öneri sütunundan ayrı konumlanması, video izlerken yorumları takip etmeyi zorlaştırabilir; bazı tanıtım ve ipucu öğeleri de alanı doldurur.
+Comments separated from the video and recommendation column are harder to follow while watching.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Yorum bölümünü video ile öneri sütunu arasına taşır; tanıtımları, kart ipuçlarını ve topluluk gönderilerini gizler, öneri alanında temizlik uygular.
+Moves comments between the video and recommendation column and hides promotional, card-tip and community-post elements.
 
-## How does it work?
+## How it works
 
-Betik YouTube izleme sayfasının CSS/DOM düzenini değiştirir; yorum konteynerini yeniden konumlandırır ve hedeflenen tanıtım/ipuçları/topluluk öğelerini gizler.
+Changes the watch-page DOM/CSS layout, repositions the comments container and hides targeted interface elements.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open a YouTube video page. The layout and cleanup are applied automatically; no panel or shortcut is provided.
 
 ## Scope and limitations
 
-Yerleşim YouTube'un masaüstü izleme sayfası DOM'una bağlıdır. Mobil görünümde veya YouTube arayüzü değiştiğinde aynı düzen oluşmayabilir.
+Depends on the desktop watch-page DOM. The same layout may not appear on mobile or after YouTube changes its interface.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js](./efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Yorum-Sutunu-ve-Temizlik-Duzeni.js)

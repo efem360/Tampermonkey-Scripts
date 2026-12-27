@@ -1,29 +1,30 @@
-# Master Hub 2.3.3 Ana Userscript
+# Master Hub 2.3.3 Main Userscript
 
 **Script:** `Master-Hub.user.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube, YouTube Music and Studio
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube özelliklerini farklı betikler arasında dağınık tutmak yerine tek bir yönetim panelinde toplamak gerekir.
+YouTube features need to be managed from one panel instead of scattered scripts.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-2.3.3 sürümündeki merkezi kontrol panelini ve entegre modül paketini sunar. Kaynakta 18 modüllü panel yaklaşımı ile abone kanal vurgulama, abonelik filtresi, sohbet, hız, Katıl'a özel içerik, kompakt görünüm, Music ve otomatik özet gibi modül blokları yer alır.
+Provides the central panel and integrated module package from version 2.3.3, using an 18-module management approach.
 
-## How does it work?
+## How it works
 
-Panel, modül durumlarını Tampermonkey depolamasında saklar; her modül kendi eşleşme/izin tanımına göre YouTube yüzeyinde çalışır. YouTube SPA geçişleri MutationObserver ile izlenir.
+Stores module states in userscript storage. Modules run according to their own matching rules and permissions; YouTube SPA navigation is observed.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Master-Hub.user.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Install it in Tampermonkey, reload YouTube and enable/configure modules from the panel. Avoid enabling separate scripts that perform the same functions.
 
 ## Scope and limitations
 
-2.3.3 sürümüdür; 2.4.0 önizlemesiyle aynı değildir. Dosya birden fazla userscript bloğu içerdiğinden çoklu blokları destekleyen userscript yöneticisi gerekir.
+Version 2.3.3 contains multiple userscript blocks and requires a userscript manager that supports multi-block files.
 
-## Source
+## Installation and updates
 
-[Master-Hub.user.js](./Master-Hub.user.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Master-Hub.user.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./Master-Hub.user.js)

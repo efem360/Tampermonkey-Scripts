@@ -1,29 +1,30 @@
-# YouTube Kompakt İzleme Görünümü
+# YouTube Compact Watch Layout
 
 **Script:** `efem360-YouTube-Kompakt-Izleme-Gorunumu.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Video izlerken sağ öneri sütunundaki büyük küçük resimler ve başlıklar ekran alanını gereğinden fazla kullanabilir.
+Large thumbnails and titles in the watch-page recommendation column can consume too much screen space.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-İzleme sayfasının yan sütunundaki küçük resimleri küçültür ve video başlıklarının yazı boyutunu daha kompakt hale getirir.
+Reduces thumbnail size in the side column and makes video titles more compact and readable.
 
-## How does it work?
+## How it works
 
-Betik izleme sayfasının öneri sütunundaki kartlara CSS uygular; oynatma işlevine veya video verisine müdahale etmez.
+Applies CSS to recommendation cards on the watch page; it does not modify playback or account actions.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Kompakt-Izleme-Gorunumu.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open a YouTube video page. The compact recommendation-column layout is applied automatically.
 
 ## Scope and limitations
 
-Yalnızca masaüstü YouTube izleme sayfası için tasarlanmıştır. YouTube'un öneri kartı sınıfları değişirse stiller etkisiz kalabilir.
+Designed for the desktop watch page. Changes to YouTube recommendation-card markup or CSS can disable the styling.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Kompakt-Izleme-Gorunumu.js](./efem360-YouTube-Kompakt-Izleme-Gorunumu.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Kompakt-Izleme-Gorunumu.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Kompakt-Izleme-Gorunumu.js)

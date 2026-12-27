@@ -1,29 +1,30 @@
-# Gmail Geçmiş Görüşmeleri Ara
+# Search Gmail Conversation History
 
 **Script:** `Search-Gmail-History.js`  
-**Platform:** Google / Gmail  
-**Version information:** Kaynak dosya başlığı
+**Platform:** Google / Gmail
 
-## What problem does it solve?
+## Problem addressed
 
-Bir kişiyle daha önce yapılan yazışmaları bulmak için Gmail'de adresi kopyalayıp arama alanına elle yazmak gerekir.
+Finding previous correspondence with someone usually requires copying their email address and entering it manually in Gmail search.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Gmail kişi/e-posta arayüzünde e-posta adresinin yanına geçmiş yazışmaları aramaya yönelik bir mektup simgesi ekler.
+Adds a mail icon beside email addresses in Gmail and Google Contacts to search for correspondence involving that address.
 
-## How does it work?
+## How it works
 
-Gmail ve Google Contacts sayfalarındaki kişi/e-posta öğelerini izler. Simgeye tıklandığında ilgili adresi Gmail aramasına taşıyan arama akışını başlatır; dinamik sayfa değişikliklerini MutationObserver ile takip eder.
+Scans contact and email elements, then sends the selected address into a Gmail search when the icon is clicked. A MutationObserver follows dynamic page updates.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Search-Gmail-History.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Click the mail icon beside an address in Gmail or Google Contacts. Gmail opens a search for conversations matching that address.
 
 ## Scope and limitations
 
-Gmail/Contacts arayüzünün tanınan kişi öğelerine bağlıdır. Google sayfa yapısı değişirse simge görünmeyebilir. Gmail arama sonuçlarının kapsamını Google belirler.
+Depends on Google's contact markup and Gmail search behavior. Gmail controls the scope of returned results, and interface changes may affect icon placement.
 
-## Source
+## Installation and updates
 
-[Search-Gmail-History.js](./Search-Gmail-History.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Search-Gmail-History.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./Search-Gmail-History.js)

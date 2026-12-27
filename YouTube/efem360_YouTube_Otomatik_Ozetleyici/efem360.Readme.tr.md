@@ -1,31 +1,30 @@
 # YouTube Otomatik Özetleyici
 
 **Betik:** `efem360-YouTube-Otomatik-Ozetleyici.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube
 
 ## Hangi sorunu çözer?
 
-Her video için YouTube'un Ask panelini elle açıp özet istemi yazmak tekrar eden bir işlemdir.
+Her videoda Ask panelini elle açıp özet istemi yazmak tekrarlanan bir işlemdir.
 
 ## Platformda tam olarak neyi değiştirir?
 
-Ask panelini otomatik açar, özet istemini gönderir ve klavye kısayollarıyla otomatik özet, panel, canlı sohbet ve oynatma listesi davranışını yönetir.
+Ask panelini otomatik açar ve özet istemini gönderir; kısayollarla otomatik özet, sohbet, panel ve oynatma listesi davranışını yönetir.
 
 ## Nasıl çalışır?
 
-YouTube'un yerel Ask panelini arayüz üzerinden kontrol eder; prompt ve durum tercihlerini localStorage'da saklar. Panelin odak durumunu yöneterek YouTube oynatıcı kısayollarının çalışmasını korumaya çalışır.
+YouTube'un yerel Ask panelini arayüz üzerinden kontrol eder; istem ve durum tercihlerini localStorage'da saklar. Panel odağını yöneterek oynatıcı kısayollarını korumaya çalışır.
 
 ## Nasıl kullanılır?
 
-Kısayollar: Alt+S otomatik özeti aç/kapat; Alt+R hemen çalıştır; Alt+X Ask panelini kapat; Alt+C canlı sohbeti aç/kapat; Alt+Shift+C bu video için sohbeti gizle/göster; Alt+P özel istem; Alt+O oynatma listesi modu; Alt+H tanılama; Alt+Q ilk kuyruk öğesini kaldır.
+Alt+S otomatik özet; Alt+R şimdi çalıştır; Alt+X paneli kapat; Alt+C canlı sohbeti değiştir; Alt+Shift+C bu video için sohbeti gizle/göster; Alt+P özel istem; Alt+O oynatma listesi modu; Alt+H tanılama; Alt+Q ilk kuyruk öğesini kaldırır.
 
 ## Kapsam ve sınırlamalar
 
-YouTube Ask/Soru özelliği hesabınızda görünür olmalıdır. YouTube panelinin düğme/etiketleri değişirse otomasyon etkilenebilir; özetin içeriğini YouTube'un kendi yapay zekâ özelliği üretir.
+Ask özelliği hesabınızda kullanılabilir olmalıdır. YouTube panelinin DOM/etiketleri değişirse otomasyon etkilenir; özeti YouTube'un kendi yapay zekâ özelliği üretir.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `efem360-YouTube-Otomatik-Ozetleyici.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Otomatik-Ozetleyici.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [efem360-YouTube-Otomatik-Ozetleyici.js](./efem360-YouTube-Otomatik-Ozetleyici.js)
+[Kaynak dosyası](./efem360-YouTube-Otomatik-Ozetleyici.js)

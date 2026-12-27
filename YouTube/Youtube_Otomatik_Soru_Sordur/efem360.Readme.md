@@ -1,29 +1,30 @@
-# YouTube Otomatik Özetleyici
+# YouTube Automatic Summarizer
 
 **Script:** `Youtube-Otomatik-Soru-Sordur.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Videonun özetini almak için YouTube'un Soru/Ask panelini elle açıp her videoda istem göndermek gerekir.
+Opening YouTube's Ask panel and submitting a summary prompt manually for every video is repetitive.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube izleme sayfasındaki Ask/Soru panelini otomatik açar ve seçilen dilde özet istemi gönderir. Kısayollarla panel, sohbet ve otomatik çalışma davranışlarını yönetir.
+Automatically opens YouTube's Ask panel, submits a summary prompt and uses keyboard shortcuts to control automation, the panel, live chat and playlist behavior.
 
-## How does it work?
+## How it works
 
-Betik YouTube'un yerel Ask panelindeki düğme ve giriş alanlarını bulur, paneli açar, özet istemini yazar ve gönderir. Otomatik durum, dil/istem ve bazı görünüm tercihlerini localStorage'da saklar.
+Finds controls and input fields in YouTube's native Ask panel, enters the prompt and submits it. Stores prompt and state preferences in localStorage.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Youtube-Otomatik-Soru-Sordur.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Alt+S toggles automatic summaries; Alt+R runs now; Alt+X closes Ask; Alt+C toggles live chat; Alt+Shift+C hides/shows chat for this video; Alt+P sets a custom prompt; Alt+O controls playlist mode; Alt+H opens diagnostics; Alt+Q removes the first queued item.
 
 ## Scope and limitations
 
-Ask özelliğinin hesabınızda ve arayüzünüzde kullanılabilir olması gerekir. YouTube'un panel etiketleri veya giriş yapısı değişirse otomasyon çalışmayabilir. İstem gönderimi YouTube'un kendi özelliğini kullanır; bağımsız bir yapay zekâ servisi sağlamaz.
+The Ask feature must be available in your YouTube account. Changes to panel markup or labels can break automation; YouTube's own AI feature generates the summary.
 
-## Source
+## Installation and updates
 
-[Youtube-Otomatik-Soru-Sordur.js](./Youtube-Otomatik-Soru-Sordur.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Youtube-Otomatik-Soru-Sordur.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./Youtube-Otomatik-Soru-Sordur.js)

@@ -1,29 +1,30 @@
-# YouTube Hız Kontrol Paneli
+# YouTube Playback Speed Panel
 
 **Script:** `efem360-YouTube-Hiz-Kontrol-Paneli.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube oynatma hızı menüsü sınırlı adımlarla seçim yapmayı gerektirebilir.
+Selecting a precise playback speed through YouTube's built-in menu can require several steps.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Oynatıcı kontrol çubuğuna 0.5x adımlarla 5.0x'e kadar hız seçme düğmeleri ekler.
+Adds player-bar speed buttons in 0.5x increments up to 5.0x.
 
-## How does it work?
+## How it works
 
-Betik oynatıcı kontrol alanını bulur, hız seçenekleri için düğmeler ekler ve tıklanan değeri HTML video öğesinin playbackRate özelliğine uygular. MutationObserver oynatıcı yeniden oluşturulduğunda düğmeleri ekler.
+Adds controls to the player bar and applies the selected value to the video's `playbackRate`. A MutationObserver restores the controls if the player is rebuilt.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Hiz-Kontrol-Paneli.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open a video and select a speed using the buttons added to the player bar.
 
 ## Scope and limitations
 
-YouTube oynatıcı kontrol çubuğunun DOM yapısına bağlıdır. Tarayıcı veya video öğesi hız sınırları geçerlidir; ses tonu ve senkronizasyon çok yüksek hızlarda değişebilir.
+Depends on YouTube's player DOM. Very high playback speeds are subject to browser video-element limitations.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Hiz-Kontrol-Paneli.js](./efem360-YouTube-Hiz-Kontrol-Paneli.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Hiz-Kontrol-Paneli.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Hiz-Kontrol-Paneli.js)

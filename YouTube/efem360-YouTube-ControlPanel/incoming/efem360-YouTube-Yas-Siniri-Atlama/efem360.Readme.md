@@ -1,29 +1,30 @@
-# YouTube Yaş Sınırı Atlama
+# YouTube Age Restriction Bypass
 
 **Script:** `efem360-YouTube-Yas-Siniri-Atlama.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Yaş kısıtlaması veya içerik uyarısı bulunan videolar bazı oynatma bağlamlarında ek doğrulama ekranı gösterebilir.
+Age-restricted or warning-labeled videos may show additional checks in some playback contexts.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube, YouTube Music ve gömülü oynatıcı içeriklerinde yaş/uyarı kontrolü kaynakta tanımlanan alternatif oynatma akışıyla aşmayı hedefler.
+Attempts an alternative playback flow for age/warning-gated videos on YouTube, YouTube Music and embedded players.
 
-## How does it work?
+## How it works
 
-Betik sayfa başlangıcında YouTube video isteklerini ve oynatıcı yönlendirmelerini işler; bazı içerikler için alternatif video/oynatma adresi kullanır. Tercihler `SYARB_` önekiyle localStorage'da saklanır.
+Intervenes in video requests and player redirects at page startup and may use an alternative playback URL. Preferences are stored in localStorage.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Yas-Siniri-Atlama.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open a supported video URL. The script automatically tries the alternative playback flow when applicable; no user shortcut is defined.
 
 ## Scope and limitations
 
-Her yaş kısıtlı videonun açılacağı garanti edilmez. Bölgesel, hesap, hak sahibi ve YouTube tarafındaki erişim kontrolleri geçerlidir; kullanım yerel mevzuat ve platform şartlarına tabidir.
+It cannot guarantee access to every restricted video. Account, region, rights-holder and YouTube controls still apply; consider platform terms and local law.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Yas-Siniri-Atlama.js](./efem360-YouTube-Yas-Siniri-Atlama.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Yas-Siniri-Atlama.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Yas-Siniri-Atlama.js)

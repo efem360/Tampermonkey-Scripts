@@ -1,29 +1,30 @@
-# YouTube Kullanıcı Engelleyici
+# YouTube User Blocker
 
 **Script:** `efem360-YouTube-Kullanici-Engelleyici.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Belirli kanalların içeriklerini ana sayfa, arama ve yorumlarda tekrar tekrar görmek istemeyen kullanıcılar için merkezi engelleme gerekir.
+Hiding content from selected channels one item at a time is repetitive.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Kara liste ve beyaz liste mantığıyla kanal içeriklerini filtreler; eşleşen video ve yorumları gizler, Shorts için ayrı gizleme seçeneği sunar.
+Hides videos and comments from blacklisted channels, supports a whitelist and provides a separate Shorts-hiding option.
 
-## How does it work?
+## How it works
 
-Kanal/yorum yazarı bilgilerini listelerle karşılaştırır; eşleşen kartları ve yorumları DOM'dan gizler. Liste ve seçenekler userscript depolamasında tutulur; YouTube SPA geçişlerinde tarama yenilenir.
+Compares channel/author information with stored lists, hides matching cards and comments and observes dynamic page updates.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Kullanici-Engelleyici.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Add channels or users to the blacklist through the script's menu/interface. Add exceptions to the whitelist and configure Shorts filtering as needed.
 
 ## Scope and limitations
 
-Embed ve canlı sohbet sayfaları kapsam dışıdır. Kanal kimliğinin sayfada bulunması gerekir; YouTube'un yorum ve kart yapısı değişirse bazı öğeler kaçabilir.
+Embed and live-chat pages are excluded. Matching requires channel data to be present; YouTube DOM changes can affect filtering.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Kullanici-Engelleyici.js](./efem360-YouTube-Kullanici-Engelleyici.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Kullanici-Engelleyici.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Kullanici-Engelleyici.js)

@@ -1,31 +1,30 @@
 # YouTube Abone Kanal Vurgulayıcı
 
 **Betik:** `efem360-YouTube-Abone-Kanal-Vurgulayici.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube
 
 ## Hangi sorunu çözer?
 
-Akıştaki veya arama sonuçlarındaki kanal bağlantılarının abone olunan kanallara ait olup olmadığını hızlıca anlamak zordur.
+Akış veya arama sonuçlarındaki kanal bağlantılarının abone olunan kanallara ait olup olmadığını hemen anlamak zor olabilir.
 
 ## Platformda tam olarak neyi değiştirir?
 
-Abone olunan kanalları kanal kimliği, kullanıcı adı ve kanal adına göre takip eder; eşleşen kanal bağlantılarını yeşil renkle vurgular.
+Abone olunan kanalları kanal kimliği, kullanıcı adı ve kanal adına göre izler; eşleşen bağlantıları yeşil renkle vurgular.
 
 ## Nasıl çalışır?
 
-Abonelik kayıtlarını userscript depolamasında tutar, kanal verisini Gist üzerinden eşitleme yeteneği için izin kullanır ve YouTube DOM'undaki kanal bağlantılarını sürekli tarar.
+Abonelik kayıtlarını userscript depolamasında saklar, Gist senkronizasyonu için izin kullanır ve YouTube DOM'undaki kanal bağlantılarını tarar.
 
 ## Nasıl kullanılır?
 
-Kurulumdan sonra YouTube'da abonelik kayıtlarının senkronizasyonunu betiğin Tampermonkey menüsünden başlatın. Eşleşen kanallar sayfa içinde otomatik vurgulanır.
+Abonelik kayıtlarını betiğin Tampermonkey menüsünden eşitleyin. Eşleşen kanal bağlantıları YouTube sayfasında otomatik yeşil görünür.
 
 ## Kapsam ve sınırlamalar
 
-Gist senkronizasyonu için ilgili erişim/izinler gerekir. Vurgulama, kanal kimliği veya arayüzde bulunan kanal bilgisine bağlıdır; YouTube arayüz değişiklikleri eşleşmeyi etkileyebilir.
+Gist erişimi ve userscript izinleri gerekebilir. Kanal kimliği önceliklidir; sayfada kanal verisi yoksa vurgulama yapılamaz.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `efem360-YouTube-Abone-Kanal-Vurgulayici.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Abone-Kanal-Vurgulayici.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [efem360-YouTube-Abone-Kanal-Vurgulayici.js](./efem360-YouTube-Abone-Kanal-Vurgulayici.js)
+[Kaynak dosyası](./efem360-YouTube-Abone-Kanal-Vurgulayici.js)

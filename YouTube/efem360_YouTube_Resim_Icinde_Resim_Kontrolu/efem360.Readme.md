@@ -1,29 +1,30 @@
-# YouTube Resim İçinde Resim Kontrolü
+# YouTube Picture-in-Picture Control
 
 **Script:** `efem360-YouTube-Resim-Icinde-Resim-Kontrolu.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Video öğesinin ayrı bir Resim İçinde Resim penceresine taşınması istenmeyebilir.
+A user may not want a video element to move into a separate Picture-in-Picture window.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube video öğelerinin Picture-in-Picture moduna geçmesini engeller.
+Prevents YouTube video elements from entering Picture-in-Picture mode.
 
-## How does it work?
+## How it works
 
-Betik video öğelerine PiP davranışını engelleyen özellik/olay müdahalesi uygular; MutationObserver ile sonradan eklenen video öğelerini de işler.
+Applies properties/event handling that block PiP behavior on video elements and uses a MutationObserver to process videos inserted later.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Resim-Icinde-Resim-Kontrolu.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open a YouTube video page. PiP entry is blocked automatically; no panel or shortcut is required.
 
 ## Scope and limitations
 
-Yalnızca `www.youtube.com` kapsamındadır. Tarayıcı ve YouTube'un PiP API uygulaması değişirse engelleme davranışı etkilenebilir.
+Matches www.youtube.com only. Browser PiP API behavior and YouTube changes can affect the result.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Resim-Icinde-Resim-Kontrolu.js](./efem360-YouTube-Resim-Icinde-Resim-Kontrolu.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Resim-Icinde-Resim-Kontrolu.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Resim-Icinde-Resim-Kontrolu.js)

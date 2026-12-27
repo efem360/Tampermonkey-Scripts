@@ -1,31 +1,30 @@
 # Gmail DateTime Formatter
 
 **Betik:** `Gmail-DateTime-Formatter.js`  
-**Platform:** Google / Gmail  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** Google / Gmail
 
 ## Hangi sorunu çözer?
 
-Gmail'de ileti tarihleri farklı dil ve biçimlerde gösterildiği için tarih/saatleri hızlı karşılaştırmak zorlaşır.
+Gmail'de tarihler farklı dil ve biçimlerde gösterildiğinden iletilerin zamanını hızlı karşılaştırmak zorlaşır.
 
 ## Platformda tam olarak neyi değiştirir?
 
-İleti listesi ve ileti görünümündeki Gmail tarih/saat metinlerini `DD.MM.YY HH:MM` biçiminde gösterir; ay adlarının farklı dillerde yazılmasını tanımaya çalışır.
+Gmail ileti listesi ve ileti görünümündeki tarih/saat metinlerini `DD.MM.YY HH:MM` biçimine dönüştürür; farklı dillerdeki ay adlarını tanımaya çalışır.
 
 ## Nasıl çalışır?
 
-Betik, Gmail'in tarih içeren `span[title][aria-label]` öğelerini okur; tarih değerini ayrıştırıp görüntü metnini biçimlendirir. MutationObserver ile Gmail'in sonradan eklediği veya güncellediği öğeleri de izler.
+`span[title][aria-label]` tarih öğelerini ayrıştırır. MutationObserver, Gmail'in sonradan eklediği veya güncellediği tarih öğelerini de yeniden işler.
 
 ## Nasıl kullanılır?
 
-Gmail'i açıp ileti listesinde veya ileti içinde tarihlerin otomatik dönüştürülmesini bekleyin. Ayrı bir panel, düğme veya klavye kısayolu yoktur.
+Gmail'i açın. Tarihler otomatik biçimlendirilir; ayrıca düğme, panel veya kısayol kullanmanız gerekmez.
 
 ## Kapsam ve sınırlamalar
 
-Yalnızca `mail.google.com` üzerinde çalışır; boş ve yardım sayfaları hariçtir. Gmail'in tarih metni/DOM yapısı değişirse bazı öğeler tanınmayabilir.
+Yalnızca mail.google.com kapsamındadır. Gmail tarih öğelerinin HTML yapısı değişirse bazı tarihlerin tanınması etkilenebilir.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `Gmail-DateTime-Formatter.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `Gmail-DateTime-Formatter.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [Gmail-DateTime-Formatter.js](./Gmail-DateTime-Formatter.js)
+[Kaynak dosyası](./Gmail-DateTime-Formatter.js)

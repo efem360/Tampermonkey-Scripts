@@ -1,31 +1,30 @@
 # Master Hub 2.3.3 Ana Userscript
 
 **Betik:** `Master-Hub.user.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube, YouTube Music and Studio
 
 ## Hangi sorunu çözer?
 
-YouTube özelliklerini farklı betikler arasında dağınık tutmak yerine tek bir yönetim panelinde toplamak gerekir.
+YouTube özelliklerini dağınık betikler yerine tek panelden yönetmek gerekir.
 
 ## Platformda tam olarak neyi değiştirir?
 
-2.3.3 sürümündeki merkezi kontrol panelini ve entegre modül paketini sunar. Kaynakta 18 modüllü panel yaklaşımı ile abone kanal vurgulama, abonelik filtresi, sohbet, hız, Katıl'a özel içerik, kompakt görünüm, Music ve otomatik özet gibi modül blokları yer alır.
+2.3.3 sürümündeki merkezi paneli ve entegre modül paketini sunar; dosyada 18 modüllü yönetim yaklaşımı bulunur.
 
 ## Nasıl çalışır?
 
-Panel, modül durumlarını Tampermonkey depolamasında saklar; her modül kendi eşleşme/izin tanımına göre YouTube yüzeyinde çalışır. YouTube SPA geçişleri MutationObserver ile izlenir.
+Panel modül durumlarını Tampermonkey depolamasında tutar. Dosyadaki modüller kendi eşleşme/izin tanımlarıyla çalışır; YouTube SPA geçişleri izlenir.
 
 ## Nasıl kullanılır?
 
-Tampermonkey'e kurup YouTube'u yenileyin. Panelden modülleri etkinleştirin ve sunulan ayarları düzenleyin. Aynı işlevleri sağlayan bağımsız betikleri ayrıca etkin tutmayın.
+Tampermonkey'e kurun, YouTube'u yenileyin ve panelden modülleri etkinleştirip ayarlarını düzenleyin. Aynı işi yapan bağımsız betikleri ayrıca açmayın.
 
 ## Kapsam ve sınırlamalar
 
-2.3.3 sürümüdür; 2.4.0 önizlemesiyle aynı değildir. Dosya birden fazla userscript bloğu içerdiğinden çoklu blokları destekleyen userscript yöneticisi gerekir.
+2.3.3 sürümüdür ve birden fazla userscript bloğu içerir. Çoklu blokları destekleyen userscript yöneticisi gerekir.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `Master-Hub.user.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `Master-Hub.user.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [Master-Hub.user.js](./Master-Hub.user.js)
+[Kaynak dosyası](./Master-Hub.user.js)

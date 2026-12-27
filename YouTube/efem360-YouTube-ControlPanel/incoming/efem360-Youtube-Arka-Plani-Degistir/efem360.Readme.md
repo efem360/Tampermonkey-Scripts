@@ -1,29 +1,30 @@
-# YouTube Arka Planı Değiştir
+# Change YouTube Background
 
 **Script:** `efem360-Youtube-Arka-Plani-Degistir.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube'un standart arka planını ve vurgu renklerini kişisel görünüme göre değiştirmek için yerleşik seçenekler sınırlıdır.
+YouTube provides limited built-in options for applying a custom background and player accent colors.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube arayüzüne özel arka plan görseli, koyu renk düzeni ve mavi oynatıcı vurgu renkleri uygular.
+Applies a custom background image style, dark color scheme and blue player accents to the YouTube interface.
 
-## How does it work?
+## How it works
 
-Betik sayfa başlangıcında CSS kuralları ekleyerek YouTube'un arka plan ve oynatıcı arayüzü stillerini değiştirir.
+Injects CSS at page startup to change background and player styles.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-Youtube-Arka-Plani-Degistir.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open YouTube; the defined appearance is applied automatically. The source does not provide a user-facing image picker or settings panel.
 
 ## Scope and limitations
 
-Bu sürüm kaynakta tanımlı sabit görünüm tercihlerini uygular; görsel seçici veya tema düzenleme paneli sunduğu varsayılmamalıdır. YouTube CSS değişiklikleri görünümü etkileyebilir.
+This build applies fixed theme styles; it should not be described as providing image upload or theme editing. YouTube CSS changes can affect the result.
 
-## Source
+## Installation and updates
 
-[efem360-Youtube-Arka-Plani-Degistir.js](./efem360-Youtube-Arka-Plani-Degistir.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-Youtube-Arka-Plani-Degistir.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-Youtube-Arka-Plani-Degistir.js)

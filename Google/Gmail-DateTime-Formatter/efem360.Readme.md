@@ -1,29 +1,30 @@
 # Gmail DateTime Formatter
 
 **Script:** `Gmail-DateTime-Formatter.js`  
-**Platform:** Google / Gmail  
-**Version information:** Kaynak dosya başlığı
+**Platform:** Google / Gmail
 
-## What problem does it solve?
+## Problem addressed
 
-Gmail'de ileti tarihleri farklı dil ve biçimlerde gösterildiği için tarih/saatleri hızlı karşılaştırmak zorlaşır.
+Gmail displays message dates in different locale-specific formats, making timestamps harder to compare.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-İleti listesi ve ileti görünümündeki Gmail tarih/saat metinlerini `DD.MM.YY HH:MM` biçiminde gösterir; ay adlarının farklı dillerde yazılmasını tanımaya çalışır.
+Reformats dates and times in Gmail message lists and message views as `DD.MM.YY HH:MM`, with recognition for month names in multiple languages.
 
-## How does it work?
+## How it works
 
-Betik, Gmail'in tarih içeren `span[title][aria-label]` öğelerini okur; tarih değerini ayrıştırıp görüntü metnini biçimlendirir. MutationObserver ile Gmail'in sonradan eklediği veya güncellediği öğeleri de izler.
+Finds Gmail date elements matching `span[title][aria-label]`, parses their date values and rewrites the displayed text. A MutationObserver handles elements Gmail inserts or updates later.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Gmail-DateTime-Formatter.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open Gmail. Matching dates are reformatted automatically; there is no separate button, panel or keyboard shortcut.
 
 ## Scope and limitations
 
-Yalnızca `mail.google.com` üzerinde çalışır; boş ve yardım sayfaları hariçtir. Gmail'in tarih metni/DOM yapısı değişirse bazı öğeler tanınmayabilir.
+Runs on mail.google.com only. Changes to Gmail's date-element markup may prevent some dates from being detected.
 
-## Source
+## Installation and updates
 
-[Gmail-DateTime-Formatter.js](./Gmail-DateTime-Formatter.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Gmail-DateTime-Formatter.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./Gmail-DateTime-Formatter.js)

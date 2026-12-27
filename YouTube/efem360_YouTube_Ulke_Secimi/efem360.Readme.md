@@ -1,29 +1,30 @@
-# YouTube Ülke Seçimi
+# YouTube Country Selector
 
 **Script:** `efem360-YouTube-Ulke-Secimi.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube'un bölgesel içerik ve trend tercihlerini değiştirmek için ülke ayarını bulmak gerekebilir.
+Changing regional content and trend preferences requires finding the relevant country setting.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube URL'sindeki `gl` bölge tercihini değiştirerek ülke/bölge seçimini uygular.
+Applies a country/region preference by changing the `gl` parameter in the YouTube URL.
 
-## How does it work?
+## How it works
 
-Betik YouTube sayfasında `gl` parametresini kullanır; seçilen bölge kodunu URL'ye ekleyerek YouTube'un bölgesel içerik tercihine aktarır.
+Writes the selected region code to the `gl` URL parameter; YouTube's own systems determine regional content.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Ulke-Secimi.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Use the country selector control on YouTube. The selected region is applied through `gl`.
 
 ## Scope and limitations
 
-Bu ayar arayüz dili değildir; dil için `hl` parametresi kullanılır. Bölgesel içerik ve trendler YouTube'un ülke kodlarına ve hesabın diğer tercihleriyle birlikte belirlenir.
+This does not change interface language; `hl` controls language. Regional results can also depend on account and location signals.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Ulke-Secimi.js](./efem360-YouTube-Ulke-Secimi.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Ulke-Secimi.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Ulke-Secimi.js)

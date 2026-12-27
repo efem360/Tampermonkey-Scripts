@@ -1,29 +1,30 @@
-# YouTube Abone Kanal Vurgulayıcı
+# YouTube Subscribed Channel Highlighter
 
 **Script:** `efem360-YouTube-Abone-Kanal-Vurgulayici.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Akıştaki veya arama sonuçlarındaki kanal bağlantılarının abone olunan kanallara ait olup olmadığını hızlıca anlamak zordur.
+It can be difficult to recognize subscribed channels immediately in feeds and search results.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Abone olunan kanalları kanal kimliği, kullanıcı adı ve kanal adına göre takip eder; eşleşen kanal bağlantılarını yeşil renkle vurgular.
+Tracks subscribed channels by channel ID, username and channel name, then highlights matching links in green.
 
-## How does it work?
+## How it works
 
-Abonelik kayıtlarını userscript depolamasında tutar, kanal verisini Gist üzerinden eşitleme yeteneği için izin kullanır ve YouTube DOM'undaki kanal bağlantılarını sürekli tarar.
+Stores subscription records in userscript storage, supports Gist synchronization and scans channel links in YouTube's DOM.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Abone-Kanal-Vurgulayici.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Synchronize subscription records from the script's Tampermonkey menu. Matching channel links are highlighted automatically.
 
 ## Scope and limitations
 
-Gist senkronizasyonu için ilgili erişim/izinler gerekir. Vurgulama, kanal kimliği veya arayüzde bulunan kanal bilgisine bağlıdır; YouTube arayüz değişiklikleri eşleşmeyi etkileyebilir.
+Gist access and userscript permissions may be required. Channel ID is preferred; highlighting is not possible when the page exposes no channel data.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Abone-Kanal-Vurgulayici.js](./efem360-YouTube-Abone-Kanal-Vurgulayici.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Abone-Kanal-Vurgulayici.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Abone-Kanal-Vurgulayici.js)

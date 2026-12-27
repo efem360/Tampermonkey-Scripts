@@ -1,29 +1,30 @@
-# YouTube Beğenmeme Sayacı
+# YouTube Dislike Counter
 
 **Script:** `efem360-YouTube-Begenmeme-Sayaci.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube beğenmeme sayısını standart arayüzde göstermediği için kullanıcıların tahmini sayıya erişmesi zordur.
+The standard YouTube interface does not show dislike counts, leaving vote information incomplete.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Video ve Shorts arayüzüne beğenmeme sayısı/oy durumu göstergesi ekler; beğeni ve beğenmeme geçişlerini izleyip görünümü günceller.
+Adds a dislike indicator to video and Shorts pages and manages vote transitions and display colors.
 
-## How does it work?
+## How it works
 
-YouTube'un beğeni düğmesi ve video kimliği gibi arayüz verilerini izler; oy durumunu ve sayı bilgisini hesaplayıp ek düğme/gösterge oluşturur. Tercih ve erişim bilgilerini userscript depolamasında saklar.
+Observes the video ID and Like-button state, creates the counter/indicator and updates it when the DOM changes. Preferences and required access data are stored by the userscript manager.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Begenmeme-Sayaci.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open a YouTube video or Shorts page. The script adds its indicators to the player area automatically; adjust display options in its panel if available.
 
 ## Scope and limitations
 
-Sayıların kaynağı ve doğruluğu kullanılan Return YouTube Dislike verisine/erişimine bağlıdır; resmi YouTube sayısı değildir. API erişimi veya DOM değişikliği göstergenin görünmesini engelleyebilir.
+The displayed value is not an official YouTube count. It depends on Return YouTube Dislike data and service access; YouTube Music is excluded.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Begenmeme-Sayaci.js](./efem360-YouTube-Begenmeme-Sayaci.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Begenmeme-Sayaci.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Begenmeme-Sayaci.js)

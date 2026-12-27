@@ -1,29 +1,30 @@
-# YouTube Yapay Zeka İçerik Filtresi
+# YouTube AI Content Filter
 
 **Script:** `efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Yapay zekâ ile oluşturuldu etiketi taşıyan videoları akışta ayırt etmek veya filtrelemek zor olabilir.
+It can be difficult to identify or filter videos labeled as made with AI in the feed.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Video ve Shorts kartlarını `Made with AI / Yapay zeka ile oluşturuldu` etiketine göre gizler, soluklaştırır veya yalnızca etiketli içerikleri gösterir.
+Filters video and Shorts cards by the Made with AI label: hide them, dim them or show only labeled content.
 
-## How does it work?
+## How it works
 
-Betik kartların etiket ve açıklama alanlarını tarar; seçilen moda göre kartları gizler veya CSS ile görünümünü değiştirir. Mod ve tercihler userscript depolamasında saklanır; menü komutu ile mod seçimi yapılır.
+Scans card label areas and applies hiding or CSS styling according to the selected mode. Stores the mode in userscript storage.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Choose a filtering mode from the Tampermonkey menu: hide, dim or show only labeled content.
 
 ## Scope and limitations
 
-Filtre, YouTube'un etiketi sayfa DOM'unda sunmasına bağlıdır. Etiketlenmemiş yapay zekâ içerikleri tespit edilmez; yanlış etiketleme YouTube'un kendi verisinden kaynaklanabilir.
+Detection depends on YouTube exposing the label in the page. Unlabeled AI content is not detected; YouTube controls label accuracy.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js](./efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js)

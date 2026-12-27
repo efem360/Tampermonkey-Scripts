@@ -1,29 +1,30 @@
-# YouTube Gökkuşağı Teması ve Animasyonlar
+# YouTube Rainbow Theme and Animations
 
 **Script:** `efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube oynatıcı ve etkileşim düğmelerinin standart görünümü görsel olarak özelleştirilemeyebilir.
+The standard appearance of YouTube player controls and interaction buttons may not offer the desired visual customization.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Oynatıcı çubuğu, düğmeler ve simgelere gökkuşağı renk geçişleri; küçük resimlere büyütme etkisi ve beğeni alanlarına animasyonlar ekler.
+Adds rainbow gradients to the player bar, buttons and icons, thumbnail enlargement effects and Like-area animations.
 
-## How does it work?
+## How it works
 
-Sayfa başlangıcında CSS ve animasyon stilleri uygular; YouTube'un oynatıcı ve düğme öğelerini hedefleyen seçiciler kullanır.
+Injects CSS and animation rules at page startup using selectors targeting YouTube player and button elements.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open YouTube; the theme and animations are applied automatically. There is no settings panel or keyboard shortcut.
 
 ## Scope and limitations
 
-Görsel bir arayüz betiğidir; YouTube'un CSS sınıfları değişirse bazı efektler uygulanmayabilir. Oynatma veya hesap verisini değiştirmez.
+This is a visual interface modification. YouTube CSS-class changes can disable individual effects; it does not change video or account data.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js](./efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Gokkusagi-Temasi-ve-Animasyonlar.js)

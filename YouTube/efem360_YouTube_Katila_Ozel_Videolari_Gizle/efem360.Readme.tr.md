@@ -1,31 +1,30 @@
 # YouTube Katıla Özel Videoları Gizle
 
 **Betik:** `efem360-YouTube-Katila-Ozel-Videolari-Gizle.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube
 
 ## Hangi sorunu çözer?
 
-Üyelik gerektiren Katıl'a özel videolar ana sayfa ve öneri kartlarında görünerek herkese açık içeriklerden ayrılmayı zorlaştırabilir.
+Üyelik gerektiren Katıl'a özel videolar ana sayfa ve öneri kartlarında görünmeye devam edebilir.
 
 ## Platformda tam olarak neyi değiştirir?
 
-YouTube masaüstü ve mobil arayüzünde Members only/Katıla özel rozeti taşıyan video kartlarını gizler.
+Members only/Katıla özel rozeti taşıyan video kartlarını masaüstü ve mobil YouTube arayüzünde gizler.
 
 ## Nasıl çalışır?
 
-Betik video kartlarındaki rozetin aria-label/metnini kontrol eder, eşleşen kartı gizler ve DOM değişikliklerini izleyerek yeni kartlara da uygular.
+Video kartlarındaki rozet metni ve aria-label değerlerini denetler; eşleşen kartı gizler ve DOM değişikliklerinde yeni kartları yeniden tarar.
 
 ## Nasıl kullanılır?
 
-YouTube ana sayfasını veya video önerilerini açın; Katıl'a özel rozeti tanınan kartlar otomatik gizlenir. Kullanıcı ayarı veya kısayol bulunmaz.
+YouTube ana sayfasını veya önerileri açın. Tanınan Katıl'a özel kartlar otomatik gizlenir.
 
 ## Kapsam ve sınırlamalar
 
-Rozet metninin/etiketinin YouTube tarafından nasıl sunulduğuna bağlıdır. Üyelik rozeti olmayan içerikler filtrelenmez; YouTube arayüz değişiklikleri algılamayı etkileyebilir.
+Algılama YouTube'un rozet metni/etiketine bağlıdır. Rozet bulunmayan veya farklı işaretlenen içerikler filtrelenmez.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `efem360-YouTube-Katila-Ozel-Videolari-Gizle.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Katila-Ozel-Videolari-Gizle.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [efem360-YouTube-Katila-Ozel-Videolari-Gizle.js](./efem360-YouTube-Katila-Ozel-Videolari-Gizle.js)
+[Kaynak dosyası](./efem360-YouTube-Katila-Ozel-Videolari-Gizle.js)

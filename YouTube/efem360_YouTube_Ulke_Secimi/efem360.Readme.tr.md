@@ -1,31 +1,30 @@
 # YouTube Ülke Seçimi
 
 **Betik:** `efem360-YouTube-Ulke-Secimi.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube
 
 ## Hangi sorunu çözer?
 
-YouTube'un bölgesel içerik ve trend tercihlerini değiştirmek için ülke ayarını bulmak gerekebilir.
+YouTube'un bölgesel içerik ve trend tercihlerini değiştirmek için ülke ayarına erişmek gerekebilir.
 
 ## Platformda tam olarak neyi değiştirir?
 
-YouTube URL'sindeki `gl` bölge tercihini değiştirerek ülke/bölge seçimini uygular.
+YouTube URL'sindeki `gl` bölge parametresini değiştirerek ülke/bölge tercihini uygular.
 
 ## Nasıl çalışır?
 
-Betik YouTube sayfasında `gl` parametresini kullanır; seçilen bölge kodunu URL'ye ekleyerek YouTube'un bölgesel içerik tercihine aktarır.
+Seçilen bölge kodunu URL'deki `gl` parametresine yazar; bölgesel içerik kararını YouTube'un kendi sistemi verir.
 
 ## Nasıl kullanılır?
 
-YouTube sayfasında betiğin ülke seçimi kontrolünü kullanın; seçilen bölge YouTube URL'sindeki `gl` parametresiyle uygulanır.
+YouTube sayfasındaki ülke seçimi kontrolünü kullanın. Seçilen bölge `gl` parametresiyle uygulanır.
 
 ## Kapsam ve sınırlamalar
 
-Bu ayar arayüz dili değildir; dil için `hl` parametresi kullanılır. Bölgesel içerik ve trendler YouTube'un ülke kodlarına ve hesabın diğer tercihleriyle birlikte belirlenir.
+Bu ayar arayüz dilini değiştirmez; dil için `hl` kullanılır. Bölgesel içerik YouTube'un diğer hesap ve konum sinyallerinden de etkilenebilir.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `efem360-YouTube-Ulke-Secimi.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Ulke-Secimi.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [efem360-YouTube-Ulke-Secimi.js](./efem360-YouTube-Ulke-Secimi.js)
+[Kaynak dosyası](./efem360-YouTube-Ulke-Secimi.js)

@@ -1,29 +1,30 @@
-# YouTube Önerilerini Abone Olunan Kanallarla Sınırla
+# Limit YouTube Recommendations to Subscribed Channels
 
 **Script:** `YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Ana sayfa ve önerilerde abone olunmayan kanallardan gelen videoları ayıklamak isteyen kullanıcıların sonuçları elle elemesi gerekir.
+Manually filtering videos from channels you do not subscribe to can be tedious on the home page and recommendation feeds.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube akışlarını abone olunan kanallarla sınırlandırır; abonelik listesini senkronize eder ve abonelik verisini yerel userscript depolamasında tutar.
+Restricts YouTube feeds to subscribed channels and provides subscription synchronization plus a subscribed-only mode.
 
-## How does it work?
+## How it works
 
-Betik kanal kimliği/kanal etiketi verilerini toplar, abonelik veritabanını saklar ve sayfa kartlarını bu listeye göre filtreler. Arayüzde mod anahtarı ve abonelik eşitleme düğmesi oluşturur; yeni kartları MutationObserver ile işler.
+Stores channel records in userscript storage, compares channel information on video cards against those records and processes newly inserted cards with a MutationObserver.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Use the script's added controls on YouTube to synchronize subscriptions, then enable subscribed-only mode. Turn the mode off to restore the normal feed.
 
 ## Scope and limitations
 
-İlk senkronizasyon için YouTube hesabının abonelik sayfalarına erişim gerekir. Kanal bilgileri arayüzde tanınabilen etiketlere bağlıdır; YouTube'un kart yapısı değişirse eşleştirme etkilenebilir.
+Initial synchronization requires access to your account's subscriptions. Cards without recognizable channel data or using changed YouTube markup may not be classified.
 
-## Source
+## Installation and updates
 
-[YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js](./YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./YouTube-onerilerini-yalnizca-abone-olunan-kanallarla-sinirlandirin.js)

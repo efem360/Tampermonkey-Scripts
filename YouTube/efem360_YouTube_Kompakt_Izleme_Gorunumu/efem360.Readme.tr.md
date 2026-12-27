@@ -1,31 +1,30 @@
 # YouTube Kompakt İzleme Görünümü
 
 **Betik:** `efem360-YouTube-Kompakt-Izleme-Gorunumu.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube
 
 ## Hangi sorunu çözer?
 
-Video izlerken sağ öneri sütunundaki büyük küçük resimler ve başlıklar ekran alanını gereğinden fazla kullanabilir.
+İzleme sayfasının yan öneri sütunundaki büyük küçük resimler ve başlıklar fazla alan kaplayabilir.
 
 ## Platformda tam olarak neyi değiştirir?
 
-İzleme sayfasının yan sütunundaki küçük resimleri küçültür ve video başlıklarının yazı boyutunu daha kompakt hale getirir.
+Yan sütun küçük resimlerini küçültür ve video başlıklarını daha kompakt, okunaklı boyuta getirir.
 
 ## Nasıl çalışır?
 
-Betik izleme sayfasının öneri sütunundaki kartlara CSS uygular; oynatma işlevine veya video verisine müdahale etmez.
+İzleme sayfasındaki öneri kartlarına CSS uygular; oynatma veya hesap işlemlerine müdahale etmez.
 
 ## Nasıl kullanılır?
 
-Bir YouTube video sayfasını açın; sağ öneri sütununun daha kompakt görünümü otomatik uygulanır. Panel veya kısayol yoktur.
+Bir YouTube video sayfasını açın. Sağ öneri sütunundaki kompakt görünüm otomatik uygulanır.
 
 ## Kapsam ve sınırlamalar
 
-Yalnızca masaüstü YouTube izleme sayfası için tasarlanmıştır. YouTube'un öneri kartı sınıfları değişirse stiller etkisiz kalabilir.
+Masaüstü izleme sayfasına yöneliktir. YouTube öneri kartlarının CSS/DOM yapısı değişirse stiller etkisiz kalabilir.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `efem360-YouTube-Kompakt-Izleme-Gorunumu.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Kompakt-Izleme-Gorunumu.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [efem360-YouTube-Kompakt-Izleme-Gorunumu.js](./efem360-YouTube-Kompakt-Izleme-Gorunumu.js)
+[Kaynak dosyası](./efem360-YouTube-Kompakt-Izleme-Gorunumu.js)

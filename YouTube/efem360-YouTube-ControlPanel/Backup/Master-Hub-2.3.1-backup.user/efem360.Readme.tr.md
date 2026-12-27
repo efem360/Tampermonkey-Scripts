@@ -1,31 +1,30 @@
 # Master Hub 2.3.1 Yedek Sürümü
 
 **Betik:** `Master-Hub-2.3.1-backup.user.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Arşiv sürümü
+**Platform:** YouTube, YouTube Music and Studio
 
 ## Hangi sorunu çözer?
 
-2.3.1 sürümündeki bütünleşik modül paketini koruyup önceki sürümle karşılaştırmak gerekir.
+2.3.1 sürümündeki birleşik modül paketini koruyup diğer sürümlerle karşılaştırmak gerekir.
 
 ## Platformda tam olarak neyi değiştirir?
 
-Master Hub 2.3.1 arşividir. Merkezi panel ve dosyada ayrı metadata bloklarıyla tanımlanan YouTube yardımcı modüllerini bir arada tutar.
+Master Hub 2.3.1 arşividir; merkezi panel ve dosyada ayrı metadata bloklarıyla tanımlanan YouTube yardımcı modüllerini bir arada tutar.
 
 ## Nasıl çalışır?
 
-Dosya çoklu userscript bloklarından oluşur. Her blok kendi `@match` ve izinleriyle ilgili YouTube yüzeyinde çalışır; ortak panel tercihleri userscript depolamasına yazılır.
+Çoklu userscript blokları her modülün kendi `@match` ve izinlerini belirler. Panel ve modüller Tampermonkey depolamasını, bazıları harici servisleri kullanır.
 
 ## Nasıl kullanılır?
 
-2.3.1 sürümünü özellikle geri yüklemek veya kaynak karşılaştırması yapmak için kurun. Güncel Master Hub ile eşzamanlı çalıştırmayın.
+Yalnızca 2.3.1 sürümünü geri yüklemek veya kaynak karşılaştırması yapmak için kurun. Güncel sürümle aynı anda çalıştırmayın.
 
 ## Kapsam ve sınırlamalar
 
-Yedek sürümdür; güncel sürüm değildir. YouTube'un değişen DOM/API yapısı ve harici servisler nedeniyle bazı modüller artık beklenen sonucu vermeyebilir.
+Arşiv sürümüdür. YouTube DOM/API değişiklikleri ve modüllerin harici bağımlılıkları bazı işlevleri bozabilir.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `Master-Hub-2.3.1-backup.user.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `Master-Hub-2.3.1-backup.user.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [Master-Hub-2.3.1-backup.user.js](./Master-Hub-2.3.1-backup.user.js)
+[Kaynak dosyası](./Master-Hub-2.3.1-backup.user.js)

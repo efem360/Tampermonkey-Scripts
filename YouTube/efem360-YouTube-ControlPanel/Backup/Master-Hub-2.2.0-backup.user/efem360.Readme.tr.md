@@ -1,31 +1,30 @@
 # Master Hub 2.2.0 Yedek Sürümü
 
 **Betik:** `Master-Hub-2.2.0-backup.user.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Arşiv sürümü
+**Platform:** YouTube, YouTube Music and Studio
 
 ## Hangi sorunu çözer?
 
-Master Hub'ın eski bir sürümüne dönmek veya önceki davranışları incelemek için sürümün değişmeden saklanması gerekir.
+Master Hub'ın eski sürümünü geri yüklemek veya davranışlarını kaynak düzeyinde karşılaştırmak gerekebilir.
 
 ## Platformda tam olarak neyi değiştirir?
 
-YouTube Master Hub 2.2.0 sürümünün yedek kopyasıdır. Merkezi panel ve bu sürümde bulunan yerleşik YouTube modüllerini içerir.
+YouTube Master Hub 2.2.0 sürümünün arşiv kopyasıdır; merkezi paneli ve o sürümdeki modülleri korur.
 
 ## Nasıl çalışır?
 
-Ana Master Hub betiğinin 2.2.0 kaynak kodunu arşivler; modül tercihlerini Tampermonkey depolamasında saklar ve YouTube DOM değişikliklerini izler. Harici beğenmeme verisi için Return YouTube Dislike bağlantısı tanımlıdır.
+Modül durumlarını Tampermonkey depolamasında tutar, YouTube sayfa geçişlerini izler ve beğenmeme verisi için Return YouTube Dislike bağlantısını kullanır.
 
 ## Nasıl kullanılır?
 
-Yalnızca 2.2.0 sürümünü özellikle incelemek veya geri yüklemek istediğinizde Tampermonkey'e kurun. Güncel Master Hub ile aynı anda etkinleştirmeyin; iki sürüm aynı arayüz ve depolama anahtarlarına müdahale edebilir.
+Yalnızca 2.2.0 sürümünü incelemek veya geri yüklemek istediğinizde Tampermonkey'e kurun. Güncel Master Hub ile aynı anda etkinleştirmeyin.
 
 ## Kapsam ve sınırlamalar
 
-Bu bir yedek sürümdür, güncel sürüm yerine geçmesi amaçlanmaz. YouTube değişiklikleri ve harici servis kullanılabilirliği eski sürümün çalışmasını etkileyebilir.
+Arşiv sürümüdür; güncel sürüm yerine geçmez. YouTube değişiklikleri ve harici servisler eski işlevleri etkileyebilir.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `Master-Hub-2.2.0-backup.user.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `Master-Hub-2.2.0-backup.user.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [Master-Hub-2.2.0-backup.user.js](./Master-Hub-2.2.0-backup.user.js)
+[Kaynak dosyası](./Master-Hub-2.2.0-backup.user.js)

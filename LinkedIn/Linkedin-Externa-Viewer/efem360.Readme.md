@@ -1,29 +1,30 @@
-# LinkedIn Dışarıdan Görüntüleme
+# LinkedIn External Viewer
 
 **Script:** `Linkedin-Externa-Viewer.js`  
-**Platform:** LinkedIn  
-**Version information:** Kaynak dosya başlığı
+**Platform:** LinkedIn
 
-## What problem does it solve?
+## Problem addressed
 
-LinkedIn profillerine erişim, oturum açma zorunluluğu veya oturum dışı görüntüleme kısıtları nedeniyle her zaman mümkün olmayabilir.
+Viewing LinkedIn profiles without signing in is limited by LinkedIn's public-content and access policies.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-LinkedIn'in herkese açık olarak sunduğu profil içeriğini, oturum açmadan görüntülemeyi kolaylaştıran bir görüntüleme akışı sağlar.
+Provides a page flow intended to make publicly available LinkedIn profile content easier to view without signing in.
 
-## How does it work?
+## How it works
 
-LinkedIn sayfasındaki meta bilgileri ve dinamik içerik alanlarını gözlemler; mevcut sayfa durumuna göre dışarıdan görüntüleme akışını düzenler. Kimlik bilgisi toplamaz veya LinkedIn hesabı adına oturum açmaz.
+Observes page metadata and dynamic content areas, then adapts the viewing flow to the current page state. It does not ask for a username or password.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Linkedin-Externa-Viewer.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open a publicly accessible LinkedIn profile URL and follow the viewing flow presented on the page. The script does not define a separate shortcut or settings panel.
 
 ## Scope and limitations
 
-LinkedIn'in erişim politikaları, robots/oturum kontrolleri, bölgesel kısıtları ve herkese açık içerik sınırları geçerlidir. Sürekli veya sınırsız anonim erişim garantisi vermez; LinkedIn arayüz değişiklikleri davranışı etkileyebilir.
+LinkedIn sign-in, regional and public-content restrictions still apply. It does not guarantee unlimited or persistent anonymous access.
 
-## Source
+## Installation and updates
 
-[Linkedin-Externa-Viewer.js](./Linkedin-Externa-Viewer.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Linkedin-Externa-Viewer.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./Linkedin-Externa-Viewer.js)

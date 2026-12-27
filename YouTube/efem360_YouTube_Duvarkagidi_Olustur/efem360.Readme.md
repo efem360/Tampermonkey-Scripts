@@ -1,29 +1,30 @@
-# YouTube Duvar Kağıdı Oluştur
+# YouTube Wallpaper Creator
 
 **Script:** `efem360-YouTube-Duvarkagidi-Olustur.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube arka planını kişisel bir görselle değiştirmek için görseli harici bir hizmete yüklemek istenmeyebilir.
+Users may want a personal YouTube background without uploading an image to an external server.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Bilgisayardan seçilen görseli YouTube arka planı olarak kullanır; görselin uzak sunucuya yüklenmediğini belirten yerel saklama yaklaşımı kullanır.
+Uses an image selected from the local computer as the YouTube background and stores it locally in the browser.
 
-## How does it work?
+## How it works
 
-Dosya seçimiyle alınan görsel tarayıcıda saklanır ve YouTube sayfalarına arka plan stili olarak uygulanır. Tercih userscript yöneticisinin depolamasında tutulur.
+Saves the selected image through userscript storage and applies it as a background style on YouTube pages.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Duvarkagidi-Olustur.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Use the wallpaper command in the Tampermonkey menu to select a local image. The image is applied to YouTube and can be changed or removed through the same menu.
 
 ## Scope and limitations
 
-Görsel yerel tarayıcı depolamasında tutulur ve depolama alanı kullanır. Betik YouTube ve mobil YouTube eşleşmelerinde çalışır; çok büyük görseller tarayıcı belleğini etkileyebilir.
+The image consumes local storage and browser memory. The script matches YouTube desktop and mobile pages.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Duvarkagidi-Olustur.js](./efem360-YouTube-Duvarkagidi-Olustur.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Duvarkagidi-Olustur.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Duvarkagidi-Olustur.js)

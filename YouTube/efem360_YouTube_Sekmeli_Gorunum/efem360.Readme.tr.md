@@ -1,31 +1,30 @@
-# YouTube Sekmeli Görünüm
+# YouTube Sekmeli Görünüm (Bağımsız)
 
 **Betik:** `efem360-YouTube-Sekmeli-Gorunum.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube
 
 ## Hangi sorunu çözer?
 
-Açıklama, yorum ve önerileri aynı anda sayfada göstermek video alanını daraltır.
+Açıklama, yorum ve önerileri aynı anda göstermek video alanını daraltır.
 
 ## Platformda tam olarak neyi değiştirir?
 
-YouTube video sayfasında açıklama, yorumlar ve önerileri sağ panelde sekmeler halinde sunar; seçilen sekmeyi saklar.
+Açıklama, yorumlar ve önerilen videoları sağ panelde sekmeler halinde sunar; seçilen sekmeyi saklar.
 
 ## Nasıl çalışır?
 
-Mevcut YouTube sayfa bileşenlerini sekmeli bir panel içinde düzenler; aktif sekme değerini userscript depolamasında, yoksa localStorage'da saklar. MutationObserver sayfa geçişlerini takip eder.
+Mevcut YouTube sayfa bileşenlerini sekmeli panelde düzenler. Aktif sekme userscript depolamasında, API yoksa localStorage'da saklanır.
 
 ## Nasıl kullanılır?
 
-Video sayfasını açın ve sağ paneldeki Açıklama, Yorumlar veya Öneriler sekmesini seçin. Son seçiminiz sonraki sayfada korunur.
+Video sayfasında sağ panelde Açıklama, Yorumlar veya Öneriler sekmesini seçin. Son seçiminiz sonraki açılışta korunur.
 
 ## Kapsam ve sınırlamalar
 
-Bağımsız sürümdür. YouTube'un sayfa bileşenleri ve embed düzeni değişirse panelin yerleşimi/sekme içeriği etkilenebilir.
+Bağımsız sürümdür; dış kaynak gerektirmez. YouTube'un sayfa bileşenleri değişirse panel yerleşimi etkilenebilir.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `efem360-YouTube-Sekmeli-Gorunum.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Sekmeli-Gorunum.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [efem360-YouTube-Sekmeli-Gorunum.js](./efem360-YouTube-Sekmeli-Gorunum.js)
+[Kaynak dosyası](./efem360-YouTube-Sekmeli-Gorunum.js)

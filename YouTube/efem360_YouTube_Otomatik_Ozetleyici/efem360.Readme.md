@@ -1,29 +1,30 @@
-# YouTube Otomatik Özetleyici
+# YouTube Automatic Summarizer
 
 **Script:** `efem360-YouTube-Otomatik-Ozetleyici.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Her video için YouTube'un Ask panelini elle açıp özet istemi yazmak tekrar eden bir işlemdir.
+Opening the Ask panel and typing a summary prompt for every video is repetitive.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Ask panelini otomatik açar, özet istemini gönderir ve klavye kısayollarıyla otomatik özet, panel, canlı sohbet ve oynatma listesi davranışını yönetir.
+Automatically opens the Ask panel and submits a summary prompt; shortcuts control automation, chat, the panel and playlist behavior.
 
-## How does it work?
+## How it works
 
-YouTube'un yerel Ask panelini arayüz üzerinden kontrol eder; prompt ve durum tercihlerini localStorage'da saklar. Panelin odak durumunu yöneterek YouTube oynatıcı kısayollarının çalışmasını korumaya çalışır.
+Controls YouTube's native Ask panel through its interface and stores prompt/state preferences in localStorage. It manages panel focus to preserve player shortcuts.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Otomatik-Ozetleyici.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Alt+S toggles automatic summaries; Alt+R runs now; Alt+X closes the panel; Alt+C toggles live chat; Alt+Shift+C hides/shows chat for this video; Alt+P sets a custom prompt; Alt+O selects playlist mode; Alt+H opens diagnostics; Alt+Q removes the first queued item.
 
 ## Scope and limitations
 
-YouTube Ask/Soru özelliği hesabınızda görünür olmalıdır. YouTube panelinin düğme/etiketleri değişirse otomasyon etkilenebilir; özetin içeriğini YouTube'un kendi yapay zekâ özelliği üretir.
+The Ask feature must be available in your account. Changes to YouTube's panel markup or labels can affect automation; YouTube's own AI generates the summary.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Otomatik-Ozetleyici.js](./efem360-YouTube-Otomatik-Ozetleyici.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Otomatik-Ozetleyici.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Otomatik-Ozetleyici.js)

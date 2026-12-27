@@ -1,29 +1,30 @@
-# YouTube Dil Seçimi
+# YouTube Language Selector
 
 **Script:** `efem360-YouTube-Dil-Secimi.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube arayüz dilini değiştirmek için hesap veya çerez ayarları arasında gezinmek gerekebilir.
+Changing the YouTube interface language may require navigating account or cookie settings.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube URL'sindeki `hl` dil tercihini değiştirerek arayüz dilini seçmeye yönelik kısa bir akış sağlar.
+Provides a control that changes the `hl` language preference in the YouTube URL.
 
-## How does it work?
+## How it works
 
-Betik YouTube sayfasında dil tercihi parametresini kullanır; sayfa adresindeki `hl` değerini değiştirerek YouTube'un kendi dil seçimini uygulatır.
+Applies the selected language code to the `hl` URL parameter; YouTube's own preference system determines the interface language.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Dil-Secimi.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Use the language control provided on YouTube. The selection is applied through the `hl` parameter.
 
 ## Scope and limitations
 
-Bu betik yalnızca arayüz dilini etkiler; video sesini, altyazı dilini veya ülke/bölge ayarını değiştirmez. YouTube'un desteklediği dil kodları geçerlidir.
+Changes interface language only; it does not change audio, subtitles or country/region. Supported YouTube language codes apply.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Dil-Secimi.js](./efem360-YouTube-Dil-Secimi.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Dil-Secimi.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Dil-Secimi.js)

@@ -1,29 +1,30 @@
-# YouTube Canlı Sohbeti Varsayılan Olarak Gizle
+# Hide YouTube Live Chat by Default
 
 **Script:** `efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Canlı yayın sayfalarında sohbet paneli her açılışta ekranda yer kaplayabilir.
+The live-chat panel can take up screen space whenever a live stream is opened.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube canlı yayınlarında sohbet kutusunu varsayılan olarak kapalı başlatır ve sayfa geçişlerinde bu durumu korumaya çalışır.
+Starts YouTube live streams with chat hidden by default and attempts to preserve the hidden state during navigation.
 
-## How does it work?
+## How it works
 
-Betik sayfa başlangıcında sohbet görünürlüğünü kontrol eder, YouTube'un dinamik sohbet bileşeninin oluşmasını izleyerek kapalı durumunu uygular.
+Checks the chat component at startup and reapplies the hidden state when YouTube creates the dynamic chat area.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open a live-stream page. Chat is hidden automatically; you can reopen it using YouTube's own controls.
 
 ## Scope and limitations
 
-Gömülü oynatıcı sayfaları kapsam dışıdır. YouTube sohbet bileşeninin davranışı değişirse otomatik kapatma veya durum koruma etkilenebilir.
+Embedded player pages are excluded. Changes to YouTube's chat component or initialization behavior can affect automatic hiding.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js](./efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Canli-Sohbeti-Varsayilan-Olarak-Gizle.js)

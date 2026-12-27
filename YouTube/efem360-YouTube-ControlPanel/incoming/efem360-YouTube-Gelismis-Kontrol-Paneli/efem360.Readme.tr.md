@@ -1,31 +1,30 @@
 # YouTube Gelişmiş Kontrol Paneli
 
 **Betik:** `efem360-YouTube-Gelismis-Kontrol-Paneli.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube
 
 ## Hangi sorunu çözer?
 
-YouTube oynatıcı, yorumlar, başlık alanı ve öneri akışındaki çok sayıda ince ayarı tek tek yapmak zordur.
+Yorum sıralama, filtreleme, oynatıcı ve sayfa görünümü ayarlarını ayrı ayrı yönetmek zahmetlidir.
 
 ## Platformda tam olarak neyi değiştirir?
 
-Gelişmiş yorum sıralama/filtreleme, yorum penceresi, oynatıcı ve arayüz ayarları gibi geniş bir seçenek kümesi sunar.
+Gelişmiş yorum sıralama/filtreleme, açılır yorum penceresi ve oynatıcı/arayüz kontrol seçenekleri sunar.
 
 ## Nasıl çalışır?
 
-Betik YouTube sayfasına kontrol/ayar arayüzleri ekler; kullanıcı tercihlerini saklar ve MutationObserver ile dinamik bileşenleri işler. Kaynakta kullanıcı tarafından değiştirilebilir kısayol ve oynatıcı davranışı ayarları da bulunur.
+Sayfaya ayar arayüzleri ekler, kullanıcı tercihlerini saklar ve MutationObserver ile dinamik YouTube bileşenlerini işler. Kaynakta özelleştirilebilir oynatıcı kısayolları bulunur.
 
 ## Nasıl kullanılır?
 
-Kurulumdan sonra YouTube sayfasında betiğin menü komutları/ayar arayüzünü açın. İlgili yorum, oynatıcı veya görünüm seçeneklerini buradan yapılandırın; ayar adları betiğin kendi arayüzünde gösterilir.
+Kurulumdan sonra YouTube'da betiğin ayar menüsünü açın. Yorum, oynatıcı veya görünüm bölümlerindeki seçenekleri buradan yapılandırın.
 
 ## Kapsam ve sınırlamalar
 
-Geniş özellik kümesi YouTube DOM/API yapısına bağımlıdır. Bazı özellikler ek kaynaklar veya API anahtarı yapılandırması isteyebilir; her seçenek her YouTube sayfasında geçerli değildir.
+YouTube DOM/API yapısına bağımlıdır. Bazı seçenekler ek kaynak veya API anahtarı yapılandırması isteyebilir; tüm ayarlar her sayfa türünde çalışmaz.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `efem360-YouTube-Gelismis-Kontrol-Paneli.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Gelismis-Kontrol-Paneli.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [efem360-YouTube-Gelismis-Kontrol-Paneli.js](./efem360-YouTube-Gelismis-Kontrol-Paneli.js)
+[Kaynak dosyası](./efem360-YouTube-Gelismis-Kontrol-Paneli.js)

@@ -1,29 +1,30 @@
-# Google Görseller Hızlı Görüntüleyici
+# Google Images Quick Viewer
 
 **Script:** `Google-Images-Quick-View-Button.js`  
-**Platform:** Google / Gmail  
-**Version information:** Kaynak dosya başlığı
+**Platform:** Google / Gmail
 
-## What problem does it solve?
+## Problem addressed
 
-Google Görseller sonuçlarında orijinal görseli açmak için her sonuçta ayrı menüler arasında gezinmek gerekir.
+Opening the original image from search results can require navigating several controls on each result card.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Görsel sonuçlarına hızlı görüntüleme düğmeleri ekler; seçilen görselin doğrudan/orijinal adresini tek işlemle açmayı hedefler.
+Adds quick-view controls to Google Images results to make opening the selected image's original URL easier.
 
-## How does it work?
+## How it works
 
-Google Görseller sonuç kartlarını tarar, uygun görsel bağlantısı için düğme oluşturur ve sayfa dinamik olarak güncellendiğinde yeni sonuçları da işler.
+Scans result cards, creates a button for the image link and watches for newly inserted cards. The source also registers a keyboard handler for F1.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Google-Images-Quick-View-Button.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Run a Google Images search and use the quick-view control added to a result card. F1 is also handled by the script's keyboard listener.
 
 ## Scope and limitations
 
-Google arama alan adlarında çalışır. Google'ın sonuç kartı HTML'si değişirse düğmelerin yerleşimi veya hedef görsel adresinin bulunması etkilenebilir.
+Depends on Google's result-card DOM and image links. Google interface changes can affect button placement or target URL detection.
 
-## Source
+## Installation and updates
 
-[Google-Images-Quick-View-Button.js](./Google-Images-Quick-View-Button.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Google-Images-Quick-View-Button.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./Google-Images-Quick-View-Button.js)

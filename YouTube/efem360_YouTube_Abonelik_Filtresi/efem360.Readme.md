@@ -1,29 +1,30 @@
-# YouTube Abonelik Filtresi
+# YouTube Subscription Filter
 
 **Script:** `efem360-YouTube-Abonelik-Filtresi.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Ana sayfa, keşfet ve önerilerde abone olunmayan kanalların içerikleri yoğunluk oluşturabilir.
+Videos from channels you do not follow can clutter the home page, Explore and watch recommendations.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Ana sayfa, izleme önerileri ve keşfet akışlarını abonelik listesine göre filtreler; abonelikleri eşitleme ve yalnızca abonelikleri gösterme modu sağlar.
+Filters home, recommendation and Explore feeds against the subscription list, with synchronization and a subscribed-only mode.
 
-## How does it work?
+## How it works
 
-Kanal verilerini userscript depolamasında saklar; abonelik sayfasından veri eşitleyip video kartlarındaki kanal bilgilerini kayıtlarla karşılaştırır. Arayüzde filtre modu ve eşitleme düğmesi oluşturur.
+Stores subscription data in userscript storage, synchronizes it from the subscriptions page and compares channel details on video cards.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Abonelik-Filtresi.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Use the script's controls on YouTube to synchronize subscriptions and enable filtering. Turn the mode off to restore the regular feed.
 
 ## Scope and limitations
 
-İlk eşitleme için YouTube hesabının aboneliklerine erişim gerekir. Kanal bilgisi bulunmayan veya YouTube'un yeni kart düzenini kullanan öğeler doğru sınıflandırılamayabilir.
+Initial synchronization requires access to your YouTube subscriptions. Cards without channel data may not be classified correctly.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Abonelik-Filtresi.js](./efem360-YouTube-Abonelik-Filtresi.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Abonelik-Filtresi.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Abonelik-Filtresi.js)

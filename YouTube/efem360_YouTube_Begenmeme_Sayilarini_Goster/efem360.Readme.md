@@ -1,29 +1,30 @@
-# YouTube Beğenmeme Sayılarını Göster
+# Show YouTube Dislike Counts
 
 **Script:** `efem360-YouTube-Begenmeme-Sayilarini-Goster.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube standart arayüzünde beğenmeme sayısı yer almadığı için video oy dağılımı görünmez.
+The standard YouTube interface omits dislike counts, so viewers cannot see the full vote distribution.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube video ve mobil izleme sayfalarında Return YouTube Dislike tahmini beğenmeme sayısını gösterir.
+Displays estimated Return YouTube Dislike counts on YouTube video and Shorts pages.
 
-## How does it work?
+## How it works
 
-Betik video kimliğini ve oynatıcıdaki beğeni alanını tespit eder; ilgili beğenmeme verisini alıp sayfaya gösterir. MutationObserver yeni video sayfalarına geçişte göstergenin yeniden kurulmasını sağlar.
+Finds the video ID and Like area, retrieves the corresponding estimate and inserts it into the page. A MutationObserver rebuilds the indicator after navigation.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Begenmeme-Sayilarini-Goster.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open a YouTube video page. The estimated dislike count appears automatically near the Like controls; there is no panel or shortcut.
 
 ## Scope and limitations
 
-Resmi YouTube verisi değildir; Return YouTube Dislike hizmetinin tahminidir. Servis erişimi, video verisinin bulunması ve YouTube DOM'u sonucu etkiler. YouTube Music kapsam dışıdır.
+This is not official YouTube data; it is an estimate from Return YouTube Dislike. Service access and YouTube DOM changes affect availability.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Begenmeme-Sayilarini-Goster.js](./efem360-YouTube-Begenmeme-Sayilarini-Goster.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Begenmeme-Sayilarini-Goster.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Begenmeme-Sayilarini-Goster.js)

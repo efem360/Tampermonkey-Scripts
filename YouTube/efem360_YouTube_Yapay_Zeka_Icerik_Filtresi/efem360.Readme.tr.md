@@ -1,8 +1,7 @@
 # YouTube Yapay Zeka İçerik Filtresi
 
 **Betik:** `efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube
 
 ## Hangi sorunu çözer?
 
@@ -10,22 +9,22 @@ Yapay zekâ ile oluşturuldu etiketi taşıyan videoları akışta ayırt etmek 
 
 ## Platformda tam olarak neyi değiştirir?
 
-Video ve Shorts kartlarını `Made with AI / Yapay zeka ile oluşturuldu` etiketine göre gizler, soluklaştırır veya yalnızca etiketli içerikleri gösterir.
+Video ve Shorts kartlarını Made with AI/Yapay zekâ ile oluşturuldu etiketine göre gizler, soluklaştırır veya yalnızca etiketli içerikleri gösterir.
 
 ## Nasıl çalışır?
 
-Betik kartların etiket ve açıklama alanlarını tarar; seçilen moda göre kartları gizler veya CSS ile görünümünü değiştirir. Mod ve tercihler userscript depolamasında saklanır; menü komutu ile mod seçimi yapılır.
+Kartların etiket alanlarını tarar; seçilen moda göre kartları gizler veya CSS ile görünümünü değiştirir. Mod tercihini userscript depolamasında saklar.
 
 ## Nasıl kullanılır?
 
-Tampermonkey menüsünden filtre modunu seçin. Gizle modunda etiketli içerikler kaldırılır; soluklaştırma modunda görünür ama belirginliği azalır; yalnızca göster modunda etiketli içerikler bırakılır.
+Tampermonkey menüsünden filtre modunu seçin. Gizle, soluklaştır veya yalnızca etiketli içerikleri göster seçeneklerinden birini kullanın.
 
 ## Kapsam ve sınırlamalar
 
-Filtre, YouTube'un etiketi sayfa DOM'unda sunmasına bağlıdır. Etiketlenmemiş yapay zekâ içerikleri tespit edilmez; yanlış etiketleme YouTube'un kendi verisinden kaynaklanabilir.
+Filtre YouTube'un etiketi sayfada sunmasına bağlıdır. Etiketlenmemiş yapay zekâ içeriklerini tespit etmez; etiket doğruluğunu YouTube belirler.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js](./efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js)
+[Kaynak dosyası](./efem360-YouTube-Yapay-Zeka-Icerik-Filtresi.js)

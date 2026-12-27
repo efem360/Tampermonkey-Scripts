@@ -1,31 +1,30 @@
 # YouTube Music Kontrol Merkezi 7.0
 
 **Betik:** `Youtube-Music-Control-paneli.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube Music
 
 ## Hangi sorunu çözer?
 
-YouTube Music'te ses, görünüm, tekrar ve oynatma davranışlarını tek bir yerde özelleştirmek için yerleşik kontroller sınırlıdır.
+YouTube Music'te ses, görünüm ve oynatma davranışlarını tek yerden ayarlamak için yerleşik kontroller sınırlıdır.
 
 ## Platformda tam olarak neyi değiştirir?
 
-Yüzen kontrol paneli; tema/renk seçenekleri, otomatik duraklatmayı engelleme, reklam atlama, 5 bantlı ekolayzır, tek parça tekrarı ve yerel ses parçası önbelleği sunar.
+Yüzen panel; tema seçenekleri, otomatik duraklatmayı engelleme, reklam atlama, 5 bantlı ekolayzır, tek parça tekrarı ve IndexedDB tabanlı yerel ses önbelleği sunar.
 
 ## Nasıl çalışır?
 
-Betik sayfa yüklenirken YouTube Music arayüzüne müdahale eder. Tercihleri `ytm-pro4-*` anahtarlarıyla localStorage'da saklar; ses parçalarının yerel önbelleği için IndexedDB kullanır. Dinamik arayüz öğelerini gözlemler.
+Tercihleri `ytm-pro4-*` anahtarlarıyla localStorage'da, önbellek verisini IndexedDB'de saklar. YouTube Music oynatıcısına ve dinamik arayüz öğelerine müdahale eder.
 
 ## Nasıl kullanılır?
 
-music.youtube.com'u açın, betiğin eklediği yüzen paneli kullanın. Tema, ekolayzır, tekrar, önbellek ve oynatma davranışı ayarlarını panelden değiştirin; ayarlar tarayıcıda saklanır.
+music.youtube.com'u açın ve yüzen panelden tema, EQ, tekrar, önbellek ve oynatma seçeneklerini yönetin.
 
 ## Kapsam ve sınırlamalar
 
-IndexedDB ve Web Audio/MediaSource davranışları tarayıcıya ve YouTube Music'in oynatma altyapısına bağlıdır. Reklam atlama ve otomatik duraklatma müdahaleleri YouTube değişikliklerinden etkilenebilir; yerel önbellek disk alanı kullanır.
+IndexedDB yerel disk alanı kullanır. Web Audio, ses akışı, reklam atlama ve otomatik duraklatma davranışları tarayıcıya ve YouTube Music'in güncel altyapısına bağlıdır.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `Youtube-Music-Control-paneli.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `Youtube-Music-Control-paneli.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [Youtube-Music-Control-paneli.js](./Youtube-Music-Control-paneli.js)
+[Kaynak dosyası](./Youtube-Music-Control-paneli.js)

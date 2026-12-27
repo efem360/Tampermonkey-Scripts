@@ -1,29 +1,30 @@
-# YouTube İzleyici Modu
+# YouTube Viewer Mode
 
 **Script:** `efem360-YouTube-Izleyici-Modu.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube'da içerik üretici araçlarına ait Studio, yükleme ve oluşturma girişleri izleyici arayüzünde görünmeye devam edebilir.
+Creator links such as Studio, Upload and Create may remain visible in the viewer interface.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Studio, yükleme ve oluşturma bağlantılarını/arayüz öğelerini gizler. `/studio`, `/upload` veya `/create` adreslerine gidilirse YouTube ana sayfasına yönlendirir.
+Hides Studio, upload and creation links/interface elements. Navigating to `/studio`, `/upload` or `/create` redirects to the YouTube home page.
 
-## How does it work?
+## How it works
 
-Betik sayfadaki bağlantı adreslerini, aria-label/title ve görünen metinleri tarar; eşleşen öğelere gizleme sınıfı ekler. MutationObserver sonradan eklenen öğeleri de tarar.
+Scans link URLs, aria-label/title attributes and visible text, then applies a hiding class to matches. A MutationObserver also scans newly inserted elements.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Izleyici-Modu.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open YouTube; creator-entry links are hidden automatically. Direct navigation to Studio/upload/create routes returns to the home page.
 
 ## Scope and limitations
 
-Metin eşleştirmesi `create`, `oluştur`, `upload` ve `video yükle` ifadelerine dayanır; bu ifadeleri içeren başka öğeler de gizlenebilir. Yalnızca `www.youtube.com` eşleşir.
+Text matching uses `create`, `oluştur`, `upload` and `video yükle`; other elements containing these terms may also be hidden. Matches www.youtube.com only.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Izleyici-Modu.js](./efem360-YouTube-Izleyici-Modu.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Izleyici-Modu.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Izleyici-Modu.js)

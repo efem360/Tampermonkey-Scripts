@@ -1,29 +1,30 @@
-# YouTube Gelişmiş Kontrol Paneli
+# YouTube Advanced Control Panel
 
 **Script:** `efem360-YouTube-Gelismis-Kontrol-Paneli.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube oynatıcı, yorumlar, başlık alanı ve öneri akışındaki çok sayıda ince ayarı tek tek yapmak zordur.
+Managing comment sorting, filtering, player behavior and page appearance through separate controls is cumbersome.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Gelişmiş yorum sıralama/filtreleme, yorum penceresi, oynatıcı ve arayüz ayarları gibi geniş bir seçenek kümesi sunar.
+Provides advanced comment sorting/filtering, a popup comment window and player/interface controls.
 
-## How does it work?
+## How it works
 
-Betik YouTube sayfasına kontrol/ayar arayüzleri ekler; kullanıcı tercihlerini saklar ve MutationObserver ile dinamik bileşenleri işler. Kaynakta kullanıcı tarafından değiştirilebilir kısayol ve oynatıcı davranışı ayarları da bulunur.
+Adds settings interfaces, stores user preferences and observes dynamic YouTube components with MutationObserver. The source includes configurable player shortcuts.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Gelismis-Kontrol-Paneli.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+After installation, open the script's settings menu on YouTube and configure options in the comment, player or appearance sections.
 
 ## Scope and limitations
 
-Geniş özellik kümesi YouTube DOM/API yapısına bağımlıdır. Bazı özellikler ek kaynaklar veya API anahtarı yapılandırması isteyebilir; her seçenek her YouTube sayfasında geçerli değildir.
+Depends on YouTube's DOM/API. Some options may require additional resources or API-key configuration; not every option applies to every page type.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Gelismis-Kontrol-Paneli.js](./efem360-YouTube-Gelismis-Kontrol-Paneli.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Gelismis-Kontrol-Paneli.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Gelismis-Kontrol-Paneli.js)

@@ -1,31 +1,30 @@
 # LinkedIn Dışarıdan Görüntüleme
 
 **Betik:** `Linkedin-Externa-Viewer.js`  
-**Platform:** LinkedIn  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** LinkedIn
 
 ## Hangi sorunu çözer?
 
-LinkedIn profillerine erişim, oturum açma zorunluluğu veya oturum dışı görüntüleme kısıtları nedeniyle her zaman mümkün olmayabilir.
+LinkedIn profillerini oturum açmadan görüntülemek, LinkedIn'in herkese açık içerik ve erişim kısıtlarına bağlıdır.
 
 ## Platformda tam olarak neyi değiştirir?
 
-LinkedIn'in herkese açık olarak sunduğu profil içeriğini, oturum açmadan görüntülemeyi kolaylaştıran bir görüntüleme akışı sağlar.
+Herkese açık LinkedIn profil içeriğini, oturum açmadan görüntülemeyi kolaylaştıran bir sayfa akışı sağlar.
 
 ## Nasıl çalışır?
 
-LinkedIn sayfasındaki meta bilgileri ve dinamik içerik alanlarını gözlemler; mevcut sayfa durumuna göre dışarıdan görüntüleme akışını düzenler. Kimlik bilgisi toplamaz veya LinkedIn hesabı adına oturum açmaz.
+Sayfa meta verilerini ve dinamik içerik alanlarını gözlemler; profil görüntüleme akışını mevcut sayfa durumuna göre düzenler. Kullanıcı adı veya parola istemez.
 
 ## Nasıl kullanılır?
 
-LinkedIn'de görüntülemek istediğiniz profil bağlantısını açın ve betiğin sayfada sunduğu dışarıdan görüntüleme akışını izleyin. Ayrı bir kısayol veya yapılandırma paneli tanımlı değildir.
+Görüntülemek istediğiniz herkese açık LinkedIn profil bağlantısını açın ve sayfada sunulan görüntüleme akışını izleyin. Betikte ayrıca kısayol veya ayar paneli yoktur.
 
 ## Kapsam ve sınırlamalar
 
-LinkedIn'in erişim politikaları, robots/oturum kontrolleri, bölgesel kısıtları ve herkese açık içerik sınırları geçerlidir. Sürekli veya sınırsız anonim erişim garantisi vermez; LinkedIn arayüz değişiklikleri davranışı etkileyebilir.
+LinkedIn'in oturum, bölge ve herkese açık içerik politikaları geçerlidir. Sınırsız veya sürekli anonim erişim garantisi vermez.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `Linkedin-Externa-Viewer.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `Linkedin-Externa-Viewer.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [Linkedin-Externa-Viewer.js](./Linkedin-Externa-Viewer.js)
+[Kaynak dosyası](./Linkedin-Externa-Viewer.js)

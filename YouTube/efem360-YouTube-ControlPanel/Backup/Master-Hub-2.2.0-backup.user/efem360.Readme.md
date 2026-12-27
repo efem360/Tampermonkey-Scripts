@@ -1,29 +1,30 @@
-# Master Hub 2.2.0 Yedek Sürümü
+# Master Hub 2.2.0 Backup
 
 **Script:** `Master-Hub-2.2.0-backup.user.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Arşiv sürümü
+**Platform:** YouTube, YouTube Music and Studio
 
-## What problem does it solve?
+## Problem addressed
 
-Master Hub'ın eski bir sürümüne dönmek veya önceki davranışları incelemek için sürümün değişmeden saklanması gerekir.
+An older Master Hub release may need to be restored or inspected for behavioral comparison.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube Master Hub 2.2.0 sürümünün yedek kopyasıdır. Merkezi panel ve bu sürümde bulunan yerleşik YouTube modüllerini içerir.
+An archived copy of YouTube Master Hub 2.2.0, preserving its central panel and the modules included in that release.
 
-## How does it work?
+## How it works
 
-Ana Master Hub betiğinin 2.2.0 kaynak kodunu arşivler; modül tercihlerini Tampermonkey depolamasında saklar ve YouTube DOM değişikliklerini izler. Harici beğenmeme verisi için Return YouTube Dislike bağlantısı tanımlıdır.
+Stores module states in userscript storage, observes YouTube navigation and uses the Return YouTube Dislike connection for dislike data.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Master-Hub-2.2.0-backup.user.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Install it only when you specifically need to inspect or restore version 2.2.0. Do not enable it alongside the current Master Hub.
 
 ## Scope and limitations
 
-Bu bir yedek sürümdür, güncel sürüm yerine geçmesi amaçlanmaz. YouTube değişiklikleri ve harici servis kullanılabilirliği eski sürümün çalışmasını etkileyebilir.
+This is an archive, not the current release. YouTube changes and external services can affect legacy behavior.
 
-## Source
+## Installation and updates
 
-[Master-Hub-2.2.0-backup.user.js](./Master-Hub-2.2.0-backup.user.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Master-Hub-2.2.0-backup.user.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./Master-Hub-2.2.0-backup.user.js)

@@ -1,29 +1,30 @@
-# YouTube Katıla Özel Videoları Gizle
+# Hide YouTube Members-Only Videos
 
 **Script:** `efem360-YouTube-Katila-Ozel-Videolari-Gizle.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Üyelik gerektiren Katıl'a özel videolar ana sayfa ve öneri kartlarında görünerek herkese açık içeriklerden ayrılmayı zorlaştırabilir.
+Members-only videos may continue to appear in home and recommendation cards even when the viewer cannot access them.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube masaüstü ve mobil arayüzünde Members only/Katıla özel rozeti taşıyan video kartlarını gizler.
+Hides video cards carrying a Members only badge in desktop and mobile YouTube interfaces.
 
-## How does it work?
+## How it works
 
-Betik video kartlarındaki rozetin aria-label/metnini kontrol eder, eşleşen kartı gizler ve DOM değişikliklerini izleyerek yeni kartlara da uygular.
+Checks badge text and aria-label values on video cards, hides matching cards and rescans new cards when the DOM changes.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Katila-Ozel-Videolari-Gizle.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open the YouTube home page or recommendations. Recognized Members-only cards are hidden automatically.
 
 ## Scope and limitations
 
-Rozet metninin/etiketinin YouTube tarafından nasıl sunulduğuna bağlıdır. Üyelik rozeti olmayan içerikler filtrelenmez; YouTube arayüz değişiklikleri algılamayı etkileyebilir.
+Detection depends on the badge text/label provided by YouTube. Content without a recognizable badge is not filtered.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Katila-Ozel-Videolari-Gizle.js](./efem360-YouTube-Katila-Ozel-Videolari-Gizle.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Katila-Ozel-Videolari-Gizle.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Katila-Ozel-Videolari-Gizle.js)

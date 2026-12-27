@@ -1,31 +1,30 @@
 # Master Hub 2.4.0 Önizleme Sürümü
 
 **Betik:** `Master-Hub-2.4.0-preview.user.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube, YouTube Music and Studio
 
 ## Hangi sorunu çözer?
 
-YouTube ve YouTube Music yardımcı işlevlerini daha az yer kaplayan, aranabilir bir merkezden yönetmek gerekir.
+YouTube ve YouTube Music yardımcı işlevlerini aranabilir, daha az yer kaplayan tek panelden yönetmek gerekir.
 
 ## Platformda tam olarak neyi değiştirir?
 
-2.4.0 önizlemesi; minimal ve aranabilir merkezi panel yaklaşımını kullanır. Kaynakta modül durumları ve birden fazla yerleşik YouTube özelliği bulunur.
+2.4.0 önizlemesi minimal ve aranabilir merkezi panel yaklaşımını kullanır; birden fazla yerleşik modülün durumunu yönetir.
 
 ## Nasıl çalışır?
 
-Panel modülleri Tampermonkey depolamasında saklar; YouTube, mobil YouTube, YouTube Music ve Studio sayfalarında çalışacak şekilde eşleşir. DOM gözlemcileri SPA geçişlerinde arayüzü günceller.
+Modül durumlarını Tampermonkey depolamasında saklar; YouTube, mobil YouTube, YouTube Music ve Studio sayfalarında çalışır. DOM gözlemcileri sayfa geçişlerinde arayüzü yeniler.
 
 ## Nasıl kullanılır?
 
-Önizleme betiğini Tampermonkey'e kurup desteklenen YouTube sayfalarını yenileyin. Paneli betiğin arayüz girişinden açın; arama alanıyla modül/ayar bulun ve etkinleştirin.
+Önizleme betiğini Tampermonkey'e kurun, desteklenen YouTube sayfasını yenileyin ve panelden modülleri arayıp etkinleştirin.
 
 ## Kapsam ve sınırlamalar
 
-Önizleme sürümüdür. Ana Master Hub ile aynı anda etkinleştirmeyin; aynı modüller ve depolama anahtarları çakışabilir. Özelliklerin kararlılığı nihai sürüm garantisi taşımaz.
+Önizleme sürümüdür. Ana Master Hub ile aynı anda etkinleştirilmemelidir; ortak modüller ve depolama anahtarları çakışabilir.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `Master-Hub-2.4.0-preview.user.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `Master-Hub-2.4.0-preview.user.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [Master-Hub-2.4.0-preview.user.js](./Master-Hub-2.4.0-preview.user.js)
+[Kaynak dosyası](./Master-Hub-2.4.0-preview.user.js)

@@ -1,29 +1,30 @@
-# Master Hub 2.4.0 Önizleme Sürümü
+# Master Hub 2.4.0 Preview
 
 **Script:** `Master-Hub-2.4.0-preview.user.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube, YouTube Music and Studio
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube ve YouTube Music yardımcı işlevlerini daha az yer kaplayan, aranabilir bir merkezden yönetmek gerekir.
+YouTube and YouTube Music helpers need to be managed from a searchable central panel that takes up less screen space.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-2.4.0 önizlemesi; minimal ve aranabilir merkezi panel yaklaşımını kullanır. Kaynakta modül durumları ve birden fazla yerleşik YouTube özelliği bulunur.
+The 2.4.0 preview uses a minimal, searchable central panel to manage the state of multiple built-in modules.
 
-## How does it work?
+## How it works
 
-Panel modülleri Tampermonkey depolamasında saklar; YouTube, mobil YouTube, YouTube Music ve Studio sayfalarında çalışacak şekilde eşleşir. DOM gözlemcileri SPA geçişlerinde arayüzü günceller.
+Stores module states in userscript storage and matches YouTube, mobile YouTube, YouTube Music and Studio pages. DOM observers refresh the interface during navigation.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Master-Hub-2.4.0-preview.user.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Install the preview in Tampermonkey, reload a supported YouTube page and search for or enable modules from the panel.
 
 ## Scope and limitations
 
-Önizleme sürümüdür. Ana Master Hub ile aynı anda etkinleştirmeyin; aynı modüller ve depolama anahtarları çakışabilir. Özelliklerin kararlılığı nihai sürüm garantisi taşımaz.
+This is a preview build. Do not run it alongside the main Master Hub; shared modules and storage keys can conflict.
 
-## Source
+## Installation and updates
 
-[Master-Hub-2.4.0-preview.user.js](./Master-Hub-2.4.0-preview.user.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Master-Hub-2.4.0-preview.user.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./Master-Hub-2.4.0-preview.user.js)

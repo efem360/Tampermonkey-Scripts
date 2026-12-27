@@ -1,29 +1,30 @@
 # YouTube Premium Logo
 
 **Script:** `efem360-YouTube-Premium-Logo.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube logosunun standart görünümü yerine Premium tarzında bir marka görünümü kullanmak isteyenler için arayüz özelleştirmesi gerekir.
+A user may prefer a Premium-style brand appearance instead of the standard YouTube logo.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Oturum açmış kullanıcılar için YouTube logosunun SVG görünümünü Premium tarzında değiştirir.
+Changes the YouTube logo SVG to a Premium-style appearance for signed-in users.
 
-## How does it work?
+## How it works
 
-Sayfa yüklendikten sonra logo SVG'sini ve oturum/avatar durumunu kontrol eder. Oturum açılmış görünüyorsa logo SVG yolunu değiştirir; giriş bağlantısı tespit edilirse işlemi uygulamaz.
+After page load, checks the logo SVG and account/avatar state. It replaces the SVG path when signed in and skips the change when a sign-in link is detected.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Premium-Logo.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Reload YouTube while signed in. The logo is changed automatically; there is no settings panel or shortcut.
 
 ## Scope and limitations
 
-Yalnızca görsel logo değişikliğidir; YouTube Premium aboneliği, reklamsız oynatma veya Premium hesap özellikleri sağlamaz. Oturum açılmamışsa uygulanmaz.
+This is a visual logo change only. It does not provide a Premium subscription, ad-free playback or Premium account features; it is skipped when signed out.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Premium-Logo.js](./efem360-YouTube-Premium-Logo.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Premium-Logo.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Premium-Logo.js)

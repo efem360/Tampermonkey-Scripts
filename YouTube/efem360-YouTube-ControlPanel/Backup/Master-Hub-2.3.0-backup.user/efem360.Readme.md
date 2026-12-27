@@ -1,29 +1,30 @@
-# Master Hub 2.3.0 Yedek Sürümü
+# Master Hub 2.3.0 Backup
 
 **Script:** `Master-Hub-2.3.0-backup.user.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Arşiv sürümü
+**Platform:** YouTube, YouTube Music and Studio
 
-## What problem does it solve?
+## Problem addressed
 
-Master Hub 2.3 serisindeki modül bütünleşmesini ve eski sürüm davranışlarını korumak gerekir.
+The combined module package from version 2.3.0 needs to be preserved for comparison or restoration.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-2.3.0 sürümünün arşiv kopyasıdır. Dosyada merkezi panelle birlikte abonelik vurgulama/filtreleme, canlı sohbet, hız kontrolü, Katıl'a özel içerik gizleme, kompakt görünüm, Music kontrolleri, otomatik özet ve diğer yardımcı modüllere ait ayrı userscript blokları bulunur.
+Alongside the central panel, it contains separate userscript blocks for channel highlighting/filtering, live chat, playback speed, Members-only filtering, compact layout, Music and automatic summaries.
 
-## How does it work?
+## How it works
 
-Dosya birden fazla userscript metadata bloğu ve modül kodu içerir; her blok kendi eşleşme/izin tanımlarına göre çalışır. Modül ayarları Tampermonkey depolamasını, bazı modüller Gist ve Return YouTube Dislike servislerini kullanır.
+The file contains multiple userscript metadata blocks; each block has its own matching rules and permissions. Some modules use userscript storage, Gist or Return YouTube Dislike.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Master-Hub-2.3.0-backup.user.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Install it only to restore or inspect the 2.3.0 package. Do not run it alongside the current Master Hub.
 
 ## Scope and limitations
 
-Arşiv kopyasıdır. Güncel Master Hub ile birlikte etkinleştirilmesi çakışma ve çift işlem oluşturabilir. Harici servisler, YouTube arayüzü ve her modülün kendi koşulları geçerlidir.
+This is an archived bundle. It may conflict with newer versions of the same modules; external services and YouTube interface changes affect behavior.
 
-## Source
+## Installation and updates
 
-[Master-Hub-2.3.0-backup.user.js](./Master-Hub-2.3.0-backup.user.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Master-Hub-2.3.0-backup.user.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./Master-Hub-2.3.0-backup.user.js)

@@ -1,31 +1,30 @@
 # YouTube Abone Olunan Kanal Denetleyicisi
 
 **Betik:** `Youtube-Abone-Kontrolu-yap.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube
 
 ## Hangi sorunu çözer?
 
-Abone olunan kanalları video ve kanal bağlantıları arasında görsel olarak ayırt etmek zor olabilir.
+Akıştaki kanal bağlantılarının abone olunan kanallara ait olup olmadığını görsel olarak ayırt etmek zor olabilir.
 
 ## Platformda tam olarak neyi değiştirir?
 
-Abone olunan kanalları kanal kimlikleri merkezli kaydeder ve YouTube arayüzündeki ilgili kanal gösterimlerini yeşil renkle vurgular.
+Abone olunan kanalları kanal kimliği merkezli kaydeder ve YouTube'daki eşleşen kanal bağlantılarını yeşil renkle vurgular.
 
 ## Nasıl çalışır?
 
-Betik abonelik kayıtlarını userscript depolamasında tutar, kanal bağlantılarını kimlik/isim bilgileriyle eşleştirir ve sayfa değişikliklerini izleyerek vurgulamayı yeniler. Gist alan adlarıyla senkronizasyon desteği için izin tanımlıdır.
+Abonelik kayıtlarını userscript depolamasında tutar; kanal bağlantılarını kimlik ve ad bilgileriyle eşleştirir. Gist senkronizasyonu ve dinamik sayfa takibi için gerekli işlevleri içerir.
 
 ## Nasıl kullanılır?
 
-YouTube'da betiği etkinleştirin; abonelik kayıtlarının oluşturulması/eşitlenmesi için Tampermonkey menüsündeki ilgili komutları kullanın. Eşleşen kanal bağlantıları otomatik olarak yeşil görünür.
+YouTube'da betiği etkinleştirin. İlk kayıt/eşitleme için Tampermonkey menüsündeki betik komutlarını kullanın; eşleşen kanal bağlantıları otomatik vurgulanır.
 
 ## Kapsam ve sınırlamalar
 
-Senkronizasyon için Gist erişimi ve userscript yöneticisinin ilgili API izinleri gerekebilir. Kanal adının değişmesi yerine kanal kimliğine öncelik verilir; DOM değişiklikleri eşleşmeyi etkileyebilir.
+Gist erişimi ve userscript yöneticisinin API izinleri gerekebilir. Kanal kimliği önceliklidir; YouTube DOM değişiklikleri eşleşmeyi etkileyebilir.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `Youtube-Abone-Kontrolu-yap.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `Youtube-Abone-Kontrolu-yap.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [Youtube-Abone-Kontrolu-yap.js](./Youtube-Abone-Kontrolu-yap.js)
+[Kaynak dosyası](./Youtube-Abone-Kontrolu-yap.js)

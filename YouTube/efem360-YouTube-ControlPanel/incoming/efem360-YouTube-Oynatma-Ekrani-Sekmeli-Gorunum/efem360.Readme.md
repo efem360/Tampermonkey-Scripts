@@ -1,29 +1,30 @@
-# YouTube Sekmeli Görünüm (Bağımsız)
+# YouTube Tabbed Watch Layout (Standalone)
 
 **Script:** `efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Video izlerken açıklama, yorum ve önerileri aynı anda görmek ekran alanını daraltır ve sayfa içinde sürekli kaydırma gerektirir.
+Showing the description, comments and recommendations at once reduces the available video area.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Açıklama, yorumlar ve önerilen videoları oynatma sayfasının sağ panelinde sekmeler halinde sunar; durum penceresi içerir.
+Presents the description, comments and recommended videos as tabs in a right-side panel and remembers the active tab.
 
-## How does it work?
+## How it works
 
-Betik YouTube sayfasındaki mevcut açıklama/yorum/öneri bileşenlerini sekmeli panelde düzenler. Aktif sekme tercihini userscript depolamasında, destek yoksa localStorage'da saklar.
+Reorganizes existing YouTube page components into a tabbed panel. Stores the active tab in userscript storage, falling back to localStorage.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+On a video page, select Description, Comments or Recommendations in the right-side panel. The last selected tab is restored on the next visit.
 
 ## Scope and limitations
 
-Bağımsız sürümdür ve dış kaynak gerektirmediği belirtilmiştir. YouTube'un video sayfası bileşenleri değişirse sekmelerin içeriği veya yerleşimi etkilenebilir.
+This standalone build does not require an external resource. Changes to YouTube's page/player DOM can affect panel placement.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js](./efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js)

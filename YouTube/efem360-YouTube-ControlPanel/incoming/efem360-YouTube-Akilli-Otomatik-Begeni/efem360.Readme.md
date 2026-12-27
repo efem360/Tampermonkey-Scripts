@@ -1,29 +1,30 @@
-# YouTube Akıllı Otomatik Beğeni
+# YouTube Smart Auto Like
 
 **Script:** `efem360-YouTube-Akilli-Otomatik-Begeni.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Videonun belirli bir bölümünü izledikten sonra beğenmek için videoyu takip edip beğeni düğmesine elle basmak gerekir.
+Liking a video after watching a chosen percentage requires monitoring playback and clicking the button manually.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Video izlenme yüzdesi belirlenen eşiğe ulaştığında videoyu otomatik beğenir; hedef yüzdesini oynatıcı çubuğunda gösterir ve beğeni/izleme istatistiklerini tutar.
+Automatically likes a video when its watched percentage reaches a configured threshold; displays the target on the player bar and tracks statistics.
 
-## How does it work?
+## How it works
 
-Oynatıcı süresinden izlenme oranını hesaplar, YouTube'un beğeni düğmesini bulur ve hedefe ulaşıldığında tıklama işlemi yapar. Eşik, hata ayıklama tercihi ve istatistikler Tampermonkey depolamasında saklanır.
+Calculates the watched percentage from player timing, then clicks YouTube's Like button when the threshold is reached. The threshold and statistics are stored by the userscript manager.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Akilli-Otomatik-Begeni.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+On a video page, set the target percentage through the script's menu or panel. The Like action is submitted when the threshold is reached.
 
 ## Scope and limitations
 
-Beğeni, hesabınız adına YouTube'a gönderilen gerçek bir kullanıcı işlemidir. Varsayılan eşik %50'dir. Yanlışlıkla beğeni oluşmasını istemiyorsanız betiği devre dışı bırakın veya eşiği değiştirin.
+This performs a real Like on your account. The default threshold is 50%; disable the script or change the threshold to avoid unwanted interactions.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Akilli-Otomatik-Begeni.js](./efem360-YouTube-Akilli-Otomatik-Begeni.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Akilli-Otomatik-Begeni.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Akilli-Otomatik-Begeni.js)

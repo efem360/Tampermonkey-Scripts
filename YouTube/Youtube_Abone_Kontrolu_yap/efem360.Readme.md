@@ -1,29 +1,30 @@
-# YouTube Abone Olunan Kanal Denetleyicisi
+# YouTube Subscription Channel Checker
 
 **Script:** `Youtube-Abone-Kontrolu-yap.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Abone olunan kanalları video ve kanal bağlantıları arasında görsel olarak ayırt etmek zor olabilir.
+It can be difficult to visually distinguish subscribed channels from other channel links in feeds and search results.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Abone olunan kanalları kanal kimlikleri merkezli kaydeder ve YouTube arayüzündeki ilgili kanal gösterimlerini yeşil renkle vurgular.
+Stores subscribed channels around channel IDs and highlights matching channel links in green across YouTube.
 
-## How does it work?
+## How it works
 
-Betik abonelik kayıtlarını userscript depolamasında tutar, kanal bağlantılarını kimlik/isim bilgileriyle eşleştirir ve sayfa değişikliklerini izleyerek vurgulamayı yeniler. Gist alan adlarıyla senkronizasyon desteği için izin tanımlıdır.
+Keeps subscription records in userscript storage and matches channel links using identity and name information. It includes Gist synchronization support and dynamic-page observation.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Youtube-Abone-Kontrolu-yap.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Enable the script on YouTube. Use its Tampermonkey menu commands for initial record creation or synchronization; matching channel links are highlighted automatically.
 
 ## Scope and limitations
 
-Senkronizasyon için Gist erişimi ve userscript yöneticisinin ilgili API izinleri gerekebilir. Kanal adının değişmesi yerine kanal kimliğine öncelik verilir; DOM değişiklikleri eşleşmeyi etkileyebilir.
+Gist access and userscript API permissions may be required. Channel IDs take priority; YouTube DOM changes can affect matching.
 
-## Source
+## Installation and updates
 
-[Youtube-Abone-Kontrolu-yap.js](./Youtube-Abone-Kontrolu-yap.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `Youtube-Abone-Kontrolu-yap.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./Youtube-Abone-Kontrolu-yap.js)

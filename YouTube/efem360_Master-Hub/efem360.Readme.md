@@ -1,29 +1,30 @@
-# Master Hub 2.2.0 Bağımsız Kopya
+# Master Hub 2.2.0 Standalone Copy
 
 **Script:** `efem360-Master-Hub.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube, YouTube Music and Studio
 
-## What problem does it solve?
+## Problem addressed
 
-YouTube yardımcı modüllerini tek panelden yönetmek ve eski 2.2.0 davranışını ayrı bir dosyada korumak gerekir.
+YouTube helper modules need to be managed from one panel while keeping the 2.2.0 release available separately.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube Master Hub 2.2.0 sürümünün bağımsız kopyasıdır; merkezi modül paneli ve sürümde yer alan entegre YouTube özelliklerini içerir.
+A standalone copy of YouTube Master Hub 2.2.0, including its central panel and integrated features.
 
-## How does it work?
+## How it works
 
-Modül durumlarını Tampermonkey depolamasında saklar; sayfa geçişlerini ve dinamik YouTube öğelerini izler. Beğenmeme bilgisi için Return YouTube Dislike servisine bağlanır.
+Stores module states in userscript storage, observes dynamic YouTube elements and SPA navigation, and connects to Return YouTube Dislike for dislike data.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-Master-Hub.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Install it in Tampermonkey and reload YouTube. Enable or disable modules from the panel and adjust their settings where available.
 
 ## Scope and limitations
 
-Eski 2.2.0 sürümüdür. `YouTube/efem360-YouTube-ControlPanel` altındaki daha yeni sürümlerle aynı anda çalıştırılması önerilmez; ortak arayüz ve depolama anahtarları çakışabilir.
+This is the older 2.2.0 release. Running it alongside newer Master Hub builds can cause conflicts in shared UI and storage keys.
 
-## Source
+## Installation and updates
 
-[efem360-Master-Hub.js](./efem360-Master-Hub.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-Master-Hub.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-Master-Hub.js)

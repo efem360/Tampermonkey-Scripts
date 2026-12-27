@@ -1,29 +1,30 @@
-# YouTube Yorumcu İsimlerini Göster
+# Show YouTube Commenter Channel Names
 
 **Script:** `efem360-YouTube-Yorumcu-Isimlerini-Goster.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube, YouTube Music, YouTube Studio and live chat
 
-## What problem does it solve?
+## Problem addressed
 
-Yorumlarda ve canlı sohbetlerde kanal adı yerine `@handle` görünmesi, yorum sahibini tanımayı zorlaştırabilir.
+Seeing @handles instead of channel names in comments and live chat can make authors harder to recognize.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-YouTube, YouTube Music, YouTube Studio ve canlı sohbetlerde uygun alanlarda kullanıcı adı yerine kanal adını gösterir.
+Displays channel names instead of @handles in supported areas of YouTube, YouTube Music, YouTube Studio and live chat.
 
-## How does it work?
+## How it works
 
-Betik yorum/sohbet öğelerindeki kullanıcı etiketi ve kanal adı verilerini eşleştirir; dinamik yorumlar eklendikçe MutationObserver ile metinleri günceller.
+Matches user labels in comment/chat elements with available channel-name data and updates newly inserted comments with a MutationObserver.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Yorumcu-Isimlerini-Goster.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open a supported YouTube, Music or Studio page. Comment and chat entries are converted automatically when channel-name data is available.
 
 ## Scope and limitations
 
-Yalnızca sayfada kanal adı verisi mevcutsa dönüştürebilir. Embed ve bazı kimlik doğrulama sayfaları kapsam dışıdır; YouTube DOM değişiklikleri eşleşmeyi etkiler.
+Channel-name data must be present in the page. Embed and some identity pages are excluded; YouTube DOM changes can affect matching.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Yorumcu-Isimlerini-Goster.js](./efem360-YouTube-Yorumcu-Isimlerini-Goster.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Yorumcu-Isimlerini-Goster.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Yorumcu-Isimlerini-Goster.js)

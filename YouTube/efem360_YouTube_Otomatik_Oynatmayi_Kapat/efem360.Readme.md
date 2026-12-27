@@ -1,29 +1,30 @@
-# YouTube Otomatik Oynatmayı Kapat
+# Disable YouTube Autoplay
 
 **Script:** `efem360-YouTube-Otomatik-Oynatmayi-Kapat.js`  
-**Platform:** YouTube / YouTube Music  
-**Version information:** Kaynak dosya başlığı
+**Platform:** YouTube
 
-## What problem does it solve?
+## Problem addressed
 
-Oynatma listesi, kanal tanıtımı, ana sayfa önizlemesi ve Shorts içerikleri kullanıcı istemeden otomatik başlayabilir.
+Playlists, channel trailers, home-page previews and Shorts may start without an explicit user action.
 
-## What exactly changes on the platform?
+## What it changes on the platform
 
-Oynatma listeleri, kanal tanıtım videoları, ana sayfa önizlemeleri ve Shorts için otomatik oynatma davranışını devre dışı bırakır.
+Attempts to disable autoplay for playlists, channel trailers, home-page previews and Shorts.
 
-## How does it work?
+## How it works
 
-Betik YouTube video/önizleme öğelerini ve otomatik oynatma kontrollerini izler; uygun öğelerde otomatik oynatma davranışını durdurur. MutationObserver yeni eklenen içerikleri takip eder.
+Observes video/preview elements and autoplay controls, then prevents supported items from starting automatically. A MutationObserver follows newly inserted content.
 
-## How to use it
+## How to use
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Otomatik-Oynatmayi-Kapat.js` file and add it to the userscript manager. Updates are handled through the update URL declared in the script metadata.
+Open YouTube. The script automatically blocks autoplay in the supported areas; there is no panel or shortcut.
 
 ## Scope and limitations
 
-YouTube'un otomatik oynatma mekanizması farklı sayfa türlerinde değişebilir. Betik yalnızca kaynakta ele alınan otomatik oynatma senaryolarını kapsar.
+Covers only the autoplay scenarios handled in the source. Changes to YouTube playback behavior may leave some content types unaffected.
 
-## Source
+## Installation and updates
 
-[efem360-YouTube-Otomatik-Oynatmayi-Kapat.js](./efem360-YouTube-Otomatik-Oynatmayi-Kapat.js)
+Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Otomatik-Oynatmayi-Kapat.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+
+[Source file](./efem360-YouTube-Otomatik-Oynatmayi-Kapat.js)

@@ -1,31 +1,30 @@
 # YouTube Otomatik Oynatmayı Kapat
 
 **Betik:** `efem360-YouTube-Otomatik-Oynatmayi-Kapat.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube
 
 ## Hangi sorunu çözer?
 
-Oynatma listesi, kanal tanıtımı, ana sayfa önizlemesi ve Shorts içerikleri kullanıcı istemeden otomatik başlayabilir.
+Oynatma listesi, kanal tanıtımı, ana sayfa önizlemesi ve Shorts videoları kullanıcı istemeden başlayabilir.
 
 ## Platformda tam olarak neyi değiştirir?
 
-Oynatma listeleri, kanal tanıtım videoları, ana sayfa önizlemeleri ve Shorts için otomatik oynatma davranışını devre dışı bırakır.
+Oynatma listeleri, kanal tanıtım videoları, ana sayfa önizlemeleri ve Shorts için otomatik oynatmayı devre dışı bırakmayı hedefler.
 
 ## Nasıl çalışır?
 
-Betik YouTube video/önizleme öğelerini ve otomatik oynatma kontrollerini izler; uygun öğelerde otomatik oynatma davranışını durdurur. MutationObserver yeni eklenen içerikleri takip eder.
+Video/önizleme öğelerini ve otomatik oynatma kontrollerini izler; desteklenen öğelerde otomatik başlatma davranışını durdurur. MutationObserver yeni içerikleri takip eder.
 
 ## Nasıl kullanılır?
 
-YouTube sayfasını açın; betik desteklediği yüzeylerde otomatik oynatmayı kendiliğinden engeller. Ayrı panel veya kısayol yoktur.
+YouTube'u açın; betik desteklediği alanlarda otomatik oynatmayı kendiliğinden engeller. Panel veya kısayol yoktur.
 
 ## Kapsam ve sınırlamalar
 
-YouTube'un otomatik oynatma mekanizması farklı sayfa türlerinde değişebilir. Betik yalnızca kaynakta ele alınan otomatik oynatma senaryolarını kapsar.
+Yalnızca kaynakta ele alınan otomatik oynatma senaryolarını kapsar. YouTube'un oynatma davranışı değişirse bazı türlerde engelleme etkisiz kalabilir.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `efem360-YouTube-Otomatik-Oynatmayi-Kapat.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Otomatik-Oynatmayi-Kapat.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [efem360-YouTube-Otomatik-Oynatmayi-Kapat.js](./efem360-YouTube-Otomatik-Oynatmayi-Kapat.js)
+[Kaynak dosyası](./efem360-YouTube-Otomatik-Oynatmayi-Kapat.js)

@@ -1,31 +1,30 @@
 # YouTube Beğenmeme Sayacı
 
 **Betik:** `efem360-YouTube-Begenmeme-Sayaci.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube
 
 ## Hangi sorunu çözer?
 
-YouTube beğenmeme sayısını standart arayüzde göstermediği için kullanıcıların tahmini sayıya erişmesi zordur.
+YouTube standart arayüzünde beğenmeme sayısı gösterilmediğinden oy bilgisi eksik kalır.
 
 ## Platformda tam olarak neyi değiştirir?
 
-Video ve Shorts arayüzüne beğenmeme sayısı/oy durumu göstergesi ekler; beğeni ve beğenmeme geçişlerini izleyip görünümü günceller.
+Video ve Shorts sayfalarına beğenmeme göstergesi ekler; oy geçişlerini ve görünüm renklerini yönetir.
 
 ## Nasıl çalışır?
 
-YouTube'un beğeni düğmesi ve video kimliği gibi arayüz verilerini izler; oy durumunu ve sayı bilgisini hesaplayıp ek düğme/gösterge oluşturur. Tercih ve erişim bilgilerini userscript depolamasında saklar.
+YouTube video kimliği ve beğeni düğmesi durumunu izler; sayı/gösterge öğesini oluşturur ve DOM değişikliklerinde günceller. Tercihler ve gerekli erişim bilgileri userscript depolamasında tutulur.
 
 ## Nasıl kullanılır?
 
-YouTube video veya Shorts sayfasını açın. Betik uygun oynatıcı alanına beğenmeme göstergesini ekler; ayrıca manuel kurulum dışında bir işlem gerekmez.
+YouTube video veya Shorts sayfasını açın. Betik uygun oynatıcı alanında göstergeleri otomatik ekler; görünüm seçenekleri varsa betiğin panelinden düzenlenir.
 
 ## Kapsam ve sınırlamalar
 
-Sayıların kaynağı ve doğruluğu kullanılan Return YouTube Dislike verisine/erişimine bağlıdır; resmi YouTube sayısı değildir. API erişimi veya DOM değişikliği göstergenin görünmesini engelleyebilir.
+Gösterilen değer resmi YouTube sayısı değildir; kullanılan Return YouTube Dislike verisine ve servis erişimine bağlıdır. YouTube Music kapsam dışıdır.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `efem360-YouTube-Begenmeme-Sayaci.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Begenmeme-Sayaci.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [efem360-YouTube-Begenmeme-Sayaci.js](./efem360-YouTube-Begenmeme-Sayaci.js)
+[Kaynak dosyası](./efem360-YouTube-Begenmeme-Sayaci.js)

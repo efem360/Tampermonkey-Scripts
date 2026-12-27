@@ -1,31 +1,30 @@
 # YouTube Music Kontrol Merkezi
 
 **Betik:** `efem360-YouTube-Music-Kontrol-Merkezi.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube Music
 
 ## Hangi sorunu çözer?
 
-YouTube Music'te tema, ses ve tekrar gibi davranışlar için tek bir özelleştirme noktası yoktur.
+YouTube Music'te ses, tema, tekrar ve oynatma davranışları için merkezi özelleştirme alanı bulunmaz.
 
 ## Platformda tam olarak neyi değiştirir?
 
-Yüzen panel üzerinden tema, otomatik duraklatmayı engelleme, reklam atlama, 5 bantlı ekolayzır, tek parça tekrarı ve Opus/IndexedDB ses önbelleğini yönetir.
+Yüzen panelden tema, otomatik duraklatmayı engelleme, reklam atlama, 5 bantlı EQ, tek parça tekrarı ve Opus/IndexedDB önbelleğini yönetir.
 
 ## Nasıl çalışır?
 
-Tercihler localStorage'da saklanır; ses önbelleği IndexedDB kullanır. Betik YouTube Music oynatıcı ve sayfa öğelerini izleyerek kontrolleri ekler ve ses akışına müdahale eder.
+Tercihleri localStorage'da, ses parçalarının yerel önbelleğini IndexedDB'de tutar. YouTube Music oynatıcısını ve dinamik arayüzü izler.
 
 ## Nasıl kullanılır?
 
-music.youtube.com'da yüzen kontrol panelini açın. Tema, EQ, tekrar, önbellek ve oynatma ayarlarını panelden yönetin; panel konumu ve tercihler tarayıcıda korunur.
+music.youtube.com'da yüzen kontrol panelini açın. Tema, EQ, tekrar, önbellek ve oynatma seçeneklerini panelden değiştirin.
 
 ## Kapsam ve sınırlamalar
 
-Ses önbelleği yerel disk alanı kullanır. YouTube Music'in akış/oynatıcı altyapısındaki değişiklikler EQ, Opus önbelleği, reklam atlama ve duraklatma müdahalelerini etkileyebilir.
+Önbellek yerel disk alanı kullanır. Ses akışı ve oynatıcı altyapısı değişirse EQ, Opus önbelleği, reklam atlama veya duraklatma kontrolü etkilenebilir.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `efem360-YouTube-Music-Kontrol-Merkezi.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Music-Kontrol-Merkezi.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [efem360-YouTube-Music-Kontrol-Merkezi.js](./efem360-YouTube-Music-Kontrol-Merkezi.js)
+[Kaynak dosyası](./efem360-YouTube-Music-Kontrol-Merkezi.js)

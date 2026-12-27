@@ -1,31 +1,30 @@
 # YouTube Abonelik Filtresi
 
 **Betik:** `efem360-YouTube-Abonelik-Filtresi.js`  
-**Platform:** YouTube / YouTube Music  
-**Sürüm bilgisi:** Kaynak dosya başlığı
+**Platform:** YouTube
 
 ## Hangi sorunu çözer?
 
-Ana sayfa, keşfet ve önerilerde abone olunmayan kanalların içerikleri yoğunluk oluşturabilir.
+Ana sayfa, keşfet ve izleme önerilerinde abone olunmayan kanalların videoları akışı kalabalıklaştırabilir.
 
 ## Platformda tam olarak neyi değiştirir?
 
-Ana sayfa, izleme önerileri ve keşfet akışlarını abonelik listesine göre filtreler; abonelikleri eşitleme ve yalnızca abonelikleri gösterme modu sağlar.
+Ana sayfa, öneriler ve keşfet akışlarını abonelik listesine göre filtreler; eşitleme düğmesi ve yalnızca abonelikleri gösterme modu sağlar.
 
 ## Nasıl çalışır?
 
-Kanal verilerini userscript depolamasında saklar; abonelik sayfasından veri eşitleyip video kartlarındaki kanal bilgilerini kayıtlarla karşılaştırır. Arayüzde filtre modu ve eşitleme düğmesi oluşturur.
+Abonelik kanal verisini userscript depolamasında saklar, abonelik sayfasından eşitleme yapar ve video kartlarındaki kanal bilgilerini kayıtlarla karşılaştırır.
 
 ## Nasıl kullanılır?
 
-YouTube'da betiğin kontrol alanından abonelikleri eşitleyin ve yalnızca abone olunan kanalları gösterme modunu açın. Modu kapatarak normal akışa dönün.
+YouTube'da betiğin kontrol alanından abonelikleri eşitleyin ve filtre modunu açın. Normal akış için modu kapatın.
 
 ## Kapsam ve sınırlamalar
 
-İlk eşitleme için YouTube hesabının aboneliklerine erişim gerekir. Kanal bilgisi bulunmayan veya YouTube'un yeni kart düzenini kullanan öğeler doğru sınıflandırılamayabilir.
+İlk eşitleme için YouTube hesabının aboneliklerine erişim gerekir. Kanal verisi bulunmayan kartlar doğru sınıflandırılamayabilir.
 
 ## Kurulum ve güncelleme
 
-Önce Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Bu betiğin yanındaki `efem360-YouTube-Abonelik-Filtresi.js` dosyasını açıp userscript yöneticisine ekleyin. Güncelleme, dosyanın userscript başlığındaki güncelleme adresi üzerinden yapılır.
+Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Abonelik-Filtresi.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-Kaynak: [efem360-YouTube-Abonelik-Filtresi.js](./efem360-YouTube-Abonelik-Filtresi.js)
+[Kaynak dosyası](./efem360-YouTube-Abonelik-Filtresi.js)
