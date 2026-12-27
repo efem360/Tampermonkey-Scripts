@@ -4,7 +4,7 @@
 // @version      2.1.11
 // @description  Instagram akış ve Reels videolarına sürüklenebilir zaman çubuğu, zaman göstergesi ve 0.5x–2x oynatma hızı seçenekleri ekler.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Instagram_Surukleme_Cubugu
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Surukleme_Cubugu
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Surukleme_Cubugu/efem360-Instagram-Surukleme-Cubugu.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Surukleme_Cubugu/efem360-Instagram-Surukleme-Cubugu.js
