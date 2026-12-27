@@ -5,3 +5,7 @@ This directory is the platform category for independent Tampermonkey projects ta
 Each project belongs in its own folder with its JavaScript file and relevant documentation or license files.
 
 Add future Instagram projects as separate directories under this platform folder.
+
+## Projects
+
+- [Instagram Scrub Bar](./efem360_Instagram_Surukleme_Cubugu/efem360.Readme.md) — Adds a draggable timeline and playback-speed controls to feed and Reels videos.
