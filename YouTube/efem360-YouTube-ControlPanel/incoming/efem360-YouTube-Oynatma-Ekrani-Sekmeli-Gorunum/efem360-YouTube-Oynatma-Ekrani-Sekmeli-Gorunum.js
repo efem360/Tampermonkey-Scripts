@@ -4,10 +4,10 @@
 // @version      1.0.0
 // @description  Dış kaynak gerektirmeden YouTube videolarında açıklama, yorumlar ve önerilen videoları sağ panel sekmelerinde sunar ve durum penceresi sağlar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum/efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum/efem360-YouTube-Oynatma-Ekrani-Sekmeli-Gorunum.js
 // @match        https://www.youtube.com/*
 // @match        https://www.youtube.com/embed/*
 // @match        https://www.youtube-nocookie.com/embed/*
