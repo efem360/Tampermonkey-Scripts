@@ -1,9 +1,9 @@
 // ==UserScript==
-// @name         YouTube Auto Summarize
-// @namespace    https://github.com/JoichiroAkimoto
+// @name         efem360 YouTube Otomatik Özetleyici
+// @namespace    https://github.com/efem360
 // @version      0.19
-// @description  YouTube の Ask を自動で開いて要約プロンプトを送信。ホットキーと機能の一覧は下記のコメントを参照。
-// @author       JoichiroAkimoto
+// @description  YouTube izleme sayfasındaki Soru (Ask) panelini otomatik açar ve özet istemini gönderir. Kısayollar ve desteklenen özellikler betik içindeki açıklamalarda belirtilmiştir.
+// @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Youtube_Otomatik_Soru_Sordur
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube_Otomatik_Soru_Sordur/Youtube-Otomatik-Soru-Sordur.js

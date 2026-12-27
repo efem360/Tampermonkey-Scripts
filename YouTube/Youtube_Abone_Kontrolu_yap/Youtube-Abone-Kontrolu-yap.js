@@ -1,9 +1,9 @@
 // ==UserScript==
-// @name         Youtube Subscribed Checker
-// @namespace    http://tampermonkey.net
+// @name         efem360 YouTube Abone Olunan Kanal Denetleyicisi
+// @namespace    https://github.com/efem360
 // @version      36.19
-// @description  登録チャンネルをチャンネルID中心で管理し、YouTube上のチャンネル表示を緑色にします。
-// @author       nagomi
+// @description  Abone olunan kanalları kanal kimliklerine göre takip eder ve YouTube arayüzündeki ilgili kanal bağlantılarını yeşil renkle vurgular.
+// @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Youtube_Abone_Kontrolu_yap
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube_Abone_Kontrolu_yap/Youtube-Abone-Kontrolu-yap.js

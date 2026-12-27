@@ -1,9 +1,9 @@
 // ==UserScript==
-// @name         YouTube Music 终极增强套件
-// @namespace    https://gist.github.com/Berumic/a51aead5f7ce4461e23e876c9fa4990b
+// @name         efem360 YouTube Music Kontrol Merkezi
+// @namespace    https://github.com/efem360
 // @version      7.0.0
-// @description  全能增强：1. 悬浮球控制中心；2. 原生级日间/暗黑拼色球主题+自定义调色盘；3. 深度整合禁止自动暂停(Disable AutoPause)与无感跳过广告(Ad Skipper)；4. 5段WebAudio图形均衡器+6大预设；5. 默认内置单曲循环无缝倒带；6. IndexedDB本地音频缓存与Opus高码率锁定。
-// @author       Berumic
+// @description  YouTube Music için yüzen kontrol paneli, tema seçenekleri, otomatik duraklatmayı engelleme, reklam atlama, 5 bantlı ekolayzır, tek parça tekrarı ve yerel ses önbelleği özellikleri sunar.
+// @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Youtube_Music_Control_paneli
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/Youtube_Music_Control_paneli/Youtube-Music-Control-paneli.js
