@@ -1,41 +1,166 @@
-# Instagram Remove Bold Font
+<div align="center">
 
-A CSS-based Tampermonkey userscript that normalizes bold and heavy text weights in the Instagram interface.
+# ✦ efem360 Instagram Remove Bold Font
 
-## What it does
+### Normalize Bold Text Across the Instagram Interface
 
-- Forces the font weight of every descendant inside article elements to 400.
-- Forces the font weight of every descendant inside main elements to 400.
-- Forces the font weight of every descendant inside open dialog containers to 400.
-- Also targets b and strong elements throughout the page, including those outside the containers above.
-- Uses !important so the rules override Instagram's font-weight declarations in the targeted elements.
-- Injects the stylesheet through Tampermonkey's GM_addStyle API, with a style-element fallback when that API is unavailable.
+**A lightweight CSS userscript that sets targeted Instagram text elements to regular font weight.**
 
-## How it works
+[![Platform](https://img.shields.io/badge/Platform-Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/)
+[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-Instagram-Remove-Bold-Font.js)
+[![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
-The userscript attempts to inject its CSS at document-start. It does not modify individual DOM elements or alter text content; it applies font-weight rules through a stylesheet.
+**Developed by Kemal Kalender · efem360**
 
-## Usage
+</div>
 
-Once installed, it runs automatically on Instagram pages. No manual action or configuration is required.
+---
 
-## Scope and limitations
+## Overview
 
-- All descendants of article, main, and role="dialog" containers are targeted.
-- b and strong elements are targeted separately, even outside those containers.
-- As a result, usernames, headings, button labels, and other elements that are intentionally bold may also appear at regular weight.
-- The selectors depend on Instagram's DOM structure; interface changes may affect which elements are covered.
-- The script changes visual font weight only. It does not modify text, account data, or Instagram requests.
+Instagram uses bold font weights to distinguish names, headings, labels, and selected interface elements. This userscript applies a broad CSS rule that normalizes the font weight of targeted elements to `400`.
 
-## Technical details
+It is a visual styling adjustment. It does not rewrite text, change page structure, or modify account data.
 
-- Matches: https://www.instagram.com/* and https://instagram.com/*
-- Version: 1.0.0
-- Run at: document-start
-- Grant: GM_addStyle
-- Excludes frames: @noframes
-- Does not use external services, network requests, storage, or third-party scripts.
+## What It Changes
 
-## Source file
+The injected stylesheet applies:
 
-[Open the JavaScript file](./efem360-Instagram-Remove-Bold-Font.js)
+`font-weight: 400 !important`
+
+to the following groups:
+
+- All descendants of `article` elements.
+- All descendants of `main` elements.
+- All descendants of elements with `role="dialog"`.
+- `b` elements throughout the page.
+- `strong` elements throughout the page.
+
+The `!important` declaration is used to override many font-weight rules supplied by Instagram's own stylesheets.
+
+## Visual Scope
+
+Because the selectors are intentionally broad, the effect is not limited to post descriptions. It can also affect:
+
+- Usernames.
+- Headings.
+- Button labels.
+- Dialog text.
+- Comment text.
+- Other bold elements inside the targeted containers.
+
+The result is a more uniform font weight, but some elements that Instagram intentionally emphasizes may lose their visual distinction.
+
+## How It Works
+
+1. The userscript starts at `document-start`.
+2. It defines a compact CSS stylesheet.
+3. It checks whether the Tampermonkey `GM_addStyle` function is available.
+4. If available, it injects the CSS through that API.
+5. Otherwise, it creates a `style` element and adds it to the document.
+6. The browser applies the rules to matching elements, including matching elements added later.
+
+The script does not need a MutationObserver because the CSS selectors apply automatically to newly inserted matching elements.
+
+## Installation
+
+1. Install and enable a userscript manager.
+2. Open the source file below.
+3. Add the userscript to the manager.
+4. Enable it for Instagram.
+5. Reload Instagram.
+
+[Install / open the userscript source](./efem360-Instagram-Remove-Bold-Font.js)
+
+## Metadata and Runtime
+
+| Metadata | Value |
+|---|---|
+| Website matches | `https://www.instagram.com/*`, `https://instagram.com/*` |
+| Version | `1.0.0` |
+| Execution timing | `document-start` |
+| Declared grant | `GM_addStyle` |
+| Frame behavior | `@noframes` |
+| External libraries | None |
+| Network requests | None initiated by the script |
+| Persistent storage | None |
+
+## Permissions and Privacy
+
+The userscript declares `GM_addStyle` and contains a native style-element fallback.
+
+It does not declare permissions for:
+
+- Cross-origin requests.
+- Page-context network interception.
+- Clipboard access.
+- File downloads.
+- Persistent userscript storage.
+
+The script does not collect, transmit, or store Instagram account information. Its only operation is to inject CSS into matching Instagram pages.
+
+## Compatibility
+
+The script matches the standard Instagram web hostnames declared in its metadata and excludes frames.
+
+Its rules depend on common semantic elements and the current Instagram page structure. If Instagram changes the structure or moves content outside the targeted containers, the visual effect may change.
+
+## Limitations
+
+1. **Broad selectors:** The rules affect all descendants of the selected containers, not only content that appears excessively bold.
+2. **Global semantic selectors:** `b` and `strong` are also targeted outside the main containers.
+3. **Visual-only behavior:** The script does not change the actual text or any account data.
+4. **No configuration:** The current version has no per-area exclusions or settings panel.
+5. **No persistent state:** No user preference is saved.
+6. **Website changes:** Changes to the DOM can affect the scope of the selectors.
+7. **Accessibility and hierarchy:** Some visual emphasis may be reduced because intentionally bold elements are normalized.
+
+## Troubleshooting
+
+**Bold text is still visible**
+
+- Confirm that the userscript is enabled.
+- Reload the Instagram page.
+- Inspect whether the element is inside one of the targeted containers or is a `b`/`strong` element.
+- Check whether another stylesheet or browser extension overrides the injected rule.
+
+**Some labels are now too light**
+
+This is expected for elements covered by the broad selectors. Disable the userscript to restore Instagram's original font-weight styling. The current version does not provide per-element controls.
+
+## Development Notes
+
+When adjusting this script:
+
+- Keep the selector scope explicit.
+- Consider the visual impact on headings, names, buttons, and dialog content.
+- Avoid adding network or storage permissions for a CSS-only feature.
+- Verify the fallback path when `GM_addStyle` is unavailable.
+- Update this document if the target selectors or styling behavior changes.
+
+## Verification Status
+
+This document reflects the current CSS and metadata. It does not claim a live test against every Instagram page or browser configuration.
+
+## Version History
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | Initial documented version that normalizes targeted text to font weight 400. |
+
+## License and Attribution
+
+Developed by **Kemal Kalender (efem360)**. Refer to the repository license and userscript metadata for distribution terms.
+
+## Project Links
+
+- [Userscript source](./efem360-Instagram-Remove-Bold-Font.js)
+- [efem360 GitHub profile](https://github.com/efem360)
+- [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
+- [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Small Improvements. Better Experiences.**
+
+</div>
