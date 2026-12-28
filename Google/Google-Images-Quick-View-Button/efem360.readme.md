@@ -17,13 +17,13 @@ Whether you are collecting visual references, examining image sources, or openin
 <br>
 
 [![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/Version-1.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button)
-[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google-Images-Quick-View-Button/LICENSE)
+[![Version](https://img.shields.io/badge/Version-1.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Google-Images-Quick-View-Button)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/Google-Images-Quick-View-Button/LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Google%20Images-EA4335?style=for-the-badge&logo=google&logoColor=white)](https://images.google.com/)
 
 <br>
 
-[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button) · [Issue Tracker](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button/issues)
+[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Google-Images-Quick-View-Button) · [Issue Tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
 
 <br>
 
@@ -654,7 +654,7 @@ When a new version is released:
 
 For the latest source code and project updates:
 
-[GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button)
+[GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Google-Images-Quick-View-Button)
 
 ---
 
@@ -765,7 +765,7 @@ Contributions that improve compatibility, performance, reliability, and usabilit
 
 **GitHub Issues:**
 
-https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button/issues
+https://github.com/efem360/Tampermonkey-Scripts/issues
 
 ---
 
@@ -789,7 +789,7 @@ See the `LICENSE` file in the project repository for details.
 
 Developed by **Kemal Kalender**
 
-[GitHub](https://github.com/efem360) · [Google Images Quick Viewer](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button)
+[GitHub](https://github.com/efem360) · [Google Images Quick Viewer](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Google-Images-Quick-View-Button)
 
 <br>
 
