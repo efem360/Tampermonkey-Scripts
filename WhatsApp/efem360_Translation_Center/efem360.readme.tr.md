@@ -251,6 +251,107 @@ Bu belge kaynak meta verilerini ve belgelenen davranışı açıklar. Her dil ç
 
 **Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
 
+## Ayrıntılı Çalışma Zamanı ve Entegrasyon Başvurusu
+
+### Çalışma Kapsamı
+
+Userscript yalnızca `https://web.whatsapp.com/*` adresleriyle eşleşir ve `document-idle` aşamasında başlatılır. `@noframes` tanımı nedeniyle sayfa entegrasyonu gömülü çerçeveler yerine üst düzey WhatsApp Web belgesini hedefler.
+
+Kaynak meta verilerinde sürüm `3.0.5`, `GM_getValue` ve `GM_setValue` depolama API'leri ile `translate.googleapis.com` adresi için `GM_xmlhttpRequest` izni tanımlıdır.
+
+### Varsayılan Yapılandırma
+
+| Ayar | Kaynak varsayılanı | Etkisi |
+|---|---:|---|
+| Kaynak dili | `tr` | İlk kaynak dil seçimi |
+| Hedef dil | `en` | İlk çeviri hedefi |
+| En kısa metin | `2` | Daha kısa metinleri işleme almaz |
+| Giriş debounce süresi | `800 ms` | Çeviri isteğinden önce yazmanın durmasını bekler |
+| İstek zaman aşımı | `15.000 ms` | Çeviri isteğinin bekleme süresini sınırlar |
+| Hata ayıklama | `false` | Tanılama kayıtlarını varsayılan olarak kapalı tutar |
+
+Bunlar kaynak kodundaki varsayılan değerlerdir; her konuşmanın aynı dil çiftini kullandığı anlamına gelmez. Etkin değerleri arayüz ve konuşma için kaydedilmiş ayarlar belirler.
+
+### Dil Seçimi
+
+Kaynak kodunda arayüz tarafından kullanılan bir dil kodu kataloğu bulunur. Katalog, çeviri servisinin ayrı kodlarla tanımladığı bölgesel dil varyantlarını da içerir. Seçilen kaynak ve hedef dil kodları her çeviri isteğine gönderilir; userscript kendi makine çevirisi modelini çalıştırmaz.
+
+### Gelen Mesajların İşlenmesi
+
+Gelen mesaj akışı, WhatsApp'ta o anda açık olan konuşmaya bağlıdır. Script etkin konuşmayı belirler, sayfada uygun mesaj metnini bulur ve konuşmaya ait dil ayarlarıyla çeviri isteği oluşturur. Çeviri sonucu konuşma arayüzünde ek bir görünüm olarak sunulur; WhatsApp hizmetinde saklanan özgün mesajın yerini almaz.
+
+Konuşma arayüzü dinamik oluşturulduğu için mesaj öğeleri ilk sayfa yüklemesinden sonra da eklenebilir. Bu nedenle uygulama, ilgili konuşma öğeleri oluştuğunda davranışını bağlamak üzere DOM değişikliklerini izler.
+
+### Giden Metnin İşlenmesi
+
+Giden çeviri, etkin konuşmayla ilişkili ayrı bir çeviri arayüzü kullanır. Bu alana girilen metin seçili dil çiftiyle çevrilir ve WhatsApp yazma akışında kullanılabilir hâle getirilir. Çevrilen metni incelemek ve gönderip göndermemeye karar vermek kullanıcıya aittir. Çeviri özelliği, mesajın karşı tarafa teslim edildiğini veya okunduğunu göstermez.
+
+### Çeviri İsteği ve Ağ Sınırı
+
+Yapılandırılmış uç nokta:
+
+`https://translate.googleapis.com/translate_a/single`
+
+İstek, userscript yöneticisinin çapraz kaynak isteği özelliği üzerinden yapılır. `@connect translate.googleapis.com` tanımı bu ana makineye izin verir. Bu nedenle çeviri için seçilen metin Google'ın çeviri uç noktasına gönderilir. Harici bir çeviri sağlayıcısıyla paylaşılmaması gereken parola, doğrulama kodu, ödeme bilgisi veya benzeri hassas verileri çeviri alanına girmeyin.
+
+Userscript projeye ait bir çeviri sunucusu çalıştırmaz. Servisin erişilebilirliği, yanıt biçimi, hız sınırları ve kullanım koşulları bu depodan bağımsız olarak harici sağlayıcı tarafından belirlenir ve değişebilir.
+
+### Konuşma Bazlı Kalıcılık
+
+Script, userscript yöneticisinin değer deposunu `GM_getValue` ve `GM_setValue` aracılığıyla kullanır. Konuşma ayarları ayrı tutulur; böylece bir sohbette seçilen dil tercihi otomatik olarak diğer tüm sohbetlere uygulanmaz. Bu ayarlar WhatsApp'ın kendi mesaj geçmişinden ve kişi veritabanından ayrıdır.
+
+Userscript'in kaldırılması veya yöneticinin depolama alanının temizlenmesi kaydedilmiş tercihleri silebilir. Bu işlem WhatsApp hizmetindeki mesajları silmez.
+
+### Sayfa Entegrasyon Noktaları
+
+Kaynak kodunda etkin konuşma başlığı, ana sohbet alanı, mesaj metni, alt bölüm ve düzenlenebilir yazma alanı için seçiciler bulunur. Bunlar arasında `header[data-testid]`, `#main header`, `#main footer`, `[contenteditable]` ve scriptin kendi `.ef360-` arayüz öğeleri yer alır.
+
+WhatsApp Web sık güncellenen tek sayfa uygulamasıdır. Bu seçiciler kararlı bir herkese açık API değil, mevcut arayüzün uygulama ayrıntılarıdır. WhatsApp arayüzündeki bir güncelleme seçicilerin ve olay akışının yeniden düzenlenmesini gerektirebilir.
+
+### İzin ve Veri Akışı Özeti
+
+| Yetkinlik | Kullanım amacı |
+|---|---|
+| `GM_getValue` | Kaydedilmiş konuşma ayarlarını okumak |
+| `GM_setValue` | Konuşma ayarlarını saklamak |
+| `GM_xmlhttpRequest` | Çeviri sağlayıcısına istek göndermek |
+| `@connect translate.googleapis.com` | Çeviri ana makinesine izin vermek |
+| DOM gözlemi | Yeni oluşturulan sohbet ve mesajları algılamak |
+| Düzenlenebilir yazma alanı entegrasyonu | Çevrilmiş giden metni sohbet akışında sunmak |
+
+Cihazın adres defterine erişim izni tanımlanmamıştır. Scriptin bir konuşmayı çevirmek için cihazdaki kişilere erişmesi gerekmez.
+
+### Hata Durumları ve Kurtarma
+
+- Çeviri isteği başarısız olursa userscript yöneticisinin belirtilen ana makineye izin verdiğini ve çeviri uç noktasının erişilebilir olduğunu kontrol edin.
+- Çevrilmiş mesaj görünmüyorsa doğru konuşmanın açık olduğunu ve kaynak/hedef dil seçimlerinin geçerli olduğunu doğrulayın.
+- Çeviri paneli veya düğmesi görünmüyorsa WhatsApp Web'i yenileyin; başlık, alt bölüm veya düzenlenebilir yazma alanının yapısının değişip değişmediğini kontrol edin.
+- Yanlış konuşmanın tercihi görünüyorsa başka bir sohbete geçip geri dönün ve etkin konuşma kimliğinin doğru algılandığını doğrulayın.
+- İstek zaman aşımına uğrarsa harici servis yeniden erişilebilir olduğunda tekrar deneyin; sık aralıklarla yeniden denemek servis hız sınırlarını ortadan kaldırmaz.
+
+### Manuel Regresyon Kontrol Listesi
+
+Kaynak kodunu değiştirdikten sonra bir test konuşmasında şu noktaları kontrol edin:
+
+1. Arayüz yalnızca bir kez ekleniyor ve WhatsApp sayfayı yeniden oluşturduğunda çoğalmıyor.
+2. Seçilen dil çifti doğru konuşmayla ilişkili kalıyor.
+3. Gelen mesajlar özgün metinleri değiştirilmeden çevriliyor.
+4. Tanımlı minimum uzunluğun altındaki kısa mesajlar beklendiği gibi ele alınıyor.
+5. Yazma durakladığında debounce uygulanıyor; her tuş vuruşunda ayrı istek gönderilmiyor.
+6. Giden çeviri doğru yazma akışına aktarılıyor.
+7. Kullanıcı çevrilen metni göndermeden önce inceleyebiliyor.
+8. Başarısız veya zaman aşımına uğramış istek arayüzü kalıcı olarak meşgul bırakmıyor.
+9. Sohbet değiştirmek bir konuşmanın dil ayarlarını diğerine taşımıyor.
+10. WhatsApp'ın özgün gönderim kontrolleri ve normal klavye davranışları kullanılabilir kalıyor.
+
+Bu liste bakım sırasında uygulanacak kontrollerdir; bütün maddelerin canlı WhatsApp oturumunda test edildiği anlamına gelmez.
+
+### Uyumluluk ve Bakım Notları
+
+Userscript meta verilerini, dil kataloğunu, istek zaman aşımını, debounce süresini ve konuşma kimliği stratejisini uygulamayla eş zamanlı tutun. WhatsApp DOM yapısını değiştirdiğinde başlık, mesaj kapsayıcısı, alt bölüm ve yazma alanı seçicilerini birlikte kontrol edin; yalnızca bir seçiciyi güncellemek arayüzün kısmen çalışmasına yol açabilir.
+
+Çeviri sağlayıcısının yanıt biçimi veya erişilebilirliği değişirse yanıt ayrıştırıcısını ve bu belgeyi birlikte güncelleyin. Çeviri uç noktasını resmî bir WhatsApp API'si olarak tanımlamayın; bu, ayrı bir harici servistir.
+
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-WhatsApp-Translation-Center.js)
