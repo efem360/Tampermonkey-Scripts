@@ -19,7 +19,7 @@ Whether you are viewing an email conversation, checking sender information, or w
 
 <br>
 
-[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History) · [Issue Tracker](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History/issues)
+[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History) · [Issue Tracker](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History/issues)
 
 <br>
 
@@ -131,7 +131,7 @@ https://www.tampermonkey.net/
 
 Open the following installation link:
 
-**[Install efem360 Gmail History Search](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js)**
+**[Install efem360 Gmail History Search](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js)**
 
 Tampermonkey will automatically open the userscript installation screen.
 
@@ -616,20 +616,20 @@ The project uses a single userscript file for installation and automatic update 
 **Update URL:**
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js
 ```
 
 **Download URL:**
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js
 ```
 
 The userscript contains the following update metadata:
 
 ```javascript
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js
 ```
 
 When a new version is released:
