@@ -1,30 +1,188 @@
-# YouTube Sekmeli Görünüm (Bağımsız)
+<div align="center">
 
-**Betik:** `efem360-YouTube-Tabbed-Layout.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Sekmeli Görünüm
 
-## Hangi sorunu çözer?
+### Açıklama, Yorumlar ve Önerileri Sağ Panel Sekmelerinde Sunma
 
-Açıklama, yorum ve önerileri aynı anda göstermek video alanını daraltır.
+**YouTube izleme sayfasındaki açıklama, yorum ve öneri alanlarını sağ taraftaki seçilebilir sekmeli panelde yeniden düzenleyen bağımsız userscript.**
 
-## Platformda tam olarak neyi değiştirir?
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Tabbed-Layout.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
 
-Açıklama, yorumlar ve önerilen videoları sağ panelde sekmeler halinde sunar; seçilen sekmeyi saklar.
+**Geliştiren Kemal Kalender · efem360**
 
-## Nasıl çalışır?
+</div>
 
-Mevcut YouTube sayfa bileşenlerini sekmeli panelde düzenler. Aktif sekme userscript depolamasında, API yoksa localStorage'da saklanır.
+---
 
-## Nasıl kullanılır?
+## Genel Bakış
 
-Video sayfasında sağ panelde Açıklama, Yorumlar veya Öneriler sekmesini seçin. Son seçiminiz sonraki açılışta korunur.
+Standart YouTube izleme sayfası videoyu, açıklamayı, yorumları ve önerileri uzun bir sayfa düzeninde gösterir. Bu alanları aynı anda görüntülemek video çevresindeki kullanılabilir alanı azaltabilir ve tekrar tekrar kaydırmayı gerektirebilir.
 
-## Kapsam ve sınırlamalar
+efem360 YouTube Sekmeli Görünüm, açıklama, yorum ve önerileri ayrı sekmelere sahip sağ panelde toplar. İzleyici geçerli videodan ayrılmadan bu bölümler arasında geçiş yapabilir.
 
-Bağımsız sürümdür; dış kaynak gerektirmez. YouTube'un sayfa bileşenleri değişirse panel yerleşimi etkilenebilir.
+Bu bağımsız bir sürümdür. Uzak düzen kütüphanesi veya ayrı bir uygulama gerektirmez.
 
-## Kurulum ve güncelleme
+## Temel Özellikler
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Tabbed-Layout.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+- Desteklenen YouTube sayfalarında sağ tarafta sekmeli panel oluşturur.
+- Açıklama, Yorumlar ve Öneriler sekmeleri sunar.
+- Yinelenen içerik getirmek yerine YouTube'un mevcut sayfa bileşenlerini kullanır.
+- Son seçilen sekmeyi hatırlar.
+- Kullanılabiliyorsa etkin sekme değerini userscript yöneticisi depolamasında saklar.
+- Yönetici depolama API'si kullanılamıyorsa localStorage yedek yöntemini kullanır.
+- Durum penceresi sunar.
+- Saklanan değer ve durum yönetimi için menü komutları içerir.
+- Seçili masaüstü, mobil ve gömülü YouTube bağlamlarını destekler.
+- Sayfa bağlamında ve erken başlatmayla çalışır.
 
-[Kaynak dosyası](./efem360-YouTube-Tabbed-Layout.js)
+## Sekme İçerikleri
+
+### Açıklama
+
+Geçerli videonun mevcut açıklama alanını sekme panelinde gösterir.
+
+### Yorumlar
+
+Geçerli videonun mevcut yorum alanını sekme panelinde gösterir. Yorumların yüklenmesi ve kullanılabilirliği YouTube tarafından yönetilmeye devam eder.
+
+### Öneriler
+
+Geçerli videoyla ilişkili içerikleri/önerileri sekme panelinde gösterir.
+
+Script mevcut sayfa öğelerini yeniden düzenler; bağımsız öneri veya yorum servisi oluşturmaz.
+
+## Seçili Sekmenin Saklanması
+
+Script etkin sekmeyi userscript yöneticisinin depolama API'si üzerinden saklar. API kullanılamıyorsa localStorage yedek olarak kullanılır.
+
+Kullanıcı başka bir video sayfasına geçtiğinde önceden seçilmiş sekme saklanan değerden geri yüklenebilir.
+
+Userscript yöneticisinin saklanan değerlerini veya ilgili localStorage verisini temizlemek seçili sekmeyi sıfırlayabilir.
+
+## Durum Penceresi ve Menü Entegrasyonu
+
+Userscript durum penceresi içerir ve userscript yöneticisi üzerinden menü komutları kaydeder.
+
+Saklanan değerleri okuma, yazma, silme ve listeleme; ayrıca depolama değişikliklerini gözlemleme işlevleri tanımlanmıştır. Bu API'ler durum ve yönetim arayüzünü destekler.
+
+## Çalışma Şekli
+
+1. Userscript sayfa bağlamında `document-start` zamanında başlar.
+2. YouTube izleme sayfası bileşenlerinin kullanılabilir olmasını bekler.
+3. Açıklama, yorum ve öneri kapsayıcılarını bulur.
+4. Sağ tarafta sekmeli arayüz oluşturur.
+5. Mevcut sayfa bileşenlerini ilgili sekme alanlarına yerleştirir.
+6. Önceden seçilmiş sekmeyi okur ve geri yükler.
+7. Kullanıcı başka bir sekme seçtiğinde görünür paneli günceller ve yeni seçimi saklar.
+
+Script mevcut sayfa bileşenlerini taşıdığı veya yeniden düzenlediği için sonuç YouTube'un geçerli DOM yapısına bağlıdır.
+
+## Kurulum
+
+1. Tanımlı GM depolama ve menü API'lerini destekleyen bir userscript yöneticisi kurup etkinleştirin.
+2. Aşağıdaki kaynak dosyasını açın.
+3. Userscript'i yöneticinize ekleyin.
+4. YouTube üzerinde etkinleştirin.
+5. Bir video izleme sayfası açıp sağ paneldeki sekmeleri kullanın.
+
+[Userscript kaynak kodunu aç / kur](./efem360-YouTube-Tabbed-Layout.js)
+
+## Meta Veriler ve Çalışma Ortamı
+
+| Meta veri | Değer |
+|---|---|
+| Site eşleşmeleri | YouTube masaüstü, mobil ve seçili embed alan adları |
+| Hariç tutulanlar | Canlı sohbet, canlı sohbet tekrarı, kimlik kalıcılığı ve seçili statik kaynaklar |
+| Sürüm | `1.0.0` |
+| Çalıştırma zamanı | `document-start` |
+| İzinler | `GM_registerMenuCommand`, `GM_unregisterMenuCommand`, `GM_getValue`, `GM_setValue`, `GM_deleteValue`, `GM_listValues`, `GM_addValueChangeListener` |
+| Enjeksiyon bağlamı | Sayfa |
+| Çerçeve davranışı | Meta verilerde tüm çerçeveler etkin |
+| Harici API | Tanımlanmamıştır |
+| Kalıcı depolama | localStorage yedekli userscript yöneticisi depolaması |
+| Lisans | GPL-3.0 |
+
+## Gizlilik ve Veri İşleme
+
+- Script projeye ait kullanıcı hesabı sistemi tanımlamaz.
+- Yorum veya açıklamaları harici sunucuya göndermez.
+- Uzak düzen API'si tanımlamaz.
+- Seçili sekmeyi userscript yöneticisi veya localStorage üzerinden yerel olarak saklar.
+- YouTube tarafından zaten görüntülenen içeriği yeniden düzenler.
+
+## Uyumluluk
+
+Meta veriler YouTube masaüstü, mobil ve seçili gömülü oynatıcı alanlarını içerir. Canlı sohbet sayfaları, canlı sohbet tekrarı ve kimlik kalıcılık rotaları hariç tutulur.
+
+Script mevcut YouTube açıklama, yorum ve öneri kapsayıcılarına bağlıdır. YouTube bunların yapısını veya yüklenme yaşam döngüsünü değiştirebilir.
+
+## Sınırlamalar
+
+1. **DOM bağımlılığı:** YouTube sekme paneline taşınan kapsayıcıları değiştirebilir.
+2. **İçerik yükleme:** Yorum ve önerilerin yüklenmesi YouTube'un kendi davranışına bağlıdır.
+3. **Gömülü bağlamlar:** Çerçeve desteği gerçek gömülü sayfa yapısına bağlıdır.
+4. **Depolama yedeği:** Seçili sekme yalnızca ilgili depolama verisi kullanılabilir kaldığı sürece geri yüklenir.
+5. **Düzen çakışmaları:** Aynı sayfa bileşenlerini taşıyan başka scriptler veya stiller çakışabilir.
+6. **Harici kaynak yoktur:** Bağımsız sürüm uzak düzen kütüphanesi indirmez.
+7. **Duyarlı düzen farklılığı:** Sekme panelinin konumu ekran boyutuna ve YouTube düzen değişikliklerine göre farklılaşabilir.
+
+## Sorun Giderme
+
+**Sekme paneli görünmüyor**
+
+- Userscript'in etkin olduğunu doğrulayın.
+- İzleme sayfasını yenileyin.
+- Beklenen açıklama, yorum ve öneri kapsayıcılarının bulunduğunu kontrol edin.
+- Konsoldaki başlatma hatalarını inceleyin.
+
+**Bir sekme boş**
+
+İlgili YouTube bileşeni henüz yüklenmemiş veya geçerli video/hesap için kullanılamıyor olabilir.
+
+**Seçili sekme hatırlanmıyor**
+
+Userscript yöneticisi depolama izinlerini ve localStorage kullanılabilirliğini kontrol edin. Saklanan verinin temizlenmesi seçimi sıfırlar.
+
+**Başka userscript etkinleştirildikten sonra sayfa düzeni bozuluyor**
+
+Açıklama, yorum veya öneri kapsayıcılarını taşıyan scriptleri devre dışı bırakıp yeniden deneyin. Birden fazla düzen scripti aynı öğeleri hedefleyebilir.
+
+## Geliştirme ve Bakım
+
+Scripti güncellerken:
+
+- Üç sekme hedefini YouTube'un mevcut kapsayıcılarıyla eş zamanlı tutun.
+- Depolama yedek davranışını koruyun.
+- Sayfa bağlamı yürütmesini ve çerçeve kapsamını yeniden kontrol edin.
+- Mevcut sayfa öğelerini taşımak yeterliyse gereksiz kopyalamadan kaçının.
+- Canlı sohbet ve kimlik sayfası hariç tutmalarını doğru tutun.
+- Sekmeler, kalıcılık veya desteklenen sayfa türleri değişirse bu belgeyi güncelleyin.
+
+## Doğrulama Durumu
+
+Bu belge mevcut kaynak meta verilerini ve açıklanan düzen modelini açıklar. Her YouTube sayfa türünde, gömülü sayfada veya tarayıcıda canlı test yapıldığı iddiasında bulunmaz.
+
+## Sürüm Geçmişi
+
+| Sürüm | Açıklama |
+|---|---|
+| 1.0.0 | Açıklama, yorum ve öneriler için ilk bağımsız sekmeli düzen sürümü. |
+
+## Lisans ve Atıf
+
+**Kemal Kalender (efem360)** tarafından GPL-3.0 kapsamında geliştirilmiştir. Dağıtım koşulları için depo lisansını inceleyin.
+
+## Proje Bağlantıları
+
+- [Userscript kaynak kodu](./efem360-YouTube-Tabbed-Layout.js)
+- [efem360 GitHub profili](https://github.com/efem360)
+- [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
+- [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
+
+</div>
