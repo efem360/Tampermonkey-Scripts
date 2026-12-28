@@ -1,30 +1,191 @@
-# YouTube Master Hub 2.2.0
+<div align="center">
 
-**Betik:** `Master-Hub.js`  
-**Platform:** YouTube, YouTube Music and Studio
+# ✦ efem360 YouTube Kontrol Merkezi · Master Hub 2.2.0
 
-## Hangi sorunu çözer?
+### Bağımsız YouTube Yardımcı Modülleri İçin Merkezi Panel
 
-YouTube yardımcı işlevlerini tek noktadan yönetmek yerine ayrı ayrı kurup ayarlamak gerekir.
+**Entegre YouTube yardımcı özelliklerini tek panel üzerinden yöneten; modül durumlarını saklayan, dinamik sayfa değişikliklerini işleyen ve Return YouTube Dislike entegrasyonu içeren bağımsız userscript.**
 
-## Platformda tam olarak neyi değiştirir?
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Sürüm](https://img.shields.io/badge/Sürüm-2.2.0-2563EB?style=for-the-badge)](./Master-Hub.js)
+[![Lisans](https://img.shields.io/badge/Lisans-MIT-2563EB?style=for-the-badge)](../../LICENSE)
 
-YouTube için merkezi modül paneli ve birden fazla yerleşik yardımcı özellik sunar; modül durumları Tampermonkey depolamasında saklanır.
+**Geliştiren Kemal Kalender · efem360**
 
-## Nasıl çalışır?
+</div>
 
-Panel modülleri etkinleştirip devre dışı bırakır. Betik YouTube'un SPA gezinmesini ve dinamik DOM öğelerini izler; beğenmeme verisi için Return YouTube Dislike servisine bağlanır.
+---
 
-## Nasıl kullanılır?
+## Genel Bakış
 
-Tampermonkey'e kurup YouTube'u yenileyin. Paneli açın, istediğiniz modülü etkinleştirin ve varsa modül ayarlarını panelden düzenleyin.
+YouTube yardımcı scriptleri çoğu zaman ayrı kurulum, yapılandırma ve bakım gerektirir. Master Hub 2.2.0, entegre yardımcı modülleri tek bir merkezi panel altında toplar.
 
-## Kapsam ve sınırlamalar
+Panel, kullanıcının mevcut modülleri açıp kapatmasına ve modül yapılandırma sunuyorsa ilgili ayarları düzenlemesine olanak tanır. Script YouTube'un dinamik arayüzünü ve tek sayfa gezinmesini gözlemleyerek sayfa içeriği değiştiğinde özelliklerin çalışmasını sürdürmeyi amaçlar.
 
-2.2.0 sürümüdür. YouTube DOM değişiklikleri ve Return YouTube Dislike servisi bazı özellikleri etkileyebilir; daha yeni Master Hub sürümüyle birlikte çalıştırmayın.
+Bu bağımsız 2.2.0 sürümüdür. Eski bir sürümdür ve aynı sayfa arayüzünü veya depolama anahtarlarını kullanan başka bir Master Hub sürümüyle birlikte çalıştırılmamalıdır.
 
-## Kurulum ve güncelleme
+## Temel Özellikler
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `Master-Hub.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+- Entegre YouTube yardımcı modülleri için merkezi panel.
+- Modül bazında aç/kapat durumu.
+- Uygulandığı modüllerde modüle özel ayarlar.
+- Userscript yöneticisi depolaması üzerinden kalıcı modül durumu.
+- Dinamik DOM gözlemi.
+- YouTube tek sayfa gezinmesi yönetimi.
+- Beğenmeme bilgileri için Return YouTube Dislike entegrasyonu.
+- Userscript menüsü ve bildirim entegrasyonu.
+- Sayfa düzeyinde stil enjeksiyonu.
 
-[Kaynak dosyası](./Master-Hub.js)
+Kesin modül listesi ve ayarlar 2.2.0 kaynak dosyasında tanımlıdır.
+
+## Merkezi Panel
+
+Panel, entegre modüllerin yönetimi için ana giriş noktasıdır.
+
+Bir modül, o modül için ayrı bir userscript kurmadan etkinleştirilebilir veya devre dışı bırakılabilir. Modül ek ayarlar sunuyorsa bunlar panel üzerinden yönetilir.
+
+Panelin görünümü ve modül kullanılabilirliği geçerli kaynak yapılandırmasına ve YouTube sayfa bağlamına bağlıdır.
+
+## Modül Durumu ve Depolama
+
+Kaynak kodu modül durumlarını ve tercihleri saklamak için userscript yöneticisi depolamasını kullanır.
+
+Tanımlı depolama API'leri:
+
+- Kaydedilmiş değerleri okumak için `GM_getValue`.
+- Değerleri saklamak için `GM_setValue`.
+
+Bu depolama userscript yöneticisi profiliyle ilişkilidir. efem360 bulut hesabı veya cihazlar arası eşitleme hizmeti değildir.
+
+## Dinamik Sayfa ve Gezinme Yönetimi
+
+YouTube tek sayfa uygulamasıdır. Videolar ve sayfa bölümleri arasında tam belge yenilemesi olmadan gezinilebilir.
+
+Master Hub 2.2.0 ilgili DOM değişikliklerini gözlemler ve entegre modüllerin geçerli sayfayı yeniden değerlendirmesi ve kontrollerini koruması için gezinmeyi yönetir.
+
+Başka bir Master Hub sürümü veya aynı arayüzü değiştiren başka bir script etkinse yinelenen çalıştırma ve eski sayfa öğeleri sorun oluşturabilir.
+
+## Return YouTube Dislike Entegrasyonu
+
+Kaynak kodu şu bağlantıyı tanımlar:
+
+- `returnyoutubedislikeapi.com`
+
+Bu servis bağımsız beğenmeme bilgisi sağlar. Dönen değerler resmî YouTube beğenmeme sayıları değildir.
+
+Script sayfa işlemleri için YouTube bağlantısı da tanımlar. Kurulumdan önce kaynak kodundaki güncel istek yollarını ve izinleri inceleyin.
+
+## Kurulum
+
+1. Tanımlı GM API'lerini destekleyen bir userscript yöneticisi kurup etkinleştirin.
+2. Aşağıdaki kaynak dosyasını açın.
+3. Userscript'i yöneticinize ekleyin.
+4. YouTube'u yenileyin.
+5. Master Hub panelini açıp kullanılabilir modülleri yapılandırın.
+
+[Userscript kaynak kodunu aç / kur](./Master-Hub.js)
+
+## Meta Veriler ve Çalışma Ortamı
+
+| Meta veri | Değer |
+|---|---|
+| Site eşleşmeleri | YouTube masaüstü ve mobil web |
+| Hariç tutulanlar | Gömülü oynatıcılar ve canlı sohbet sayfaları |
+| Sürüm | `2.2.0` |
+| Çalıştırma zamanı | `document-end` |
+| İzinler | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_registerMenuCommand`, `GM_notification`, `GM_xmlhttpRequest`, `GM.xmlHttpRequest` |
+| Bağlanılan alanlar | `returnyoutubedislikeapi.com`, `youtube.com` |
+| Kalıcı depolama | Userscript yöneticisi depolaması |
+| Lisans | MIT |
+
+## Trusted Types Notu
+
+Kaynak kodu, tarayıcı Trusted Types desteği sunduğunda ve varsayılan politika bulunmadığında geçişe izin veren bir varsayılan Trusted Types politikası oluşturur.
+
+Bu, kaynağın uyumluluk davranışıdır; her modülün zorunlu bir parçası değildir. Geçişe izin veren bir politika sayfanın Trusted Types koruma düzeyini etkileyebilir. Sıkı Trusted Types korumasına dayanan ortamlarda scripti etkinleştirmeden önce bu kodu inceleyin.
+
+## Gizlilik ve Harici İletişim
+
+- Modül durumları ve tercihler userscript yöneticisi üzerinden saklanır.
+- Script beğenmeme verisi özelliği için Return YouTube Dislike servisiyle iletişim kurar.
+- Kaynak kodu sayfa işlemleri için YouTube bağlantısı tanımlar.
+- efem360 bulut hesabı veya uzak ayar veritabanı tanımlamaz.
+- Harici beğenmeme servisi YouTube ve efem360'dan bağımsızdır.
+
+Scripti etkinleştirmeden önce mevcut kaynak kodunu ve bağlanılan alanları inceleyin. Bütün veri işlemlerinin yerel gerçekleştiğini varsaymayın.
+
+## Uyumluluk
+
+Script YouTube masaüstü ve mobil web sayfalarını hedefler. Gömülü oynatıcı ve canlı sohbet rotaları hariç tutulur.
+
+YouTube'un mevcut DOM yapısına, oynatıcı kontrollerine, gezinme yaşam döngüsüne ve Return YouTube Dislike kullanılabilirliğine bağlıdır.
+
+## Sınırlamalar
+
+1. **Eski sürüm:** 2.2.0, Master Hub'ın en yeni nesli değildir.
+2. **Sürüm çakışmaları:** Başka bir Master Hub sürümüyle birlikte çalıştırılması yinelenen panel, olay dinleyicisi veya ortak depolama çakışmalarına neden olabilir.
+3. **DOM bağımlılığı:** YouTube arayüz değişiklikleri tek tek modülleri etkileyebilir.
+4. **Harici servis:** Beğenmeme bilgisi Return YouTube Dislike servisinin kullanılabilirliğine ve verisine bağlıdır.
+5. **Tahmini beğenmeme:** Dönen değerler resmî YouTube sayıları değildir.
+6. **Trusted Types:** Geçiş politikası sıkı güvenlik ortamlarında incelenmelidir.
+7. **Modül kapsamı:** Yalnızca bu 2.2.0 kaynak dosyasında bulunan modüller kullanılabilir.
+
+## Sorun Giderme
+
+**Panel görünmüyor**
+
+- Userscript'in etkin olduğunu doğrulayın.
+- YouTube'u yenileyin.
+- Tarayıcı konsolunda başlatma hatalarını kontrol edin.
+- Başka bir Master Hub sürümünün etkin olmadığından emin olun.
+
+**Bir modül çalışmıyor**
+
+- Panelde modülün etkin olduğunu doğrulayın.
+- Geçerli sayfanın modülün ihtiyaç duyduğu öğeleri sunduğunu kontrol edin.
+- YouTube arayüz değişikliklerinden sonra konsol hatalarını inceleyin.
+
+**Beğenmeme verisi gelmiyor**
+
+- Return YouTube Dislike servisinde geçerli video için veri bulunup bulunmadığını kontrol edin.
+- Tanımlı API alanına ait ağ hatalarını inceleyin.
+- Serviste her video için tahmin bulunmayabileceğini unutmayın.
+
+## Geliştirme ve Bakım
+
+Bu sürümü güncellerken:
+
+- Modül durum anahtarlarını tutarlı tutun.
+- Aynı sayfada birden fazla Master Hub nesli çalıştırmayın.
+- Dinamik gezinme ve gözlemci davranışını yeniden kontrol edin.
+- Harici alan izinlerini gerekli servislerle sınırlı tutun.
+- 2.2.0 derlemesine eklenen veya çıkarılan modülleri belgeleyin.
+- Trusted Types davranışını modül mantığından ayrı inceleyin.
+- Modül ayarları veya entegrasyonlar değiştiğinde bu belgeyi güncelleyin.
+
+## Doğrulama Durumu
+
+Bu belge 2.2.0 kaynak meta verilerini ve belgelenen mimariyi açıklar. Her modülün, YouTube sayfa türünün veya Return YouTube Dislike yanıtının canlı test edildiği iddiasında bulunmaz.
+
+## Sürüm Geçmişi
+
+| Sürüm | Açıklama |
+|---|---|
+| 2.2.0 | Merkezi modül paneli, kalıcı durum, dinamik sayfa yönetimi ve Return YouTube Dislike entegrasyonu içeren bağımsız Master Hub sürümü. |
+
+## Lisans ve Atıf
+
+**Kemal Kalender (efem360)** tarafından userscript meta verilerinde belirtilen MIT lisansı kapsamında geliştirilmiştir. Dağıtım koşulları için depo lisansını inceleyin.
+
+## Proje Bağlantıları
+
+- [Userscript kaynak kodu](./Master-Hub.js)
+- [efem360 GitHub profili](https://github.com/efem360)
+- [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
+- [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
+
+</div>
