@@ -1,30 +1,163 @@
-# YouTube Önerilerini Abone Olunan Kanallarla Sınırla
+<div align="center">
 
-**Betik:** `YouTube-Subscription-Only-Recommendations.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Önerilerini Yalnızca Abone Olunan Kanallarla Sınırla
 
-## Hangi sorunu çözer?
+### YouTube Akışlarını Takip Ettiğiniz Kanallarla Sınırlandırma
 
-Ana sayfa ve önerilerde abone olunmayan kanallardan gelen videoları elle ayıklamak gerekir.
+**YouTube abonelik kayıtlarını senkronize eden ve mod etkinleştirildiğinde yalnızca abone olunan kanalları görünür bırakmak için desteklenen önerileri filtreleyen userscript.**
 
-## Platformda tam olarak neyi değiştirir?
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.0-2563EB?style=for-the-badge)](./YouTube-Subscription-Only-Recommendations.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
 
-YouTube akışlarını abone olunan kanallarla sınırlandırır; abonelikleri eşitlemek için kontrol ve yalnızca abonelikleri gösterme modu sunar.
+**Geliştiren Kemal Kalender · efem360**
 
-## Nasıl çalışır?
+</div>
 
-Kanal kayıtlarını userscript depolamasında tutar, sayfadaki video kartlarının kanal bilgisini bu kayıtlarla karşılaştırır ve yeni kartları MutationObserver ile işler.
+---
 
-## Nasıl kullanılır?
+## Genel Bakış
 
-YouTube'da betiğin eklediği kontrol alanından abonelikleri eşitleyin ve yalnızca abone olunan kanalları gösterme modunu açın. Normal akışa dönmek için modu kapatın.
+YouTube öneri akışları, abone olunan kanalların videolarını daha geniş öneri sinyalleriyle seçilen videolarla birlikte gösterir. Her akışta istenmeyen kanalları elle ayıklamak tekrarlanan bir işlemdir.
 
-## Kapsam ve sınırlamalar
+efem360 YouTube Önerilerini Yalnızca Abone Olunan Kanallarla Sınırla, yerel abonelik haritası tutar ve desteklenen video kartlarını bu haritaya göre filtreler. Yalnızca abone olunan kanallar modu etkin olduğunda saklanan aboneliklerle eşleşmeyen kartlar mevcut kaynak kurallarına göre görünür akıştan çıkarılır.
 
-İlk eşitleme için hesabınızın abonelik sayfasına erişim gerekir. Kanal bilgisi bulunmayan veya YouTube'un yeni kart yapısını kullanan öğeler sınıflandırılamayabilir.
+Script gerçek abonelik listesini veya hesap ilişkilerini değiştirmez.
 
-## Kurulum ve güncelleme
+## Temel Özellikler
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `YouTube-Subscription-Only-Recommendations.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+- Kullanıcının YouTube aboneliklerinden kanal kayıtlarını senkronize eder.
+- Abonelik kayıtlarını userscript yöneticisi depolamasında saklar.
+- Kanal eşleştirmesi için bellek içi harita tutar.
+- Desteklenen YouTube öneri akışlarını filtreler.
+- Yalnızca abone olunan kanallar modu sunar.
+- Kullanıcının filtrelemeyi kapatıp normal akışa dönmesine izin verir.
+- MutationObserver ile sonradan eklenen kartları işler.
+- Seçili YouTube sistem kanalları için önceden tanımlanmış izin listesi içerir.
 
-[Kaynak dosyası](./YouTube-Subscription-Only-Recommendations.js)
+## Abonelik Senkronizasyonu
+
+İlk senkronizasyon için kullanıcının YouTube abonelikler sayfasına erişmesi gerekir.
+
+Script sayfadan kanal kayıtlarını okur ve `GM_setValue` üzerinden saklar. Kaydedilen kayıtlar `GM_getValue` ile yüklenir ve akış eşleştiricisinde kullanılan haritaya dönüştürülür.
+
+Kanal adları değişebildiği veya farklı kanallar tarafından paylaşılabildiği için kanal kimlikleri tercih edilir.
+
+## Filtreleme Akışı
+
+1. YouTube abonelikler sayfasını açın.
+2. Scriptin sunduğu senkronizasyon kontrolünü çalıştırın.
+3. Script alınan kanal kayıtlarını saklar.
+4. Eklenen kontrol üzerinden yalnızca abone olunan kanallar modunu etkinleştirin.
+5. Desteklenen öneri kartları saklanan kanal haritasına göre kontrol edilir.
+6. Eşleşen abone kanalı bulunmayan kartlar mevcut uygulamaya göre filtrelenir.
+7. Normal akış davranışına dönmek için modu kapatın.
+
+## Dinamik Sayfa İşleme
+
+YouTube tek sayfa uygulaması kullanır ve kullanıcı kaydırdıkça yeni kartlar yükler.
+
+Script sonradan eklenen sayfa içeriğini algılamak ve uygun video kartlarını işlemek için MutationObserver kullanır. Ayrıca mevcut renderer yapısına ve kartların sunduğu kanal meta verilerine bağlıdır.
+
+## Kurulum
+
+1. Bir userscript yöneticisi kurup etkinleştirin.
+2. Aşağıdaki kaynak dosyasını açın.
+3. Userscript'i yöneticinize ekleyin.
+4. YouTube'u açıp abonelikler sayfasına gidin.
+5. Abonelik listesini senkronize edin.
+6. Desteklenen öneri alanlarında yalnızca abone olunan kanallar modunu etkinleştirin.
+
+[Userscript kaynak kodunu aç / kur](./YouTube-Subscription-Only-Recommendations.js)
+
+## Meta Veriler ve Çalışma Ortamı
+
+| Meta veri | Değer |
+|---|---|
+| Site eşleşmeleri | YouTube web alan adları ve YouTube no-cookie alan adı desenleri |
+| Sürüm | `1.0.0` |
+| Çalıştırma zamanı | `document-idle` |
+| İzinler | `GM_setValue`, `GM_getValue`, `unsafeWindow` |
+| Harici API | Tanımlanmamıştır |
+| Kalıcı depolama | Userscript yöneticisi depolaması |
+| Lisans | GPL-3.0 |
+
+## Gizlilik ve Veri İşleme
+
+- Abonelik kayıtları userscript yöneticisi üzerinden yerel olarak saklanır.
+- Script projeye ait bulut abonelik veritabanı tanımlamaz.
+- Harici Gist senkronizasyon uç noktası tanımlamaz.
+- Akış eşleştirmesi tarayıcı içinde yapılır.
+- İlk veri kaynağı oturum açılmış kullanıcının YouTube abonelikler sayfasıdır.
+
+Abonelik kayıtları hesapla ilişkili bilgidir. Userscript yöneticisi profilini koruyun ve paylaşılan tarayıcı profilinde kullanmadan önce yönetici düzeyindeki depolama eşitlemesini değerlendirin.
+
+## Uyumluluk
+
+Script YouTube web ve no-cookie alan adı desenlerini hedefler.
+
+Mevcut abonelik sayfasına, video kartı renderer'larına ve YouTube'un sunduğu kanal kimliklerine bağlıdır. Eksik veya değişmiş kanal meta verisine sahip kartlar doğru sınıflandırılamayabilir.
+
+## Sınırlamalar
+
+1. **İlk senkronizasyon gereklidir:** Filtreleme doğruluğu güncel abonelik listesine bağlıdır.
+2. **Kanal meta verisi gereklidir:** Tanınabilir kanal bilgisi olmayan kartlar eşleşmeyebilir.
+3. **Renderer değişiklikleri:** YouTube öneri kartlarının yapısını değiştirebilir.
+4. **Dinamik yükleme:** Sonradan eklenen kartların gözlemci tarafından algılanması gerekir.
+5. **Hesap değişikliği yoktur:** Script abone olmaz veya abonelikten çıkmaz.
+6. **Sistem kanalı istisnaları:** Seçili YouTube sistem kanalları önceden tanımlanmış izin listesiyle işlenebilir.
+7. **Uzak yedek yoktur:** Abonelik verileri efem360 servisine yedeklenmez.
+
+## Sorun Giderme
+
+**Hiç öneri kalmıyor**
+
+- Abonelik listesini yeniden senkronize edin.
+- Geçerli kartların kanal kimliklerini sunduğunu kontrol edin.
+- YouTube akışının normal yüklendiğini doğrulamak için yalnızca abone olunan kanallar modunu kapatın.
+
+**Abone olunmayan kanallar görünmeye devam ediyor**
+
+Kart kanal kimliği sunmuyor veya sistem kanalı izin listesinde bulunuyor olabilir.
+
+**Kaydırdıktan sonra filtreleme duruyor**
+
+YouTube yeni yüklenen kartlar için kullanılan renderer'ı değiştirmiş olabilir. MutationObserver ve kanal çıkarma mantığını yeniden kontrol edin.
+
+## Geliştirme ve Bakım
+
+Scripti güncellerken:
+
+- Depolama anahtarlarını ve abonelik kayıt yapısını tutarlı tutun.
+- Görünen ad eşleştirmesi yerine kanal kimliklerini tercih edin.
+- Sistem kanalı istisnalarını gözden geçirin.
+- İlk senkronizasyonu akış filtrelemesinden ayrı test edin.
+- Ana sayfa ve öneri alanlarını ayrı doğrulayın.
+- Desteklenen akışlar veya senkronizasyon davranışı değiştiğinde bu belgeyi güncelleyin.
+
+## Doğrulama Durumu
+
+Bu belge mevcut kaynak meta verilerini ve belgelenen davranışı açıklar. Her YouTube akış renderer'ının veya abonelik hesabının canlı ortamda doğrulandığı iddiasında bulunmaz.
+
+## Sürüm Geçmişi
+
+| Sürüm | Açıklama |
+|---|---|
+| 1.0.0 | İlk belgelenmiş abonelik senkronizasyonu ve yalnızca abone olunan kanallar öneri filtresi. |
+
+## Lisans ve Atıf
+
+**Kemal Kalender (efem360)** tarafından GPL-3.0 kapsamında geliştirilmiştir. Dağıtım koşulları için depo lisansını inceleyin.
+
+## Proje Bağlantıları
+
+- [Userscript kaynak kodu](./YouTube-Subscription-Only-Recommendations.js)
+- [efem360 GitHub profili](https://github.com/efem360)
+- [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
+- [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
+
+</div>
