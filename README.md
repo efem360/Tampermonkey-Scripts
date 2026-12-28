@@ -21,14 +21,14 @@
 [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-6D28D9?style=for-the-badge)](./CODE_OF_CONDUCT.md)
 [![Security](https://img.shields.io/badge/Security-DC2626?style=for-the-badge)](./SECURITY.md)
 
-[![Report a Bug](https://img.shields.io/badge/Report%20a%20Bug-475569?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new)
+[![Report a Bug](https://img.shields.io/badge/Report%20a%20Bug-475569?style=for-the-badge)](https://github.com/efem360/userscripts/issues/new)
 [![Request a Feature](https://img.shields.io/badge/Feature%20Request-475569?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new)
 
 </div>
 
 ---
 
-This repository is a collection of **independent userscripts developed by efem360**. The scripts target different websites and online services, and can be used with compatible userscript managers. It is not a single application or a showcase for Google Control Panel alone. It organizes independent scripts and projects for platforms such as YouTube, Google, LinkedIn, Instagram, and WhatsApp.
+This repository is a collection of **independent userscripts developed by efem360**. The scripts target different websites and online services, and can be used with compatible userscript managers. It is not a single application: each project is maintained independently and targets its own website or online service, including YouTube, Google, LinkedIn, Instagram, and WhatsApp.
 
 
 ## Repository structure
@@ -74,8 +74,8 @@ The directory tree will grow as new scripts and projects are added. A platform f
 1. Open the relevant platform directory using one of the links above.
 2. Open the folder for the script or project you want to use.
 3. If available, read its `README.md` or `README.TR.md` for features, requirements, and installation notes.
-4. Open the `.js` or `.user.js` file you want to install. On GitHub, select **Raw** to open the raw script.
-5. Open the raw script URL. Your installed, compatible userscript manager should offer to install it. Review the script details and permissions before selecting **Install**.
+4. Open the `.js` or `.user.js` file you want to install and select **Raw** on GitHub.
+5. Your installed, compatible userscript manager should offer to install it. Review the script details and requested permissions before selecting **Install**.
 
 **General requirement:** A compatible browser and a userscript manager that supports the APIs used by the selected script. Target websites, permissions, browser support, and manager compatibility vary by project. Before installing, review the project's documentation and metadata such as `@match`, `@grant`, and `@connect` in the userscript header.
 
