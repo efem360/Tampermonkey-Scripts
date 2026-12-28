@@ -20,7 +20,7 @@ Designed to simplify complex search workflows, efem360 Google Control Panel brin
 
 <br>
 
-[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Release History](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Module Guide](#modules)
+[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Release History](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Module Guide](#modules)
 
 <br>
 
@@ -163,7 +163,7 @@ https://www.tampermonkey.net/
 
 Open the following link to access the installation page:
 
-**[Install efem360 Google ControlPanel](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
+**[Install efem360 Google ControlPanel](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
 
 Click **Install** on the Tampermonkey installation screen.
 
@@ -182,7 +182,7 @@ The project is updated through a single, stable userscript file.
 Update URL:
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
 ```
 
 **Important:** A separate JavaScript file is not created for every new release. The contents of the same file are updated, and the `@version` value in the userscript header is changed.
@@ -1128,7 +1128,7 @@ See the `LICENSE` file in the project repository for details.
 |---|---|
 | GitHub Repository | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel |
 | Releases | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel |
-| Userscript | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js |
+| Userscript | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js |
 | Tampermonkey | https://www.tampermonkey.net/ |
 
 ---
