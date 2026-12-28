@@ -5,7 +5,7 @@
 // @description  LinkedIN Dışarıdan Görüntüleme, LinkedIN'in izin verdiği süre ve koşullar dâhilinde, kullanıcı adı ve şifre girişi yapmadan profilleri görüntülemenizi sağlar. Sürekli kullanıma uygun değildir; erişim, LinkedIn'in uyguladığı kısıtlamalara ve izin verdiği görüntüleme süresine bağlıdır.
 // @author       Kemal Kalender
 // @copyright    2026, Kemal Kalender (efem360)
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/LinkedIn/Linkedin-Externa-Viewer
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/LinkedIn/LinkedIn-External-Viewer
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/LinkedIn-External-Viewer/LinkedIn-External-Viewer.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/LinkedIn-External-Viewer/LinkedIn-External-Viewer.js
