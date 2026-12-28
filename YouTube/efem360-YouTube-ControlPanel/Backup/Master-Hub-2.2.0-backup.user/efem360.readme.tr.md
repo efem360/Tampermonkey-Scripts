@@ -28,7 +28,7 @@ Bu bağımsız 2.2.0 sürümüdür. Eski bir sürümdür ve aynı sayfa arayüz�
 
 ## Sürüm durumu ve sürüme özgü notlar
 
-<badge>archived snapshot</badge>
+**Status:** archived snapshot
 
 Bu klasör 2.2.0 tarihsel yedeğini korur. Değiştirmeyin; yalnızca aynı sürümü yeniden incelemek veya geri yüklemek için kullanın.
 
