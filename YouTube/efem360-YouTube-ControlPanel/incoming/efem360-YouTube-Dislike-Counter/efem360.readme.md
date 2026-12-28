@@ -1,30 +1,169 @@
-# YouTube Dislike Counter
+<div align="center">
 
-**Script:** `efem360-YouTube-Dislike-Counter.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Dislike Counter
 
-## Problem addressed
+### Restore Dislike Estimates, Vote State and Color Indicators
 
-The standard YouTube interface does not show dislike counts, leaving vote information incomplete.
+**A userscript that integrates Return YouTube Dislike data into supported YouTube pages, adds dislike/like vote presentation and exposes configuration for colors and vote submission.**
 
-## What it changes on the platform
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Dislike-Counter.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../../../LICENSE)
 
-Adds a dislike indicator to video and Shorts pages and manages vote transitions and display colors.
+**Developed by Kemal Kalender · efem360**
 
-## How it works
+</div>
 
-Observes the video ID and Like-button state, creates the counter/indicator and updates it when the DOM changes. Preferences and required access data are stored by the userscript manager.
+---
 
-## How to use
+## Overview
 
-Open a YouTube video or Shorts page. The script adds its indicators to the player area automatically; adjust display options in its panel if available.
+YouTube does not display public dislike counts in its standard interface. Return YouTube Dislike provides an independent estimate and a vote service.
 
-## Scope and limitations
+efem360 YouTube Dislike Counter integrates that data into supported YouTube pages. It can display estimated dislike counts, render vote-state indicators, apply color-based feedback and expose settings for the appearance and vote-submission behavior.
 
-The displayed value is not an official YouTube count. It depends on Return YouTube Dislike data and service access; YouTube Music is excluded.
+The displayed dislike count is an estimate from an external service, not an official YouTube metric.
 
-## Installation and updates
+## Main Features
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Dislike-Counter.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+- Retrieves vote data from Return YouTube Dislike.
+- Displays estimated dislike information in the YouTube player controls.
+- Adds visual like/dislike vote-state indicators.
+- Uses color feedback for the vote controls and rating bar.
+- Supports configurable appearance settings.
+- Exposes a setting to control vote submission.
+- Uses userscript manager storage for preferences.
+- Observes YouTube's dynamic page and player changes.
+- Avoids duplicate initialization for the same page context.
 
-[Source file](./efem360-YouTube-Dislike-Counter.js)
+## Data Source and Requests
+
+The script communicates with:
+
+`returnyoutubedislikeapi.com`
+
+The service is independent of YouTube and efem360. The current video identifier is used to retrieve vote information.
+
+If vote submission is enabled and the user interacts with the supported vote controls, the script can submit the vote through the external service. Review the vote-submission setting before enabling it.
+
+## Vote State and Appearance
+
+The source includes state handling for like/dislike controls and applies visual styling based on the available vote data.
+
+Color and display settings are configuration options. Their exact values and defaults are defined in the source and userscript menu.
+
+The script does not change the user's YouTube account Like state through YouTube's own account API. Its vote data and vote submission are handled through Return YouTube Dislike.
+
+## How It Works
+
+1. The userscript starts at `document-start`.
+2. It identifies the current video and relevant player controls.
+3. It requests vote data from Return YouTube Dislike.
+4. It reads the returned counts and vote-state information.
+5. It renders the dislike indicator and color feedback.
+6. It observes page/player changes and refreshes the display for a new video.
+7. If enabled, vote interactions are submitted to the external service.
+
+## Installation
+
+1. Install and enable a userscript manager that supports the declared GM APIs.
+2. Open the source file below.
+3. Add the userscript to your manager.
+4. Review the vote-submission and appearance settings.
+5. Open a supported YouTube watch page.
+
+[Install / open the userscript source](./efem360-YouTube-Dislike-Counter.js)
+
+## Metadata and Runtime
+
+| Metadata | Value |
+|---|---|
+| Website match | `https://www.youtube.com/*` |
+| Version | `1.0.0` |
+| Execution timing | `document-start` |
+| Grants | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_xmlhttpRequest`, `GM_registerMenuCommand` |
+| Connected host | `returnyoutubedislikeapi.com` |
+| Frame behavior | `@noframes` |
+| Persistent storage | Userscript manager storage |
+| License | GPL-3.0 |
+
+## Privacy and External Communication
+
+- The current video identifier is sent to Return YouTube Dislike to request vote data.
+- If vote submission is enabled, vote interactions may be sent to that service.
+- Preferences are stored through the userscript manager.
+- The script does not declare an efem360-owned vote database.
+- Return YouTube Dislike is an independent external service.
+
+Review the external service's privacy terms and the script's vote-submission configuration. Do not assume vote interactions remain local.
+
+## Compatibility
+
+The script targets standard YouTube web pages and excludes frames.
+
+It depends on the current YouTube player controls and the Return YouTube Dislike API response format. Player redesigns or API changes can affect display and vote handling.
+
+## Limitations
+
+1. **Estimated metric:** Dislike counts are supplied by an independent service, not YouTube.
+2. **External dependency:** Data availability depends on Return YouTube Dislike.
+3. **Vote submission:** When enabled, vote interactions are sent to the external service.
+4. **Player DOM dependency:** YouTube can change the location and structure of vote controls.
+5. **Coverage:** Some videos may not have vote data.
+6. **No official account metric:** The displayed count is not a YouTube Studio or account report.
+7. **Manager storage:** Preferences depend on the userscript manager's storage implementation.
+
+## Troubleshooting
+
+**No dislike data appears**
+
+- Check whether the current video has data in Return YouTube Dislike.
+- Inspect network errors for the connected host.
+- Confirm that the player controls have loaded.
+
+**Vote state or colors look incorrect**
+
+Review the appearance settings and the data returned by the service. YouTube may have changed the player control structure.
+
+**Vote submission is not desired**
+
+Disable the vote-submission option in the userscript settings. Displaying an estimate and submitting a vote are separate behaviors.
+
+## Development and Maintenance
+
+When updating this script:
+
+- Keep estimate display separate from vote submission.
+- Make external vote submission behavior explicit in the settings.
+- Keep API request and response handling aligned with the service.
+- Recheck player selectors after YouTube updates.
+- Avoid describing estimated counts as official metrics.
+- Update this document when settings, vote handling or API behavior changes.
+
+## Verification Status
+
+This document reflects the current source metadata and integration model. It does not claim that every video has data or that the external estimate matches YouTube's internal counts.
+
+## Version History
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | Initial documented Return YouTube Dislike integration with vote-state presentation and configurable vote behavior. |
+
+## License and Attribution
+
+Developed by **Kemal Kalender (efem360)** under GPL-3.0. Return YouTube Dislike is an independent third-party service. Refer to the repository license and source notices for distribution terms.
+
+## Project Links
+
+- [Userscript source](./efem360-YouTube-Dislike-Counter.js)
+- [Return YouTube Dislike](https://returnyoutubedislikeapi.com/)
+- [efem360 GitHub profile](https://github.com/efem360)
+- [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
+- [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Small Improvements. Better Experiences.**
+
+</div>
