@@ -13,13 +13,13 @@ Whether Gmail is displayed in Turkish, English, German, French, or another suppo
 <br>
 
 [![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/Version-2.4.0-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Gmail-DateTime-Formatter)
-[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Gmail-DateTime-Formatter/LICENSE)
+[![Version](https://img.shields.io/badge/Version-2.4.0-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Gmail-DateTime-Formatter)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/Gmail-DateTime-Formatter/LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](https://mail.google.com/)
 
 <br>
 
-[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Gmail-DateTime-Formatter) · [Release History](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Gmail-DateTime-Formatter)
+[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Gmail-DateTime-Formatter) · [Release History](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Gmail-DateTime-Formatter)
 
 <br>
 
@@ -423,7 +423,7 @@ See the `LICENSE` file in the project repository for details.
 
 Developed by **Kemal Kalender**
 
-[GitHub](https://github.com/efem360) · [Gmail DateTime Formatter](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Gmail-DateTime-Formatter)
+[GitHub](https://github.com/efem360) · [Gmail DateTime Formatter](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Gmail-DateTime-Formatter)
 
 <br>
 
