@@ -1,12 +1,23 @@
 <div align="center">
 
-# YouTube Betikleri
+<h1><img src="../assets/youtube-userscripts.webp" width="1200" alt="YouTube betikleri"></h1>
 
-[![YouTube](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](#project-tree)
+**Oynatıcı, görünüm, abonelik ve YouTube Music betikleri.**
 
-[Ana katalog](../README.TR.md) · [English](./README.md) · [Kök lisans](../LICENSE)
+[![Proje ağacı](https://img.shields.io/badge/Proje%20a%C4%9Fac%C4%B1-B91C1C?style=for-the-badge)](#project-tree)
+[![Kurulum](https://img.shields.io/badge/Kurulum-047857?style=for-the-badge)](#install)
+[![Ana katalog](https://img.shields.io/badge/Ana%20katalog-1E3A8A?style=for-the-badge)](../README.TR.md)
+[![English](https://img.shields.io/badge/English-4C1D95?style=for-the-badge)](./README.md)
 
 </div>
+
+---
+
+## Kılavuz kısayolları
+
+[Hız Kontrol Paneli](./efem360_YouTube_Playback_Speed_Control_Panel/efem360.readme.tr.md) · [YouTube Music Kontrol Merkezi](./efem360_YouTube_Music_Control_Center/efem360.readme.tr.md) · [Master Hub kararlı sürüm](./efem360-YouTube-ControlPanel/releases/Master-Hub-2.3.3/efem360.readme.tr.md)
+
+---
 
 <a id="project-tree"></a>
 
@@ -57,3 +68,15 @@
 
 - **Userscript.** Yukarıdaki klasör, userscript yöneticisinden kurulan 2.3.3 ve 2.4.0.1 sürümlerinin güncelleme adreslerini ve eski sürüm arşivini barındırır.
 - **Tarayıcı eklentisi.** Ayrı depo Chrome ve Firefox için manifest, uzantı kaynak kodu ve testler içerir. [YouTube Master Hub eklenti deposu](https://github.com/efem360/YouTube-Master-Hub)
+
+---
+
+<a id="install"></a>
+
+## Betik kurulumu
+
+1. Proje ağacından kılavuzu aç. Desteklenen sayfaları ve istenen izinleri incele.
+2. Kılavuzdaki **Kurulum dosyası** bağlantısını kullan. Kaynak dosyasını GitHub’da açtıysan ham dosyaya **Raw** düğmesiyle ulaşabilirsin.
+3. Kurulumu userscript yöneticisinden onayla ve eşleşen sayfayı yenile.
+
+[Yönetici uyumluluğu](../README.TR.md#which-userscript-managers-are-supported) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-bug-report.md) · [Kök lisans](../LICENSE)
