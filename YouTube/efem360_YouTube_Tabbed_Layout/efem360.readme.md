@@ -1,30 +1,188 @@
-# YouTube Tabbed View (Standalone)
+<div align="center">
 
-**Script:** `efem360-YouTube-Tabbed-Layout.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Tabbed Layout
 
-## Problem addressed
+### Description, Comments and Recommendations in a Right-Side Tab Panel
 
-Displaying the description, comments and recommendations at once reduces the available video area.
+**A standalone userscript that reorganizes YouTube watch-page description, comments and recommendations into selectable tabs in a right-side panel.**
 
-## What it changes on the platform
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Tabbed-Layout.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
 
-Presents the description, comments and recommendations as tabs in a right-side panel and remembers the selected tab.
+**Developed by Kemal Kalender · efem360**
 
-## How it works
+</div>
 
-Reorganizes existing YouTube page components into a tabbed panel. Stores the active tab in userscript storage, falling back to localStorage.
+---
 
-## How to use
+## Overview
 
-Choose Description, Comments or Recommendations in the right-side panel on a video page. The last selection is restored on the next visit.
+The standard YouTube watch page displays the video, description, comments and recommendations in a long page layout. Viewing these areas together can reduce the available space around the video and require repeated scrolling.
 
-## Scope and limitations
+efem360 YouTube Tabbed Layout places the description, comments and recommendations into a right-side panel with separate tabs. The viewer can switch between these sections without navigating away from the current video.
 
-Standalone build with no external resource requirement. Changes to YouTube page components can affect panel placement.
+This is a standalone build. It does not require a remote layout library or a separate application.
 
-## Installation and updates
+## Main Features
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Tabbed-Layout.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+- Creates a right-side tab panel on supported YouTube pages.
+- Provides Description, Comments and Recommendations tabs.
+- Reuses existing YouTube page components rather than fetching duplicate content.
+- Remembers the last selected tab.
+- Stores the active-tab value through userscript manager storage when available.
+- Falls back to localStorage when the manager storage API is unavailable.
+- Provides a status window.
+- Includes menu commands for stored values and state management.
+- Supports selected desktop, mobile and embedded YouTube contexts.
+- Uses page-context execution and early startup.
 
-[Source file](./efem360-YouTube-Tabbed-Layout.js)
+## Tab Contents
+
+### Description
+
+Displays the current video's existing description area in the tab panel.
+
+### Comments
+
+Displays the current video's existing comments area in the tab panel. Loading and comment availability remain controlled by YouTube.
+
+### Recommendations
+
+Displays the current video's related/recommended content in the tab panel.
+
+The script reorganizes existing page elements; it does not create an independent recommendation or comment service.
+
+## Selected Tab Persistence
+
+The script stores the active tab through the userscript manager's storage API. If that API is not available, it uses localStorage as a fallback.
+
+When the user returns to another video page, the previously selected tab can be restored from the stored value.
+
+Clearing the userscript manager's stored values or the relevant localStorage data may reset the selected tab.
+
+## Status Window and Menu Integration
+
+The userscript includes a status window and registers menu commands through the userscript manager.
+
+It declares functions for reading, writing, deleting and listing stored values, and for observing storage changes. These APIs support its state and management interface.
+
+## How It Works
+
+1. The userscript starts at `document-start` in the page context.
+2. It waits for YouTube's watch-page components to become available.
+3. It locates the description, comments and recommendation containers.
+4. It creates the right-side tab interface.
+5. It places the existing page components into the corresponding tab areas.
+6. It reads the previously selected tab and restores it.
+7. When the user selects another tab, it updates the visible panel and saves the new selection.
+
+Because the script moves or reorganizes existing page components, the result depends on YouTube's current DOM structure.
+
+## Installation
+
+1. Install and enable a userscript manager that supports the declared GM storage and menu APIs.
+2. Open the source file below.
+3. Add the userscript to the manager.
+4. Enable it on YouTube.
+5. Open a video watch page and use the tabs in the right-side panel.
+
+[Install / open the userscript source](./efem360-YouTube-Tabbed-Layout.js)
+
+## Metadata and Runtime
+
+| Metadata | Value |
+|---|---|
+| Website matches | YouTube desktop, mobile and selected embed hosts |
+| Exclusions | Live chat, live-chat replay, identity-persistence and selected static resources |
+| Version | `1.0.0` |
+| Execution timing | `document-start` |
+| Grants | `GM_registerMenuCommand`, `GM_unregisterMenuCommand`, `GM_getValue`, `GM_setValue`, `GM_deleteValue`, `GM_listValues`, `GM_addValueChangeListener` |
+| Injection context | Page |
+| Frame behavior | All frames enabled by metadata |
+| External API | None declared |
+| Persistent storage | Userscript manager storage with localStorage fallback |
+| License | GPL-3.0 |
+
+## Privacy and Data Handling
+
+- The script does not define a project account system.
+- It does not send comments or descriptions to an external server.
+- It does not declare a remote layout API.
+- It stores the selected tab locally through the userscript manager or localStorage.
+- It reorganizes content already rendered by YouTube.
+
+## Compatibility
+
+The metadata includes YouTube desktop, mobile and selected embedded-player hosts. Live-chat pages, live-chat replay and identity-persistence routes are excluded.
+
+The script depends on the current YouTube description, comments and recommendation containers. YouTube may change their structure or loading lifecycle.
+
+## Limitations
+
+1. **DOM dependency:** YouTube can change the containers that the script moves into the tab panel.
+2. **Content loading:** Comments and recommendations remain subject to YouTube's own loading and availability.
+3. **Embedded contexts:** Frame support depends on the actual embedded page structure.
+4. **Storage fallback:** The selected tab is restored only while the relevant storage data remains available.
+5. **Layout conflicts:** Other scripts or styles that move the same page components can conflict.
+6. **No external resources:** The standalone build does not fetch a remote layout library.
+7. **Responsive variation:** Tab-panel placement may vary with viewport size and YouTube layout changes.
+
+## Troubleshooting
+
+**The tab panel does not appear**
+
+- Confirm that the userscript is enabled.
+- Reload the watch page.
+- Check whether the expected description, comments and recommendation containers exist.
+- Inspect the console for initialization errors.
+
+**A tab is empty**
+
+The corresponding YouTube component may not have loaded yet or may not be available for the current video/account.
+
+**The selected tab is not remembered**
+
+Check userscript manager storage permissions and localStorage availability. Clearing stored data resets the selection.
+
+**Page layout breaks after another userscript is enabled**
+
+Disable scripts that also move description, comments or recommendation containers and test again. Multiple layout scripts can target the same elements.
+
+## Development and Maintenance
+
+When updating this script:
+
+- Keep the three tab targets synchronized with YouTube's current containers.
+- Preserve the storage fallback behavior.
+- Recheck page-context execution and frame scope.
+- Avoid cloning content when moving existing page elements is sufficient.
+- Keep the live-chat and identity-page exclusions accurate.
+- Update this document when tabs, persistence or supported page types change.
+
+## Verification Status
+
+This document reflects the current source metadata and described layout model. It does not claim live testing across every YouTube page type, embed or browser.
+
+## Version History
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | Initial standalone tabbed layout for description, comments and recommendations. |
+
+## License and Attribution
+
+Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository license for distribution terms.
+
+## Project Links
+
+- [Userscript source](./efem360-YouTube-Tabbed-Layout.js)
+- [efem360 GitHub profile](https://github.com/efem360)
+- [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
+- [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Small Improvements. Better Experiences.**
+
+</div>
