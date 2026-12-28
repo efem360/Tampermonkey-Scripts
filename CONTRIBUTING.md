@@ -21,7 +21,7 @@ Do not assume that scripts targeting the same website are parts of one applicati
 Use the following structure for new work:
 
 ```text
-userscripts/
+Tampermonkey-Scripts/
 ├── Platform/
 │   └── Script-or-Project/
 │       ├── script-name.user.js
