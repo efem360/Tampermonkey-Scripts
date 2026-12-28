@@ -13,14 +13,14 @@ efem360 Google Control Panel, karmaşık arama işlemlerini kolaylaştırmak ve 
 <br>
 
 [![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel)
-[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-Google-ControlPanel/LICENSE)
+[![Version](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/efem360-Google-ControlPanel/LICENSE)
 [![Languages](https://img.shields.io/badge/Languages-130%2B-DC2626?style=for-the-badge)](#dil-sistemi)
 [![Platform](https://img.shields.io/badge/Platform-Google%20Search-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://www.google.com/)
 
 <br>
 
-[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Sürüm Geçmişi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Modül Rehberi](#moduller)
+[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel) · [Sürüm Geçmişi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel) · [Modül Rehberi](#moduller)
 
 <br>
 
@@ -118,7 +118,7 @@ Seçilen arayüz dili kaydedilir ve panelin dil seçim alanından değiştirileb
 
 ---
 
-[Kurulum Rehberi](#kurulum) · [Özellikler](#ozellikler) · [Gizlilik](#gizlilik) · [Sürümler](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel)
+[Kurulum Rehberi](#kurulum) · [Özellikler](#ozellikler) · [Gizlilik](#gizlilik) · [Sürümler](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel)
 
 ---
 
@@ -238,7 +238,7 @@ Tampermonkey, güncelleme adresi üzerinden yeni sürümü kontrol edebilir.
 
 Sürüm geçmişi ve yayımlanan sürümler:
 
-https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel
+https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel
 
 ---
 
@@ -1165,8 +1165,8 @@ Detaylı bilgi için proje deposundaki `LICENSE` dosyasına göz atabilirsiniz.
 
 | Kaynak | Bağlantı |
 |---|---|
-| GitHub Deposu | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel |
-| Sürümler | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel |
+| GitHub Deposu | https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel |
+| Sürümler | https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel |
 | Kullanıcı Betiği | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js |
 | Tampermonkey | https://www.tampermonkey.net/ |
 
