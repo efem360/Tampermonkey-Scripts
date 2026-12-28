@@ -101,12 +101,12 @@ The script also declares YouTube connectivity for its page-level operations. Rev
 
 | Metadata | Value |
 |---|---|
-| Website matches | YouTube desktop and mobile web |
+| Website matches | YouTube desktop/mobile, YouTube Music and YouTube Studio |
 | Exclusions | Embedded players and live-chat pages |
 | Version | `2.3.1` |
-| Execution timing | `document-end` |
-| Grants | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_registerMenuCommand`, `GM_notification`, `GM_xmlhttpRequest`, `GM.xmlHttpRequest` |
-| Connected hosts | `returnyoutubedislikeapi.com`, `youtube.com` |
+| Execution timing | `document-start` |
+| Grants | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_registerMenuCommand`, `GM_notification`, `GM_xmlhttpRequest`, `GM_addValueChangeListener`, `GM_info`, `unsafeWindow`, `GM.xmlHttpRequest` |
+| Connected hosts | `returnyoutubedislikeapi.com`, `youtube.com`, `gist.github.com`, `gist.githubusercontent.com` |
 | Persistent storage | Userscript manager storage |
 | License | MIT |
 
@@ -123,6 +123,7 @@ This is a compatibility behavior in the source and is not a required part of eve
 - The source declares YouTube connectivity for page-related operations.
 - The script does not define an efem360 cloud account or remote settings database.
 - The external dislike service is independent of YouTube and efem360.
+- The 2.3.x source also declares GitHub Gist hosts for module/source synchronization and update-related operations. These are external resources and are not hosted by the efem360 repository.
 
 Review the current source and connected hosts before enabling the script. Do not assume all data processing occurs locally.
 
