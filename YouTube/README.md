@@ -1,12 +1,23 @@
 <div align="center">
 
-# YouTube Userscripts
+<h1><img src="../assets/youtube-userscripts.webp" width="1200" alt="YouTube userscripts"></h1>
 
-[![YouTube](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](#project-tree)
+**Scripts for playback, layout, subscriptions and YouTube Music.**
 
-[Main catalog](../README.md) · [Türkçe](./README.TR.md) · [Repository license](../LICENSE)
+[![Project tree](https://img.shields.io/badge/Project%20tree-B91C1C?style=for-the-badge)](#project-tree)
+[![Installation](https://img.shields.io/badge/Installation-047857?style=for-the-badge)](#install)
+[![Main catalog](https://img.shields.io/badge/Main%20catalog-1E3A8A?style=for-the-badge)](../README.md)
+[![Türkçe](https://img.shields.io/badge/T%C3%BCrk%C3%A7e-4C1D95?style=for-the-badge)](./README.TR.md)
 
 </div>
+
+---
+
+## Guide shortcuts
+
+[Playback Speed Control Panel](./efem360_YouTube_Playback_Speed_Control_Panel/efem360.readme.md) · [YouTube Music Control Center](./efem360_YouTube_Music_Control_Center/efem360.readme.md) · [Master Hub stable release](./efem360-YouTube-ControlPanel/releases/Master-Hub-2.3.3/efem360.readme.md)
+
+---
 
 <a id="project-tree"></a>
 
@@ -57,3 +68,15 @@
 
 - **Userscript.** The directory above hosts the update endpoints for userscript-manager builds 2.3.3 and 2.4.0.1, as well as the release archive.
 - **Browser extension.** The separate repository contains Chrome and Firefox manifests, extension source and tests. [YouTube Master Hub extension repository](https://github.com/efem360/YouTube-Master-Hub)
+
+---
+
+<a id="install"></a>
+
+## Install a script
+
+1. Open a guide from the project tree. Review the supported pages and requested permissions.
+2. Follow the guide’s **Installation file** link. If you opened the source on GitHub, use **Raw** to reach the same file.
+3. Confirm installation in your userscript manager and reload a matching page.
+
+[Manager compatibility](../README.md#which-userscript-managers-are-supported) · [Report a bug](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-bug-report.md) · [Repository license](../LICENSE)

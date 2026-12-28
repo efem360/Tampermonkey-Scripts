@@ -4,7 +4,11 @@
 
 **Independent browser userscripts for YouTube, Google, Instagram, WhatsApp and LinkedIn.**
 
-[Explore platforms](#platforms) · [Install a script](#install) · [Contribute and get help](#contribute) · **[Türkçe](./README.TR.md)**
+[![Explore platforms](https://img.shields.io/badge/Explore%20platforms-1D4ED8?style=for-the-badge)](#platforms)
+[![Installation guide](https://img.shields.io/badge/Installation%20guide-047857?style=for-the-badge)](#install)
+[![Guide shortcuts](https://img.shields.io/badge/Guide%20shortcuts-075985?style=for-the-badge)](#guide-shortcuts)
+[![Report a bug](https://img.shields.io/badge/Report%20a%20bug-9F1239?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-bug-report.md)
+[![Türkçe](https://img.shields.io/badge/T%C3%BCrk%C3%A7e-4C1D95?style=for-the-badge)](./README.TR.md)
 
 </div>
 
@@ -24,32 +28,42 @@ Each platform tree links to its scripts, guides and JavaScript sources.
 <tbody>
 <tr>
 <td width="50%" valign="top">
-<a href="./YouTube/README.md"><img src="https://img.shields.io/badge/YouTube-B91C1C?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" alt="YouTube project tree"></a>
+<a href="./YouTube/README.md#project-tree"><img src="./assets/youtube-userscripts.webp" width="420" alt=""><br><strong>YouTube · Project tree</strong></a>
 <p>Playback, layout, subscriptions and YouTube Music tools.</p>
 </td>
 <td width="50%" valign="top">
-<a href="./Google/README.md"><img src="https://img.shields.io/badge/Google-1D4ED8?style=for-the-badge&amp;logo=google&amp;logoColor=white" alt="Google project tree"></a>
+<a href="./Google/README.md#project-tree"><img src="./assets/google-userscripts.webp" width="420" alt=""><br><strong>Google · Project tree</strong></a>
 <p>Shortcuts for Google Search, Images and Gmail.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./Instagram/README.md"><img src="https://img.shields.io/badge/Instagram-A21CAF?style=for-the-badge&amp;logo=instagram&amp;logoColor=white" alt="Instagram project tree"></a>
+<a href="./Instagram/README.md#project-tree"><img src="./assets/instagram-userscripts.webp" width="420" alt=""><br><strong>Instagram · Project tree</strong></a>
 <p>Feed layout, video controls and media tools.</p>
 </td>
 <td width="50%" valign="top">
-<a href="./WhatsApp/README.md"><img src="https://img.shields.io/badge/WhatsApp-047857?style=for-the-badge&amp;logo=whatsapp&amp;logoColor=white" alt="WhatsApp project tree"></a>
+<a href="./WhatsApp/README.md#project-tree"><img src="./assets/whatsapp-userscripts.webp" width="420" alt=""><br><strong>WhatsApp · Project tree</strong></a>
 <p>Per-chat translation and chats from phone numbers.</p>
 </td>
 </tr>
 <tr>
 <td colspan="2" valign="top">
-<a href="./LinkedIn/README.md"><img src="https://img.shields.io/badge/LinkedIn-075985?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn project tree"></a>
+<a href="./LinkedIn/README.md#project-tree"><img src="./assets/linkedin-userscripts.webp" width="420" alt=""><br><strong>LinkedIn · Project tree</strong></a>
 <p>A browser userscript for public-profile display.</p>
 </td>
 </tr>
 </tbody>
 </table>
+
+<a id="guide-shortcuts"></a>
+
+## Go straight to a guide
+
+- **YouTube** · [Playback Speed Control Panel](./YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360.readme.md) · [YouTube Music Control Center](./YouTube/efem360_YouTube_Music_Control_Center/efem360.readme.md)
+- **Google** · [Google Control Panel](./Google/efem360-Google-ControlPanel/efem360.readme.md) · [Images Quick Viewer](./Google/Google-Images-Quick-View-Button/efem360.readme.md)
+- **Instagram** · [Video Scrub Bar](./Instagram/efem360_Video_Scrub_Bar/efem360.readme.md) · [Media Downloader](./Instagram/efem360_Media_Downloader/efem360.readme.md)
+- **WhatsApp** · [Translation Center](./WhatsApp/efem360_Translation_Center/efem360.readme.md) · [Message Unsaved Contacts](./WhatsApp/efem360_Message_Unsaved_Contacts/efem360.readme.md)
+- **LinkedIn** · [External Viewer guide](./LinkedIn/LinkedIn-External-Viewer/efem360.readme.md)
 
 ---
 
@@ -83,6 +97,10 @@ Managers that support update checks read <code>@updateURL</code> and <code>@down
 <a id="contribute"></a>
 
 ## Contribute and get help
+
+[![Contribution guide](https://img.shields.io/badge/Contribution%20guide-4C1D95?style=for-the-badge)](./CONTRIBUTING.md)
+[![Request a feature](https://img.shields.io/badge/Request%20a%20feature-075985?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-feature-request.md)
+[![Security reporting](https://img.shields.io/badge/Security%20reporting-9F1239?style=for-the-badge)](./SECURITY.md)
 
 - [Report a bug](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-bug-report.md) or [request a feature](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-feature-request.md).
 - For a new script, group the JavaScript file and its two guides in its own folder under the target platform. [Contribution guide](./CONTRIBUTING.md)
