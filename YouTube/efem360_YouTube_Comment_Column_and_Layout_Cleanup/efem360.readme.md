@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ On YouTube's desktop watch page, comments are normally placed below the primary 
 efem360 YouTube Comment Column and Layout Cleanup changes the desktop watch-page layout so the comments area can appear in the space between the main video column and the recommendation column.
 
 The stylesheet also hides selected promotional, card-tip, community-post and recommendation-filter elements to reduce visual clutter.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -67,6 +73,8 @@ The right-side recommendation area retains a separate width constraint. Its widt
 
 The stylesheet hides selected promotional and auxiliary elements, including targeted card tips and community-post areas. The exact set is defined by the current CSS selectors.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript starts at `document-start`.
@@ -76,6 +84,8 @@ The stylesheet hides selected promotional and auxiliary elements, including targ
 5. It repositions the comments area and hides selected interface elements through CSS.
 
 The script does not fetch comments, rewrite comment text, or change recommendation data.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -113,6 +123,8 @@ The userscript is designed for YouTube's desktop watch page. Its multi-column la
 
 It depends on YouTube's current `#columns`, `#primary`, `#below`, comments and recommendation structures. Mobile layouts and embedded players are not the target of this stylesheet.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Desktop layout:** The intended multi-column experience is for desktop watch pages.
@@ -122,6 +134,8 @@ It depends on YouTube's current `#columns`, `#primary`, `#below`, comments and r
 5. **Responsive behavior:** Narrow windows may not have enough width for all columns.
 6. **Visual-only:** The script does not change comment or recommendation data.
 7. **Hidden content:** Some promotional or community elements are hidden rather than removed from YouTube.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -168,6 +182,8 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. See the repository lice
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Yorum Sütunu ve Temizlik Düzeni` |
@@ -178,9 +194,11 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. See the repository lice
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Comment_Column_and_Layout_Cleanup` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Comment_Column_and_Layout_Cleanup/efem360-YouTube-Comment-Column-and-Layout-Cleanup.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Comment_Column_and_Layout_Cleanup/efem360-YouTube-Comment-Column-and-Layout-Cleanup.js` |
 
 ### Browser APIs and DOM Integration
 

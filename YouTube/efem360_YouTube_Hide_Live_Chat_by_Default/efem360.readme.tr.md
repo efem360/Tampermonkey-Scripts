@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -21,6 +25,8 @@
 Canlı sohbet paneli, canlı yayın açıldığında YouTube izleme sayfasının önemli bir bölümünü kaplayabilir. Bu userscript, desteklenen canlı yayın sayfalarını sohbet kapalı başlatmayı ve YouTube tam sayfa yenilemesi olmadan başka sayfaya geçtiğinde gizli durumu yeniden uygulamayı amaçlar.
 
 Yalnızca sayfa düzenini değiştirir. Canlı sohbeti devre dışı bırakmaz, sohbet mesajlarını engellemez, hesap ayarlarını değiştirmez ve kullanıcının YouTube'un kendi kontrolleriyle paneli yeniden açmasını önlemez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -41,6 +47,8 @@ Yalnızca sayfa düzenini değiştirir. Canlı sohbeti devre dışı bırakmaz, 
 5. Kullanıcı YouTube'un kendi arayüzüyle sohbeti yeniden açabilir.
 
 Script sohbet hizmetini kaldırmaz ve sohbet mesajı ağ isteklerini yakalamaz.
+
+<a id="guide-installation"></a>
 
 ## Kurulum
 
@@ -80,6 +88,8 @@ Userscript standart YouTube web alan adını hedefler ve gömülü oynatıcı sa
 
 YouTube'un canlı sohbet bileşenine, mevcut kapatma kontrollerine ve gezinme yaşam döngüsüne bağlıdır. Bu bileşenlerdeki değişiklikler otomatik kapatmayı etkileyebilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Canlı yayın bağlamı:** Özellik YouTube canlı sohbeti içeren sayfalar için tasarlanmıştır.
@@ -88,6 +98,8 @@ YouTube'un canlı sohbet bileşenine, mevcut kapatma kontrollerine ve gezinme ya
 4. **Yalnızca görünürlük:** Script sohbet hizmetini kapatmaz veya mesajların gelmesini engellemez.
 5. **Kullanıcı müdahalesi:** Kullanıcı YouTube'un yerel kontrolüyle paneli yeniden açabilir.
 6. **Kalıcı ayar yoktur:** Mevcut sürüm kayıtlı aç/kapat tercihi sunmaz.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -134,6 +146,8 @@ Bu belge mevcut kaynak meta verilerini ve tanımlanan davranışı açıklar. He
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Canlı Sohbeti Varsayılan Olarak Gizle` |
@@ -142,11 +156,13 @@ Bu belge mevcut kaynak meta verilerini ve tanımlanan davranışı açıklar. He
 | Hariç tutulan adresler | `https://www.youtube.com/embed/*` |
 | Çalıştırma aşaması | `document-start` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Hide_Live_Chat_by_Default` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Live_Chat_by_Default/efem360-YouTube-Hide-Live-Chat-by-Default.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Live_Chat_by_Default/efem360-YouTube-Hide-Live-Chat-by-Default.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

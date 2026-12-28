@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube's interface can display creator-oriented entry points such as Studio, Up
 efem360 YouTube Viewer Mode hides selected creator-entry links and redirects direct navigation to the `/studio`, `/upload` and `/create` routes to the YouTube home page.
 
 This is an interface restriction applied in the browser. It does not remove creator permissions from the account or change the user's YouTube role.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -57,6 +63,8 @@ the script replaces the current location with the YouTube home route.
 
 This redirect is performed in the browser. It does not delete Studio or upload functionality from YouTube.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript starts after document idle.
@@ -65,6 +73,8 @@ This redirect is performed in the browser. It does not delete Studio or upload f
 4. Matching elements receive the hiding class.
 5. A MutationObserver scans elements added later.
 6. If the current path is a supported creator route, the script redirects to the home page.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -101,6 +111,8 @@ The userscript targets `www.youtube.com`.
 
 It depends on YouTube's current link routes, aria-label/title attributes and visible text. The creator interface may change its wording or navigation structure.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Text matching:** Broad keyword matching can hide unrelated elements containing the configured terms.
@@ -109,6 +121,8 @@ It depends on YouTube's current link routes, aria-label/title attributes and vis
 4. **Browser-side only:** The script does not change account permissions or server-side access.
 5. **No settings panel:** The current version does not expose an allowlist or per-control configuration.
 6. **No persistent preferences:** No user settings are stored.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -155,6 +169,8 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube İzleyici Modu` |
@@ -165,9 +181,11 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Viewer_Mode` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js` |
 
 ### Browser APIs and DOM Integration
 

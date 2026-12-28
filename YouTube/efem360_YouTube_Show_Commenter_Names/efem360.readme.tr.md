@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -34,6 +38,8 @@ Meta veriler şunları içerir:
 
 Açıklama, desteklenen canlı sohbet bağlamlarını da belirtir. Bazı kimlik, kalıcılık ve gömülü sayfalar userscript meta verileriyle açıkça hariç tutulmuştur.
 
+<a id="guide-features"></a>
+
 ## Temel Özellikler
 
 - Desteklenen yorumcu ve sohbet yazarı etiketlerini algılar.
@@ -53,6 +59,8 @@ Açıklama, desteklenen canlı sohbet bağlamlarını da belirtir. Bazı kimlik,
 6. Sayfa değiştikçe yeni oluşturulan yorum veya sohbet girdilerini işler.
 
 Script yazar etiketinin görünümünü değiştirir. Kanalın gerçek handle değerini veya hesap kimliğini değiştirmez.
+
+<a id="guide-installation"></a>
 
 ## Kurulum
 
@@ -90,6 +98,8 @@ Userscript YouTube, YouTube Music ve YouTube Studio alanlarını hedefler. Belir
 
 Seçicileri ve veri çıkarımı mevcut yorum, sohbet ve yazar DOM yapılarına bağlıdır. Yalnızca handle gösteren ve kanal adı bilgisi sunmayan bir sayfada güvenilir dönüşüm yapılamaz.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Veri kullanılabilirliği:** Kanal adı sayfada bulunmalı veya sayfanın sunduğu veriden çıkarılabilmelidir.
@@ -98,6 +108,8 @@ Seçicileri ve veri çıkarımı mevcut yorum, sohbet ve yazar DOM yapılarına 
 4. **Yalnızca sunum:** Script kanalları yeniden adlandırmaz veya hesap kimliğini değiştirmez.
 5. **Harici sorgu yoktur:** Eksik adları ayrı bir servisten getirmez.
 6. **Hariç tutulan sayfalar:** Meta veriler belirli kimlik ve gömülü bağlamları kapsam dışı bırakır.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -144,6 +156,8 @@ Bu belge mevcut meta verileri ve belgelenen davranışı açıklar. Her YouTube,
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Yorumcu İsimlerini Göster` |
@@ -152,11 +166,13 @@ Bu belge mevcut meta verileri ve belgelenen davranışı açıklar. Her YouTube,
 | Hariç tutulan adresler | `https://www.youtube.com/persist_identity`<br>`https://studio.youtube.com/persist_identity`<br>`https://studio.youtube.com/ytscframe`<br>`https://www.youtube.com/embed/*` |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Show_Commenter_Names` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Commenter_Names/efem360-YouTube-Show-Commenter-Names.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Commenter_Names/efem360-YouTube-Show-Commenter-Names.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

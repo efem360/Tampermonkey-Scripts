@@ -12,6 +12,10 @@
 
 **Bakımını yürüten Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube akışlarında, arama sonuçlarında veya yorumlarda gezinirken bir kana
 efem360 YouTube Abone Olunan Kanal Vurgulayıcı, abonelik kayıtlarını tutar ve eşleşen kanal bağlantılarını yeşil renkle vurgular. Kanal kimliği, kullanıcı adı ve kanal adı üzerinden eşleştirme yapabilir; öncelikli tanımlayıcı kanal kimliğidir.
 
 Kaynak kodu GitHub Gist üzerinden senkronizasyon ve userscript menü arayüzü içerir. Senkronizasyonu etkinleştirmeden önce yapılandırılmış Gist kaynağını ve izinleri inceleyin.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -72,6 +78,8 @@ Bir kanal bağlantısı bulunduğunda:
 
 Script yalnızca bağlantı sunumunu değiştirir. Kanala abone olmaz, aboneliği değiştirmez veya kanalın gerçek adını değiştirmez.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Tanımlı GM API'lerini destekleyen bir userscript yöneticisi kurup etkinleştirin.
@@ -111,6 +119,8 @@ Script `www.youtube.com` alan adını hedefler ve çerçeveleri hariç tutar.
 
 YouTube'un mevcut kanal bağlantılarına ve sayfa renderer'larına bağlıdır. Bazı sayfalar kanal kimliği, bazıları yalnızca handle veya görünen ad sunabilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Tanımlayıcı kullanılabilirliği:** Vurgulama için sayfadan kanal verisi çıkarılabilmelidir.
@@ -120,6 +130,8 @@ YouTube'un mevcut kanal bağlantılarına ve sayfa renderer'larına bağlıdır.
 5. **Renderer farklılıkları:** Arama, yorumlar, akışlar ve diğer alanlar kanal bağlantılarını farklı gösterebilir.
 6. **Abonelik değiştirmez:** Script yalnızca vurgular; abone olmaz veya abonelikten çıkmaz.
 7. **Eksiksiz eşleşme garantisi yoktur:** Tanınabilir kanal verisi olmayan bağlantılar vurgulanmayabilir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -166,19 +178,23 @@ Kaynak kodu, özgün abone olunan kanal denetleyici projesiyle ilişkili harici 
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Abone Kanal Vurgulayıcı` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `GM_setValue`<br>`GM_getValue`<br>`GM_addValueChangeListener`<br>`GM_registerMenuCommand`<br>`GM_xmlhttpRequest`<br>`GM_info` |
 | Harici bağlantı izinleri | `gist.github.com`<br>`gist.githubusercontent.com` |
-| Harici bağımlılıklar | Not declared |
+| Harici bağımlılıklar | Belirtilmemiş |
 | Çerçeve kapsamı | `@noframes` |
-| Enjeksiyon bağlamı | Not declared |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Subscribed_Channel_Highlighter` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Subscribed_Channel_Highlighter/efem360-YouTube-Subscribed-Channel-Highlighter.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Subscribed_Channel_Highlighter/efem360-YouTube-Subscribed-Channel-Highlighter.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ Members-only videos can appear in YouTube feeds, search results, playlists and r
 efem360 YouTube Hide Members-Only Videos scans supported video-card structures for a recognizable Members-only badge and hides the matching card.
 
 The script changes the visible page layout only. It does not grant channel membership, unlock restricted playback, or change the viewer's account permissions.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -43,6 +49,8 @@ For each candidate card, the script checks the relevant badge area for recognize
 
 The exact renderer coverage depends on the current source selectors and the markup YouTube provides.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript starts at `document-start`.
@@ -53,6 +61,8 @@ The exact renderer coverage depends on the current source selectors and the mark
 6. A MutationObserver processes cards inserted during scrolling, navigation and feed updates.
 
 The script does not need to retrieve membership data from an external service. It uses the badge information already rendered by YouTube.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -92,6 +102,8 @@ The script matches desktop and mobile YouTube web domains.
 
 It depends on YouTube's current renderer names, badge text, accessibility labels and page-container structure. A new card renderer or a changed badge label may not be recognized until the script is updated.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Badge-dependent:** A card is hidden only when the script can recognize the Members-only label.
@@ -101,6 +113,8 @@ It depends on YouTube's current renderer names, badge text, accessibility labels
 5. **Language variation:** Badge wording may differ by interface language or future YouTube changes.
 6. **Dynamic content:** Newly inserted cards must be observed and processed.
 7. **Visual filtering only:** Hiding a card does not remove the video from YouTube or change its availability.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -148,6 +162,8 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Katıla Özel Videoları Gizle` |
@@ -158,9 +174,11 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js` |
 
 ### Browser APIs and DOM Integration
 

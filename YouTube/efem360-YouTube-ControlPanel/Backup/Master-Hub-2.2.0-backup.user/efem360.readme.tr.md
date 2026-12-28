@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -35,6 +39,8 @@ Bu klasör 2.2.0 tarihsel yedeğini korur. Değiştirmeyin; yalnızca aynı sür
 Özgün merkezi paneli, modül durumu depolamasını ve Return YouTube Dislike entegrasyonunu içeren korunmuş 2.2.0 anlık görüntüsü.
 
 Bu dosya belirli bir sürümün anlık görüntüsüdür. Başka bir Master Hub sürümünün yerine geçen dosya olarak değerlendirilmemelidir.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -87,6 +93,8 @@ Bu servis bağımsız beğenmeme bilgisi sağlar. Dönen değerler resmî YouTub
 
 Script sayfa işlemleri için YouTube bağlantısı da tanımlar. Kurulumdan önce kaynak kodundaki güncel istek yollarını ve izinleri inceleyin.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Tanımlı GM API'lerini destekleyen bir userscript yöneticisi kurup etkinleştirin.
@@ -132,6 +140,8 @@ Script YouTube masaüstü ve mobil web sayfalarını hedefler. Gömülü oynatı
 
 YouTube'un mevcut DOM yapısına, oynatıcı kontrollerine, gezinme yaşam döngüsüne ve Return YouTube Dislike kullanılabilirliğine bağlıdır.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Eski sürüm:** 2.2.0, Master Hub'ın en yeni nesli değildir.
@@ -141,6 +151,8 @@ YouTube'un mevcut DOM yapısına, oynatıcı kontrollerine, gezinme yaşam döng
 5. **Tahmini beğenmeme:** Dönen değerler resmî YouTube sayıları değildir.
 6. **Trusted Types:** Geçiş politikası sıkı güvenlik ortamlarında incelenmelidir.
 7. **Modül kapsamı:** Yalnızca bu 2.2.0 kaynak dosyasında bulunan modüller kullanılabilir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -193,6 +205,8 @@ Bu belge 2.2.0 kaynak meta verilerini ve belgelenen mimariyi açıklar. Her mod�
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `YouTube Kontrol Merkezi • Master Hub` |
@@ -202,10 +216,12 @@ Bu belge 2.2.0 kaynak meta verilerini ve belgelenen mimariyi açıklar. Her mod�
 | Çalıştırma aşaması | `document-end` |
 | İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM.xmlHttpRequest` |
 | Harici bağlantı izinleri | `returnyoutubedislikeapi.com`<br>`youtube.com` |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.2.0-backup.user` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.2.0-backup.user/Master-Hub-2.2.0-backup.user.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.2.0-backup.user/Master-Hub-2.2.0-backup.user.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

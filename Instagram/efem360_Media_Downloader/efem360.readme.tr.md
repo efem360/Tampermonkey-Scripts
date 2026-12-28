@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Teknik Mimari](#guide-implementation) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ efem360 Instagram Medya İndirici, desteklenen Instagram gönderilerinin işlem 
 Script ayrı bir medya arama sitesi kullanmaz. Instagram'ın kendi gömülü sayfa verilerinden ve tarayıcıda gözlemlenen JSON yanıtlarından medya adreslerini belirlemeye çalışır; ardından sayfada zaten bulunan medya öğelerini yedek yöntem olarak kullanır.
 
 Mevcut uygulama gönderiler ve Reels ile ilişkili fotoğraf ve videolara odaklanır. Kaynakta hikâye ve profil fotoğrafı adreslerini kaydeden dahili yapılar da bulunur; ancak bu sürüm bu medya türleri için kullanıcıya açık indirme kontrolleri sunmaz.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -94,6 +100,8 @@ Reels adreslerinde script, satır içi işlem düğmesinin eklenip eklenemediği
 
 Sayfa Reels rotasından çıktığında veya satır içi kontrol kullanılabilir hâle geldiğinde kayan düğme kaldırılır.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Bir userscript yöneticisi kurup etkinleştirin.
@@ -115,6 +123,8 @@ Sayfa Reels rotasından çıktığında veya satır içi kontrol kullanılabilir
 | Ağ izin listesi | `instagram.com`, `cdninstagram.com`, `fbcdn.net` |
 | Çerçeve davranışı | `@noframes` |
 | Tanımlı harici kütüphane | Yok |
+
+<a id="guide-implementation"></a>
 
 ## Teknik Mimari
 
@@ -169,6 +179,8 @@ Scriptin davranışı Instagram'ın kendi veri toplama faaliyetlerinin veya medy
 8. **Site değişiklikleri:** Instagram JSON yapılarını, medya alanlarını, işlem satırı işaretlemesini ve erişilebilirlik etiketlerini değiştirebilir.
 9. **Çözümleme garantisi yoktur:** Henüz yüklenmemiş veya gözlemlenen yanıtlarda bulunmayan medya script tarafından çözümlenemeyebilir.
 
+<a id="guide-troubleshooting"></a>
+
 ## Sorun Giderme
 
 **İndirme düğmesi görünmüyor**
@@ -218,19 +230,23 @@ Bu belge kaynak uygulamayı ve tanımlı izinleri açıklar. Her Instagram medya
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 Instagram Medya İndirici` |
 | Sürüm | `2.6.0` |
 | Eşleşen adresler | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
 | İzinler | `unsafeWindow`<br>`GM_openInTab`<br>`GM_download`<br>`GM_setClipboard` |
 | Harici bağlantı izinleri | `instagram.com`<br>`cdninstagram.com`<br>`fbcdn.net` |
-| Harici bağımlılıklar | Not declared |
+| Harici bağımlılıklar | Belirtilmemiş |
 | Çerçeve kapsamı | `@noframes` |
-| Enjeksiyon bağlamı | Not declared |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Media_Downloader` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Media_Downloader/efem360-Instagram-Media-Downloader.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Media_Downloader/efem360-Instagram-Media-Downloader.js` |
 
 ### Kaynakta Kullanılan Tarayıcı API'leri
 

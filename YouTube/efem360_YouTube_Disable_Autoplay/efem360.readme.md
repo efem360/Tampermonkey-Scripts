@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube can start playback automatically in several contexts, including playlist
 efem360 YouTube Disable Autoplay monitors supported player and preview elements and attempts to prevent those items from starting without an explicit user action.
 
 The script is not a universal browser-level autoplay blocker. Its behavior is limited to the YouTube page elements and playback paths covered by its source code.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -46,6 +52,8 @@ The current userscript description identifies these scenarios:
 
 Other video playback contexts may not be covered by the current implementation.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 The script starts after YouTube's document-idle stage and establishes an observer for matching elements.
@@ -55,6 +63,8 @@ When relevant elements are added to the page, the observer checks them against t
 This approach is necessary because YouTube frequently replaces or appends page elements while scrolling and navigating without a full page reload.
 
 The script attempts to prevent supported autoplay paths. It does not remove the video element or disable the browser's media engine.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -91,6 +101,8 @@ The metadata targets `www.youtube.com`. The script relies on YouTube's current p
 
 Because YouTube uses a dynamic single-page application, the relevant elements can be replaced after initial page load. The observer is intended to process such changes.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Scenario-specific:** Only autoplay paths covered by the source are handled.
@@ -99,6 +111,8 @@ Because YouTube uses a dynamic single-page application, the relevant elements ca
 4. **User-initiated playback:** The script is intended to prevent automatic starts, not to disable normal playback after a user action.
 5. **No configuration panel:** The current version does not expose per-context enable/disable settings.
 6. **No guarantee of complete coverage:** New YouTube autoplay paths may not be recognized.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -144,6 +158,8 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Otomatik Oynatmayı Kapat` |
@@ -154,9 +170,11 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Disable_Autoplay` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js` |
 
 ### Browser APIs and DOM Integration
 

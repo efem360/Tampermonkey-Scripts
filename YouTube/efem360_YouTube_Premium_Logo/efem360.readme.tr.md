@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -21,6 +25,8 @@
 YouTube logosu standart ve Premium markalama biçimlerinde farklı görsel tasarımlar kullanır. Bu userscript, sayfa kullanıcının oturum açtığını gösterdiğinde logo çizimini Premium tarzı görünümle değiştirir.
 
 Bu yalnızca görsel bir değişikliktir. YouTube Premium aboneliği sağlamaz, reklamları kaldırmaz, Premium oynatma özelliklerinin kilidini açmaz ve hesap haklarını değiştirmez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -50,6 +56,8 @@ Algılama, YouTube'un mevcut hesap ve logo işaretlemesine bağlıdır.
 6. MutationObserver, YouTube'un yeniden oluşturduğu logo öğelerini izler ve gerektiğinde görsel değişikliği tekrar uygular.
 
 Script sayfanın logo işaretlemesini değiştirir; hesap veya abonelik verisini değiştirmez.
+
+<a id="guide-installation"></a>
 
 ## Kurulum
 
@@ -92,6 +100,8 @@ Script `www.youtube.com` alan adını hedefler ve mevcut logo SVG'sine, hesap/av
 
 YouTube logo renderer'ını veya hesap kontrollerini değiştirebilir. Bu değişiklikler logo dönüşümünün uygulanmasını engelleyebilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Yalnızca görsel:** Premium erişimi sağlamaz.
@@ -100,6 +110,8 @@ YouTube logo renderer'ını veya hesap kontrollerini değiştirebilir. Bu deği�
 4. **Abonelik kontrolü yoktur:** Script oturum açılmış hesabın gerçekten Premium sahibi olup olmadığını doğrulamaz.
 5. **Trusted Types davranışı:** Geçiş politikası korumayı zayıflatabilir ve incelenmelidir.
 6. **Yapılandırma yoktur:** Mevcut sürüm ayar paneli sunmaz.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -147,19 +159,23 @@ Bu belge mevcut kaynak meta verilerini ve açıklanan uygulamayı açıklar. Her
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Premium Logo` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Premium_Logo` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Premium_Logo/efem360-YouTube-Premium-Logo.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Premium_Logo/efem360-YouTube-Premium-Logo.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -34,6 +38,8 @@ The metadata includes:
 
 The description also identifies supported live-chat contexts. Certain identity, persistence and embedded pages are explicitly excluded by the userscript metadata.
 
+<a id="guide-features"></a>
+
 ## Main Features
 
 - Detects supported commenter and chat author labels.
@@ -42,6 +48,8 @@ The description also identifies supported live-chat contexts. Certain identity, 
 - Observes DOM changes through a MutationObserver-based element watcher.
 - Supports the listed YouTube, Music and Studio hosts.
 - Avoids requiring an external channel-name API.
+
+<a id="guide-implementation"></a>
 
 ## How It Works
 
@@ -53,6 +61,8 @@ The description also identifies supported live-chat contexts. Certain identity, 
 6. Newly rendered comments or chat entries are processed as the page changes.
 
 The script changes the visible author label. It does not change the channel's actual handle or account identity.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -90,6 +100,8 @@ The userscript targets YouTube, YouTube Music and YouTube Studio. It excludes sp
 
 Its selectors and data extraction depend on the current comment, chat and author DOM structures. A page that exposes only a handle and no channel-name data cannot be converted reliably.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Data availability:** A channel name must be present or derivable from data already exposed to the page.
@@ -98,6 +110,8 @@ Its selectors and data extraction depend on the current comment, chat and author
 4. **Presentation only:** The script does not rename channels or change account identity.
 5. **No external lookup:** It does not retrieve missing names from a separate service.
 6. **Excluded pages:** The metadata excludes selected identity and embedded contexts.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -144,6 +158,8 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Yorumcu İsimlerini Göster` |
@@ -154,9 +170,11 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Show_Commenter_Names` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Commenter_Names/efem360-YouTube-Show-Commenter-Names.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Commenter_Names/efem360-YouTube-Show-Commenter-Names.js` |
 
 ### Browser APIs and DOM Integration
 

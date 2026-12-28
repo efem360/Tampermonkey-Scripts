@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ Instagram's native video interface does not always provide the seeking precision
 efem360 Instagram Video Scrub Bar attaches a custom control bar to eligible video containers. It provides a draggable timeline, current/total time feedback, buffered-progress indication, playback-rate selection, and keyboard seeking for the active video.
 
 The script modifies the browser-side video controls. It does not download videos, change account settings, or send media to an external service.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -96,6 +102,8 @@ The script uses pointer interaction for the custom timeline and handles events i
 
 The active-video reference is used for keyboard seeking. When the page changes or a video is replaced, the script's discovery and binding logic must identify the current eligible element.
 
+<a id="guide-installation"></a>
+
 ## Installation
 
 1. Install and enable a userscript manager.
@@ -142,6 +150,8 @@ The metadata matches the Instagram web domains and excludes frames. The source t
 
 The implementation depends on Instagram's current video containers, page routes, and DOM structure. Changes to those structures may affect where the control bar appears or whether a video is recognized.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **DOM dependency:** Instagram can change video wrappers and element placement.
@@ -151,6 +161,8 @@ The implementation depends on Instagram's current video containers, page routes,
 5. **No persistent settings:** The current documentation does not describe a saved speed preference or configuration panel.
 6. **Dynamic page behavior:** Route changes and lazy-loaded videos require the discovery logic to run successfully.
 7. **No external playback engine:** The script controls Instagram's existing HTML video elements; it does not replace the player.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -207,6 +219,8 @@ Developed by **Kemal Kalender (efem360)**. See the repository license and usersc
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 Instagram Sürükleme Çubuğu` |
@@ -220,6 +234,8 @@ Developed by **Kemal Kalender (efem360)**. See the repository license and usersc
 | Frame scope | `@noframes` |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Video_Scrub_Bar` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js` |
 
 ### Browser APIs Used in the Source
 

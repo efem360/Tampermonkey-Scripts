@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -32,9 +36,11 @@ Bu bağımsız 2.4.0-preview sürümüdür. Eski bir sürümdür ve aynı sayfa 
 
 Bu, 2.3.3 tabanlı ayrı bir geliştirme önizlemesidir; kararlı sürüm değildir. Kararlı userscript 2.3.3 olarak kalır. Modül durumu ve sayfa kontrolleri çakışabileceğinden iki sürümü birlikte kurmayın.
 
-Mevcut modül kimliklerini ve saklanan ayar anahtarlarını korurken 320px kompakt panel, modül araması, yalnızca etkin modüller filtresi, etkin/toplam sayacı ve modül bilgi/ayar kontrolleri ekler. Statik node --check kontrolü geçti; canlı tarayıcı testi yapılmadı. Temizleme, asenkron hata sınırları, Trusted Types, alan adı davranışı ve mobil düzen inceleme bekliyor.
+Mevcut modül kimliklerini ve saklanan ayar anahtarlarını korurken duyarlı modül ızgarası, modül araması, yalnızca etkin modüller filtresi, etkin/toplam sayacı ve modül bilgi/ayar kontrolleri ekler. JavaScript sözdizimi ve Chromium test sayfası kontrolleri geçti. Canlı YouTube testi bekliyor. Temizleme, asenkron hata sınırları, Trusted Types, alan adı davranışı inceleme bekliyor.
 
 Bu dosya belirli bir sürümün anlık görüntüsüdür. Başka bir Master Hub sürümünün yerine geçen dosya olarak değerlendirilmemelidir.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -87,6 +93,8 @@ Bu servis bağımsız beğenmeme bilgisi sağlar. Dönen değerler resmî YouTub
 
 Script sayfa işlemleri için YouTube bağlantısı da tanımlar. Kurulumdan önce kaynak kodundaki güncel istek yollarını ve izinleri inceleyin.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Tanımlı GM API'lerini destekleyen bir userscript yöneticisi kurup etkinleştirin.
@@ -133,6 +141,8 @@ Script YouTube masaüstü ve mobil web sayfalarını hedefler. Gömülü oynatı
 
 YouTube'un mevcut DOM yapısına, oynatıcı kontrollerine, gezinme yaşam döngüsüne ve Return YouTube Dislike kullanılabilirliğine bağlıdır.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Eski sürüm:** 2.4.0-preview, Master Hub'ın en yeni nesli değildir.
@@ -142,6 +152,8 @@ YouTube'un mevcut DOM yapısına, oynatıcı kontrollerine, gezinme yaşam döng
 5. **Tahmini beğenmeme:** Dönen değerler resmî YouTube sayıları değildir.
 6. **Trusted Types:** Geçiş politikası sıkı güvenlik ortamlarında incelenmelidir.
 7. **Modül kapsamı:** Yalnızca bu 2.4.0-preview kaynak dosyasında bulunan modüller kullanılabilir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -184,7 +196,7 @@ Bu belge 2.4.0-preview kaynak meta verilerini ve belgelenen mimariyi açıklar. 
 
 | Sürüm | Açıklama |
 |---|---|
-| 2.4.0-preview | Mevcut modül kimliklerini ve saklanan ayar anahtarlarını korurken 320px kompakt panel, modül araması, yalnızca etkin modüller filtresi, etkin/toplam sayacı ve modül bilgi/ayar kontrolleri ekler. Statik node --check kontrolü geçti; canlı tarayıcı testi yapılmadı. Temizleme, asenkron hata sınırları, Trusted Types, alan adı davranışı ve mobil düzen inceleme bekliyor. |
+| 2.4.0-preview | Mevcut modül kimliklerini ve saklanan ayar anahtarlarını korurken duyarlı modül ızgarası, modül araması, yalnızca etkin modüller filtresi, etkin/toplam sayacı ve modül bilgi/ayar kontrolleri ekler. JavaScript sözdizimi ve Chromium test sayfası kontrolleri geçti. Canlı YouTube testi bekliyor. Temizleme, asenkron hata sınırları, Trusted Types, alan adı davranışı inceleme bekliyor. |
 
 ## Lisans ve Atıf
 
@@ -194,19 +206,23 @@ Bu belge 2.4.0-preview kaynak meta verilerini ve belgelenen mimariyi açıklar. 
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
-| Script adı | `YouTube Kontrol Merkezi • Master Hub`<br>`efem360 YouTube Abone Kanal Vurgulayıcı`<br>`efem360 YouTube Abonelik Filtresi`<br>`efem360 YouTube Canlı Sohbeti Varsayılan Olarak Gizle`<br>`efem360 YouTube Hız Kontrol Paneli`<br>`efem360 YouTube Katıla Özel Videoları Gizle`<br>`efem360 YouTube Kompakt İzleme Görünümü`<br>`efem360 YouTube Music Kontrol Merkezi`<br>`efem360 YouTube Otomatik Oynatmayı Kapat`<br>`efem360 YouTube Otomatik Özetleyici`<br>`efem360 YouTube Premium Logo`<br>`efem360 YouTube Yapay Zeka İçerik Filtresi`<br>`efem360 YouTube Yorumcu İsimlerini Göster` |
-| Sürüm | `2.4.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0` |
-| Eşleşen adresler | `https://www.youtube.com/*`<br>`https://m.youtube.com/*`<br>`https://music.youtube.com/*`<br>`https://studio.youtube.com/*`<br>`https://www.youtube.com/*`<br>`*://*.youtube.com/*`<br>`*://*.youtube-nocookie.com/*`<br>`https://www.youtube.com/*`<br>`https://www.youtube.com/*`<br>`https://www.youtube.com/*`<br>`https://m.youtube.com/*`<br>`https://www.youtube.com/*`<br>`https://music.youtube.com/*`<br>`https://www.youtube.com/*`<br>`*://www.youtube.com/*`<br>`*://youtube.com/*`<br>`*://m.youtube.com/*`<br>`now covers all YouTube pages so the script stays alive across`<br>`https://www.youtube.com/*`<br>`https://www.youtube.com/*`<br>`https://m.youtube.com/*`<br>`https://www.youtube.com/*`<br>`https://music.youtube.com/*`<br>`https://studio.youtube.com/*` |
-| Hariç tutulan adresler | `*://*.youtube.com/embed/*`<br>`*://*.youtube.com/live_chat*`<br>`https://www.youtube.com/embed/*`<br>`https://www.youtube.com/persist_identity`<br>`https://studio.youtube.com/persist_identity`<br>`https://studio.youtube.com/ytscframe`<br>`https://www.youtube.com/embed/*` |
-| Çalıştırma aşaması | `document-start`<br>`document-idle`<br>`document-idle`<br>`document-start`<br>`document-idle`<br>`document-start`<br>`document-idle`<br>`document-start`<br>`document-idle`<br>`document-idle`<br>`document-idle`<br>`document-start`<br>`document-idle` |
-| İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM_addValueChangeListener`<br>`GM_info`<br>`unsafeWindow`<br>`GM.xmlHttpRequest`<br>`GM_setValue`<br>`GM_getValue`<br>`GM_addValueChangeListener`<br>`GM_registerMenuCommand`<br>`GM_xmlhttpRequest`<br>`GM_info`<br>`GM_setValue`<br>`GM_getValue`<br>`unsafeWindow`<br>`none`<br>`none`<br>`none`<br>`none`<br>`none`<br>`none`<br>`none`<br>`none`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand`<br>`GM_addStyle`<br>`none` |
-| Harici bağlantı izinleri | `returnyoutubedislikeapi.com`<br>`youtube.com`<br>`gist.github.com`<br>`gist.githubusercontent.com`<br>`gist.github.com`<br>`gist.githubusercontent.com` |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | `@noframes` |
-| Enjeksiyon bağlamı | `page` |
-| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/releases/Master-Hub-2.4.0-preview`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Abone%20Kanal%20Vurgulay%C4%B1c%C4%B1.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Abonelik%20Filtresi.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Canl%C4%B1%20Sohbeti%20Varsay%C4%B1lan%20Olarak%20Gizle.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20H%C4%B1z%20Kontrol%20Paneli.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Kat%C4%B1la%20%C3%96zel%20Videolar%C4%B1%20Gizle.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Kompakt%20%C4%B0zleme%20G%C3%B6r%C3%BCn%C3%BCm%C3%BC.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Music%20Kontrol%20Merkezi.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Otomatik%20Oynatmay%C4%B1%20Kapat.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Otomatik%20%C3%96zetleyici.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Premium%20Logo.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Yapay%20Zeka%20%C4%B0%C3%A7erik%20Filtresi.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Yorumcu%20%C4%B0simlerini%20G%C3%B6ster.js` |
+| Script adı | `YouTube Kontrol Merkezi • Master Hub` |
+| Sürüm | `2.4.0` |
+| Eşleşen adresler | `https://www.youtube.com/*`<br>`https://m.youtube.com/*`<br>`https://music.youtube.com/*`<br>`https://studio.youtube.com/*` |
+| Hariç tutulan adresler | `*://*.youtube.com/embed/*`<br>`*://*.youtube.com/live_chat*` |
+| Çalıştırma aşaması | `document-start` |
+| İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM_addValueChangeListener`<br>`GM_info`<br>`unsafeWindow`<br>`GM.xmlHttpRequest` |
+| Harici bağlantı izinleri | `returnyoutubedislikeapi.com`<br>`youtube.com`<br>`gist.github.com`<br>`gist.githubusercontent.com` |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/releases/Master-Hub-2.4.0-preview` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/releases/Master-Hub-2.4.0-preview/Master-Hub-2.4.0-preview.user.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/releases/Master-Hub-2.4.0-preview/Master-Hub-2.4.0-preview.user.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 
@@ -218,7 +234,7 @@ Kaynakta tanımlanan örnek DOM seçicileri: `#autoLikerMarker`, `.ytp-progress-
 
 Kaynakta sabit anahtarla kullanılan depolama adları: `autoLiker_percent`, `autoLiker_debug`, `autoLiker_liked`, `blacklist_pro_data`, `savedwhites_pro`, `timer_pro`, `hidecomments_pro`, `enablepause_pro`, `hideshorts_pro`, `showbuttons_pro`, `shorts_gecikme`, `yt_subs_only_mode`, `yt_subs_db_v3`, `yt_subs_list`, `yt_auto_sync`, `yt_sync_return_url`, `slopout_`
 
-İzin verilen harici ana makineler: `returnyoutubedislikeapi.com`<br>`youtube.com`<br>`gist.github.com`<br>`gist.githubusercontent.com`<br>`gist.github.com`<br>`gist.githubusercontent.com`.
+Kurulumda verilen ağ izinleri yukarıdaki tabloda listelenir.
 Meta veride `@require` bağımlılığı tanımlanmamıştır.
 
 ### Manuel Doğrulama ve Bakım

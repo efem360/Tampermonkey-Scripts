@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube izleme sayfasında önerilen videolar yan sütunda gösterilir. YouTube'
 efem360 YouTube Kompakt İzleme Görünümü, öneri kartlarının görsel kapladığı alanı azaltmak ve başlıklarını daha kompakt hâle getirmek için CSS düzenlemeleri uygular.
 
 Script yalnızca sunumu değiştirir. Video oynatımını, önerileri, izleme geçmişini, hesap ayarlarını veya ağ isteklerini değiştirmez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -55,6 +61,8 @@ Kesin görsel sonuç YouTube'un mevcut öneri renderer'ına ve kullanılabilir e
 4. Tarayıcı kuralları eşleşen öğelere uygular.
 
 Scriptin veri alması veya video oynatımını gözlemlemesi gerekmez.
+
+<a id="guide-installation"></a>
 
 ## Kurulum
 
@@ -91,6 +99,8 @@ Userscript `www.youtube.com` ile eşleşir ve masaüstü izleme sayfasının ön
 
 Seçiciler YouTube'un mevcut küçük resim ve lockup metadata yapılarına bağlıdır. Mobil YouTube ve gömülü oynatıcı sayfaları desteklenen eşleşmeler arasında tanımlanmamıştır.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **İzleme sayfası kapsamı:** Hedef masaüstü izleme sayfasıdır; YouTube'un bütün alanları değildir.
@@ -99,6 +109,8 @@ Seçiciler YouTube'un mevcut küçük resim ve lockup metadata yapılarına bağ
 4. **Yalnızca görsel davranış:** YouTube'un hangi videoları önerdiğini değiştirmez.
 5. **Yapılandırma yoktur:** Mevcut sürüm küçük resim veya yazı boyutu kontrolü sunmaz.
 6. **Kalıcı ayar yoktur:** Kullanıcı tarafından seçilen düzen tercihi saklanmaz.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -145,19 +157,23 @@ Bu belge mevcut kaynak meta verilerini ve CSS davranışını açıklar. Her You
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Kompakt İzleme Görünümü` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Compact_Watch_Layout` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Compact_Watch_Layout/efem360-YouTube-Compact-Watch-Layout.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Compact_Watch_Layout/efem360-YouTube-Compact-Watch-Layout.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

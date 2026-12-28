@@ -29,6 +29,8 @@ Whether you are collecting visual references, examining image sources, or openin
 
 **Open Original Images. One Click Away.**
 
+[Türkçe](./efem360.readme.tr.md)
+
 </div>
 
 ---
@@ -801,19 +803,23 @@ Developed by **Kemal Kalender**
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
-| Script name | Not declared |
-| Version | Not declared |
-| Matched URLs | Not declared |
+| Script name | `Google Images Quick Viewer` |
+| Version | `1.1` |
+| Matched URLs | `*://www.google.com/*`<br>`*://www.google.com.tr/*`<br>`*://google.com/*`<br>`*://google.com.tr/*`<br>`*://*.google.*/search*` |
 | Excluded URLs | Not declared |
-| Execution stage | Not declared |
-| Grants | Not declared |
+| Execution stage | `document-idle` |
+| Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule declared |
+| Frame scope | Not declared |
 | Injection context | Not declared |
-| Project homepage | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Google-Images-Quick-View-Button` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js` |
 
 ### Browser APIs Used in the Source
 

@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -24,6 +28,8 @@ efem360 YouTube Picture-in-Picture Control disables PiP on video elements found 
 
 The script does not disable normal video playback or change playback quality.
 
+<a id="guide-features"></a>
+
 ## Main Features
 
 - Sets `disablePictureInPicture` on existing video elements.
@@ -32,6 +38,8 @@ The script does not disable normal video playback or change playback quality.
 - Uses a MutationObserver to inspect newly added elements and descendants.
 - Hides the YouTube player PiP button through CSS.
 - Requires no configuration panel or persistent settings.
+
+<a id="guide-implementation"></a>
 
 ## How It Works
 
@@ -42,6 +50,8 @@ The script does not disable normal video playback or change playback quality.
 5. It injects a CSS rule that hides `.ytp-pip-button`.
 
 The implementation uses the browser's video-element PiP property and attribute, alongside YouTube's player-button styling.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -78,6 +88,8 @@ The script matches `www.youtube.com`. It relies on browser support for the HTML 
 
 Other websites and native browser PiP controls outside the matching YouTube page are not targeted.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Browser support:** PiP behavior depends on browser implementation.
@@ -86,6 +98,8 @@ Other websites and native browser PiP controls outside the matching YouTube page
 4. **Page scope:** The script targets YouTube's video elements, not all browser media.
 5. **No settings:** The current version does not provide an on/off control within the page.
 6. **Native browser behavior:** The script cannot guarantee control over every browser-level PiP entry point.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -129,6 +143,8 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Resim İçinde Resim Kontrolü` |
@@ -139,9 +155,11 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Picture_in_Picture_Control` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Picture_in_Picture_Control/efem360-YouTube-Picture-in-Picture-Control.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Picture_in_Picture_Control/efem360-YouTube-Picture-in-Picture-Control.js` |
 
 ### Browser APIs and DOM Integration
 

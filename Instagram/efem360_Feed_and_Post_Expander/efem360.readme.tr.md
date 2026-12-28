@@ -10,9 +10,13 @@ Script yalnızca sayfa düzenini değiştirir. İçerik indirmez, hesap verileri
 
 [![Platform](https://img.shields.io/badge/Platform-Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/)
 [![Tür](https://img.shields.io/badge/Tür-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
-[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.0-2563EB?style=for-the-badge)](./efem360-Instagram-Feed-and-Post-Expander.js)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.1-2563EB?style=for-the-badge)](./efem360-Instagram-Feed-and-Post-Expander.js)
 
 **Geliştiren Kemal Kalender · efem360**
+
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
 
 </div>
 
@@ -25,6 +29,8 @@ Instagram; akış öğelerini, gönderi ayrıntılarını, açıklamaları, yoru
 efem360 Instagram Akış ve Gönderi Genişletici, seçili maksimum genişlik kurallarını gevşeten ve belirli içerik alanlarını kullanılabilir genişliğe taşıyan bir stil sayfası ekler.
 
 Script yalnızca görsel sunumu değiştirir. Gönderi, açıklama, yorum, profil veya medya verilerinin kendisini değiştirmez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -71,6 +77,8 @@ Ek seçiciler, profil ve tekil gönderi bağlamlarında kullanılan bazı düzen
 
 Stil sayfası sayfaya eklendikten sonra etkin kaldığı için aynı CSS tanımlarını tekrar uygulamak üzere sürekli DOM taraması yapılması gerekmez.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Tarayıcınıza bir userscript yöneticisi kurun.
@@ -86,7 +94,7 @@ Stil sayfası sayfaya eklendikten sonra etkin kaldığı için aynı CSS tanıml
 | Meta veri | Değer |
 |---|---|
 | Site eşleşmeleri | `https://www.instagram.com/*`, `https://instagram.com/*` |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Çalıştırma zamanı | `document-start` |
 | Tanımlı izin | `GM_addStyle` |
 | Çerçeve davranışı | `@noframes` |
@@ -119,6 +127,8 @@ CSS, Instagram'ın mevcut sınıf adlarına, iç içe kapsayıcılarına ve arti
 
 Stil sayfası ayrıca CSS `:has()` ilişkisel seçicisini kullanır. Bu seçiciyi içeren kuralların çalışması için tarayıcının ilgili CSS desteğine sahip olması gerekir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Seçici bağımlılığı:** Instagram sınıfının yeniden adlandırılması veya kaldırılması ilgili kuralın eşleşmesini engelleyebilir.
@@ -128,6 +138,8 @@ Stil sayfası ayrıca CSS `:has()` ilişkisel seçicisini kullanır. Bu seçiciy
 5. **Ayar paneli yoktur:** Mevcut sürümde kullanıcıya açık bir yapılandırma arayüzü bulunmaz.
 6. **Kalıcı tercih yoktur:** Kullanıcının seçtiği düzen ayarları saklanmaz.
 7. **Gelecek uyumluluğu garanti edilmez:** Instagram sınıf adlarını ve düzenini istediği zaman değiştirebilir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -166,6 +178,7 @@ Kaynak kodu incelemesi, Instagram'ın güncel web sitesinde hedeflenen bütün s
 
 | Sürüm | Açıklama |
 |---|---|
+| 1.0.1 | Stil sayfasının yüklenmesini engelleyen JavaScript sözdizimi düzeltildi. |
 | 1.0.0 | Instagram akış, gönderi ve profil içerik alanlarını genişletmek için ilk belgelenmiş stil sayfası. |
 
 ## Lisans ve Atıf
@@ -176,19 +189,23 @@ Kaynak kodu incelemesi, Instagram'ın güncel web sitesinde hedeflenen bütün s
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 Instagram Akış ve Gönderi Genişletici` |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Eşleşen adresler | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
 | İzinler | `GM_addStyle` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
 | Çerçeve kapsamı | `@noframes` |
-| Enjeksiyon bağlamı | Not declared |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Feed_and_Post_Expander` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js` |
 
 ### Kaynakta Kullanılan Tarayıcı API'leri
 

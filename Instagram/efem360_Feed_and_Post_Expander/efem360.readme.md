@@ -10,9 +10,13 @@ The script changes layout constraints only. It does not download content, alter 
 
 [![Platform](https://img.shields.io/badge/Platform-Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/)
 [![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
-[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-Instagram-Feed-and-Post-Expander.js)
+[![Version](https://img.shields.io/badge/Version-1.0.1?style=for-the-badge)](./efem360-Instagram-Feed-and-Post-Expander.js)
 
 **Developed by Kemal Kalender · efem360**
+
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
 
 </div>
 
@@ -25,6 +29,8 @@ Instagram uses width limits and nested containers to position feed items, post d
 efem360 Instagram Feed and Post Expander injects a stylesheet that relaxes selected maximum-width rules and sets selected content areas to use the available width.
 
 The script is presentation-only. It does not change the underlying post, caption, comment, profile, or media data.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -71,6 +77,8 @@ Additional selectors target layout containers used in profile and individual pos
 
 Because the stylesheet remains attached to the page, the script does not need a continuous DOM scan to reapply the same CSS declarations.
 
+<a id="guide-installation"></a>
+
 ## Installation
 
 1. Install a userscript manager in your browser.
@@ -86,7 +94,7 @@ Because the stylesheet remains attached to the page, the script does not need a 
 | Metadata | Value |
 |---|---|
 | Website matches | `https://www.instagram.com/*`, `https://instagram.com/*` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Execution timing | `document-start` |
 | Declared grant | `GM_addStyle` |
 | Frame behavior | `@noframes` |
@@ -119,6 +127,8 @@ The CSS relies on Instagram's current class names, nested containers, and articl
 
 The stylesheet also uses the CSS `:has()` relational selector. Browser support for this selector is required for the rules that contain it to take effect.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Selector dependency:** A renamed or removed Instagram class can prevent a specific rule from matching.
@@ -128,6 +138,8 @@ The stylesheet also uses the CSS `:has()` relational selector. Browser support f
 5. **No settings panel:** The current implementation has no user-facing configuration interface.
 6. **No persistent preferences:** The script does not save user-selected layout settings.
 7. **No guarantee of future compatibility:** Instagram may change its CSS classes and layout at any time.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -166,6 +178,7 @@ A source-level review cannot guarantee that the current Instagram website still 
 
 | Version | Notes |
 |---|---|
+| 1.0.1 | Fixed JavaScript parsing so the stylesheet can load. |
 | 1.0.0 | Initial documented stylesheet for expanding selected Instagram feed, post, and profile content areas. |
 
 ## License and Attribution
@@ -176,10 +189,12 @@ Developed by **Kemal Kalender (efem360)**. See the repository license and the us
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 Instagram Akış ve Gönderi Genişletici` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Matched URLs | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
 | Excluded URLs | Not declared |
 | Execution stage | `document-start` |
@@ -189,6 +204,8 @@ Developed by **Kemal Kalender (efem360)**. See the repository license and the us
 | Frame scope | `@noframes` |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Feed_and_Post_Expander` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js` |
 
 ### Browser APIs Used in the Source
 

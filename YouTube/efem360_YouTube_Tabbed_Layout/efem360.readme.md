@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ The standard YouTube watch page displays the video, description, comments and re
 efem360 YouTube Tabbed Layout places the description, comments and recommendations into a right-side panel with separate tabs. The viewer can switch between these sections without navigating away from the current video.
 
 This is a standalone build. It does not require a remote layout library or a separate application.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -67,6 +73,8 @@ The userscript includes a status window and registers menu commands through the 
 
 It declares functions for reading, writing, deleting and listing stored values, and for observing storage changes. These APIs support its state and management interface.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript starts at `document-start` in the page context.
@@ -78,6 +86,8 @@ It declares functions for reading, writing, deleting and listing stored values, 
 7. When the user selects another tab, it updates the visible panel and saves the new selection.
 
 Because the script moves or reorganizes existing page components, the result depends on YouTube's current DOM structure.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -118,6 +128,8 @@ The metadata includes YouTube desktop, mobile and selected embedded-player hosts
 
 The script depends on the current YouTube description, comments and recommendation containers. YouTube may change their structure or loading lifecycle.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **DOM dependency:** YouTube can change the containers that the script moves into the tab panel.
@@ -127,6 +139,8 @@ The script depends on the current YouTube description, comments and recommendati
 5. **Layout conflicts:** Other scripts or styles that move the same page components can conflict.
 6. **No external resources:** The standalone build does not fetch a remote layout library.
 7. **Responsive variation:** Tab-panel placement may vary with viewport size and YouTube layout changes.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -178,19 +192,23 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Sekmeli Görünüm (Bağımsız)` |
 | Version | `1.0.0` |
 | Matched URLs | `https://www.youtube.com/*`<br>`https://www.youtube.com/embed/*`<br>`https://www.youtube-nocookie.com/embed/*`<br>`https://m.youtube.com/*` |
-| Excluded URLs | `https://www.youtube.com/live_chat*`<br>`https://www.youtube.com/live_chat_replay*`<br>`https://www.youtube.com/persist_identity*`<br>`/^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/` |
+| Excluded URLs | `https://www.youtube.com/live_chat*`<br>`https://www.youtube.com/live_chat_replay*`<br>`https://www.youtube.com/persist_identity*`<br>`/^https?://\S+\.(txt&#124;png&#124;jpg&#124;jpeg&#124;gif&#124;xml&#124;svg&#124;manifest&#124;log&#124;ini)[^\/]*$/` |
 | Execution stage | `document-start` |
 | Grants | `GM_registerMenuCommand`<br>`GM_unregisterMenuCommand`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_deleteValue`<br>`GM_listValues`<br>`GM_addValueChangeListener` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | `@allFrames` |
+| Frame scope | Not declared |
 | Injection context | `page` |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Tabbed_Layout` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js` |
 
 ### Browser APIs and DOM Integration
 

@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ efem360 YouTube Gökkuşağı Teması ve Animasyonlar, YouTube arayüzünün se�
 Stil sayfası oynatıcı kontrollerini, düğmeleri, simgeleri, küçük resimleri ve Beğen ile ilişkili alanları hedefler. Gökkuşağı görünümü oluşturmak için animasyonlu geçişler ve renk gradyanları kullanır.
 
 Script görsel özelleştirmedir. Video oynatımını, hesap işlemlerini, önerileri veya YouTube verilerini değiştirmez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -65,6 +71,8 @@ Görünüm tarayıcının CSS desteğine ve YouTube'un mevcut oynatıcı işaret
 
 Script görsel stil uygulamak için video verisi okumak veya harici servis çağırmak zorunda değildir.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Bir userscript yöneticisi kurup etkinleştirin.
@@ -100,6 +108,8 @@ Userscript YouTube web sayfalarını hedefler ve mevcut oynatıcı, düğme, sim
 
 YouTube CSS sınıflarını ve renderer yapılarını zaman içinde değiştirir. Site güncellemesinden sonra bir seçici eşleşmeyi bırakabilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **CSS seçici bağımlılığı:** Görsel efektler YouTube'un mevcut sınıf ve öğe yapılarına bağlıdır.
@@ -108,6 +118,8 @@ YouTube CSS sınıflarını ve renderer yapılarını zaman içinde değiştirir
 4. **Hareket tercihi:** Azaltılmış hareket davranışı, medya sorgusu ve etkin kaynak uygulamasının tarayıcı desteğine bağlıdır.
 5. **Ayar paneli yoktur:** Mevcut bağımsız sürüm efekt bazında kontrol sunmaz.
 6. **Duyarlı düzen farklılığı:** Efektler oynatıcı boyutuna ve ekran genişliğine göre farklı görünebilir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -154,19 +166,23 @@ Bu belge mevcut kaynak meta verilerini ve stil yaklaşımını açıklar. Her Yo
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Gökkuşağı Teması ve Animasyonlar` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `*://www.youtube.com/*`<br>`*://*.www.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Rainbow_Theme_and_Animations` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Rainbow_Theme_and_Animations/efem360-YouTube-Rainbow-Theme-and-Animations.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Rainbow_Theme_and_Animations/efem360-YouTube-Rainbow-Theme-and-Animations.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

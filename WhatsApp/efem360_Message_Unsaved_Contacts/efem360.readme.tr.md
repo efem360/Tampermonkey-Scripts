@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Teknik Uygulama](#guide-implementation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -21,6 +25,8 @@
 WhatsApp Web'de normalde kişi listesinden veya doğrudan telefon numarası sohbet bağlantısı üzerinden konuşma başlatılır. Bu userscript, sohbet listesi gezinme alanına küçük bir kontrol ekler. Kullanıcı buraya telefon numarasını girerek numarayı önce rehbere kaydetmeden ilgili sohbeti açabilir.
 
 Script yalnızca sohbeti açar. Otomatik olarak mesaj oluşturmaz veya göndermez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -87,6 +93,8 @@ Mesaj oluşturma ve gönderme işlemi kullanıcının kontrolündedir.
 
 Yönlendirme yapmadan giriş alanını kapatmak için Escape tuşunu kullanabilir veya alanın dışına tıklayabilirsiniz.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Bir userscript yöneticisi kurup etkinleştirin.
@@ -108,6 +116,8 @@ Yönlendirme yapmadan giriş alanını kapatmak için Escape tuşunu kullanabili
 | Harici kütüphane | Yok |
 | Harici ağ API'si | Yok |
 | Kalıcı depolama | Yok |
+
+<a id="guide-implementation"></a>
 
 ## Teknik Uygulama
 
@@ -134,6 +144,8 @@ Script `web.whatsapp.com` adresindeki WhatsApp Web'i hedefler. Mevcut sohbet lis
 
 WhatsApp Web dinamik bir tek sayfa uygulamasıdır. Test kimlikleri, erişilebilirlik etiketleri veya gezinme düzenindeki değişiklikler düğmenin yerleşimini etkileyebilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Ülke kodu gereklidir:** Kullanıcı uluslararası arama kodunu girmelidir.
@@ -143,6 +155,8 @@ WhatsApp Web dinamik bir tek sayfa uygulamasıdır. Test kimlikleri, erişilebil
 5. **WhatsApp bağımlılığı:** Girilen numaranın açılıp açılamayacağına WhatsApp karar verir.
 6. **DOM bağımlılığı:** Gezinme seçicilerindeki değişiklikler düğme eklenmesini engelleyebilir.
 7. **Kalıcı ayar yoktur:** Script telefon numaralarını veya kullanıcı tercihlerini saklamaz.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -272,3 +286,24 @@ WhatsApp sohbet listesi gezinme alanını değiştirdiğinde başlık ve alt bö
 **efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
 
 </div>
+
+### Userscript Meta Verileri
+
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 WhatsApp Kayıtsız Kişilere Mesaj Gönder` |
+| Sürüm | `2.2.0` |
+| Eşleşen adresler | `https://web.whatsapp.com/*` |
+| Hariç tutulan adresler | Belirtilmemiş |
+| Çalıştırma aşaması | `document-idle` |
+| İzinler | `none` |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | `@noframes` |
+| Enjeksiyon bağlamı | Belirtilmemiş |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/WhatsApp/efem360_Message_Unsaved_Contacts` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js` |
+

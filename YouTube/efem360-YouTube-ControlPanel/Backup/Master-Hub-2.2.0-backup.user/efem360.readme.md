@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -35,6 +39,8 @@ This folder preserves the 2.2.0 historical backup. Keep it unchanged; use it onl
 Preserved 2.2.0 snapshot with the original central panel, module-state storage and Return YouTube Dislike integration.
 
 This file is a version-specific snapshot. It should not be treated as an alias for another Master Hub release.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -87,6 +93,8 @@ This service provides independent dislike information. The values are not offici
 
 The script also declares YouTube connectivity for its page-level operations. Review the source's current request paths and permissions before installation.
 
+<a id="guide-installation"></a>
+
 ## Installation
 
 1. Install and enable a userscript manager that supports the declared GM APIs.
@@ -132,6 +140,8 @@ The script targets YouTube desktop and mobile web pages. Embedded player and liv
 
 It depends on YouTube's current DOM, player controls, navigation lifecycle and the availability of Return YouTube Dislike.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Older release:** Version 2.2.0 is not the latest Master Hub generation.
@@ -141,6 +151,8 @@ It depends on YouTube's current DOM, player controls, navigation lifecycle and t
 5. **Estimated dislikes:** Returned dislike values are not official YouTube counts.
 6. **Trusted Types:** The pass-through policy should be reviewed in strict security environments.
 7. **Module scope:** Only modules included in this 2.2.0 source are available.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -193,6 +205,8 @@ Developed by **Kemal Kalender (efem360)** under the MIT license declared in the 
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `YouTube Kontrol Merkezi • Master Hub` |
@@ -203,9 +217,11 @@ Developed by **Kemal Kalender (efem360)** under the MIT license declared in the 
 | Grants | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM.xmlHttpRequest` |
 | External connection permissions | `returnyoutubedislikeapi.com`<br>`youtube.com` |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule declared |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.2.0-backup.user` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.2.0-backup.user/Master-Hub-2.2.0-backup.user.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.2.0-backup.user/Master-Hub-2.2.0-backup.user.js` |
 
 ### Browser APIs and DOM Integration
 

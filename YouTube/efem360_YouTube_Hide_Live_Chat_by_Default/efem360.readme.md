@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -21,6 +25,8 @@
 The live-chat panel can occupy a significant part of the YouTube watch page when opening a live stream. This userscript attempts to start supported live-stream pages with chat collapsed and to reapply the hidden state when YouTube navigates between pages without a full reload.
 
 It changes the page layout only. It does not disable live chat, block chat messages, change account settings, or prevent the user from reopening the panel through YouTube's own controls.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -32,6 +38,8 @@ It changes the page layout only. It does not disable live chat, block chat messa
 - Runs early to handle chat initialization.
 - Excludes embedded player pages.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript starts at `document-start`.
@@ -41,6 +49,8 @@ It changes the page layout only. It does not disable live chat, block chat messa
 5. The user can still use YouTube's own interface to reopen the chat.
 
 The script does not remove the chat service or intercept chat-message network requests.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -80,6 +90,8 @@ The userscript targets the standard YouTube web host and excludes embedded playe
 
 It depends on YouTube's live-chat component, its current collapse controls and the site's navigation lifecycle. Changes to those components can affect automatic collapsing.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Live-stream context:** The feature is intended for pages that contain YouTube live chat.
@@ -88,6 +100,8 @@ It depends on YouTube's live-chat component, its current collapse controls and t
 4. **Visibility only:** The script does not disable the chat service or prevent messages from arriving.
 5. **User override:** The user can reopen the panel with YouTube's native control.
 6. **No persistent settings:** The current version does not expose a saved on/off preference.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -134,6 +148,8 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Canlı Sohbeti Varsayılan Olarak Gizle` |
@@ -144,9 +160,11 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Hide_Live_Chat_by_Default` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Live_Chat_by_Default/efem360-YouTube-Hide-Live-Chat-by-Default.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Live_Chat_by_Default/efem360-YouTube-Hide-Live-Chat-by-Default.js` |
 
 ### Browser APIs and DOM Integration
 

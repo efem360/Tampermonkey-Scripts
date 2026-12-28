@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ Instagram'ın yerleşik video arayüzü, akış ve Reels oynatımında her zaman
 efem360 Instagram Video Scrub Bar, uygun video kapsayıcılarına özel bir kontrol çubuğu ekler. Sürüklenebilir zaman çizgisi, mevcut/toplam süre bilgisi, tamponlanan bölüm göstergesi, oynatma hızı seçimi ve etkin video için klavye ile sarma özellikleri sağlar.
 
 Script tarayıcı tarafındaki video kontrollerini değiştirir. Video indirmez, hesap ayarlarına müdahale etmez ve medyayı harici bir servise göndermez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -96,6 +102,8 @@ Script, özel zaman çizgisi için pointer etkileşimleri kullanır ve Instagram
 
 Klavye ile sarma için etkin video referansı kullanılır. Sayfa değiştiğinde veya video değiştirildiğinde keşif ve bağlama mantığının yeni uygun öğeyi belirlemesi gerekir.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Bir userscript yöneticisi kurup etkinleştirin.
@@ -142,6 +150,8 @@ Meta veriler Instagram web alan adlarıyla eşleşir ve çerçeveleri hariç tut
 
 Uygulama Instagram'ın mevcut video kapsayıcılarına, sayfa rotalarına ve DOM yapısına bağlıdır. Bu yapılardaki değişiklikler kontrol çubuğunun görünmesini veya videonun tanınmasını etkileyebilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **DOM bağımlılığı:** Instagram video sarmalayıcılarını ve öğe yerleşimini değiştirebilir.
@@ -151,6 +161,8 @@ Uygulama Instagram'ın mevcut video kapsayıcılarına, sayfa rotalarına ve DOM
 5. **Kalıcı ayar yoktur:** Mevcut belgelerde kayıtlı hız tercihi veya yapılandırma paneli tanımlanmamıştır.
 6. **Dinamik sayfa davranışı:** Rota değişiklikleri ve geç yüklenen videolar keşif mantığının başarılı çalışmasını gerektirir.
 7. **Harici oynatıcı yoktur:** Script Instagram'ın mevcut HTML video öğelerini kontrol eder; oynatıcıyı değiştirmez.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -207,19 +219,23 @@ Bu belge kaynak meta verilerini ve belgelenen uygulamayı açıklar. Her Instagr
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 Instagram Sürükleme Çubuğu` |
 | Sürüm | `2.1.11` |
 | Eşleşen adresler | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
 | İzinler | `unsafeWindow`<br>`GM_addStyle` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
 | Çerçeve kapsamı | `@noframes` |
-| Enjeksiyon bağlamı | Not declared |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Video_Scrub_Bar` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js` |
 
 ### Kaynakta Kullanılan Tarayıcı API'leri
 

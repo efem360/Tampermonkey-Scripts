@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -29,6 +33,8 @@ This action changes the user's YouTube account state. It is not merely a visual 
 ## Archived Source Copy
 
 This directory preserves a separate incoming copy of the Smart Auto Like userscript inside the YouTube ControlPanel source collection. The standalone project folder remains the primary location for the independently maintained script. This copy is retained for source comparison and ControlPanel integration work.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -72,6 +78,8 @@ The source uses userscript manager storage for:
 
 The stored statistic is a script-maintained counter. It is not an official account report from YouTube and may not reflect Likes that were later removed or changed outside the script.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript runs on a standard YouTube watch URL.
@@ -83,6 +91,8 @@ The stored statistic is a script-maintained counter. It is not an official accou
 7. It updates the local statistic and the player-bar target indicator.
 
 The exact interaction depends on YouTube's current player and Like-button DOM structure.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -119,6 +129,8 @@ The metadata targets standard desktop and mobile YouTube watch URLs containing a
 
 The script depends on YouTube's current player timing data and Like-button structure. Changes to the player, navigation lifecycle or button labels may affect its behavior.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Account action:** The script performs a real Like action.
@@ -128,6 +140,8 @@ The script depends on YouTube's current player timing data and Like-button struc
 5. **No automatic undo:** Disabling the script does not remove Likes already submitted.
 6. **Statistics are local:** The counter is stored by the userscript manager and is not an authoritative YouTube metric.
 7. **No external API:** The current implementation does not rely on a third-party Like service.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -175,6 +189,8 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Akıllı Otomatik Beğeni` |
@@ -185,9 +201,11 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 | Grants | `GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule declared |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Smart-Auto-Like` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Smart-Auto-Like/efem360-YouTube-Smart-Auto-Like.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Smart-Auto-Like/efem360-YouTube-Smart-Auto-Like.js` |
 
 ### Browser APIs and DOM Integration
 

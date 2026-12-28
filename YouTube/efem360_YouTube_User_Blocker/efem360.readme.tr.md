@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube, izleyicinin görmek istemediği kanallardan videolar ve yorumlar göste
 efem360 YouTube Kullanıcı Engelleyici kara liste ve beyaz liste kayıtları tutar; bunları eşleşen video kartlarını ve yorumları gizlemek için kullanır. Ayrıca Shorts için ayrı bir gizleme seçeneği sunar.
 
 Script görünür sayfa içeriğini değiştirir. YouTube hesap düzeyinde kanal engellemesi yapmaz, abonelikleri değiştirmez veya kanalın içerik yüklemesini engellemez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -110,6 +116,8 @@ Script `www.youtube.com` alan adını hedefler ve gömülü oynatıcı ile canl�
 
 YouTube'un mevcut video kartı, yorum yazarı ve Shorts renderer yapılarına bağlıdır. DOM seçicilerindeki veya yazar meta verilerindeki değişiklikler filtrelemeyi etkileyebilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Kanal verisi gereklidir:** Eşleştirme kullanılabilir kanal veya yazar bilgisine bağlıdır.
@@ -119,6 +127,8 @@ YouTube'un mevcut video kartı, yorum yazarı ve Shorts renderer yapılarına ba
 5. **Shorts ayrıdır:** Shorts filtreleme kanal kara listesinden ayrı bir seçenektir.
 6. **Sunucu senkronizasyonu yoktur:** Mevcut uygulama listeleri userscript yöneticisinde saklar.
 7. **Hariç tutulan bağlamlar:** Gömülü oynatıcı ve canlı sohbet sayfaları hedeflenmez.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -169,6 +179,8 @@ Bu belge mevcut kaynak meta verilerini ve belgelenen davranışı açıklar. Her
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Kullanıcı Engelleyici` |
@@ -177,11 +189,13 @@ Bu belge mevcut kaynak meta verilerini ve belgelenen davranışı açıklar. Her
 | Hariç tutulan adresler | `*://*.youtube.com/embed/*`<br>`*://*.youtube.com/live_chat*` |
 | Çalıştırma aşaması | `document-end` |
 | İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_notification`<br>`GM.getValue`<br>`GM.setValue`<br>`GM.notification` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_User_Blocker` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

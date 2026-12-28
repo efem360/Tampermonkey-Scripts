@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -33,6 +37,8 @@ Bu dizin, Kullanıcı Engelleyici userscript'inin YouTube ControlPanel kaynak ko
 Bu kopya `https://greasemonkey.github.io/gm4-polyfill/gm4-polyfill.js` adresinde bulunan harici bir `@require` bağımlılığı tanımlar. Userscript yöneticisi script yüklenirken bu uyumluluk kütüphanesini indirip çalıştırır. Kütüphane bu depoya gömülü değildir ve efem360 dışında sürdürülür. Scripti etkinleştirmeden önce bağımlılığı ve kaynak kodunu inceleyin.
 
 Kaynak ayrıca API kullanılabilir ve varsayılan politika yoksa geçişe izin veren bir Trusted Types varsayılan politikası oluşturur. Bu uyumluluk davranışı sayfanın Trusted Types koruma düzeyini etkileyebilir; kara liste/beyaz liste özellik mantığından ayrı değerlendirilmelidir.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -124,6 +130,8 @@ Script `www.youtube.com` alan adını hedefler ve gömülü oynatıcı ile canl�
 
 YouTube'un mevcut video kartı, yorum yazarı ve Shorts renderer yapılarına bağlıdır. DOM seçicilerindeki veya yazar meta verilerindeki değişiklikler filtrelemeyi etkileyebilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Kanal verisi gereklidir:** Eşleştirme kullanılabilir kanal veya yazar bilgisine bağlıdır.
@@ -133,6 +141,8 @@ YouTube'un mevcut video kartı, yorum yazarı ve Shorts renderer yapılarına ba
 5. **Shorts ayrıdır:** Shorts filtreleme kanal kara listesinden ayrı bir seçenektir.
 6. **Sunucu senkronizasyonu yoktur:** Mevcut uygulama listeleri userscript yöneticisinde saklar.
 7. **Hariç tutulan bağlamlar:** Gömülü oynatıcı ve canlı sohbet sayfaları hedeflenmez.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -183,6 +193,8 @@ Bu belge mevcut kaynak meta verilerini ve belgelenen davranışı açıklar. Her
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Kullanıcı Engelleyici` |
@@ -191,11 +203,13 @@ Bu belge mevcut kaynak meta verilerini ve belgelenen davranışı açıklar. Her
 | Hariç tutulan adresler | `*://*.youtube.com/embed/*`<br>`*://*.youtube.com/live_chat*` |
 | Çalıştırma aşaması | `document-end` |
 | İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_notification`<br>`GM.getValue`<br>`GM.setValue`<br>`GM.notification` |
-| Harici bağlantı izinleri | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
 | Harici bağımlılıklar | `https://greasemonkey.github.io/gm4-polyfill/gm4-polyfill.js` |
-| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
-| Enjeksiyon bağlamı | Not declared |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-User-Blocker` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-User-Blocker/efem360-YouTube-User-Blocker.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-User-Blocker/efem360-YouTube-User-Blocker.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

@@ -26,6 +26,8 @@ efem360 Google Control Panel, karmaşık arama işlemlerini kolaylaştırmak ve 
 
 **Daha Akıllı Ara. Daha Derin Araştır. Daha Hızlı Çalış.**
 
+[English](./efem360.readme.md)
+
 </div>
 
 ---
@@ -118,7 +120,7 @@ Seçilen arayüz dili kaydedilir ve panelin dil seçim alanından değiştirileb
 
 ---
 
-[Kurulum Rehberi](#kurulum) · [Özellikler](#ozellikler) · [Gizlilik](#gizlilik) · [Sürümler](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel)
+[Kurulum Rehberi](#kurulum) · [Özellikler](#özellikler) · [Gizlilik](#gizlilik) · [Sürümler](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel)
 
 ---
 
@@ -1188,19 +1190,23 @@ Google arama deneyimini tek panelde birleştirin.
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
-| Script adı | Not declared |
-| Sürüm | Not declared |
-| Eşleşen adresler | Not declared |
-| Hariç tutulan adresler | Not declared |
-| Çalıştırma aşaması | Not declared |
-| İzinler | Not declared |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
-| Enjeksiyon bağlamı | Not declared |
-| Proje ana sayfası | Not declared |
+| Script adı | `efem360 Google Control Panel` |
+| Sürüm | `4.1.9` |
+| Eşleşen adresler | `*://www.google.com/*`<br>`*://www.google.com.tr/*`<br>`*://www.google.*/*` |
+| Hariç tutulan adresler | `*://*.google.com/recaptcha/*`<br>`*://*.google.com/sorry/*` |
+| Çalıştırma aşaması | `document-idle` |
+| İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM.xmlHttpRequest` |
+| Harici bağlantı izinleri | `www.piyasadoviz.com`<br>`piyasadoviz.com`<br>`translate.googleapis.com` |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
 
 ### Kaynakta Kullanılan Tarayıcı API'leri
 

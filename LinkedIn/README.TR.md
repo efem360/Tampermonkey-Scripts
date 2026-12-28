@@ -1,7 +1,7 @@
-# LinkedIn Betikleri
+# LinkedIn Userscript’leri
 
-Bu klasör, LinkedIn platformu için geliştirilen bağımsız Tampermonkey projelerini barındırır.
+[Ana katalog](../README.TR.md) · [English](./README.md)
 
-Her çalışma kendi proje klasöründe bulunur; JavaScript dosyası ve projeye ait README/lisans gibi belgeler aynı klasörde tutulur.
-
-Yeni LinkedIn çalışmaları bu dizin altında ayrı proje klasörleri olarak eklenir.
+| Betik | Kılavuz | Kaynak |
+|---|---|---|
+| LinkedIN Dışarıdan Görüntüleme | [Türkçe](./LinkedIn-External-Viewer/efem360.readme.tr.md) | [JavaScript](./LinkedIn-External-Viewer/LinkedIn-External-Viewer.js) |

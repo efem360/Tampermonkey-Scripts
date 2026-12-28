@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube recommendation feeds combine videos from subscribed channels with videos
 efem360 YouTube Subscription-Only Recommendations keeps a local subscription map and uses it to filter supported video cards. When subscribed-only mode is enabled, cards that do not match a stored subscription are removed from the visible feed according to the script's current rules.
 
 The script does not modify the actual subscription list or account relationships.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -58,6 +64,8 @@ Channel IDs are preferred because channel names may change or may be shared by d
 YouTube uses a single-page application and loads additional cards as the user scrolls.
 
 The script uses a MutationObserver to detect newly inserted page content and process eligible video cards. It also relies on the current renderer structure and channel metadata exposed by each card.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -98,6 +106,8 @@ The script targets YouTube web and no-cookie host patterns.
 
 It depends on the current subscriptions page, video-card renderers and channel identifiers exposed by YouTube. Cards with missing or changed channel metadata may not be classified correctly.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Initial sync required:** Filtering accuracy depends on a current subscription list.
@@ -107,6 +117,8 @@ It depends on the current subscriptions page, video-card renderers and channel i
 5. **No account modification:** The script does not subscribe or unsubscribe.
 6. **System-channel exceptions:** Selected YouTube system channels may be handled through a predefined allowlist.
 7. **No remote backup:** Subscription data is not backed up to an efem360 service.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -153,6 +165,8 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. See the repository lice
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Önerilerini Yalnızca Abone Olunan Kanallarla Sınırla` |
@@ -163,9 +177,11 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. See the repository lice
 | Grants | `GM_setValue`<br>`GM_getValue`<br>`unsafeWindow` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule declared |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Subscription_Only_Recommendations` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscription_Only_Recommendations/YouTube-Subscription-Only-Recommendations.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscription_Only_Recommendations/YouTube-Subscription-Only-Recommendations.js` |
 
 ### Browser APIs and DOM Integration
 

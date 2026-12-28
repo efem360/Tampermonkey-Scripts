@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube Music distributes playback, audio, repeat and appearance controls across
 efem360 YouTube Music Control Panel brings these capabilities into a floating control panel. The 7.0.0 release includes theme options, anti-auto-pause behavior, ad skipping, a five-band equalizer, single-track repeat and local audio caching through IndexedDB.
 
 This is an independent userscript for YouTube Music. It does not replace the official player or provide account-level Premium features.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -79,6 +85,8 @@ The userscript runs at `document-start` and is injected into the page context.
 
 YouTube Music is a single-page application. The source defines a runtime key on `window` so that re-evaluation during navigation does not initialize duplicate panels or event listeners in the same page context.
 
+<a id="guide-installation"></a>
+
 ## Installation
 
 1. Install and enable a userscript manager.
@@ -127,6 +135,8 @@ The script targets `music.youtube.com` only.
 
 It relies on YouTube Music's player internals, audio pipeline, advertisement state, DOM structure, localStorage and IndexedDB. A change in one of these systems can affect individual features without necessarily affecting the whole panel.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **YouTube Music only:** The script is not intended for the standard YouTube watch page.
@@ -137,6 +147,8 @@ It relies on YouTube Music's player internals, audio pipeline, advertisement sta
 6. **Browser differences:** Audio processing and storage limits vary.
 7. **No cloud synchronization:** Preferences and cached data remain local to the browser profile.
 8. **Service changes:** YouTube Music can change the player behavior relied on by the script.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -194,6 +206,8 @@ Developed by **Kemal Kalender (efem360)** under the MIT license declared in the 
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Music Kontrol Merkezi` |
@@ -204,9 +218,11 @@ Developed by **Kemal Kalender (efem360)** under the MIT license declared in the 
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule declared |
+| Frame scope | Not declared |
 | Injection context | `page` |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Music_Control_Panel` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Music_Control_Panel/YouTube-Music-Control-Panel.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Music_Control_Panel/YouTube-Music-Control-Panel.js` |
 
 ### Browser APIs Used in the Source
 

@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ efem360 YouTube Rainbow Theme and Animations applies a colorful visual treatment
 The stylesheet targets player controls, buttons, icons, thumbnails and Like-related areas. It uses animated gradients and transitions to create a rainbow-style appearance.
 
 The script is a visual customization. It does not change video playback, account actions, recommendations or YouTube data.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -55,6 +61,8 @@ The integrated implementation also includes a `prefers-reduced-motion` rule so u
 
 The appearance depends on browser CSS support and YouTube's current player markup.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript starts at `document-start`.
@@ -64,6 +72,8 @@ The appearance depends on browser CSS support and YouTube's current player marku
 5. CSS transitions and animations run according to the configured properties and user motion preference.
 
 The script does not need to read video data or call an external service to apply the visual styling.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -100,6 +110,8 @@ The userscript targets YouTube web pages and relies on the current player, butto
 
 YouTube changes its CSS classes and renderer structures over time. A selector may stop matching after a site update.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **CSS selector dependency:** Visual effects depend on current YouTube classes and element structures.
@@ -108,6 +120,8 @@ YouTube changes its CSS classes and renderer structures over time. A selector ma
 4. **Motion preference:** Reduced-motion behavior depends on browser support for the media query and the implementation included in the active source.
 5. **No settings panel:** The current standalone version does not expose per-effect controls.
 6. **Responsive variation:** Effects may look different across player sizes and viewport widths.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -154,6 +168,8 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Gökkuşağı Teması ve Animasyonlar` |
@@ -164,9 +180,11 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Rainbow_Theme_and_Animations` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Rainbow_Theme_and_Animations/efem360-YouTube-Rainbow-Theme-and-Animations.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Rainbow_Theme_and_Animations/efem360-YouTube-Rainbow-Theme-and-Animations.js` |
 
 ### Browser APIs and DOM Integration
 

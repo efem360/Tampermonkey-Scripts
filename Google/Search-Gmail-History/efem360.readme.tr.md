@@ -25,6 +25,8 @@ Bir e-posta adresiyle ilişkili tüm e-postaları doğrudan Gmail üzerinden bul
 
 **Tüm Konuşmaları Bulun. Tek Tıkla.**
 
+[English](./efem360.readme.md)
+
 </div>
 
 ---
@@ -871,3 +873,24 @@ Bunlar önerilen regresyon kontrolleridir; her Gmail hesap düzeninin veya taray
 ### Bakım Notları
 
 Gmail gönderen işaretlemesini değiştirdiğinde tanıma mantığını değiştirmeden önce `.gD`, mailto bağlantıları ve çevre adres kapsayıcısını yeniden kontrol edin. Her DOM değişikliğinin tam belge taramasına dönüşmemesi için mutation filtrelemesini ve tarama zamanlamasını koruyun. Yeni bir userscript izni veya harici ana makine eklenirse meta veri tablosunu ve gizlilik açıklamasını da güncelleyin.
+
+### Userscript Meta Verileri
+
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `Gmail Geçmiş Görüşmeleri Ara` |
+| Sürüm | `4.2.1` |
+| Eşleşen adresler | `*://mail.google.com/*`<br>`*://contacts.google.com/*`<br>`*://gmail.com/*` |
+| Hariç tutulan adresler | `*://mail.google.com/mail/*/blank`<br>`*://mail.google.com/mail/*/help` |
+| Çalıştırma aşaması | `document-idle` |
+| İzinler | `GM_addStyle` |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Search-Gmail-History` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js` |
+

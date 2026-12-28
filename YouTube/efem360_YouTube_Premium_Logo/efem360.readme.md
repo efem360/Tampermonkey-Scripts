@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -21,6 +25,8 @@
 The YouTube logo has different visual treatments across its standard and Premium branding. This userscript changes the logo artwork to a Premium-style appearance when the page indicates that the viewer is signed in.
 
 This is a visual modification only. It does not provide a YouTube Premium subscription, remove advertisements, unlock Premium playback features, or change account entitlements.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -40,6 +46,8 @@ When a sign-in link is detected, the script skips the logo replacement. This pre
 
 The detection depends on YouTube's current account and logo markup.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript runs on a YouTube page.
@@ -50,6 +58,8 @@ The detection depends on YouTube's current account and logo markup.
 6. A MutationObserver watches for logo elements recreated by YouTube and reapplies the visual change when appropriate.
 
 The script modifies the page's logo markup; it does not change any account or subscription data.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -92,6 +102,8 @@ The script targets `www.youtube.com` and depends on the current logo SVG, accoun
 
 YouTube may change the logo renderer or account controls. Such changes can prevent the replacement from being applied.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Visual only:** It does not grant Premium access.
@@ -100,6 +112,8 @@ YouTube may change the logo renderer or account controls. Such changes can preve
 4. **No subscription check:** The script does not verify whether the signed-in account actually has Premium.
 5. **Trusted Types behavior:** The pass-through policy may weaken enforcement and should be reviewed.
 6. **No configuration:** The current version does not provide a settings panel.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -147,6 +161,8 @@ Developed by **Kemal Kalender (efem360)**. The source includes a Trusted Types c
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Premium Logo` |
@@ -157,9 +173,11 @@ Developed by **Kemal Kalender (efem360)**. The source includes a Trusted Types c
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Premium_Logo` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Premium_Logo/efem360-YouTube-Premium-Logo.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Premium_Logo/efem360-YouTube-Premium-Logo.js` |
 
 ### Browser APIs and DOM Integration
 

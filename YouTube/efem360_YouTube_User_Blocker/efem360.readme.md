@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation and Setup](#guide-installation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube can show videos and comments from channels that a viewer does not want t
 efem360 YouTube User Blocker maintains blacklist and whitelist records and uses them to hide matching video cards and comments. It also provides a separate option for hiding Shorts.
 
 The script changes the visible page content. It does not block a channel at the YouTube account level, modify subscriptions or prevent the channel from uploading content.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -70,6 +76,8 @@ The source includes an internal compatibility wrapper that maps legacy functions
 
 Stored lists and options are kept through userscript manager storage. They are not stored in an efem360 cloud database.
 
+<a id="guide-installation"></a>
+
 ## Installation and Setup
 
 1. Install and enable a userscript manager that supports the declared GM storage and notification APIs.
@@ -110,6 +118,8 @@ The script targets `www.youtube.com` and excludes embedded player and live-chat 
 
 It depends on YouTube's current video-card, comment-author and Shorts renderer structures. Changes to DOM selectors or author metadata may affect filtering.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Channel data required:** Matching depends on usable channel or author information.
@@ -119,6 +129,8 @@ It depends on YouTube's current video-card, comment-author and Shorts renderer s
 5. **Shorts are separate:** Shorts filtering is a distinct option from the channel blacklist.
 6. **No server synchronization:** The current implementation stores lists through the userscript manager.
 7. **Excluded contexts:** Embedded player and live-chat pages are not targeted.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -169,6 +181,8 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Kullanıcı Engelleyici` |
@@ -179,9 +193,11 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository
 | Grants | `GM_getValue`<br>`GM_setValue`<br>`GM_notification`<br>`GM.getValue`<br>`GM.setValue`<br>`GM.notification` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_User_Blocker` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js` |
 
 ### Browser APIs and DOM Integration
 

@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube standart arayüzünde herkese açık beğenmeme sayısı göstermez. Ret
 efem360 YouTube Beğenmeme Sayacı bu veriyi desteklenen YouTube sayfalarına entegre eder. Tahmini beğenmeme sayılarını görüntüleyebilir, oy durumu göstergeleri oluşturabilir, renkli geri bildirim uygulayabilir ve görünüm ile oy gönderme davranışı için ayarlar sunar.
 
 Görüntülenen beğenmeme sayısı harici servisin tahminidir; resmî YouTube metriği değildir.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -64,6 +70,8 @@ Script YouTube'un kendi hesap API'si üzerinden kullanıcının YouTube Beğen d
 6. Yeni videoda görüntüyü güncellemek için sayfa/oynatıcı değişikliklerini izler.
 7. Etkinse oy etkileşimlerini harici servise gönderir.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Tanımlı GM API'lerini destekleyen bir userscript yöneticisi kurup etkinleştirin.
@@ -103,6 +111,8 @@ Script standart YouTube web sayfalarını hedefler ve çerçeveleri hariç tutar
 
 YouTube'un mevcut oynatıcı kontrollerine ve Return YouTube Dislike API yanıt biçimine bağlıdır. Oynatıcı tasarımı veya API değişiklikleri gösterimi ve oy işlemeyi etkileyebilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Tahmini metrik:** Beğenmeme sayıları YouTube tarafından değil bağımsız servis tarafından sağlanır.
@@ -112,6 +122,8 @@ YouTube'un mevcut oynatıcı kontrollerine ve Return YouTube Dislike API yanıt 
 5. **Kapsam:** Bazı videolar için oy verisi bulunmayabilir.
 6. **Resmî hesap metriği değildir:** Görüntülenen sayı YouTube Studio veya hesap raporu değildir.
 7. **Yönetici depolaması:** Tercihler userscript yöneticisinin depolama uygulamasına bağlıdır.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -158,6 +170,8 @@ Bu belge mevcut kaynak meta verilerini ve entegrasyon modelini açıklar. Her vi
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Beğenmeme Sayacı` |
@@ -166,11 +180,13 @@ Bu belge mevcut kaynak meta verilerini ve entegrasyon modelini açıklar. Her vi
 | Hariç tutulan adresler | `*://music.youtube.com/*`<br>`*://*.music.youtube.com/*` |
 | Çalıştırma aşaması | `document-end` |
 | İzinler | `GM.getValue`<br>`GM.setValue`<br>`GM.deleteValue`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_deleteValue`<br>`GM_addStyle` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Dislike-Counter` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Dislike-Counter/efem360-YouTube-Dislike-Counter.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Dislike-Counter/efem360-YouTube-Dislike-Counter.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

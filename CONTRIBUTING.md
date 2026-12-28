@@ -25,7 +25,8 @@ Tampermonkey-Scripts/
 ├── Platform/
 │   └── Script-or-Project/
 │       ├── script-name.user.js
-│       ├── README.md
+│       ├── efem360.readme.md
+│       ├── efem360.readme.tr.md
 │       ├── CHANGELOG.md       # when version history is useful
 │       └── LICENSE            # when the project has separate license terms
 └── ...

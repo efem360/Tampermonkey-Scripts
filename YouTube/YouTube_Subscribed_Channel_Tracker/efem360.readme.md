@@ -12,6 +12,10 @@
 
 **Maintained by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube pages contain channel links across feeds, search results, comments and o
 efem360 YouTube Subscribed Channel Tracker keeps subscription records and highlights matching channel links in green. Channel IDs are the preferred identity key; other channel identity and name information can be used where available.
 
 The source includes userscript-menu operations, storage synchronization and a configured GitHub Gist integration.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -107,6 +113,8 @@ The script targets `www.youtube.com` and excludes frames.
 
 It depends on YouTube's current channel links and DOM renderers. Search, feed, comments and other page areas may expose different identity data.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Channel ID preferred:** Matching is less reliable when only names or handles are available.
@@ -116,6 +124,8 @@ It depends on YouTube's current channel links and DOM renderers. Search, feed, c
 5. **No subscription modification:** The script does not subscribe or unsubscribe.
 6. **Storage dependency:** Saved records depend on the userscript manager's storage.
 7. **Incomplete identity data:** Links without recognizable channel information may remain unhighlighted.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -162,6 +172,8 @@ Maintained by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repositor
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Abone Olunan Kanal Denetleyicisi` |
@@ -175,6 +187,8 @@ Maintained by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repositor
 | Frame scope | `@noframes` |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Subscribed_Channel_Tracker` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js` |
 
 ### Browser APIs Used in the Source
 

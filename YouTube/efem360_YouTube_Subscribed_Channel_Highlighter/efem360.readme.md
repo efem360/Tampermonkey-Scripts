@@ -12,6 +12,10 @@
 
 **Maintained by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ When browsing YouTube feeds, search results or comments, it is not always easy t
 efem360 YouTube Subscribed Channel Highlighter maintains subscription records and highlights matching channel links in green. It can identify channels using channel IDs, usernames and channel names, with channel ID as the preferred identifier.
 
 The source includes synchronization through GitHub Gist and a userscript menu interface. Review the configured Gist source and permissions before enabling synchronization.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -72,6 +78,8 @@ When a channel link is encountered:
 
 The script changes link presentation only. It does not subscribe to channels, modify subscriptions or change the channel's actual name.
 
+<a id="guide-installation"></a>
+
 ## Installation
 
 1. Install and enable a userscript manager that supports the declared GM APIs.
@@ -111,6 +119,8 @@ The script targets `www.youtube.com` and excludes frames.
 
 It depends on YouTube's current channel links and page renderers. Some pages may expose a channel ID, while others may expose only a handle or display name.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Identifier availability:** Highlighting requires channel data that can be extracted from the page.
@@ -120,6 +130,8 @@ It depends on YouTube's current channel links and page renderers. Some pages may
 5. **Renderer differences:** Search, comments, feeds and other page areas may expose channel links differently.
 6. **No subscription changes:** The script only highlights; it does not subscribe or unsubscribe.
 7. **No guarantee of complete matching:** Links without recognizable channel data may remain unhighlighted.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -166,6 +178,8 @@ Maintained by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repositor
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Abone Kanal Vurgulayıcı` |
@@ -179,6 +193,8 @@ Maintained by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repositor
 | Frame scope | `@noframes` |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Subscribed_Channel_Highlighter` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Subscribed_Channel_Highlighter/efem360-YouTube-Subscribed-Channel-Highlighter.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Subscribed_Channel_Highlighter/efem360-YouTube-Subscribed-Channel-Highlighter.js` |
 
 ### Browser APIs and DOM Integration
 

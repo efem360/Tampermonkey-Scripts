@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -35,6 +39,8 @@ This is the stable 2.3.3 release. It is the recommended release in the repositor
 Stable 19-module release. It includes the 2.3.2 pointer-event drag improvements and fixes Blacklist saved-search HTML attribute escaping, exception-safe module cleanup and early notification attachment. Static syntax CI passed; no live Chrome/Tampermonkey end-to-end test was recorded.
 
 This file is a version-specific snapshot. It should not be treated as an alias for another Master Hub release.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -87,6 +93,8 @@ This service provides independent dislike information. The values are not offici
 
 The script also declares YouTube connectivity for its page-level operations. Review the source's current request paths and permissions before installation.
 
+<a id="guide-installation"></a>
+
 ## Installation
 
 1. Install and enable a userscript manager that supports the declared GM APIs.
@@ -133,6 +141,8 @@ The script targets YouTube desktop and mobile web pages. Embedded player and liv
 
 It depends on YouTube's current DOM, player controls, navigation lifecycle and the availability of Return YouTube Dislike.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Older release:** Version 2.3.3 is not the latest Master Hub generation.
@@ -142,6 +152,8 @@ It depends on YouTube's current DOM, player controls, navigation lifecycle and t
 5. **Estimated dislikes:** Returned dislike values are not official YouTube counts.
 6. **Trusted Types:** The pass-through policy should be reviewed in strict security environments.
 7. **Module scope:** Only modules included in this 2.3.3 source are available.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -194,19 +206,23 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
-| Script name | `YouTube Kontrol Merkezi • Master Hub`<br>`efem360 YouTube Abone Kanal Vurgulayıcı`<br>`efem360 YouTube Abonelik Filtresi`<br>`efem360 YouTube Canlı Sohbeti Varsayılan Olarak Gizle`<br>`efem360 YouTube Hız Kontrol Paneli`<br>`efem360 YouTube Katıla Özel Videoları Gizle`<br>`efem360 YouTube Kompakt İzleme Görünümü`<br>`efem360 YouTube Music Kontrol Merkezi`<br>`efem360 YouTube Otomatik Oynatmayı Kapat`<br>`efem360 YouTube Otomatik Özetleyici`<br>`efem360 YouTube Premium Logo`<br>`efem360 YouTube Yapay Zeka İçerik Filtresi`<br>`efem360 YouTube Yorumcu İsimlerini Göster` |
-| Version | `2.3.3`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0`<br>`1.0.0` |
-| Matched URLs | `https://www.youtube.com/*`<br>`https://m.youtube.com/*`<br>`https://music.youtube.com/*`<br>`https://studio.youtube.com/*`<br>`https://www.youtube.com/*`<br>`*://*.youtube.com/*`<br>`*://*.youtube-nocookie.com/*`<br>`https://www.youtube.com/*`<br>`https://www.youtube.com/*`<br>`https://www.youtube.com/*`<br>`https://m.youtube.com/*`<br>`https://www.youtube.com/*`<br>`https://music.youtube.com/*`<br>`https://www.youtube.com/*`<br>`*://www.youtube.com/*`<br>`*://youtube.com/*`<br>`*://m.youtube.com/*`<br>`now covers all YouTube pages so the script stays alive across`<br>`https://www.youtube.com/*`<br>`https://www.youtube.com/*`<br>`https://m.youtube.com/*`<br>`https://www.youtube.com/*`<br>`https://music.youtube.com/*`<br>`https://studio.youtube.com/*` |
-| Excluded URLs | `*://*.youtube.com/embed/*`<br>`*://*.youtube.com/live_chat*`<br>`https://www.youtube.com/embed/*`<br>`https://www.youtube.com/persist_identity`<br>`https://studio.youtube.com/persist_identity`<br>`https://studio.youtube.com/ytscframe`<br>`https://www.youtube.com/embed/*` |
-| Execution stage | `document-start`<br>`document-idle`<br>`document-idle`<br>`document-start`<br>`document-idle`<br>`document-start`<br>`document-idle`<br>`document-start`<br>`document-idle`<br>`document-idle`<br>`document-idle`<br>`document-start`<br>`document-idle` |
-| Grants | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM_addValueChangeListener`<br>`GM_info`<br>`unsafeWindow`<br>`GM.xmlHttpRequest`<br>`GM_setValue`<br>`GM_getValue`<br>`GM_addValueChangeListener`<br>`GM_registerMenuCommand`<br>`GM_xmlhttpRequest`<br>`GM_info`<br>`GM_setValue`<br>`GM_getValue`<br>`unsafeWindow`<br>`none`<br>`none`<br>`none`<br>`none`<br>`none`<br>`none`<br>`none`<br>`none`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand`<br>`GM_addStyle`<br>`none` |
-| External connection permissions | `returnyoutubedislikeapi.com`<br>`youtube.com`<br>`gist.github.com`<br>`gist.githubusercontent.com`<br>`gist.github.com`<br>`gist.githubusercontent.com` |
+| Script name | `YouTube Kontrol Merkezi • Master Hub` |
+| Version | `2.3.3` |
+| Matched URLs | `https://www.youtube.com/*`<br>`https://m.youtube.com/*`<br>`https://music.youtube.com/*`<br>`https://studio.youtube.com/*` |
+| Excluded URLs | `*://*.youtube.com/embed/*`<br>`*://*.youtube.com/live_chat*` |
+| Execution stage | `document-start` |
+| Grants | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM_addValueChangeListener`<br>`GM_info`<br>`unsafeWindow`<br>`GM.xmlHttpRequest` |
+| External connection permissions | `returnyoutubedislikeapi.com`<br>`youtube.com`<br>`gist.github.com`<br>`gist.githubusercontent.com` |
 | External dependencies | Not declared |
-| Frame scope | `@noframes` |
-| Injection context | `page` |
-| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/releases/Master-Hub-2.3.3`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Abone%20Kanal%20Vurgulay%C4%B1c%C4%B1.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Abonelik%20Filtresi.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Canl%C4%B1%20Sohbeti%20Varsay%C4%B1lan%20Olarak%20Gizle.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20H%C4%B1z%20Kontrol%20Paneli.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Kat%C4%B1la%20%C3%96zel%20Videolar%C4%B1%20Gizle.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Kompakt%20%C4%B0zleme%20G%C3%B6r%C3%BCn%C3%BCm%C3%BC.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Music%20Kontrol%20Merkezi.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Otomatik%20Oynatmay%C4%B1%20Kapat.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Otomatik%20%C3%96zetleyici.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Premium%20Logo.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Yapay%20Zeka%20%C4%B0%C3%A7erik%20Filtresi.js`<br>`https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Yorumcu%20%C4%B0simlerini%20G%C3%B6ster.js` |
+| Frame scope | Not declared |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/releases/Master-Hub-2.3.3` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/releases/Master-Hub-2.3.3/Master-Hub.user.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/releases/Master-Hub-2.3.3/Master-Hub.user.js` |
 
 ### Browser APIs and DOM Integration
 
@@ -218,7 +234,7 @@ Example DOM selectors: `#autoLikerMarker`, `.ytp-progress-bar`, `video`, `#al-pe
 
 Literal storage keys: `autoLiker_percent`, `autoLiker_debug`, `autoLiker_liked`, `blacklist_pro_data`, `savedwhites_pro`, `timer_pro`, `hidecomments_pro`, `enablepause_pro`, `hideshorts_pro`, `showbuttons_pro`, `shorts_gecikme`, `yt_subs_only_mode`, `yt_subs_db_v3`, `yt_subs_list`, `yt_auto_sync`, `yt_sync_return_url`, `slopout_`
 
-External hosts authorized by metadata: `returnyoutubedislikeapi.com`<br>`youtube.com`<br>`gist.github.com`<br>`gist.githubusercontent.com`<br>`gist.github.com`<br>`gist.githubusercontent.com`.
+The table above lists the network permissions requested during installation.
 No `@require` dependency is declared.
 
 ### Manual Verification and Maintenance

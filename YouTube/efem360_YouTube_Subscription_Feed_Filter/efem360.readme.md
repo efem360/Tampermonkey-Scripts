@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube's home page, Explore feed and watch recommendations can include videos f
 efem360 YouTube Subscription Feed Filter maintains a local representation of the user's subscriptions and uses it to filter supported feeds. When subscribed-only mode is enabled, video cards that cannot be matched to the subscription list are excluded from the visible feed according to the current implementation.
 
 The script does not change the user's actual subscriptions or unsubscribe from channels.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -51,6 +57,8 @@ When subscribed-only mode is disabled, the script does not apply the subscribed-
 When enabled, the script checks supported video cards against the stored subscription map. Cards that cannot be matched to a subscribed channel are filtered according to the source's current rules.
 
 Selected system/service channels are handled through a predefined allowlist so they are not treated as ordinary unsubscribed creators.
+
+<a id="guide-implementation"></a>
 
 ## How It Works
 
@@ -101,6 +109,8 @@ The script targets YouTube and YouTube no-cookie host patterns.
 
 It depends on the current subscriptions page structure and the channel information exposed in supported video-card renderers. A card without usable channel data may not be classified correctly.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Initial synchronization:** The subscription list must be synchronized before subscribed-only filtering can be accurate.
@@ -110,6 +120,8 @@ It depends on the current subscriptions page structure and the channel informati
 5. **No subscription modification:** The script does not subscribe or unsubscribe on the user's behalf.
 6. **System-channel allowlist:** Predefined system channels may be treated differently from ordinary channels.
 7. **No server backup:** The script does not provide a project-owned cloud backup of subscription data.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -156,6 +168,8 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Abonelik Filtresi` |
@@ -166,9 +180,11 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository
 | Grants | `GM_setValue`<br>`GM_getValue`<br>`unsafeWindow` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Subscription_Feed_Filter` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Subscription_Feed_Filter/efem360-YouTube-Subscription-Feed-Filter.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Subscription_Feed_Filter/efem360-YouTube-Subscription-Feed-Filter.js` |
 
 ### Browser APIs and DOM Integration
 

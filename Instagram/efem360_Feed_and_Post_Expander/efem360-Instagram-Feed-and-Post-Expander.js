@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         efem360 Instagram Akış ve Gönderi Genişletici
 // @namespace    https://github.com/efem360
-// @version      1.0.0
+// @version      1.0.1
 // @description  Instagram akış, tekil gönderi ve profil içerik alanlarını kullanılabilir genişliğe yayar.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Feed_and_Post_Expander
@@ -19,7 +19,7 @@
 (() => {
   'use strict';
 
-  const css = \`
+  const css = `
     div.x9f619.xjbqb8w.x78zum5.x168nmei.x13lgxp2.x5pf9jr.xo71vjh.x1uhb9sk.x1plvlek.xryxfnj.x1c4vz4f.x2lah0s.xdt5ytf.xqjyukv.x6s0dn4.x1oa3qoh.x1nhvcw1 > div.x9f619,
     div.x9f619.xjbqb8w.x78zum5.x15mokao.x1ga7v0g.x16uus16.xbiv7yw.x1uhb9sk.x1plvlek.xryxfnj.x1c4vz4f.x2lah0s.xdt5ytf.xqjyukv.x6s0dn4.x1oa3qoh.x1nhvcw1 > div.x9f619,
     div.xf68679 {
@@ -70,7 +70,7 @@
     div:has(> div.x6s0dn4.x78zum5.xdt5ytf.xdj266r.xat24cr.x1n2onr6.xh8yej3:not([role="dialog"])) {
       max-width: 95vh;
     }
-  \`;
+  `;
 
   if (typeof GM_addStyle === 'function') {
     GM_addStyle(css);

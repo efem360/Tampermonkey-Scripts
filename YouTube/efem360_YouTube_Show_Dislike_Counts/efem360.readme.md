@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube's standard interface does not publicly display dislike counts for videos
 efem360 YouTube Show Dislike Counts retrieves that estimate and inserts a count indicator near the Like controls on supported YouTube video and Shorts pages.
 
 The displayed value is not an official YouTube count. It may differ from the actual number of dislikes and may be unavailable for videos that have no data in the external service.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -70,6 +76,8 @@ When a suitable anchor is available, it inserts the estimate near the existing L
 - When navigation changes the current video, the script checks the new ID and updates the displayed indicator.
 - The page observer allows the indicator to be recreated when YouTube rebuilds the control area.
 
+<a id="guide-installation"></a>
+
 ## Installation
 
 1. Install and enable a userscript manager.
@@ -112,6 +120,8 @@ The script depends on:
 - The Like-control DOM structure.
 - The availability and response format of Return YouTube Dislike.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Estimated data:** Dislike values are estimates supplied by Return YouTube Dislike, not official YouTube counts.
@@ -121,6 +131,8 @@ The script depends on:
 5. **Route dependency:** Video IDs must be available in the expected URL format.
 6. **No account modification:** The script displays data; it does not like or dislike videos.
 7. **No persistent cache:** The in-memory cache is lost when the page context is discarded.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -168,6 +180,8 @@ Developed by **Kemal Kalender (efem360)**. Return YouTube Dislike is an independ
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Beğenmeme Sayılarını Göster` |
@@ -178,9 +192,11 @@ Developed by **Kemal Kalender (efem360)**. Return YouTube Dislike is an independ
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Show_Dislike_Counts` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js` |
 
 ### Browser APIs and DOM Integration
 

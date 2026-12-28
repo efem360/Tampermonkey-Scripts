@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube arayüzünde Studio, Yükle ve Oluştur gibi içerik üreticisine yönel
 efem360 YouTube İzleyici Modu, seçili içerik üretici bağlantılarını gizler ve `/studio`, `/upload` ve `/create` rotalarına doğrudan geçişleri YouTube ana sayfasına yönlendirir.
 
 Bu işlem tarayıcıda uygulanan bir arayüz kısıtlamasıdır. Hesabın içerik üretici izinlerini kaldırmaz veya YouTube'daki kullanıcı rolünü değiştirmez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -66,6 +72,8 @@ Bu yönlendirme tarayıcıda gerçekleşir. YouTube'un Studio veya yükleme işl
 5. MutationObserver sonradan eklenen öğeleri tarar.
 6. Geçerli yol desteklenen içerik üretici rotalarından biriyse ana sayfaya yönlendirir.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Bir userscript yöneticisi kurup etkinleştirin.
@@ -101,6 +109,8 @@ Userscript `www.youtube.com` alan adını hedefler.
 
 YouTube'un mevcut bağlantı rotalarına, aria-label/title niteliklerine ve görünür metinlerine bağlıdır. İçerik üretici arayüzü ifadeleri veya gezinme yapısını değiştirebilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Metin eşleştirmesi:** Geniş anahtar kelime eşleştirmesi, yapılandırılmış ifadeleri içeren ilgisiz öğeleri de gizleyebilir.
@@ -109,6 +119,8 @@ YouTube'un mevcut bağlantı rotalarına, aria-label/title niteliklerine ve gör
 4. **Yalnızca tarayıcı tarafı:** Script hesap izinlerini veya sunucu tarafı erişimi değiştirmez.
 5. **Ayar paneli yoktur:** Mevcut sürüm izin listesi veya kontrol bazlı yapılandırma sunmaz.
 6. **Kalıcı tercih yoktur:** Kullanıcı ayarı saklanmaz.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -155,19 +167,23 @@ Bu belge mevcut kaynak meta verilerini ve davranışı açıklar. Her YouTube he
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube İzleyici Modu` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Viewer_Mode` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

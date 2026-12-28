@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -60,6 +64,8 @@ Sonuç daha tutarlı bir yazı kalınlığıdır; ancak Instagram'ın özellikle
 
 CSS seçicileri yeni eklenen eşleşen öğelere de otomatik uygulandığından scriptin MutationObserver kullanması gerekmez.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Bir userscript yöneticisi kurup etkinleştirin.
@@ -103,6 +109,8 @@ Script, meta verilerinde tanımlanan standart Instagram web alan adlarıyla eşl
 
 Kurallar yaygın anlamsal HTML öğelerine ve Instagram'ın mevcut sayfa yapısına bağlıdır. Instagram içeriği hedeflenen kapsayıcıların dışına taşırsa görsel etki değişebilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Geniş seçiciler:** Kurallar yalnızca aşırı kalın görünen metinleri değil, seçili kapsayıcıların bütün alt öğelerini etkiler.
@@ -112,6 +120,8 @@ Kurallar yaygın anlamsal HTML öğelerine ve Instagram'ın mevcut sayfa yapıs�
 5. **Kalıcı durum yoktur:** Kullanıcı tercihi saklanmaz.
 6. **Site değişiklikleri:** DOM yapısındaki değişiklikler seçicilerin etki alanını değiştirebilir.
 7. **Erişilebilirlik ve hiyerarşi:** Bilinçli olarak kalın gösterilen öğelerin normalleştirilmesi görsel vurguyu azaltabilir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -154,19 +164,23 @@ Bu belge mevcut CSS ve meta verileri açıklar. Her Instagram sayfasında veya t
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 Instagram Kalın Yazı Kaldırma` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
 | İzinler | `GM_addStyle` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
 | Çerçeve kapsamı | `@noframes` |
-| Enjeksiyon bağlamı | Not declared |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Remove_Bold_Font` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js` |
 
 ### Kaynakta Kullanılan Tarayıcı API'leri
 

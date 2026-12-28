@@ -14210,8 +14210,8 @@ switch (true) {
         mainPanel.setAttribute('role', 'dialog');
         mainPanel.setAttribute('aria-label', 'YouTube Kontrol Merkezi');
         mainPanel.style.cssText = [
-            'position:fixed','top:72px','right:16px','width:320px',
-            'max-width:calc(100vw - 24px)','max-height:min(72vh,620px)',
+            'position:fixed','top:72px','right:12px','width:480px',
+            'max-width:calc(100vw - 24px)','max-height:min(64dvh,480px)',
             'background:var(--yt-spec-base-background,#0f0f0f)',
             'color:var(--yt-spec-text-primary,#f1f1f1)',
             'border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,.12))',
@@ -14228,7 +14228,7 @@ switch (true) {
         };
 
         const header = make('header',
-            'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#202020;border-bottom:1px solid #333;cursor:move;user-select:none;');
+            'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:#202020;border-bottom:1px solid #333;cursor:move;user-select:none;');
         const brand = make('div','min-width:0;display:flex;flex-direction:column;gap:1px;');
         brand.appendChild(make('strong','font-size:13px;font-weight:700;letter-spacing:.1px;','YouTube Kontrol Merkezi'));
         brand.appendChild(make('span','font-size:10px;color:#aaa;','v' + VERSION + ' · ' + (isMusicHost ? 'Music' : isStudioHost ? 'Studio' : 'YouTube')));
@@ -14241,8 +14241,8 @@ switch (true) {
         mainPanel.appendChild(header);
 
         const availableKeys = Object.keys(MODULES).filter(availableOnHost);
-        const toolbar = make('div','padding:10px 11px 8px;border-bottom:1px solid #292929;display:grid;gap:8px;');
-        const stats = make('div','display:flex;align-items:center;justify-content:space-between;color:#aaa;font-size:10px;');
+        const toolbar = make('div','padding:6px 8px;border-bottom:1px solid #292929;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;');
+        const stats = make('div','display:flex;align-items:center;justify-content:space-between;color:#aaa;font-size:10px;grid-column:1/-1;');
         const statModules = make('span','',availableKeys.length + ' özellik');
         const statActive = make('strong','color:#f1f1f1;font-size:10px;','');
         const updateStats = () => {
@@ -14266,12 +14266,13 @@ switch (true) {
         const activeOnly = make('button',
             'border:1px solid #444;border-radius:6px;padding:5px 9px;background:transparent;color:#aaa;font-size:10px;cursor:pointer;','Yalnızca aktif');
         activeOnly.type = 'button';
+        activeOnly.setAttribute('aria-pressed','false');
         let showActiveOnly = false;
         filterRow.append(filterButton, activeOnly);
         toolbar.appendChild(filterRow);
         mainPanel.appendChild(toolbar);
 
-        const list = make('div','flex:1;min-height:90px;overflow-y:auto;padding:5px 8px;overscroll-behavior:contain;');
+        const list = make('div','flex:1;min-height:0;overflow-y:auto;padding:6px 8px;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-content:start;gap:4px;');
         const empty = make('div','display:none;padding:22px 8px;text-align:center;color:#888;font-size:11px;','Eşleşen özellik bulunamadı.');
         const renderList = () => {
             list.replaceChildren();
@@ -14286,7 +14287,7 @@ switch (true) {
                 visibleCount++;
 
                 const row = make('div',
-                    'display:flex;align-items:center;gap:8px;min-height:38px;padding:4px 5px;border-bottom:1px solid rgba(255,255,255,.055);');
+                    'display:flex;align-items:center;gap:4px;min-width:0;min-height:32px;padding:2px 5px;border:1px solid rgba(255,255,255,.12);border-radius:6px;');
                 const checkbox = make('input','width:16px;height:16px;flex:0 0 auto;margin:0;accent-color:#3ea6ff;cursor:pointer;');
                 checkbox.type = 'checkbox';
                 checkbox.checked = enabled;
@@ -14294,7 +14295,10 @@ switch (true) {
                 checkbox.addEventListener('change',() => {
                     toggleModule(key,checkbox.checked);
                     updateStats();
-                    renderList();
+                    if (showActiveOnly) {
+                        renderList();
+                        activeOnly.focus();
+                    }
                 });
 
                 const name = make('span','flex:1;min-width:0;font-size:11px;line-height:1.3;overflow-wrap:anywhere;',mod.icon + '  ' + mod.name);
@@ -14317,8 +14321,6 @@ switch (true) {
                     settings.style.color = '#7abaff';
                     settings.addEventListener('click',() => openModuleSettings(key));
                     row.appendChild(settings);
-                } else {
-                    row.appendChild(make('span','flex:0 0 27px;width:27px;',''));
                 }
                 list.appendChild(row);
             }
@@ -14327,12 +14329,14 @@ switch (true) {
         search.addEventListener('input',renderList);
         activeOnly.addEventListener('click',() => {
             showActiveOnly = !showActiveOnly;
+            activeOnly.setAttribute('aria-pressed',String(showActiveOnly));
             activeOnly.style.background = showActiveOnly ? '#303b46' : 'transparent';
             activeOnly.style.color = showActiveOnly ? '#fff' : '#aaa';
             renderList();
         });
         filterButton.addEventListener('click',() => {
             showActiveOnly = false;
+            activeOnly.setAttribute('aria-pressed','false');
             activeOnly.style.background = 'transparent';
             activeOnly.style.color = '#aaa';
             search.value = '';
@@ -14340,10 +14344,6 @@ switch (true) {
             search.focus();
         });
         mainPanel.append(list,empty);
-        const footer = make('footer',
-            'padding:7px 10px;border-top:1px solid #292929;color:#777;text-align:center;font-size:9px;',
-            'Ctrl + Alt + Y · Hızlı aç/kapat');
-        mainPanel.appendChild(footer);
         (document.body || document.documentElement).appendChild(mainPanel);
 
         close.addEventListener('click',() => {
@@ -14390,7 +14390,7 @@ switch (true) {
         overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:100001;display:flex;align-items:center;justify-content:center;';
 
         let dialog = document.createElement('div');
-        dialog.style.cssText = 'background:#0f0f0f;color:#fff;border-radius:16px;min-width:380px;max-width:450px;box-shadow:0 8px 30px rgba(0,0,0,0.5);border:1px solid #272727;overflow:hidden;';
+        dialog.style.cssText = 'background:#0f0f0f;color:#fff;border-radius:16px;box-sizing:border-box;width:min(450px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 8px 30px rgba(0,0,0,0.5);border:1px solid #272727;overflow:auto;';
 
         let header = document.createElement('div');
         header.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#1a1a1a;border-bottom:1px solid #272727;';

@@ -12,6 +12,10 @@
 
 **Bakımını yürüten Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube sayfalarında akışlar, arama sonuçları, yorumlar ve diğer alanlarda
 efem360 YouTube Abone Olunan Kanal Takipçisi abonelik kayıtlarını tutar ve eşleşen kanal bağlantılarını yeşil renkle vurgular. Tercih edilen kimlik anahtarı kanal kimliğidir; kullanılabilir olduğunda diğer kanal kimliği ve ad bilgileri de eşleştirmede kullanılabilir.
 
 Kaynak kodu userscript menü işlemleri, depolama senkronizasyonu ve yapılandırılmış GitHub Gist entegrasyonu içerir.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -107,6 +113,8 @@ Script `www.youtube.com` alan adını hedefler ve çerçeveleri hariç tutar.
 
 YouTube'un mevcut kanal bağlantılarına ve DOM renderer'larına bağlıdır. Arama, akış, yorum ve diğer sayfa alanları farklı kimlik verileri sunabilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Kanal kimliği önceliği:** Yalnızca ad veya handle mevcutsa eşleştirme daha az güvenilirdir.
@@ -116,6 +124,8 @@ YouTube'un mevcut kanal bağlantılarına ve DOM renderer'larına bağlıdır. A
 5. **Abonelik değiştirmez:** Script abone olmaz veya abonelikten çıkmaz.
 6. **Depolama bağımlılığı:** Saklanan kayıtlar userscript yöneticisinin depolamasına bağlıdır.
 7. **Eksik kimlik verisi:** Tanınabilir kanal bilgisi olmayan bağlantılar vurgulanmayabilir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -162,19 +172,23 @@ Kaynak kodu, önceki bir abone olunan kanal denetleyicisi uygulamasıyla ilişki
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Abone Olunan Kanal Denetleyicisi` |
 | Sürüm | `36.19` |
 | Eşleşen adresler | `https://www.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `GM_setValue`<br>`GM_getValue`<br>`GM_addValueChangeListener`<br>`GM_registerMenuCommand`<br>`GM_xmlhttpRequest`<br>`GM_info` |
 | Harici bağlantı izinleri | `gist.github.com`<br>`gist.githubusercontent.com` |
-| Harici bağımlılıklar | Not declared |
+| Harici bağımlılıklar | Belirtilmemiş |
 | Çerçeve kapsamı | `@noframes` |
-| Enjeksiyon bağlamı | Not declared |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Subscribed_Channel_Tracker` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js` |
 
 ### Kaynakta Kullanılan Tarayıcı API'leri
 

@@ -26,6 +26,8 @@ Designed to simplify complex search workflows, efem360 Google Control Panel brin
 
 **Search Smarter. Research Deeper. Work Faster.**
 
+[Türkçe](./efem360.readme.tr.md)
+
 </div>
 
 ---
@@ -1151,19 +1153,23 @@ Bring your Google search experience together in one panel.
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
-| Script name | Not declared |
-| Version | Not declared |
-| Matched URLs | Not declared |
-| Excluded URLs | Not declared |
-| Execution stage | Not declared |
-| Grants | Not declared |
-| External connection permissions | Not declared |
+| Script name | `efem360 Google Control Panel` |
+| Version | `4.1.9` |
+| Matched URLs | `*://www.google.com/*`<br>`*://www.google.com.tr/*`<br>`*://www.google.*/*` |
+| Excluded URLs | `*://*.google.com/recaptcha/*`<br>`*://*.google.com/sorry/*` |
+| Execution stage | `document-idle` |
+| Grants | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM.xmlHttpRequest` |
+| External connection permissions | `www.piyasadoviz.com`<br>`piyasadoviz.com`<br>`translate.googleapis.com` |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule declared |
+| Frame scope | Not declared |
 | Injection context | Not declared |
-| Project homepage | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
 
 ### Browser APIs Used in the Source
 

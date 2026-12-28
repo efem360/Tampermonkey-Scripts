@@ -9,11 +9,11 @@
 [![License](https://img.shields.io/badge/License-GPL--3.0-7C3AED?style=for-the-badge)](./LICENSE)
 [![Türkçe](https://img.shields.io/badge/Language-Türkçe-E30A17?style=for-the-badge)](./README.TR.md)
 
-[![Browse YouTube](https://img.shields.io/badge/YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](./YouTube/)
-[![Browse Google](https://img.shields.io/badge/Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](./Google/)
-[![Browse LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](./LinkedIn/)
-[![Browse Instagram](https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](./Instagram/)
-[![Browse WhatsApp](https://img.shields.io/badge/WhatsApp-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white)](./WhatsApp/)
+[![Browse YouTube](https://img.shields.io/badge/YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](./YouTube/README.md)
+[![Browse Google](https://img.shields.io/badge/Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](./Google/README.md)
+[![Browse LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](./LinkedIn/README.md)
+[![Browse Instagram](https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](./Instagram/README.md)
+[![Browse WhatsApp](https://img.shields.io/badge/WhatsApp-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white)](./WhatsApp/README.md)
 
 [![Installation](https://img.shields.io/badge/Installation-0F766E?style=for-the-badge)](#finding-and-installing-a-script)
 [![Compatible Managers](https://img.shields.io/badge/Compatible%20Managers-Multiple-2563EB?style=for-the-badge)](#which-userscript-managers-are-supported)
@@ -64,17 +64,17 @@ The directory tree will grow as new scripts and projects are added. A platform f
 
 | Platform | Contents |
 |---|---|
-| [YouTube](./YouTube/) | Independent YouTube userscripts and the YouTube Control Panel project |
-| [Google](./Google/) | Scripts for Google Search, Gmail, and other Google services |
-| [LinkedIn](./LinkedIn/) | Independent userscripts that operate on LinkedIn |
-| [Instagram](./Instagram/) | Independent Instagram userscripts |
-| [WhatsApp](./WhatsApp/) | Independent userscripts for WhatsApp Web |
+| [YouTube](./YouTube/README.md) | Independent YouTube userscripts and the YouTube Control Panel project |
+| [Google](./Google/README.md) | Scripts for Google Search, Gmail, and other Google services |
+| [LinkedIn](./LinkedIn/README.md) | Independent userscripts that operate on LinkedIn |
+| [Instagram](./Instagram/README.md) | Independent Instagram userscripts |
+| [WhatsApp](./WhatsApp/README.md) | Independent userscripts for WhatsApp Web |
 
 ## Finding and installing a script
 
 1. Open the relevant platform directory using one of the links above.
 2. Open the folder for the script or project you want to use.
-3. If available, read its `README.md` or `README.TR.md` for features, requirements, and installation notes.
+3. Read `efem360.readme.md` (English) or `efem360.readme.tr.md` (Turkish) for features, requirements, and installation notes.
 4. Open the `.js` or `.user.js` file you want to install and select **Raw** on GitHub.
 5. Your installed, compatible userscript manager should offer to install it. Review the script details and requested permissions before selecting **Install**.
 

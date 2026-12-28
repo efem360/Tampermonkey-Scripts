@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -21,6 +25,8 @@
 YouTube's built-in speed menu provides a limited set of playback-rate choices. This userscript adds a compact speed control to the player bar, allowing the viewer to select rates from 0.5x through 5.0x.
 
 The selected value is applied to the current HTML video element through its `playbackRate` property.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -50,6 +56,8 @@ The selected value is applied to the current HTML video element through its `pla
 
 The speed list is defined in the source. The default index points to 1.0x.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript starts after document idle.
@@ -61,6 +69,8 @@ The speed list is defined in the source. The default index points to 1.0x.
 7. A watched-video set helps prevent duplicate control initialization.
 
 The script controls the browser's existing video element. It does not transcode or modify the media file.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -97,6 +107,8 @@ The userscript targets `www.youtube.com` and depends on the current player-bar D
 
 Browser media implementations may impose practical limits on very high playback rates. A displayed speed option does not guarantee that every video/browser combination will play smoothly at that rate.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Player dependency:** YouTube can change the player bar or control insertion points.
@@ -104,6 +116,8 @@ Browser media implementations may impose practical limits on very high playback 
 3. **Video replacement:** A new video element may require the control to be initialized again.
 4. **No persistent speed:** The current implementation does not document a saved speed preference.
 5. **No external engine:** The script uses the browser's native video playback-rate property.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -150,6 +164,8 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Hız Kontrol Paneli` |
@@ -160,9 +176,11 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js` |
 
 ### Browser APIs and DOM Integration
 

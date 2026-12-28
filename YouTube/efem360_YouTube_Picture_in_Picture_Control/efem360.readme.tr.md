@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ Resim İçinde Resim (PiP), videonun tarayıcıda ayrı ve yüzen bir pencerede 
 efem360 YouTube Resim İçinde Resim Kontrolü, sayfada bulunan video öğelerinde PiP özelliğini devre dışı bırakır ve YouTube'un PiP oynatıcı düğmesini gizler.
 
 Script normal video oynatmayı devre dışı bırakmaz veya oynatma kalitesini değiştirmez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -42,6 +48,8 @@ Script normal video oynatmayı devre dışı bırakmaz veya oynatma kalitesini d
 5. `.ytp-pip-button` seçicisini gizleyen CSS kuralı ekler.
 
 Uygulama, tarayıcının video öğesi PiP özelliği ve niteliğini YouTube oynatıcı düğme stiliyle birlikte kullanır.
+
+<a id="guide-installation"></a>
 
 ## Kurulum
 
@@ -78,6 +86,8 @@ Script `www.youtube.com` alan adını hedefler. Tarayıcının HTML video öğes
 
 Diğer web siteleri ve eşleşen YouTube sayfası dışındaki yerel tarayıcı PiP kontrolleri hedeflenmez.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Tarayıcı desteği:** PiP davranışı tarayıcı uygulamasına bağlıdır.
@@ -86,6 +96,8 @@ Diğer web siteleri ve eşleşen YouTube sayfası dışındaki yerel tarayıcı 
 4. **Sayfa kapsamı:** Script tüm tarayıcı medyasını değil, YouTube video öğelerini hedefler.
 5. **Ayar yoktur:** Mevcut sürüm sayfa içinde aç/kapat kontrolü sunmaz.
 6. **Yerel tarayıcı davranışı:** Script her tarayıcı düzeyindeki PiP giriş yolunu kontrol edeceğini garanti edemez.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -129,19 +141,23 @@ Bu belge mevcut kaynak meta verilerini ve uygulamayı açıklar. Her tarayıcı 
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Resim İçinde Resim Kontrolü` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Picture_in_Picture_Control` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Picture_in_Picture_Control/efem360-YouTube-Picture-in-Picture-Control.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Picture_in_Picture_Control/efem360-YouTube-Picture-in-Picture-Control.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

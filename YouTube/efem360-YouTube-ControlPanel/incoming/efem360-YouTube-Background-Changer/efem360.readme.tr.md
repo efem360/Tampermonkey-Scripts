@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ efem360 YouTube Arka Plan Değiştirici, sabit arka plan görseli ve seçili ara
 Mevcut kaynak `i.hizliresim.com` üzerinde barındırılan uzak bir görsel kullanır ve sayfa arka planı, uygulama yüzeyleri, kenarlıklar ve vurgu renkleri için CSS kuralları ekler.
 
 Bu görsel bir temadır. YouTube oynatımını, önerileri, hesap ayarlarını veya içerik verilerini değiştirmez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -50,6 +56,8 @@ Görsel barındırma servisi dosyayı kaldırır veya değiştirirse arka plan g
 3. Sayfa arka planı ve seçili YouTube arayüz kapsayıcıları için CSS ekler.
 4. Tarayıcı referans verilen görseli harici sunucudan yükler.
 5. CSS eşleşen öğelere koyu/mavi stili uygular.
+
+<a id="guide-installation"></a>
 
 ## Kurulum
 
@@ -89,6 +97,8 @@ Script YouTube masaüstü web sayfalarını hedefler ve mevcut sayfa kapsayıcı
 
 YouTube arka plan yüzeylerini, katman bağlamlarını veya sınıf adlarını değiştirebilir. Site güncellemesinden sonra bir stil seçicisi eşleşmeyi bırakabilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Harici görsel bağımlılığı:** Arka plan görseli depo dışında barındırılır.
@@ -97,6 +107,8 @@ YouTube arka plan yüzeylerini, katman bağlamlarını veya sınıf adlarını d
 4. **Kontrast:** Koyu arka plan ve mavi vurgular bazı alanlarda metin veya kontrol kontrastını etkileyebilir.
 5. **Ayar paneli yoktur:** Mevcut sürüm görsel veya renk kontrolü sunmaz.
 6. **Yalnızca görsel:** YouTube işlevlerini veya hesap durumunu değiştirmez.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -143,19 +155,23 @@ Bu belge mevcut kaynak meta verilerini ve CSS davranışını açıklar. Harici 
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 Youtube Arka Planı Değiştir` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `*://youtube.com/*`<br>`*://*.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Background-Changer` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Background-Changer/efem360-YouTube-Background-Changer.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Background-Changer/efem360-YouTube-Background-Changer.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

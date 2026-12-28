@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube; oynatma listesi geçişleri, kanal tanıtım videoları, ana sayfa öni
 efem360 YouTube Otomatik Oynatmayı Kapat, desteklenen oynatıcı ve önizleme öğelerini izleyerek açık kullanıcı eylemi olmadan başlamalarını önlemeye çalışır.
 
 Script evrensel bir tarayıcı otomatik oynatma engelleyicisi değildir. Davranışı kaynak kodunun kapsadığı YouTube sayfa öğeleri ve oynatma yollarıyla sınırlıdır.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -55,6 +61,8 @@ Script YouTube'un document-idle aşamasından sonra başlar ve eşleşen öğele
 YouTube tam sayfa yenilemesi olmadan kaydırma ve gezinme sırasında sayfa öğelerini sık sık değiştirdiği veya eklediği için bu yaklaşım gereklidir.
 
 Script desteklenen otomatik oynatma yollarını önlemeye çalışır. Video öğesini kaldırmaz veya tarayıcının medya motorunu devre dışı bırakmaz.
+
+<a id="guide-installation"></a>
 
 ## Kurulum
 
@@ -91,6 +99,8 @@ Meta veriler `www.youtube.com` alan adını hedefler. Script YouTube'un mevcut o
 
 YouTube dinamik bir tek sayfa uygulaması olduğundan ilgili öğeler ilk sayfa yüklemesinden sonra değiştirilebilir. Gözlemci bu değişiklikleri de işlemeyi amaçlar.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Senaryo odaklı:** Yalnızca kaynak kodunun kapsadığı otomatik oynatma yolları ele alınır.
@@ -99,6 +109,8 @@ YouTube dinamik bir tek sayfa uygulaması olduğundan ilgili öğeler ilk sayfa 
 4. **Kullanıcı başlatmalı oynatma:** Script otomatik başlamayı önlemeyi amaçlar; kullanıcı eylemiyle başlatılan normal oynatmayı kapatmaz.
 5. **Ayar paneli yoktur:** Mevcut sürüm bağlam bazında aç/kapat ayarı sunmaz.
 6. **Tam kapsam garantisi yoktur:** YouTube'un yeni otomatik oynatma yolları tanınmayabilir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -144,19 +156,23 @@ Bu belge mevcut kaynak meta verilerini ve tanımlanan kapsamı açıklar. Her ot
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Otomatik Oynatmayı Kapat` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Disable_Autoplay` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

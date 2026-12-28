@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube Music oynatma, ses, tekrar ve görünüm kontrollerini arayüzün farkl�
 efem360 YouTube Music Kontrol Paneli bu özellikleri yüzen bir kontrol panelinde toplar. 7.0.0 sürümü tema seçenekleri, otomatik duraklatma engeli, reklam atlama, beş bantlı ekolayzır, tekli tekrar ve IndexedDB üzerinden yerel ses önbelleği içerir.
 
 Bu, YouTube Music için bağımsız bir userscript'tir. Resmi oynatıcının yerini almaz ve hesap düzeyinde Premium özellikleri sağlamaz.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -79,6 +85,8 @@ Userscript `document-start` zamanında çalışır ve sayfa bağlamına enjekte 
 
 YouTube Music tek sayfa uygulamasıdır. Kaynak kodu gezinme sırasında yeniden değerlendirme olduğunda aynı sayfa bağlamında yinelenen panel veya olay dinleyicisi başlatılmasını önlemek için `window` üzerinde çalışma zamanı anahtarı tanımlar.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Bir userscript yöneticisi kurup etkinleştirin.
@@ -127,6 +135,8 @@ Script yalnızca `music.youtube.com` alan adını hedefler.
 
 YouTube Music'in oynatıcı iç yapılarına, ses hattına, reklam durumlarına, DOM yapısına, localStorage ve IndexedDB'ye bağlıdır. Bu sistemlerden birindeki değişiklik panelin tamamını değil, belirli özellikleri etkileyebilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Yalnızca YouTube Music:** Script standart YouTube izleme sayfası için tasarlanmamıştır.
@@ -137,6 +147,8 @@ YouTube Music'in oynatıcı iç yapılarına, ses hattına, reklam durumlarına,
 6. **Tarayıcı farklılıkları:** Ses işleme ve depolama sınırları değişebilir.
 7. **Bulut eşitlemesi yoktur:** Tercihler ve önbellek tarayıcı profiline yereldir.
 8. **Hizmet değişiklikleri:** YouTube Music scriptin dayandığı oynatıcı davranışını değiştirebilir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -194,19 +206,23 @@ Bu belge mevcut kaynak meta verilerini ve belgelenen özellikleri açıklar. Her
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Music Kontrol Merkezi` |
 | Sürüm | `7.0.0` |
 | Eşleşen adresler | `https://music.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
 | Enjeksiyon bağlamı | `page` |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Music_Control_Panel` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Music_Control_Panel/YouTube-Music-Control-Panel.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Music_Control_Panel/YouTube-Music-Control-Panel.js` |
 
 ### Kaynakta Kullanılan Tarayıcı API'leri
 

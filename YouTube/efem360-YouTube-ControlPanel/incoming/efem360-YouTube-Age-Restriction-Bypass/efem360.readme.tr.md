@@ -12,6 +12,10 @@
 
 **Bakımını yürüten Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Kurulum](#guide-installation) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -55,6 +59,8 @@ Kesin sonuç mevcut kaynak uygulamasına, alternatif yolun kullanılabilirliğin
 6. Alternatif yol kullanılabilir durumdaysa tarayıcı dönen medya/oynatıcı yanıtını yükler.
 
 Script video dosyalarını kendisi barındırmaz.
+
+<a id="guide-installation"></a>
 
 ## Kurulum
 
@@ -103,6 +109,8 @@ Kurulumdan önce mevcut kaynak kodunu ve iletişim kurduğu hedefleri inceleyin.
 7. **Video barındırma yoktur:** Script video dosyalarını barındırmaz veya kalıcı olarak saklamaz.
 8. **Koşullar ve yerel hukuk:** Kullanıcılar geçerli platform koşullarını ve yerel yasal gereklilikleri değerlendirmekle sorumludur.
 
+<a id="guide-troubleshooting"></a>
+
 ## Sorun Giderme
 
 **Video hâlâ yaş veya uyarı ekranı gösteriyor**
@@ -149,19 +157,23 @@ Kaynak kodundaki açıklamalar, temel uygulamanın [Simple YouTube Age Restricti
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Yaş Sınırı Atlama` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/*`<br>`https://www.youtube-nocookie.com/*`<br>`https://m.youtube.com/*`<br>`https://music.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Age-Restriction-Bypass` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Age-Restriction-Bypass/efem360-YouTube-Age-Restriction-Bypass.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Age-Restriction-Bypass/efem360-YouTube-Age-Restriction-Bypass.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

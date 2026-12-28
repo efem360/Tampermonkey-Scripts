@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -29,6 +33,8 @@ Bu bağımsız bir sürümdür. Uzak düzen kütüphanesi veya ayrı bir uygulam
 ## Arşiv Kaynak Kopyası
 
 Bu dizin, Tabbed Watch Layout userscript'inin YouTube ControlPanel kaynak koleksiyonundaki ayrı gelen kopyasını korur. Bağımsız olarak sürdürülen scriptin ana konumu kendi proje klasörüdür. Bu kopya kaynak karşılaştırması ve ControlPanel entegrasyon çalışmaları için saklanır.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -85,6 +91,8 @@ Saklanan değerleri okuma, yazma, silme ve listeleme; ayrıca depolama değişik
 
 Script mevcut sayfa bileşenlerini taşıdığı veya yeniden düzenlediği için sonuç YouTube'un geçerli DOM yapısına bağlıdır.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Tanımlı GM depolama ve menü API'lerini destekleyen bir userscript yöneticisi kurup etkinleştirin.
@@ -124,6 +132,8 @@ Meta veriler YouTube masaüstü, mobil ve seçili gömülü oynatıcı alanları
 
 Script mevcut YouTube açıklama, yorum ve öneri kapsayıcılarına bağlıdır. YouTube bunların yapısını veya yüklenme yaşam döngüsünü değiştirebilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **DOM bağımlılığı:** YouTube sekme paneline taşınan kapsayıcıları değiştirebilir.
@@ -133,6 +143,8 @@ Script mevcut YouTube açıklama, yorum ve öneri kapsayıcılarına bağlıdır
 5. **Düzen çakışmaları:** Aynı sayfa bileşenlerini taşıyan başka scriptler veya stiller çakışabilir.
 6. **Harici kaynak yoktur:** Bağımsız sürüm uzak düzen kütüphanesi indirmez.
 7. **Duyarlı düzen farklılığı:** Sekme panelinin konumu ekran boyutuna ve YouTube düzen değişikliklerine göre farklılaşabilir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -184,19 +196,23 @@ Bu belge mevcut kaynak meta verilerini ve açıklanan düzen modelini açıklar.
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Sekmeli Görünüm (Bağımsız)` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/*`<br>`https://www.youtube.com/embed/*`<br>`https://www.youtube-nocookie.com/embed/*`<br>`https://m.youtube.com/*` |
-| Hariç tutulan adresler | `https://www.youtube.com/live_chat*`<br>`https://www.youtube.com/live_chat_replay*`<br>`https://www.youtube.com/persist_identity*`<br>`/^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/` |
+| Hariç tutulan adresler | `https://www.youtube.com/live_chat*`<br>`https://www.youtube.com/live_chat_replay*`<br>`https://www.youtube.com/persist_identity*`<br>`/^https?://\S+\.(txt&#124;png&#124;jpg&#124;jpeg&#124;gif&#124;xml&#124;svg&#124;manifest&#124;log&#124;ini)[^\/]*$/` |
 | Çalıştırma aşaması | `document-start` |
 | İzinler | `GM_registerMenuCommand`<br>`GM_unregisterMenuCommand`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_deleteValue`<br>`GM_listValues`<br>`GM_addValueChangeListener` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | `@allFrames` |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
 | Enjeksiyon bağlamı | `page` |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Tabbed-Watch-Layout` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Tabbed-Watch-Layout/efem360-YouTube-Tabbed-Watch-Layout.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Tabbed-Watch-Layout/efem360-YouTube-Tabbed-Watch-Layout.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

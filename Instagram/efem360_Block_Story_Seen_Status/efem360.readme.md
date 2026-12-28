@@ -14,6 +14,10 @@ This script targets three known mutation identifiers and handles matching reques
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Installation](#guide-installation) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -65,6 +69,8 @@ The original page-context `fetch` method is retained. When the supplied `init.bo
 Other fetch calls are delegated to the original function.
 
 A `Request` object whose body is not supplied as a string in `init.body` is not inspected by the current matcher.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -122,6 +128,8 @@ The implementation has important boundaries:
 
 The script therefore provides a best-effort interception for the request forms it currently recognizes.
 
+<a id="guide-troubleshooting"></a>
+
 ## Troubleshooting
 
 **The script does not appear to work**
@@ -171,19 +179,23 @@ The project is maintained by **Kemal Kalender (efem360)**. Refer to the reposito
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
-| Script name | Not declared |
-| Version | Not declared |
-| Matched URLs | Not declared |
+| Script name | `efem360 Instagram Hikaye Görüldü Bilgisini Engelle` |
+| Version | `1.0.0` |
+| Matched URLs | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
 | Excluded URLs | Not declared |
-| Execution stage | Not declared |
-| Grants | Not declared |
+| Execution stage | `document-start` |
+| Grants | `unsafeWindow` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule declared |
+| Frame scope | `@noframes` |
 | Injection context | Not declared |
-| Project homepage | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Block_Story_Seen_Status` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Block_Story_Seen_Status/efem360-Instagram-Block-Story-Seen-Status.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Block_Story_Seen_Status/efem360-Instagram-Block-Story-Seen-Status.js` |
 
 ### Browser APIs Used in the Source
 

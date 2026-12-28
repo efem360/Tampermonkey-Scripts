@@ -7,10 +7,14 @@
 **A WhatsApp Web userscript that provides per-conversation translation settings, incoming-message translation and a dedicated composer for translating outgoing text.**
 
 [![Platform](https://img.shields.io/badge/Platform-WhatsApp%20Web-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://web.whatsapp.com/)
-[![Version](https://img.shields.io/badge/Version-3.0.5-2563EB?style=for-the-badge)](./efem360-WhatsApp-Translation-Center.js)
+[![Version](https://img.shields.io/badge/Version-3.0.6-2563EB?style=for-the-badge)](./efem360-WhatsApp-Translation-Center.js)
 [![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
 **Developed by Kemal Kalender · efem360**
+
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [Technical Architecture](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
 
 </div>
 
@@ -23,6 +27,8 @@ efem360 WhatsApp Translation Center integrates translation controls into WhatsAp
 The script adds a translation-settings control to the conversation header. It provides source and target language selection, automatic translation preferences, incoming-message translation, and a dedicated outgoing-text composer.
 
 Translation is performed through Google's public web translation endpoint using the userscript manager's cross-origin request API. It is not an official WhatsApp feature or a guaranteed stable Google developer API.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -104,6 +110,8 @@ The configured request behavior includes:
 
 The endpoint is used as a web service endpoint by the userscript. It is not presented as an official, versioned Google Cloud Translation API.
 
+<a id="guide-installation"></a>
+
 ## Installation
 
 1. Install and enable a userscript manager that supports the declared GM APIs.
@@ -120,12 +128,14 @@ The endpoint is used as a web service endpoint by the userscript. It is not pres
 | Metadata | Value |
 |---|---|
 | Website match | `https://web.whatsapp.com/*` |
-| Version | `3.0.5` |
+| Version | `3.0.6` |
 | Execution timing | `document-idle` |
 | Grants | `GM_setValue`, `GM_getValue`, `GM_xmlhttpRequest` |
 | Network permission | `translate.googleapis.com` |
 | Frame behavior | `@noframes` |
 | External library | None declared |
+
+<a id="guide-implementation"></a>
 
 ## Technical Architecture
 
@@ -187,6 +197,8 @@ WhatsApp Web is a dynamic application. Changes to its DOM, accessibility labels,
 
 The translation request also depends on the availability and response format of the Google Translate web endpoint.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Unofficial translation endpoint:** The Google Translate web endpoint is not a guaranteed stable public developer API.
@@ -198,6 +210,8 @@ The translation request also depends on the availability and response format of 
 7. **Send dependency:** Sending relies on the current WhatsApp composer and send control being available.
 8. **No delivery guarantee:** An attempted send is not proof that a message was delivered or read.
 9. **No official affiliation:** This is an independent userscript and is not an official WhatsApp or Meta product.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -247,7 +261,8 @@ This document reflects the source metadata and documented behavior. It does not 
 
 | Version | Notes |
 |---|---|
-| 3.0.5 | Current documented version with per-chat preferences, incoming-message translation, dedicated outgoing composer, debounced translation requests and WhatsApp send integration. |
+| 3.0.6 | Keeps a single settings menu when the conversation header is rebuilt. |
+| 3.0.5 | Previous version with per-chat preferences, incoming-message translation, dedicated outgoing composer, debounced translation requests and WhatsApp send integration. |
 
 ## License and Attribution
 
@@ -259,7 +274,7 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 
 The userscript is matched to `https://web.whatsapp.com/*` and starts at `document-idle`. It is configured with `@noframes`, so its page-level integration is intended for the top-level WhatsApp Web document rather than embedded frames.
 
-The current source metadata declares version `3.0.5`, the storage APIs `GM_getValue` and `GM_setValue`, and the network permission `GM_xmlhttpRequest` for `translate.googleapis.com`.
+The current source metadata declares version `3.0.6`, the storage APIs `GM_getValue` and `GM_setValue`, and the network permission `GM_xmlhttpRequest` for `translate.googleapis.com`.
 
 ### Default Configuration
 
@@ -366,3 +381,24 @@ When the translation provider changes its response format or availability, updat
 **efem360 · Small Improvements. Better Experiences.**
 
 </div>
+
+### Userscript Metadata
+
+This table describes the outer header read by the userscript manager during installation.
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 WhatsApp Çeviri Merkezi` |
+| Version | `3.0.6` |
+| Matched URLs | `https://web.whatsapp.com/*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-idle` |
+| Grants | `GM_setValue`<br>`GM_getValue`<br>`GM_xmlhttpRequest` |
+| External connection permissions | `translate.googleapis.com` |
+| External dependencies | Not declared |
+| Frame scope | `@noframes` |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/WhatsApp/efem360_Translation_Center` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Translation_Center/efem360-WhatsApp-Translation-Center.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Translation_Center/efem360-WhatsApp-Translation-Center.js` |
+

@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ efem360 YouTube Background Changer modifies the visual appearance of YouTube by 
 The current source uses a remotely hosted image from `i.hizliresim.com` and injects CSS rules for the page background, application surfaces, borders and accent colors.
 
 This is a visual theme. It does not change YouTube playback, recommendations, account settings or content data.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -43,6 +49,8 @@ The image is not bundled into the userscript. The browser requests it from the e
 
 If the image host removes or changes the file, the background may no longer appear.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript runs at document start.
@@ -50,6 +58,8 @@ If the image host removes or changes the file, the background may no longer appe
 3. It injects CSS for the page background and selected YouTube interface containers.
 4. The browser loads the referenced image from the external host.
 5. CSS applies the dark/blue styling to matching elements.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -89,6 +99,8 @@ The script targets YouTube desktop web pages and depends on the current page con
 
 YouTube may change background surfaces, stacking contexts or class names. A style selector may stop matching after a site update.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **External image dependency:** The background image is hosted outside the repository.
@@ -97,6 +109,8 @@ YouTube may change background surfaces, stacking contexts or class names. A styl
 4. **Contrast:** Dark backgrounds and blue accents may affect text or control contrast on some page areas.
 5. **No settings panel:** The current version does not expose image or color controls.
 6. **Visual only:** It does not change YouTube functionality or account state.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -143,6 +157,8 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 Youtube Arka Planı Değiştir` |
@@ -153,9 +169,11 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule declared |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Background-Changer` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Background-Changer/efem360-YouTube-Background-Changer.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Background-Changer/efem360-YouTube-Background-Changer.js` |
 
 ### Browser APIs and DOM Integration
 

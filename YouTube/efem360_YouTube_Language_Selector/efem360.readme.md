@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -43,6 +47,8 @@ The current source defines these options:
 
 Only the codes in this list are accepted by the current prompt flow.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript runs on a YouTube page.
@@ -62,6 +68,8 @@ The script changes the interface-language preference:
 - `gl` controls the country/region preference.
 
 Changing `hl` does not translate video titles, descriptions, comments, audio, or subtitles that are supplied in another language. Those are separate content and playback settings.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -103,6 +111,8 @@ The metadata targets `www.youtube.com`. The cookie is written for the `.youtube.
 
 The script depends on YouTube continuing to recognize the `hl` URL parameter and the `PREF` cookie format.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Fixed language list:** Only the codes in the source are accepted.
@@ -111,6 +121,8 @@ The script depends on YouTube continuing to recognize the `hl` URL parameter and
 4. **Country is separate:** It does not change YouTube's `gl` region preference.
 5. **Cookie behavior:** Browser cookie restrictions can affect persistence.
 6. **No guaranteed language coverage:** Some YouTube surfaces or third-party content may remain in another language.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -159,6 +171,8 @@ Developed by **Kemal Kalender (efem360)**. See the repository license and usersc
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Dil Seçimi` |
@@ -169,9 +183,11 @@ Developed by **Kemal Kalender (efem360)**. See the repository license and usersc
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Language_Selector` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Language_Selector/efem360-YouTube-Language-Selector.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Language_Selector/efem360-YouTube-Language-Selector.js` |
 
 ### Browser APIs and DOM Integration
 

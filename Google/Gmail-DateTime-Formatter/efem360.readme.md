@@ -25,6 +25,8 @@ Whether Gmail is displayed in Turkish, English, German, French, or another suppo
 
 **One Format. Every Inbox. Less Clutter.**
 
+[Türkçe](./efem360.readme.tr.md)
+
 </div>
 
 ---
@@ -494,3 +496,24 @@ Developed by **Kemal Kalender**
 *Making everyday browser experiences simpler, cleaner, and more efficient.*
 
 </div>
+
+### Userscript Metadata
+
+This table describes the outer header read by the userscript manager during installation.
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 Gmail DateTime Formatter` |
+| Version | `2.5.0` |
+| Matched URLs | `https://mail.google.com/mail/*` |
+| Excluded URLs | `https://mail.google.com/mail/*/blank`<br>`https://mail.google.com/mail/*/help` |
+| Execution stage | `document-idle` |
+| Grants | `none` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | Not declared |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Gmail-DateTime-Formatter` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js` |
+

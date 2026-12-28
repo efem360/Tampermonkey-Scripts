@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -48,6 +52,8 @@ The current source defines the following choices:
 
 Only the codes in this list are accepted by the current prompt flow.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript runs on a YouTube page.
@@ -69,6 +75,8 @@ The script changes the `gl` preference:
 - `hl` represents the interface-language preference.
 
 Changing `gl` does not guarantee that every recommendation, trend, advertisement, or search result will be determined only by the selected country. YouTube may also use account, location, history, and service-specific signals.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -110,6 +118,8 @@ The metadata targets `www.youtube.com`. The cookie is written for the `.youtube.
 
 The script depends on YouTube continuing to recognize the `gl` URL parameter and the `PREF` cookie format.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Fixed choice list:** Only the country codes included in the source are accepted.
@@ -119,6 +129,8 @@ The script depends on YouTube continuing to recognize the `gl` URL parameter and
 5. **Language is separate:** Interface language is controlled by `hl`, not `gl`.
 6. **Cookie behavior:** Browser cookie policies and YouTube changes may affect persistence.
 7. **No guaranteed regional outcome:** The selected code does not guarantee that every YouTube surface will display content exclusively from that region.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -170,6 +182,8 @@ Developed by **Kemal Kalender (efem360)**. See the repository license and usersc
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Ülke Seçimi` |
@@ -180,9 +194,11 @@ Developed by **Kemal Kalender (efem360)**. See the repository license and usersc
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Country_Selector` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js` |
 
 ### Browser APIs and DOM Integration
 

@@ -25,6 +25,8 @@ Whether you are viewing an email conversation, checking sender information, or w
 
 **Find Every Conversation. One Click Away.**
 
+[Türkçe](./efem360.readme.tr.md)
+
 </div>
 
 ---
@@ -871,3 +873,24 @@ These are recommended regression checks, not a claim that every Gmail account la
 ### Maintenance Notes
 
 When Gmail changes sender markup, re-check `.gD`, mailto links, and the surrounding address container before changing the recognition logic. Keep mutation filtering and scan scheduling intact so a UI update does not turn every DOM mutation into a full-document scan. If a new userscript permission or external host is introduced, update the metadata table and privacy explanation in this document.
+
+### Userscript Metadata
+
+This table describes the outer header read by the userscript manager during installation.
+
+| Field | Source value |
+|---|---|
+| Script name | `Gmail Geçmiş Görüşmeleri Ara` |
+| Version | `4.2.1` |
+| Matched URLs | `*://mail.google.com/*`<br>`*://contacts.google.com/*`<br>`*://gmail.com/*` |
+| Excluded URLs | `*://mail.google.com/mail/*/blank`<br>`*://mail.google.com/mail/*/help` |
+| Execution stage | `document-idle` |
+| Grants | `GM_addStyle` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | Not declared |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Search-Gmail-History` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js` |
+

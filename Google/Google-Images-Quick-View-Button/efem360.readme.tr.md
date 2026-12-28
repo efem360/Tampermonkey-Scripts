@@ -29,6 +29,8 @@ Betik ayrıca dinamik olarak yüklenen içerikleri izler ve sonradan eklenen yen
 
 **Orijinal Görselleri Açın. Tek Tıkla.**
 
+[English](./efem360.readme.md)
+
 </div>
 
 ---
@@ -797,19 +799,23 @@ Geliştiren: **Kemal Kalender**
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
-| Script adı | Not declared |
-| Sürüm | Not declared |
-| Eşleşen adresler | Not declared |
-| Hariç tutulan adresler | Not declared |
-| Çalıştırma aşaması | Not declared |
-| İzinler | Not declared |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
-| Enjeksiyon bağlamı | Not declared |
-| Proje ana sayfası | Not declared |
+| Script adı | `Google Images Quick Viewer` |
+| Sürüm | `1.1` |
+| Eşleşen adresler | `*://www.google.com/*`<br>`*://www.google.com.tr/*`<br>`*://google.com/*`<br>`*://google.com.tr/*`<br>`*://*.google.*/search*` |
+| Hariç tutulan adresler | Belirtilmemiş |
+| Çalıştırma aşaması | `document-idle` |
+| İzinler | `none` |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Google-Images-Quick-View-Button` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js` |
 
 ### Kaynakta Kullanılan Tarayıcı API'leri
 

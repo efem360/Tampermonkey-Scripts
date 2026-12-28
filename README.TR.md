@@ -9,11 +9,11 @@
 [![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0-7C3AED?style=for-the-badge)](./LICENSE)
 [![English](https://img.shields.io/badge/Language-English-1D4ED8?style=for-the-badge)](./README.md)
 
-[![YouTube](https://img.shields.io/badge/YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](./YouTube/)
-[![Google](https://img.shields.io/badge/Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](./Google/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](./LinkedIn/)
-[![Instagram](https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](./Instagram/)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white)](./WhatsApp/)
+[![YouTube](https://img.shields.io/badge/YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](./YouTube/README.TR.md)
+[![Google](https://img.shields.io/badge/Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](./Google/README.TR.md)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](./LinkedIn/README.TR.md)
+[![Instagram](https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](./Instagram/README.TR.md)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white)](./WhatsApp/README.TR.md)
 
 [![Depo Yapısı](https://img.shields.io/badge/Depo%20Yapısı-2563EB?style=for-the-badge)](#depo-yapısı)
 [![Kurulum](https://img.shields.io/badge/Kurulum-0F766E?style=for-the-badge)](#betikler-nasıl-bulunur-ve-kurulur)
@@ -63,17 +63,17 @@ Klasörler ve içlerindeki projeler zamanla yeni betikler eklendikçe genişleti
 
 | Platform | İçerik |
 |---|---|
-| [YouTube](./YouTube/) | YouTube için bağımsız kullanıcı betikleri ve YouTube Control Panel projesi |
-| [Google](./Google/) | Google arama, Gmail ve diğer Google servisleri için betikler |
-| [LinkedIn](./LinkedIn/) | LinkedIn üzerinde çalışan bağımsız betikler |
-| [Instagram](./Instagram/) | Instagram için bağımsız kullanıcı betikleri |
-| [WhatsApp](./WhatsApp/) | WhatsApp Web için bağımsız kullanıcı betikleri |
+| [YouTube](./YouTube/README.TR.md) | YouTube için bağımsız kullanıcı betikleri ve YouTube Control Panel projesi |
+| [Google](./Google/README.TR.md) | Google arama, Gmail ve diğer Google servisleri için betikler |
+| [LinkedIn](./LinkedIn/README.TR.md) | LinkedIn üzerinde çalışan bağımsız betikler |
+| [Instagram](./Instagram/README.TR.md) | Instagram için bağımsız kullanıcı betikleri |
+| [WhatsApp](./WhatsApp/README.TR.md) | WhatsApp Web için bağımsız kullanıcı betikleri |
 
 ## Betikler nasıl bulunur ve kurulur?
 
 1. Yukarıdaki platform bağlantılarından ilgili platformun klasörüne girin.
 2. Kullanmak istediğiniz betiğin/projenin klasörünü açın.
-3. Projenin `README.TR.md` veya `README.md` dosyası varsa açıklamayı, gereksinimleri ve kurulum notlarını okuyun.
+3. Projenin `efem360.readme.tr.md` (Türkçe) veya `efem360.readme.md` (İngilizce) dosyasından açıklamayı, gereksinimleri ve kurulum notlarını okuyun.
 4. Kurulacak `.js` veya `.user.js` dosyasını açın. GitHub dosya görünümündeki **Raw** seçeneğiyle ham dosyayı açın.
 5. Kurulu ve uyumlu userscript yöneticisi yükleme ekranını açmalıdır. Betik bilgilerini ve istenen izinleri kontrol edip **Yükle** seçeneğini kullanın.
 

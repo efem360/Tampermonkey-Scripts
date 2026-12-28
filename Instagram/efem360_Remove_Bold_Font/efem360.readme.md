@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -51,6 +55,8 @@ Because the selectors are intentionally broad, the effect is not limited to post
 
 The result is a more uniform font weight, but some elements that Instagram intentionally emphasizes may lose their visual distinction.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript starts at `document-start`.
@@ -61,6 +67,8 @@ The result is a more uniform font weight, but some elements that Instagram inten
 6. The browser applies the rules to matching elements, including matching elements added later.
 
 The script does not need a MutationObserver because the CSS selectors apply automatically to newly inserted matching elements.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -105,6 +113,8 @@ The script matches the standard Instagram web hostnames declared in its metadata
 
 Its rules depend on common semantic elements and the current Instagram page structure. If Instagram changes the structure or moves content outside the targeted containers, the visual effect may change.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Broad selectors:** The rules affect all descendants of the selected containers, not only content that appears excessively bold.
@@ -114,6 +124,8 @@ Its rules depend on common semantic elements and the current Instagram page stru
 5. **No persistent state:** No user preference is saved.
 6. **Website changes:** Changes to the DOM can affect the scope of the selectors.
 7. **Accessibility and hierarchy:** Some visual emphasis may be reduced because intentionally bold elements are normalized.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -156,6 +168,8 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 Instagram Kalın Yazı Kaldırma` |
@@ -169,6 +183,8 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 | Frame scope | `@noframes` |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Remove_Bold_Font` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js` |
 
 ### Browser APIs Used in the Source
 

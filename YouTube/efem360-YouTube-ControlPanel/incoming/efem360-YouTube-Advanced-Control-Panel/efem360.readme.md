@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Installation](#guide-installation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -133,6 +137,8 @@ The source explicitly handles manager compatibility:
 
 The source requires userscript-manager APIs and MutationObserver support. It is not a plain bookmarklet or standalone browser extension.
 
+<a id="guide-installation"></a>
+
 ## Installation
 
 1. Install one of the supported userscript managers.
@@ -165,6 +171,8 @@ The source requires userscript-manager APIs and MutationObserver support. It is 
 
 Review the source and the destination of any configured API or resource request. The userscript is not a local-only tool when an enabled feature requests remote YouTube data.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Large plugin surface:** A YouTube update can break one plugin without breaking the others.
@@ -175,6 +183,8 @@ Review the source and the destination of any configured API or resource request.
 6. **External options page:** The configured options page is outside the efem360 repository.
 7. **DOM dependency:** Most interface features rely on current YouTube selectors and page lifecycle.
 8. **Independent modules:** Plugin settings and cleanup behavior are feature-specific.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -227,6 +237,8 @@ Developed and maintained by **Kemal Kalender (efem360)** under GPL-3.0. The sour
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Gelişmiş Kontrol Paneli` |
@@ -237,9 +249,11 @@ Developed and maintained by **Kemal Kalender (efem360)** under GPL-3.0. The sour
 | Grants | `GM_getResourceText`<br>`GM_getResourceURL`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_openInTab`<br>`unsafeWindow` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule declared |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Advanced-Control-Panel` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Advanced-Control-Panel/efem360-YouTube-Advanced-Control-Panel.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Advanced-Control-Panel/efem360-YouTube-Advanced-Control-Panel.js` |
 
 ### Browser APIs and DOM Integration
 

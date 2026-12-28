@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube'un Ask paneli, video hakkında soru sormak ve özet istemek için kullan
 efem360 YouTube Otomatik Özet İstemi, bu etkileşimi YouTube'un mevcut Ask arayüzü üzerinden otomatikleştirir. Yerleşik paneli bulur, özet istemini giriş alanına yazar ve gönderir. Bağımsız bir yapay zekâ modeli içermez ve özeti kendisi üretmez.
 
 Özet yanıtı YouTube'un kendi Ask özelliği tarafından oluşturulur. Kullanılabilirlik; hesap, bölge, dağıtım, video ve hizmet koşullarına bağlıdır.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -81,6 +87,8 @@ Script YouTube'un sayfa kontrollerine bağlıdır ve ayrı bir özet API'si ça�
 - Çalışan internet bağlantısı.
 - Scriptin beklediği Ask paneli kontrollerinin ve giriş alanlarının mevcut olması.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Bir userscript yöneticisi kurup etkinleştirin.
@@ -125,6 +133,8 @@ Ask üzerinden gönderilen istem ve video bağlamı YouTube'un hizmet davranış
 6. **Klavye çakışmaları:** Tarayıcı veya diğer eklentilerin kısayollarıyla çakışabilir.
 7. **Bağımsız model yoktur:** Userscript yapay zekâ modeli içermez veya barındırmaz.
 8. **Özet kalitesi garantisi yoktur:** Sonuç YouTube'un Ask hizmeti tarafından oluşturulur.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -181,19 +191,23 @@ Bu belge mevcut kaynak meta verilerini ve belgelenen etkileşim modelini açıkl
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Otomatik Özetleyici` |
 | Sürüm | `0.19` |
-| Eşleşen adresler | `*://www.youtube.com/*`<br>`*://youtube.com/*`<br>`*://m.youtube.com/*`<br>`now covers all YouTube pages so the script stays alive across` |
-| Hariç tutulan adresler | Not declared |
+| Eşleşen adresler | `*://www.youtube.com/*`<br>`*://youtube.com/*`<br>`*://m.youtube.com/*` |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
 | Çerçeve kapsamı | `@noframes` |
-| Enjeksiyon bağlamı | Not declared |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Auto_Summary_Prompt` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Auto_Summary_Prompt/YouTube-Auto-Summary-Prompt.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Auto_Summary_Prompt/YouTube-Auto-Summary-Prompt.js` |
 
 ### Kaynakta Kullanılan Tarayıcı API'leri
 

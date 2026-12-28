@@ -25,6 +25,8 @@ Gmail Türkçe, İngilizce, Almanca, Fransızca veya desteklenen başka bir dild
 
 **Tek Biçim. Her Gelen Kutusu. Daha Az Karmaşa.**
 
+[English](./efem360.readme.md)
+
 </div>
 
 ---
@@ -492,3 +494,24 @@ Geliştiren: **Kemal Kalender**
 *Günlük tarayıcı deneyimlerini daha basit, daha temiz ve daha verimli hâle getiriyoruz.*
 
 </div>
+
+### Userscript Meta Verileri
+
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 Gmail DateTime Formatter` |
+| Sürüm | `2.5.0` |
+| Eşleşen adresler | `https://mail.google.com/mail/*` |
+| Hariç tutulan adresler | `https://mail.google.com/mail/*/blank`<br>`https://mail.google.com/mail/*/help` |
+| Çalıştırma aşaması | `document-idle` |
+| İzinler | `none` |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Gmail-DateTime-Formatter` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js` |
+

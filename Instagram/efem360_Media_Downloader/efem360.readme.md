@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [Technical Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ efem360 Instagram Media Downloader adds a download control to supported Instagra
 The script does not use a separate media-search website. It attempts to identify media URLs from Instagram's own embedded page data and JSON responses observed in the browser, then falls back to media elements already present in the page.
 
 The current implementation focuses on photos and videos associated with posts and Reels. Although internal capture structures also record story and profile-picture URLs, this version does not expose user-facing download controls for those media types.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -94,6 +100,8 @@ On Reels routes, the script checks whether an inline action-row button could be 
 
 The floating button is removed when the page no longer matches the Reels route or when an inline control becomes available.
 
+<a id="guide-installation"></a>
+
 ## Installation
 
 1. Install and enable a userscript manager.
@@ -115,6 +123,8 @@ The floating button is removed when the page no longer matches the Reels route o
 | Network allowlist | `instagram.com`, `cdninstagram.com`, `fbcdn.net` |
 | Frame behavior | `@noframes` |
 | External library | None declared |
+
+<a id="guide-implementation"></a>
 
 ## Technical Architecture
 
@@ -169,6 +179,8 @@ The script's behavior does not replace Instagram's own data collection or the me
 8. **Website changes:** Instagram can change JSON structures, media fields, action-bar markup, and accessibility labels.
 9. **No guaranteed resolution:** Media that has not loaded or is absent from observed responses may not be available to the script.
 
+<a id="guide-troubleshooting"></a>
+
 ## Troubleshooting
 
 **No download button appears**
@@ -218,6 +230,8 @@ Developed by **Kemal Kalender (efem360)**. See the repository license and usersc
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 Instagram Medya İndirici` |
@@ -231,6 +245,8 @@ Developed by **Kemal Kalender (efem360)**. See the repository license and usersc
 | Frame scope | `@noframes` |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Media_Downloader` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Media_Downloader/efem360-Instagram-Media-Downloader.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Media_Downloader/efem360-Instagram-Media-Downloader.js` |
 
 ### Browser APIs Used in the Source
 

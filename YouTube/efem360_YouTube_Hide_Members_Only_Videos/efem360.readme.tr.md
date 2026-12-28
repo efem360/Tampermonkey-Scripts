@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ Katıla özel videolar, mevcut izleyicinin erişimi olmasa bile YouTube akışla
 efem360 YouTube Katıla Özel Videoları Gizle, desteklenen video kartı yapılarını tanınan Katıla özel rozeti için tarar ve eşleşen kartı gizler.
 
 Script yalnızca görünür sayfa düzenini değiştirir. Kanal üyeliği sağlamaz, kısıtlı oynatmanın kilidini açmaz ve izleyicinin hesap izinlerini değiştirmez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -53,6 +59,8 @@ Kesin renderer kapsamı, mevcut kaynak seçicilerine ve YouTube'un sunduğu işa
 6. MutationObserver kaydırma, gezinme ve akış güncellemeleri sırasında eklenen kartları işler.
 
 Scriptin üyelik verisini harici bir servisten alması gerekmez. YouTube'un sayfada zaten görüntülediği rozet bilgisini kullanır.
+
+<a id="guide-installation"></a>
 
 ## Kurulum
 
@@ -92,6 +100,8 @@ Script masaüstü ve mobil YouTube web alan adlarıyla eşleşir.
 
 YouTube'un mevcut renderer adlarına, rozet metinlerine, erişilebilirlik etiketlerine ve sayfa kapsayıcısı yapısına bağlıdır. Yeni bir kart renderer'ı veya değişen rozet etiketi, script güncellenene kadar tanınmayabilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Rozete bağımlılık:** Kart yalnızca script Katıla özel etiketini tanıyabilirse gizlenir.
@@ -101,6 +111,8 @@ YouTube'un mevcut renderer adlarına, rozet metinlerine, erişilebilirlik etiket
 5. **Dil farklılığı:** Rozet ifadesi arayüz diline veya YouTube değişikliklerine göre farklılaşabilir.
 6. **Dinamik içerik:** Sonradan eklenen kartların gözlemlenip işlenmesi gerekir.
 7. **Yalnızca görsel filtreleme:** Kartı gizlemek videoyu YouTube'dan kaldırmaz veya kullanılabilirliğini değiştirmez.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -148,19 +160,23 @@ Bu belge mevcut kaynak meta verilerini ve algılama yaklaşımını açıklar. H
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Katıla Özel Videoları Gizle` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/*`<br>`https://m.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

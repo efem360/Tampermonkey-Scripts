@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -21,6 +25,8 @@
 efem360 YouTube Wallpaper Creator allows the user to choose an image from the local computer and use it as the background of YouTube pages.
 
 The selected image is converted to a JPEG data URL and stored through the userscript manager's value storage API. The script does not upload the image to an efem360 server.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -45,6 +51,8 @@ The maximum accepted data length is 2,600,000 characters.
 Other image MIME types are not accepted by the current validation rule. If a selected image is not converted to the expected JPEG data URL format, it will not be applied.
 
 The practical image-size limit is determined by the data URL length, browser storage limits and the userscript manager's storage implementation.
+
+<a id="guide-implementation"></a>
 
 ## How It Works
 
@@ -95,6 +103,8 @@ The script targets desktop and mobile YouTube web hosts.
 
 It depends on the userscript manager's storage API, browser file-input support, data URL handling and YouTube's current application container structure.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **JPEG validation:** The current implementation accepts JPEG data URLs.
@@ -104,6 +114,8 @@ It depends on the userscript manager's storage API, browser file-input support, 
 5. **Memory/storage use:** Large data URLs consume browser storage and memory.
 6. **No remote upload:** The image is not uploaded to an external image host by this script.
 7. **No automatic image conversion guarantee:** The selected file must reach the validation step in the expected JPEG data URL format.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -155,6 +167,8 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Duvarkağıdı Oluştur` |
@@ -165,9 +179,11 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 | Grants | `GM.getValue`<br>`GM.setValue`<br>`GM.registerMenuCommand`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Wallpaper_Creator` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Wallpaper_Creator/efem360-YouTube-Wallpaper-Creator.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Wallpaper_Creator/efem360-YouTube-Wallpaper-Creator.js` |
 
 ### Browser APIs and DOM Integration
 

@@ -12,6 +12,10 @@
 
 **Maintained by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Installation](#guide-installation) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -55,6 +59,8 @@ The exact result depends on the current source implementation, the availability 
 6. The browser loads the resulting media/player response if the route remains available.
 
 The script does not itself host video files.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -103,6 +109,8 @@ Review the current source and the destinations it contacts before installation. 
 7. **No video hosting:** The script does not host or permanently store video files.
 8. **Terms and local law:** Users are responsible for understanding the applicable platform terms and local legal requirements.
 
+<a id="guide-troubleshooting"></a>
+
 ## Troubleshooting
 
 **The video still shows an age or warning screen**
@@ -149,6 +157,8 @@ The source comments identify the underlying implementation as a transpiled versi
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Yaş Sınırı Atlama` |
@@ -159,9 +169,11 @@ The source comments identify the underlying implementation as a transpiled versi
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule declared |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Age-Restriction-Bypass` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Age-Restriction-Bypass/efem360-YouTube-Age-Restriction-Bypass.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Age-Restriction-Bypass/efem360-YouTube-Age-Restriction-Bypass.js` |
 
 ### Browser APIs and DOM Integration
 

@@ -14,6 +14,10 @@ Script, bilinen üç mutation tanımlayıcısını hedefler ve eşleşen istekle
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Kurulum](#guide-installation) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -65,6 +69,8 @@ Sayfanın özgün `fetch` metodu saklanır. `init.body` alanı eşleşen bir met
 Diğer fetch çağrıları özgün fonksiyona aktarılır.
 
 Gövdesi `init.body` içinde metin olarak verilmeyen bir `Request` nesnesi mevcut eşleştirici tarafından okunmaz.
+
+<a id="guide-installation"></a>
 
 ## Kurulum
 
@@ -122,6 +128,8 @@ Uygulamanın önemli sınırları vardır:
 
 Dolayısıyla script, yalnızca tanıdığı istek biçimleri için en iyi çaba esasına dayalı bir yakalama sağlar.
 
+<a id="guide-troubleshooting"></a>
+
 ## Sorun Giderme
 
 **Script çalışıyor gibi görünmüyor**
@@ -171,19 +179,23 @@ Proje **Kemal Kalender (efem360)** tarafından yürütülmektedir. Dağıtım ko
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
-| Script adı | Not declared |
-| Sürüm | Not declared |
-| Eşleşen adresler | Not declared |
-| Hariç tutulan adresler | Not declared |
-| Çalıştırma aşaması | Not declared |
-| İzinler | Not declared |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
-| Enjeksiyon bağlamı | Not declared |
-| Proje ana sayfası | Not declared |
+| Script adı | `efem360 Instagram Hikaye Görüldü Bilgisini Engelle` |
+| Sürüm | `1.0.0` |
+| Eşleşen adresler | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
+| Hariç tutulan adresler | Belirtilmemiş |
+| Çalıştırma aşaması | `document-start` |
+| İzinler | `unsafeWindow` |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | `@noframes` |
+| Enjeksiyon bağlamı | Belirtilmemiş |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Block_Story_Seen_Status` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Block_Story_Seen_Status/efem360-Instagram-Block-Story-Seen-Status.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Block_Story_Seen_Status/efem360-Instagram-Block-Story-Seen-Status.js` |
 
 ### Kaynakta Kullanılan Tarayıcı API'leri
 

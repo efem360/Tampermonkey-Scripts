@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube ana sayfası, Keşfet akışı ve izleme önerileri kullanıcının abon
 efem360 YouTube Abonelik Akışı Filtresi, aboneliklerin yerel bir temsilini tutar ve desteklenen akışları bu listeye göre filtreler. Yalnızca abone olunan kanallar modu etkin olduğunda abonelik listesiyle eşleştirilemeyen video kartları mevcut uygulamanın kurallarına göre görünür akıştan çıkarılır.
 
 Script kullanıcının gerçek aboneliklerini değiştirmez ve kanallardan abonelikten çıkmaz.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -101,6 +107,8 @@ Script YouTube ve YouTube no-cookie alan adı desenlerini hedefler.
 
 Mevcut abonelik sayfası yapısına ve desteklenen video kartı renderer'larının sunduğu kanal bilgilerine bağlıdır. Kullanılabilir kanal verisi olmayan kartlar doğru sınıflandırılamayabilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **İlk senkronizasyon:** Yalnızca abone olunan kanallar filtresinin doğru çalışması için abonelik listesi senkronize edilmelidir.
@@ -110,6 +118,8 @@ Mevcut abonelik sayfası yapısına ve desteklenen video kartı renderer'ların�
 5. **Abonelik değiştirmez:** Script kullanıcı adına abone olmaz veya abonelikten çıkmaz.
 6. **Sistem kanalı izin listesi:** Önceden tanımlanmış sistem kanalları normal kanallardan farklı işlenebilir.
 7. **Sunucu yedeği yoktur:** Script abonelik verileri için projeye ait bulut yedeği sunmaz.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -156,19 +166,23 @@ Bu belge mevcut kaynak meta verilerini ve açıklanan filtreleme modelini açık
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Abonelik Filtresi` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `*://*.youtube.com/*`<br>`*://*.youtube-nocookie.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `GM_setValue`<br>`GM_getValue`<br>`unsafeWindow` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Subscription_Feed_Filter` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Subscription_Feed_Filter/efem360-YouTube-Subscription-Feed-Filter.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Subscription_Feed_Filter/efem360-YouTube-Subscription-Feed-Filter.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

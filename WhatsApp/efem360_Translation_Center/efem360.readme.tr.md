@@ -7,10 +7,14 @@
 **WhatsApp Web üzerinde konuşma bazlı çeviri ayarları, gelen mesaj çevirisi ve giden metinleri çevirmek için özel bir yazma alanı sağlayan userscript.**
 
 [![Platform](https://img.shields.io/badge/Platform-WhatsApp%20Web-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://web.whatsapp.com/)
-[![Sürüm](https://img.shields.io/badge/Sürüm-3.0.5-2563EB?style=for-the-badge)](./efem360-WhatsApp-Translation-Center.js)
+[![Sürüm](https://img.shields.io/badge/Sürüm-3.0.6-2563EB?style=for-the-badge)](./efem360-WhatsApp-Translation-Center.js)
 [![Tür](https://img.shields.io/badge/Tür-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
 **Geliştiren Kemal Kalender · efem360**
+
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Teknik Mimari](#guide-implementation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
 
 </div>
 
@@ -23,6 +27,8 @@ efem360 WhatsApp Çeviri Merkezi, çeviri kontrollerini WhatsApp Web arayüzüne
 Script aktif konuşmanın başlığına çeviri ayarları kontrolü ekler. Kaynak ve hedef dil seçimi, otomatik çeviri tercihleri, gelen mesaj çevirisi ve giden metinler için özel bir yazma alanı sunar.
 
 Çeviri, userscript yöneticisinin alanlar arası istek API'si kullanılarak Google'ın herkese açık web çeviri uç noktasına gönderilir. Bu, resmi bir WhatsApp özelliği veya kararlı olduğu garanti edilen Google geliştirici API'si değildir.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -102,6 +108,8 @@ Yapılandırılmış istek davranışı:
 
 Bu uç nokta userscript tarafından web hizmeti olarak kullanılır. Resmi ve sürümlendirilmiş Google Cloud Translation API'si olarak sunulmaz.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Tanımlı GM API'lerini destekleyen bir userscript yöneticisi kurup etkinleştirin.
@@ -118,12 +126,14 @@ Bu uç nokta userscript tarafından web hizmeti olarak kullanılır. Resmi ve s�
 | Meta veri | Değer |
 |---|---|
 | Site eşleşmesi | `https://web.whatsapp.com/*` |
-| Sürüm | `3.0.5` |
+| Sürüm | `3.0.6` |
 | Çalıştırma zamanı | `document-idle` |
 | İzinler | `GM_setValue`, `GM_getValue`, `GM_xmlhttpRequest` |
 | Ağ izni | `translate.googleapis.com` |
 | Çerçeve davranışı | `@noframes` |
 | Tanımlı harici kütüphane | Yok |
+
+<a id="guide-implementation"></a>
 
 ## Teknik Mimari
 
@@ -185,6 +195,8 @@ WhatsApp Web dinamik bir uygulamadır. DOM, erişilebilirlik etiketleri, mesaj o
 
 Çeviri isteği ayrıca Google Translate web uç noktasının kullanılabilirliğine ve yanıt biçimine bağlıdır.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Resmi olmayan çeviri uç noktası:** Google Translate web uç noktası kararlı bir herkese açık geliştirici API'si olarak garanti edilmez.
@@ -196,6 +208,8 @@ WhatsApp Web dinamik bir uygulamadır. DOM, erişilebilirlik etiketleri, mesaj o
 7. **Gönderim bağımlılığı:** Gönderim, mevcut WhatsApp yazma alanının ve gönder düğmesinin bulunmasına bağlıdır.
 8. **Teslim garantisi yoktur:** Gönderim denemesi, mesajın teslim edildiğini veya okunduğunu kanıtlamaz.
 9. **Resmi bağlılık yoktur:** Bu bağımsız bir userscript'tir; WhatsApp veya Meta'nın resmi ürünü değildir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -245,7 +259,8 @@ Bu belge kaynak meta verilerini ve belgelenen davranışı açıklar. Her dil ç
 
 | Sürüm | Açıklama |
 |---|---|
-| 3.0.5 | Sohbet bazlı tercihler, gelen mesaj çevirisi, özel giden metin alanı, debounce çeviri istekleri ve WhatsApp gönderim entegrasyonunu içeren mevcut belgelenmiş sürüm. |
+| 3.0.6 | Sohbet başlığı yeniden oluşturulduğunda tek bir ayar menüsü kalır. |
+| 3.0.5 | Sohbet bazlı tercihler, gelen mesaj çevirisi, özel giden metin alanı, debounce çeviri istekleri ve WhatsApp gönderim entegrasyonunu içeren önceki sürüm. |
 
 ## Lisans ve Atıf
 
@@ -257,7 +272,7 @@ Bu belge kaynak meta verilerini ve belgelenen davranışı açıklar. Her dil ç
 
 Userscript yalnızca `https://web.whatsapp.com/*` adresleriyle eşleşir ve `document-idle` aşamasında başlatılır. `@noframes` tanımı nedeniyle sayfa entegrasyonu gömülü çerçeveler yerine üst düzey WhatsApp Web belgesini hedefler.
 
-Kaynak meta verilerinde sürüm `3.0.5`, `GM_getValue` ve `GM_setValue` depolama API'leri ile `translate.googleapis.com` adresi için `GM_xmlhttpRequest` izni tanımlıdır.
+Kaynak meta verilerinde sürüm `3.0.6`, `GM_getValue` ve `GM_setValue` depolama API'leri ile `translate.googleapis.com` adresi için `GM_xmlhttpRequest` izni tanımlıdır.
 
 ### Varsayılan Yapılandırma
 
@@ -364,3 +379,24 @@ Userscript meta verilerini, dil kataloğunu, istek zaman aşımını, debounce s
 **efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
 
 </div>
+
+### Userscript Meta Verileri
+
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 WhatsApp Çeviri Merkezi` |
+| Sürüm | `3.0.6` |
+| Eşleşen adresler | `https://web.whatsapp.com/*` |
+| Hariç tutulan adresler | Belirtilmemiş |
+| Çalıştırma aşaması | `document-idle` |
+| İzinler | `GM_setValue`<br>`GM_getValue`<br>`GM_xmlhttpRequest` |
+| Harici bağlantı izinleri | `translate.googleapis.com` |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | `@noframes` |
+| Enjeksiyon bağlamı | Belirtilmemiş |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/WhatsApp/efem360_Translation_Center` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Translation_Center/efem360-WhatsApp-Translation-Center.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Translation_Center/efem360-WhatsApp-Translation-Center.js` |
+

@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum ve Kullanım](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -21,6 +25,8 @@
 efem360 YouTube Duvarkağıdı Oluştur, kullanıcının bilgisayarından bir görsel seçmesine ve bu görseli YouTube sayfalarının arka planı olarak kullanmasına olanak tanır.
 
 Seçilen görsel JPEG data URL biçimine dönüştürülür ve userscript yöneticisinin değer depolama API'si üzerinden saklanır. Script görseli efem360 sunucusuna yüklemez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -56,6 +62,8 @@ Pratik görsel boyutu sınırı; data URL uzunluğuna, tarayıcı depolama limit
 6. Seçili YouTube uygulama kapsayıcılarını şeffaflaştırır.
 7. Kullanıcı yeni görsel seçtiğinde script yeni veriyi saklar ve uygular.
 8. Kullanıcı saklanan görseli temizleyerek varsayılan sayfa görünümüne dönebilir.
+
+<a id="guide-installation"></a>
 
 ## Kurulum ve Kullanım
 
@@ -95,6 +103,8 @@ Script masaüstü ve mobil YouTube web alan adlarını hedefler.
 
 Userscript yöneticisinin depolama API'sine, tarayıcı dosya girişi desteğine, data URL işleme davranışına ve YouTube'un mevcut uygulama kapsayıcılarına bağlıdır.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **JPEG doğrulaması:** Mevcut uygulama JPEG data URL kabul eder.
@@ -104,6 +114,8 @@ Userscript yöneticisinin depolama API'sine, tarayıcı dosya girişi desteğine
 5. **Bellek/depolama kullanımı:** Büyük data URL'ler tarayıcı depolamasını ve belleğini tüketir.
 6. **Uzak yükleme yoktur:** Script görseli harici görsel sunucusuna yüklemez.
 7. **Otomatik dönüştürme garantisi yoktur:** Seçilen dosya doğrulama aşamasına beklenen JPEG data URL biçiminde ulaşmalıdır.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -155,19 +167,23 @@ Bu belge mevcut kaynak meta verilerini ve uygulamayı açıklar. Her görsel boy
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Duvarkağıdı Oluştur` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/*`<br>`https://m.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `GM.getValue`<br>`GM.setValue`<br>`GM.registerMenuCommand`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Wallpaper_Creator` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Wallpaper_Creator/efem360-YouTube-Wallpaper-Creator.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Wallpaper_Creator/efem360-YouTube-Wallpaper-Creator.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

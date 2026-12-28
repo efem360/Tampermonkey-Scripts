@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube's Ask panel can answer questions about a video and provide a summary whe
 efem360 YouTube Automatic Summarizer automates that interface workflow. It opens YouTube's native Ask panel, enters a summary prompt in the selected language and submits it.
 
 The userscript does not contain an independent AI model or generate the summary itself. YouTube's Ask service processes the request and returns the response.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -70,6 +76,8 @@ The script uses YouTube's own Ask input. It can use the default summary prompt o
 
 The source description identifies a selected-language summary prompt. The language selection and prompt text are part of the userscript's own input logic; the generated summary remains YouTube's output.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript runs on a supported YouTube page.
@@ -87,6 +95,8 @@ The script does not call a separate summary endpoint.
 The source comments explicitly state that the automation does not scroll the page and that the Ask input/chat buttons should not retain focus.
 
 This is intended to preserve normal YouTube player shortcuts such as L, J, K and Space after the automation interacts with the panel.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -126,6 +136,8 @@ The script targets standard YouTube desktop and mobile watch pages. It does not 
 
 It depends on YouTube's current Ask panel labels, input structure, controls and page navigation behavior.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Ask availability:** The feature must be enabled for the current account, region and video.
@@ -136,6 +148,8 @@ It depends on YouTube's current Ask panel labels, input structure, controls and 
 6. **Keyboard conflicts:** Other browser or extension shortcuts may overlap.
 7. **No independent model:** The userscript does not host or run an AI model.
 8. **No output guarantee:** Summary quality and availability are determined by YouTube.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -191,11 +205,13 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Otomatik Özetleyici` |
 | Version | `1.0.0` |
-| Matched URLs | `*://www.youtube.com/*`<br>`*://youtube.com/*`<br>`*://m.youtube.com/*`<br>`now covers all YouTube pages so the script stays alive across` |
+| Matched URLs | `*://www.youtube.com/*`<br>`*://youtube.com/*`<br>`*://m.youtube.com/*` |
 | Excluded URLs | Not declared |
 | Execution stage | `document-idle` |
 | Grants | `none` |
@@ -204,6 +220,8 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository
 | Frame scope | `@noframes` |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Auto_Summarizer` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Auto_Summarizer/efem360-YouTube-Auto-Summarizer.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Auto_Summarizer/efem360-YouTube-Auto-Summarizer.js` |
 
 ### Browser APIs and DOM Integration
 

@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ The YouTube watch page places recommended videos in a side column. Depending on 
 efem360 YouTube Compact Watch Layout applies CSS adjustments to reduce the visual footprint of recommendation cards and make their titles more compact.
 
 The script is a presentation-only modification. It does not change video playback, recommendations, watch history, account settings, or network requests.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -47,6 +53,8 @@ Additional stylesheet rules reduce the dimensions of recommendation thumbnails a
 
 The exact visual result depends on YouTube's current recommendation renderer and the available viewport width.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript starts after the page reaches the configured document-idle stage.
@@ -55,6 +63,8 @@ The exact visual result depends on YouTube's current recommendation renderer and
 4. The browser applies those rules to matching elements.
 
 The script does not need to fetch data or observe video playback.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -91,6 +101,8 @@ The userscript matches `www.youtube.com` and is designed for the desktop watch-p
 
 Its selectors depend on YouTube's current thumbnail and lockup metadata structures. Mobile YouTube and embedded player pages are not declared as supported matches.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Watch-page scope:** The intended target is the desktop watch page, not every YouTube surface.
@@ -99,6 +111,8 @@ Its selectors depend on YouTube's current thumbnail and lockup metadata structur
 4. **Visual-only behavior:** It does not change which videos YouTube recommends.
 5. **No configuration:** The current version does not expose adjustable thumbnail or font-size controls.
 6. **No persistent settings:** No user-selected layout preference is stored.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -145,6 +159,8 @@ Developed by **Kemal Kalender (efem360)**. See the repository license and usersc
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Kompakt İzleme Görünümü` |
@@ -155,9 +171,11 @@ Developed by **Kemal Kalender (efem360)**. See the repository license and usersc
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Compact_Watch_Layout` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Compact_Watch_Layout/efem360-YouTube-Compact-Watch-Layout.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Compact_Watch_Layout/efem360-YouTube-Compact-Watch-Layout.js` |
 
 ### Browser APIs and DOM Integration
 

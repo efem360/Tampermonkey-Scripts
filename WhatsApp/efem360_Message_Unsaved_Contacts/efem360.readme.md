@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [Technical Implementation](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -21,6 +25,8 @@
 WhatsApp Web normally starts a conversation through the contact list or by using a direct phone-number chat URL. This userscript adds a small control to the chat-list navigation area so a user can enter a phone number and open the corresponding chat without first saving the number as a contact.
 
 The script starts a chat only. It does not automatically compose or send a message.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -87,6 +93,8 @@ The user remains responsible for composing and sending any message.
 
 Use Escape or click outside the input to close it without navigating.
 
+<a id="guide-installation"></a>
+
 ## Installation
 
 1. Install and enable a userscript manager.
@@ -108,6 +116,8 @@ Use Escape or click outside the input to close it without navigating.
 | External libraries | None |
 | External network API | None |
 | Persistent storage | None |
+
+<a id="guide-implementation"></a>
 
 ## Technical Implementation
 
@@ -134,6 +144,8 @@ The script targets WhatsApp Web at `web.whatsapp.com`. It depends on the current
 
 WhatsApp Web is a dynamic single-page application. Changes to its test IDs, accessibility labels, or navigation layout may affect button placement.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Country code required:** The user must enter the international calling code.
@@ -143,6 +155,8 @@ WhatsApp Web is a dynamic single-page application. Changes to its test IDs, acce
 5. **WhatsApp dependency:** WhatsApp decides whether the supplied number can be opened.
 6. **DOM dependency:** Changes to the navigation selectors may prevent button insertion.
 7. **No persistent settings:** The script does not save phone numbers or user preferences.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -272,3 +286,24 @@ When WhatsApp changes its chat-list navigation, re-check the header and footer s
 **efem360 · Small Improvements. Better Experiences.**
 
 </div>
+
+### Userscript Metadata
+
+This table describes the outer header read by the userscript manager during installation.
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 WhatsApp Kayıtsız Kişilere Mesaj Gönder` |
+| Version | `2.2.0` |
+| Matched URLs | `https://web.whatsapp.com/*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-idle` |
+| Grants | `none` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | `@noframes` |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/WhatsApp/efem360_Message_Unsaved_Contacts` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js` |
+

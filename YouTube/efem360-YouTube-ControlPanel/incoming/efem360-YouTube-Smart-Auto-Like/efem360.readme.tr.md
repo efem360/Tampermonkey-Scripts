@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -29,6 +33,8 @@ Bu işlem kullanıcının YouTube hesap durumunu değiştirir. Yalnızca görsel
 ## Arşiv Kaynak Kopyası
 
 Bu dizin, Smart Auto Like userscript'inin YouTube ControlPanel kaynak koleksiyonundaki ayrı gelen kopyasını korur. Bağımsız olarak sürdürülen scriptin ana konumu kendi proje klasörüdür. Bu kopya kaynak karşılaştırması ve ControlPanel entegrasyon çalışmaları için saklanır.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -84,6 +90,8 @@ Saklanan istatistik, script tarafından tutulan bir sayaçtır. YouTube'un resmi
 
 Kesin etkileşim YouTube'un mevcut oynatıcı ve Beğen düğmesi DOM yapısına bağlıdır.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Bir userscript yöneticisi kurup etkinleştirin.
@@ -119,6 +127,8 @@ Meta veriler video kimliği içeren standart masaüstü ve mobil YouTube izleme 
 
 Script YouTube'un mevcut oynatıcı zaman bilgisine ve Beğen düğmesi yapısına bağlıdır. Oynatıcı, gezinme yaşam döngüsü veya düğme etiketlerindeki değişiklikler davranışı etkileyebilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Hesap işlemi:** Script gerçek Beğen işlemi yapar.
@@ -128,6 +138,8 @@ Script YouTube'un mevcut oynatıcı zaman bilgisine ve Beğen düğmesi yapısı
 5. **Otomatik geri alma yoktur:** Scripti kapatmak daha önce gönderilen Beğen işlemlerini kaldırmaz.
 6. **Yerel istatistik:** Sayaç userscript yöneticisinde saklanır ve YouTube'un resmi metriği değildir.
 7. **Harici API yoktur:** Mevcut uygulama üçüncü taraf Beğen servisine dayanmaz.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -175,19 +187,23 @@ Bu belge mevcut kaynak meta verilerini ve belgelenen davranışı açıklar. Her
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Akıllı Otomatik Beğeni` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/watch?v=*`<br>`https://m.youtube.com/watch?v=*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-end` |
 | İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Smart-Auto-Like` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Smart-Auto-Like/efem360-YouTube-Smart-Auto-Like.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Smart-Auto-Like/efem360-YouTube-Smart-Auto-Like.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

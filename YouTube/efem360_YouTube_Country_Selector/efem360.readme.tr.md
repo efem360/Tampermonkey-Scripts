@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -70,6 +74,8 @@ Script `gl` tercihini değiştirir:
 
 `gl` değerinin değiştirilmesi her öneri, trend, reklam veya arama sonucunun yalnızca seçilen ülkeye göre belirleneceğini garanti etmez. YouTube hesap, konum, geçmiş ve hizmete özgü başka sinyaller de kullanabilir.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Bir userscript yöneticisi kurup etkinleştirin.
@@ -110,6 +116,8 @@ Meta veriler `www.youtube.com` alan adını hedefler. Çerez `.youtube.com` alan
 
 Script, YouTube'un `gl` URL parametresini ve `PREF` çerez biçimini tanımaya devam etmesine bağlıdır.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Sabit seçenek listesi:** Yalnızca kaynak kodunda bulunan ülke kodları kabul edilir.
@@ -119,6 +127,8 @@ Script, YouTube'un `gl` URL parametresini ve `PREF` çerez biçimini tanımaya d
 5. **Dil ayrıdır:** Arayüz dili `gl` değil, `hl` ile kontrol edilir.
 6. **Çerez davranışı:** Tarayıcı çerez politikaları ve YouTube değişiklikleri tercihin kalıcılığını etkileyebilir.
 7. **Bölgesel sonuç garantisi yoktur:** Seçilen kod her YouTube alanının yalnızca o bölgeye ait içerik göstermesini garanti etmez.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -170,19 +180,23 @@ Bu belge mevcut kaynak kodunu ve meta verileri açıklar. Her bölgenin test edi
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Ülke Seçimi` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Country_Selector` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

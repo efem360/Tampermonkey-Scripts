@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -63,6 +67,8 @@ Script arayüz dili tercihini değiştirir:
 
 `hl` değerinin değiştirilmesi başka dilde sunulan video başlıklarını, açıklamaları, yorumları, sesi veya altyazıları çevirmez. Bunlar ayrı içerik ve oynatma ayarlarıdır.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Bir userscript yöneticisi kurup etkinleştirin.
@@ -103,6 +109,8 @@ Meta veriler `www.youtube.com` alan adını hedefler. Çerez `.youtube.com` alan
 
 Script, YouTube'un `hl` URL parametresini ve `PREF` çerez biçimini tanımaya devam etmesine bağlıdır.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Sabit dil listesi:** Yalnızca kaynak kodundaki kodlar kabul edilir.
@@ -111,6 +119,8 @@ Script, YouTube'un `hl` URL parametresini ve `PREF` çerez biçimini tanımaya d
 4. **Ülke ayrıdır:** YouTube'un `gl` bölge tercihini değiştirmez.
 5. **Çerez davranışı:** Tarayıcı çerez kısıtlamaları tercihin kalıcılığını etkileyebilir.
 6. **Dil kapsamı garantisi yoktur:** Bazı YouTube alanları veya üçüncü taraf içerikleri başka dilde kalabilir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -159,19 +169,23 @@ Bu belge mevcut kaynak kodunu ve meta verileri açıklar. Listelenen her dilin v
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Dil Seçimi` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı yok |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Language_Selector` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Language_Selector/efem360-YouTube-Language-Selector.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Language_Selector/efem360-YouTube-Language-Selector.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

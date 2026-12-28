@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube öneri akışları, abone olunan kanalların videolarını daha geniş �
 efem360 YouTube Önerilerini Yalnızca Abone Olunan Kanallarla Sınırla, yerel abonelik haritası tutar ve desteklenen video kartlarını bu haritaya göre filtreler. Yalnızca abone olunan kanallar modu etkin olduğunda saklanan aboneliklerle eşleşmeyen kartlar mevcut kaynak kurallarına göre görünür akıştan çıkarılır.
 
 Script gerçek abonelik listesini veya hesap ilişkilerini değiştirmez.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -58,6 +64,8 @@ Kanal adları değişebildiği veya farklı kanallar tarafından paylaşılabild
 YouTube tek sayfa uygulaması kullanır ve kullanıcı kaydırdıkça yeni kartlar yükler.
 
 Script sonradan eklenen sayfa içeriğini algılamak ve uygun video kartlarını işlemek için MutationObserver kullanır. Ayrıca mevcut renderer yapısına ve kartların sunduğu kanal meta verilerine bağlıdır.
+
+<a id="guide-installation"></a>
 
 ## Kurulum
 
@@ -98,6 +106,8 @@ Script YouTube web ve no-cookie alan adı desenlerini hedefler.
 
 Mevcut abonelik sayfasına, video kartı renderer'larına ve YouTube'un sunduğu kanal kimliklerine bağlıdır. Eksik veya değişmiş kanal meta verisine sahip kartlar doğru sınıflandırılamayabilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **İlk senkronizasyon gereklidir:** Filtreleme doğruluğu güncel abonelik listesine bağlıdır.
@@ -107,6 +117,8 @@ Mevcut abonelik sayfasına, video kartı renderer'larına ve YouTube'un sunduğu
 5. **Hesap değişikliği yoktur:** Script abone olmaz veya abonelikten çıkmaz.
 6. **Sistem kanalı istisnaları:** Seçili YouTube sistem kanalları önceden tanımlanmış izin listesiyle işlenebilir.
 7. **Uzak yedek yoktur:** Abonelik verileri efem360 servisine yedeklenmez.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -153,19 +165,23 @@ Bu belge mevcut kaynak meta verilerini ve belgelenen davranışı açıklar. Her
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Önerilerini Yalnızca Abone Olunan Kanallarla Sınırla` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `*://*.youtube.com/*`<br>`*://*.youtube-nocookie.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `GM_setValue`<br>`GM_getValue`<br>`unsafeWindow` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Subscription_Only_Recommendations` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscription_Only_Recommendations/YouTube-Subscription-Only-Recommendations.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscription_Only_Recommendations/YouTube-Subscription-Only-Recommendations.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

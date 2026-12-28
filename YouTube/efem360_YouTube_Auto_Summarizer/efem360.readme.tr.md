@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube'un Ask paneli, özellik kullanılabilir olduğunda video hakkında sorul
 efem360 YouTube Otomatik Özetleyici bu arayüz akışını otomatikleştirir. YouTube'un yerleşik Ask panelini açar, seçilen dilde özet istemini giriş alanına yazar ve gönderir.
 
 Userscript bağımsız bir yapay zekâ modeli içermez ve özeti kendisi üretmez. İsteği YouTube'un Ask hizmeti işler ve yanıtı oluşturur.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -88,6 +94,8 @@ Kaynak yorumları otomasyonun sayfayı kaydırmadığını ve Ask girişi/sohbet
 
 Bu davranış, panelle etkileşimden sonra L, J, K ve Space gibi normal YouTube oynatıcı kısayollarının kullanılabilir kalmasını amaçlar.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Bir userscript yöneticisi kurup etkinleştirin.
@@ -126,6 +134,8 @@ Script standart YouTube masaüstü ve mobil izleme sayfalarını hedefler. Göm�
 
 YouTube'un mevcut Ask paneli etiketlerine, giriş yapısına, kontrollerine ve sayfa gezinme davranışına bağlıdır.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Ask kullanılabilirliği:** Özellik geçerli hesap, bölge ve video için etkin olmalıdır.
@@ -136,6 +146,8 @@ YouTube'un mevcut Ask paneli etiketlerine, giriş yapısına, kontrollerine ve s
 6. **Klavye çakışmaları:** Diğer tarayıcı veya eklenti kısayollarıyla çakışabilir.
 7. **Bağımsız model yoktur:** Userscript yapay zekâ modeli barındırmaz veya çalıştırmaz.
 8. **Çıktı garantisi yoktur:** Özetin kalitesi ve kullanılabilirliği YouTube tarafından belirlenir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -191,19 +203,23 @@ Bu belge mevcut kaynak meta verilerini ve açıklanan etkileşim modelini açık
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Otomatik Özetleyici` |
 | Sürüm | `1.0.0` |
-| Eşleşen adresler | `*://www.youtube.com/*`<br>`*://youtube.com/*`<br>`*://m.youtube.com/*`<br>`now covers all YouTube pages so the script stays alive across` |
-| Hariç tutulan adresler | Not declared |
+| Eşleşen adresler | `*://www.youtube.com/*`<br>`*://youtube.com/*`<br>`*://m.youtube.com/*` |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
 | Çerçeve kapsamı | `@noframes` |
-| Enjeksiyon bağlamı | Not declared |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Auto_Summarizer` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Auto_Summarizer/efem360-YouTube-Auto-Summarizer.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Auto_Summarizer/efem360-YouTube-Auto-Summarizer.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

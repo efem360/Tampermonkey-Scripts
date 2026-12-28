@@ -28,11 +28,13 @@
 
 **A browser userscript designed to assist with LinkedIn public-profile viewing during the access periods and conditions permitted by LinkedIn.**
 
-[Installation](#-9-installation) ·
-[Features](#-3-core-features) ·
-[Architecture](#-5-system-architecture) ·
-[Limitations](#-25-known-limitations) ·
+[Installation](#section-9-installation) ·
+[Features](#section-3-core-features) ·
+[Architecture](#section-5-system-architecture) ·
+[Limitations](#section-25-known-limitations) ·
 [Source Code](https://github.com/efem360/Tampermonkey-Scripts/tree/main/LinkedIn/LinkedIn-External-Viewer)
+
+[Türkçe](./efem360.readme.tr.md)
 
 </div>
 
@@ -40,35 +42,37 @@
 
 # 📖 Table of Contents
 
-- [1. About the Project](#-1-about-the-project)
-- [2. Project Objectives](#-2-project-objectives)
-- [3. Core Features](#-3-core-features)
-- [4. Supported Websites and URL Patterns](#-4-supported-websites-and-url-patterns)
-- [5. System Architecture](#-5-system-architecture)
-- [6. Technology and Software Stack](#-6-technology-and-software-stack)
-- [7. System Requirements](#-7-system-requirements)
-- [8. Project Directory Structure](#-8-project-directory-structure)
-- [9. Installation](#-9-installation)
-- [10. Running and Using the Script](#-10-running-and-using-the-script)
-- [11. Authentication Wall Handling](#-11-authentication-wall-handling)
-- [12. Navigation and History API Handling](#-12-navigation-and-history-api-handling)
-- [13. Google Identity Services Handling](#-13-google-identity-services-handling)
-- [14. Network Request Handling](#-14-network-request-handling)
-- [15. XMLHttpRequest and Beacon Handling](#-15-xmlhttprequest-and-beacon-handling)
-- [16. Meta Refresh Monitoring](#-16-meta-refresh-monitoring)
-- [17. Overlay and Blur Cleanup](#-17-overlay-and-blur-cleanup)
-- [18. Company and School Name Extraction](#-18-company-and-school-name-extraction)
-- [19. DOM Observation and Execution Lifecycle](#-19-dom-observation-and-execution-lifecycle)
-- [20. Security and Privacy](#-20-security-and-privacy)
-- [21. Testing and Verification](#-21-testing-and-verification)
-- [22. Development and Contributions](#-22-development-and-contributions)
-- [23. Version History](#-23-version-history)
-- [24. Roadmap](#-24-roadmap)
-- [25. Known Limitations](#-25-known-limitations)
-- [26. License and Third-Party Components](#-26-license-and-third-party-components)
-- [27. Project Information](#-27-project-information)
+- [1. About the Project](#section-1-about-the-project)
+- [2. Project Objectives](#section-2-project-objectives)
+- [3. Core Features](#section-3-core-features)
+- [4. Supported Websites and URL Patterns](#section-4-supported-websites-and-url-patterns)
+- [5. System Architecture](#section-5-system-architecture)
+- [6. Technology and Software Stack](#section-6-technology-and-software-stack)
+- [7. System Requirements](#section-7-system-requirements)
+- [8. Project Directory Structure](#section-8-project-directory-structure)
+- [9. Installation](#section-9-installation)
+- [10. Running and Using the Script](#section-10-running-and-using-the-script)
+- [11. Authentication Wall Handling](#section-11-authentication-wall-handling)
+- [12. Navigation and History API Handling](#section-12-navigation-and-history-api-handling)
+- [13. Google Identity Services Handling](#section-13-google-identity-services-handling)
+- [14. Network Request Handling](#section-14-network-request-handling)
+- [15. XMLHttpRequest and Beacon Handling](#section-15-xmlhttprequest-and-beacon-handling)
+- [16. Meta Refresh Monitoring](#section-16-meta-refresh-monitoring)
+- [17. Overlay and Blur Cleanup](#section-17-overlay-and-blur-cleanup)
+- [18. Company and School Name Extraction](#section-18-company-and-school-name-extraction)
+- [19. DOM Observation and Execution Lifecycle](#section-19-dom-observation-and-execution-lifecycle)
+- [20. Security and Privacy](#section-20-security-and-privacy)
+- [21. Testing and Verification](#section-21-testing-and-verification)
+- [22. Development and Contributions](#section-22-development-and-contributions)
+- [23. Version History](#section-23-version-history)
+- [24. Roadmap](#section-24-roadmap)
+- [25. Known Limitations](#section-25-known-limitations)
+- [26. License and Third-Party Components](#section-26-license-and-third-party-components)
+- [27. Project Information](#section-27-project-information)
 
 ---
+
+<a id="section-1-about-the-project"></a>
 
 # 🔎 1. About the Project
 
@@ -103,6 +107,8 @@ The project is not a LinkedIn account, authentication service, proxy, or guarant
 
 ---
 
+<a id="section-2-project-objectives"></a>
+
 # 🎯 2. Project Objectives
 
 The primary objective is to bring several page-handling mechanisms together in one lightweight userscript.
@@ -130,6 +136,8 @@ The primary objective is to bring several page-handling mechanisms together in o
 6. **Transparent limitations:** Access remains subject to LinkedIn's own availability and restrictions.
 
 ---
+
+<a id="section-3-core-features"></a>
 
 # ✨ 3. Core Features
 
@@ -191,6 +199,8 @@ For supported profile cards, the script reads an identifier from the background-
 
 ---
 
+<a id="section-4-supported-websites-and-url-patterns"></a>
+
 # 🌐 4. Supported Websites and URL Patterns
 
 The userscript metadata matches the following LinkedIn URL forms:
@@ -217,6 +227,8 @@ The script is intended for LinkedIn pages. It is not configured to run as a gene
 **Important:** Matching a URL does not mean the target page is always accessible. LinkedIn may change its routing, access policy, or page response at any time.
 
 ---
+
+<a id="section-5-system-architecture"></a>
 
 # 🏗️ 5. System Architecture
 
@@ -268,6 +280,8 @@ MutationObserver watches dynamic page changes. The callback schedules the cleanu
 
 ---
 
+<a id="section-6-technology-and-software-stack"></a>
+
 # 💻 6. Technology and Software Stack
 
 | Technology | Purpose |
@@ -303,6 +317,8 @@ The userscript does not require a package manager, build step, remote JavaScript
 
 ---
 
+<a id="section-7-system-requirements"></a>
+
 # 🖥️ 7. System Requirements
 
 ## Minimum Software Requirements
@@ -328,6 +344,8 @@ The userscript does not require a package manager, build step, remote JavaScript
 The userscript does not require a dedicated GPU, local model, or separate application server. Actual resource consumption depends on the browser, LinkedIn page complexity, and the number of dynamic page updates.
 
 ---
+
+<a id="section-8-project-directory-structure"></a>
 
 # 📁 8. Project Directory Structure
 
@@ -375,6 +393,8 @@ The project license is GNU General Public License version 3.0.
 
 ---
 
+<a id="section-9-installation"></a>
+
 # ⚙️ 9. Installation
 
 ## 9.1. Install a Supported Browser
@@ -421,6 +441,8 @@ The userscript metadata includes `@updateURL` and `@downloadURL` entries for upd
 
 ---
 
+<a id="section-10-running-and-using-the-script"></a>
+
 # ▶️ 10. Running and Using the Script
 
 The userscript runs automatically on matching LinkedIn pages after the browser reaches the configured `document-idle` execution stage.
@@ -442,6 +464,8 @@ There is no local server, command-line tool, Python environment, or manual start
 The script does not create access rights. Profile visibility and access duration remain controlled by LinkedIn.
 
 ---
+
+<a id="section-11-authentication-wall-handling"></a>
 
 # 🧭 11. Authentication Wall Handling
 
@@ -497,6 +521,8 @@ flowchart TD
 
 ---
 
+<a id="section-12-navigation-and-history-api-handling"></a>
+
 # 🧭 12. Navigation and History API Handling
 
 LinkedIn uses a dynamic web interface. Navigation may occur without a complete page reload.
@@ -536,6 +562,8 @@ The script attempts to wrap these methods and check their URL argument before pa
 Browser security rules may prevent some of these hooks from being installed or used consistently.
 
 ---
+
+<a id="section-13-google-identity-services-handling"></a>
 
 # 🛡️ 13. Google Identity Services Handling
 
@@ -590,6 +618,8 @@ This is a targeted DOM insertion intervention and may interact with page code th
 
 ---
 
+<a id="section-14-network-request-handling"></a>
+
 # 🌐 14. Network Request Handling
 
 The userscript wraps the browser Fetch API.
@@ -635,6 +665,8 @@ If the response meets those conditions, the wrapper returns a synthetic JSON res
 The wrapper does not block every network request. Its behavior is limited to the URL fragments explicitly checked in the source code and the authentication-wall redirect condition.
 
 ---
+
+<a id="section-15-xmlhttprequest-and-beacon-handling"></a>
 
 # 📡 15. XMLHttpRequest and Beacon Handling
 
@@ -687,6 +719,8 @@ For matching URLs, it returns `true` without calling the original method. Other 
 
 ---
 
+<a id="section-16-meta-refresh-monitoring"></a>
+
 # 🔄 16. Meta Refresh Monitoring
 
 The script creates a MutationObserver named `metaObserver`.
@@ -703,6 +737,8 @@ If both conditions are met, the element is removed.
 This mechanism targets newly added META refresh elements. It does not constitute a general interception of every possible browser redirect mechanism.
 
 ---
+
+<a id="section-17-overlay-and-blur-cleanup"></a>
 
 # 🧹 17. Overlay and Blur Cleanup
 
@@ -802,6 +838,8 @@ Elements matching `.left-right-divider` are hidden only when they are descendant
 
 ---
 
+<a id="section-18-company-and-school-name-extraction"></a>
+
 # 🔤 18. Company and School Name Extraction
 
 The `extractCompanyNames()` function attempts to derive a readable label from profile-card image URLs.
@@ -864,6 +902,8 @@ This prevents the same image element from being processed repeatedly.
 Name extraction depends on LinkedIn's current image URL structure, inline background-image values, card selectors, and heading markup. It is not a universal company or school identification service.
 
 ---
+
+<a id="section-19-dom-observation-and-execution-lifecycle"></a>
 
 # 🔁 19. DOM Observation and Execution Lifecycle
 
@@ -939,6 +979,8 @@ The Google Identity Services cleanup function also runs every 2 seconds to remov
 
 ---
 
+<a id="section-20-security-and-privacy"></a>
+
 # 🔐 20. Security and Privacy
 
 The userscript is distributed as a client-side JavaScript file and runs in the browser on matching LinkedIn pages.
@@ -973,6 +1015,8 @@ The userscript metadata contains:
 No additional Tampermonkey GM API permission is declared in the current version.
 
 ---
+
+<a id="section-21-testing-and-verification"></a>
 
 # 🧪 21. Testing and Verification
 
@@ -1033,6 +1077,8 @@ These checks verify the userscript's browser-side behavior. They do not establis
 
 ---
 
+<a id="section-22-development-and-contributions"></a>
+
 # 🧑‍💻 22. Development and Contributions
 
 Contributions, issue reports, and technical suggestions are welcome.
@@ -1068,6 +1114,8 @@ LinkedIn changes its page structure and access behavior over time. Changes shoul
 
 ---
 
+<a id="section-23-version-history"></a>
+
 # 🧾 23. Version History
 
 | Version | Changes |
@@ -1077,6 +1125,8 @@ LinkedIn changes its page structure and access behavior over time. Changes shoul
 Only the version currently represented by the supplied userscript source is documented here. Earlier release details should be added when their corresponding source history is available.
 
 ---
+
+<a id="section-24-roadmap"></a>
 
 # 🛣️ 24. Roadmap
 
@@ -1093,6 +1143,8 @@ Possible future improvements may include:
 Roadmap items are proposals, not features guaranteed to exist in version 6.6.0.
 
 ---
+
+<a id="section-25-known-limitations"></a>
 
 # ⚠️ 25. Known Limitations
 
@@ -1141,6 +1193,8 @@ The project is provided as-is. Compatibility may vary by browser, LinkedIn page 
 
 ---
 
+<a id="section-26-license-and-third-party-components"></a>
+
 # 📄 26. License and Third-Party Components
 
 **Copyright:** © 2026 Kemal Kalender (efem360). Original project code is licensed under [GPL-3.0-only](./LICENSE). Distributed derivatives must comply with GPL terms; private modifications need not be published. Third-party components retain their respective licenses.
@@ -1171,6 +1225,8 @@ LinkedIn, Google, Tampermonkey, and GitHub are third-party products and services
 ---
 
 <a id="-27-project-information"></a>
+
+<a id="section-27-project-information"></a>
 
 # ℹ️ 27. Project Information
 
@@ -1236,6 +1292,8 @@ Made with care by **Kemal Kalender**
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `LinkedIN Dışarıdan Görüntüleme` |
@@ -1246,9 +1304,11 @@ Made with care by **Kemal Kalender**
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule declared |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/LinkedIn/LinkedIn-External-Viewer` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/LinkedIn-External-Viewer/LinkedIn-External-Viewer.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/LinkedIn-External-Viewer/LinkedIn-External-Viewer.js` |
 
 ### Browser APIs Used in the Source
 

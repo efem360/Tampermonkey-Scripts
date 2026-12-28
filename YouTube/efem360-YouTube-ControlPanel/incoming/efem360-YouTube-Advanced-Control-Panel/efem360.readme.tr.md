@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -133,6 +137,8 @@ Kaynak kodu yönetici uyumluluğunu açıkça kontrol eder:
 
 Kaynak, userscript yöneticisi API'leri ve MutationObserver desteği gerektirir. Yer işareti betiği veya bağımsız tarayıcı eklentisi değildir.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 1. Desteklenen userscript yöneticilerinden birini kurun.
@@ -165,6 +171,8 @@ Kaynak, userscript yöneticisi API'leri ve MutationObserver desteği gerektirir.
 
 Yapılandırılmış API veya kaynak isteklerinin hedefini inceleyin. Etkin bir özellik uzak YouTube verisi istediğinde userscript yalnızca yerel çalışan bir araç değildir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Geniş eklenti kapsamı:** YouTube güncellemesi diğer eklentileri bozmadan tek bir eklentiyi etkileyebilir.
@@ -175,6 +183,8 @@ Yapılandırılmış API veya kaynak isteklerinin hedefini inceleyin. Etkin bir 
 6. **Harici seçenek sayfası:** Yapılandırılmış seçenek sayfası efem360 deposunun dışındadır.
 7. **DOM bağımlılığı:** Arayüz özelliklerinin çoğu mevcut YouTube seçicilerine ve sayfa yaşam döngüsüne bağlıdır.
 8. **Bağımsız modüller:** Eklenti ayarları ve temizleme davranışları özelliğe göre değişir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -227,6 +237,8 @@ Bu belge mevcut kaynak meta verilerini ve eklenti tanımlarını açıklar. Büt
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Gelişmiş Kontrol Paneli` |
@@ -235,11 +247,13 @@ Bu belge mevcut kaynak meta verilerini ve eklenti tanımlarını açıklar. Büt
 | Hariç tutulan adresler | `*://*.youtube.com/*.xml*`<br>`*://*.youtube.com/error*`<br>`*://music.youtube.com/*`<br>`*://accounts.youtube.com/*`<br>`*://studio.youtube.com/*`<br>`*://*.youtube.com/redirect?*`<br>`*://*.youtubetranscript.com/*` |
 | Çalıştırma aşaması | `document-start` |
 | İzinler | `GM_getResourceText`<br>`GM_getResourceURL`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_openInTab`<br>`unsafeWindow` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Advanced-Control-Panel` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Advanced-Control-Panel/efem360-YouTube-Advanced-Control-Panel.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Advanced-Control-Panel/efem360-YouTube-Advanced-Control-Panel.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

@@ -12,6 +12,10 @@
 
 **Geliştiren Kemal Kalender · efem360**
 
+[English](./efem360.readme.md)
+
+[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -27,6 +31,8 @@ Kullanılabilir modlar:
 - Yalnızca etiketli içerikleri göster.
 
 Script; videonun karelerini, sesini, başlığını, açıklamasını veya içerik üreticisinin davranışını bağımsız olarak analiz ederek yapay zekâ üretimi olup olmadığını belirlemez. YouTube'un sayfa verilerinde ve arayüzünde sunduğu açıklama bilgisine dayanır.
+
+<a id="guide-features"></a>
 
 ## Temel Özellikler
 
@@ -57,6 +63,8 @@ Kaynak kodu YouTube'un sağladığı açıklama verilerine dayanır.
 Mevcut uygulama notları, izleme sayfasındaki video ana bilgi rozet yapısında bulunan AI açıklama etiketini tanımlar. Akış, arama ve ilişkili video listeleri aynı rozet verisini her bağlamda sunmayabilir.
 
 Bu nedenle script, geçerli sayfada YouTube'un erişilebilir kıldığı veri ve etiketlere bağlıdır. İlgili açıklama bulunmadığında içeriği güvenilir biçimde sınıflandıramaz.
+
+<a id="guide-installation"></a>
 
 ## Kurulum
 
@@ -116,6 +124,8 @@ Script meta verilerinde listelenen masaüstü ve mobil YouTube web alan adlarıy
 
 Algılama, YouTube'un rozet etiketlerine ve sayfa verilerine bağlıdır. YouTube açıklama bilgisinin sunuluş biçimini veya hangi sayfa oluşturucularının bu bilgiyi sağladığını değiştirebilir.
 
+<a id="guide-limits"></a>
+
 ## Sınırlamalar
 
 1. **Etikete bağımlılık:** Tanınan açıklama etiketi bulunmayan içerik bu yöntemle algılanamaz.
@@ -125,6 +135,8 @@ Algılama, YouTube'un rozet etiketlerine ve sayfa verilerine bağlıdır. YouTub
 5. **Yapay zekâ analizi yoktur:** Script video/ses içeriğini inceleyerek yapay zekâ üretimi sınıflandırması yapmaz.
 6. **Mod kapsamı:** Filtreleme yalnızca mevcut uygulamanın tanımlayabildiği kartlara uygulanır.
 7. **Eksiksizlik garantisi yoktur:** Etiketsiz yapay zekâ içerikleri görünür kalabilir.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -172,19 +184,23 @@ Kaynak kodundaki açıklamalar, projenin masteranza tarafından geliştirilen We
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Yapay Zeka İçerik Filtresi` |
 | Sürüm | `1.0.0` |
 | Eşleşen adresler | `https://www.youtube.com/*`<br>`https://m.youtube.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
 | İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand`<br>`GM_addStyle` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
 | Çerçeve kapsamı | `@noframes` |
-| Enjeksiyon bağlamı | Not declared |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_AI_Content_Filter` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_AI_Content_Filter/efem360-YouTube-AI-Content-Filter.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_AI_Content_Filter/efem360-YouTube-AI-Content-Filter.js` |
 
 ### Tarayıcı API'leri ve DOM Entegrasyonu
 

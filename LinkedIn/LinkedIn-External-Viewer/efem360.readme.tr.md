@@ -6,6 +6,10 @@
 
 **Sürüm:** 6.6.0 · **Geliştirici:** Kemal Kalender · **Lisans:** GPL-3.0-only
 
+[English](./efem360.readme.md)
+
+[Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Teknik Mimari](#guide-implementation) · [Bilinen Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -32,6 +36,8 @@ Temel çalışma alanları:
 - Oturum açma katmanlarının, bulanıklaştırılmış içeriklerin ve bazı görsel engellerin temizlenmesi.
 - Profil kartı görsellerinden şirket veya okul adının çıkarılmaya çalışılması.
 - MutationObserver ile dinamik olarak eklenen sayfa içeriğinin izlenmesi.
+
+<a id="guide-features"></a>
 
 ## Özellikler
 
@@ -142,6 +148,8 @@ Userscript metadata başlığında aşağıdaki LinkedIn adresleri eşleştirilm
 
 Betik, LinkedIn dışındaki sitelerde çalışacak genel amaçlı bir sayfa düzenleyici olarak tasarlanmamıştır.
 
+<a id="guide-installation"></a>
+
 ## Kurulum
 
 ### Gereksinimler
@@ -162,6 +170,8 @@ Betik için ayrıca API anahtarı, kullanıcı hesabı, parola veya özel yapıl
 ### Güncelleme
 
 Betik metadata başlığında @updateURL ve @downloadURL tanımlıdır. Userscript yöneticisinin otomatik güncelleme özelliği etkinse yeni sürüm bu adresler üzerinden alınabilir. Güncel dosya her zaman [kaynak JavaScript dosyasında](./LinkedIn-External-Viewer.js) bulunur.
+
+<a id="guide-implementation"></a>
 
 ## Teknik Mimari
 
@@ -204,6 +214,8 @@ Betik, Google Identity Services ve LinkedIn sayfa istekleriyle ilişkili seçili
 
 Bu nedenle betiği yalnızca kaynağını incelediğinizde ve yaptığı ağ/DOM değişikliklerini kabul ettiğinizde kullanın. Kurum veya kuruluş politikalarıyla çelişen kullanım sorumluluğu kullanıcıya aittir.
 
+<a id="guide-limits"></a>
+
 ## Bilinen Sınırlamalar
 
 - LinkedIn'in URL yapısı, DOM sınıfları, erişim politikaları veya sayfa akışı değişirse bazı özellikler çalışmayabilir.
@@ -213,6 +225,8 @@ Bu nedenle betiği yalnızca kaynağını incelediğinizde ve yaptığı ağ/DOM
 - Profil görsellerinden şirket/okul adı çıkarma işlemi yalnızca tanınan URL biçimlerinde çalışır.
 - Mobil ve masaüstü arayüzleri farklı DOM yapıları kullanabilir.
 - Sürekli veya sınırsız anonim erişim garantisi yoktur.
+
+<a id="guide-troubleshooting"></a>
 
 ## Sorun Giderme
 
@@ -342,19 +356,23 @@ LinkedIn DOM seçicileri, kimlik doğrulama URL'leri ve ağ uç noktaları deği
 
 ### Userscript Meta Verileri
 
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `LinkedIN Dışarıdan Görüntüleme` |
 | Sürüm | `6.6.0` |
 | Eşleşen adresler | `https://www.linkedin.com/*`<br>`https://linkedin.com/*`<br>`http://www.linkedin.com/*`<br>`http://linkedin.com/*` |
-| Hariç tutulan adresler | Not declared |
+| Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `none` |
-| Harici bağlantı izinleri | Not declared |
-| Harici bağımlılıklar | Not declared |
-| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
-| Enjeksiyon bağlamı | Not declared |
+| Harici bağlantı izinleri | Belirtilmemiş |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/LinkedIn/LinkedIn-External-Viewer` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/LinkedIn-External-Viewer/LinkedIn-External-Viewer.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/LinkedIn-External-Viewer/LinkedIn-External-Viewer.js` |
 
 ### Kaynakta Kullanılan Tarayıcı API'leri
 

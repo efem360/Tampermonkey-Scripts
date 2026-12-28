@@ -12,6 +12,10 @@
 
 **Developed by Kemal Kalender · efem360**
 
+[Türkçe](./efem360.readme.tr.md)
+
+[Main Features](#guide-features) · [Installation](#guide-installation) · [How It Works](#guide-implementation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+
 </div>
 
 ---
@@ -23,6 +27,8 @@ YouTube does not display public dislike counts in its standard interface. Return
 efem360 YouTube Dislike Counter integrates that data into supported YouTube pages. It can display estimated dislike counts, render vote-state indicators, apply color-based feedback and expose settings for the appearance and vote-submission behavior.
 
 The displayed dislike count is an estimate from an external service, not an official YouTube metric.
+
+<a id="guide-features"></a>
 
 ## Main Features
 
@@ -54,6 +60,8 @@ Color and display settings are configuration options. Their exact values and def
 
 The script does not change the user's YouTube account Like state through YouTube's own account API. Its vote data and vote submission are handled through Return YouTube Dislike.
 
+<a id="guide-implementation"></a>
+
 ## How It Works
 
 1. The userscript starts at `document-start`.
@@ -63,6 +71,8 @@ The script does not change the user's YouTube account Like state through YouTube
 5. It renders the dislike indicator and color feedback.
 6. It observes page/player changes and refreshes the display for a new video.
 7. If enabled, vote interactions are submitted to the external service.
+
+<a id="guide-installation"></a>
 
 ## Installation
 
@@ -103,6 +113,8 @@ The script targets standard YouTube web pages and excludes frames.
 
 It depends on the current YouTube player controls and the Return YouTube Dislike API response format. Player redesigns or API changes can affect display and vote handling.
 
+<a id="guide-limits"></a>
+
 ## Limitations
 
 1. **Estimated metric:** Dislike counts are supplied by an independent service, not YouTube.
@@ -112,6 +124,8 @@ It depends on the current YouTube player controls and the Return YouTube Dislike
 5. **Coverage:** Some videos may not have vote data.
 6. **No official account metric:** The displayed count is not a YouTube Studio or account report.
 7. **Manager storage:** Preferences depend on the userscript manager's storage implementation.
+
+<a id="guide-troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -158,6 +172,8 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. Return YouTube Dislike 
 
 ### Userscript Metadata
 
+This table describes the outer header read by the userscript manager during installation.
+
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Beğenmeme Sayacı` |
@@ -168,9 +184,11 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. Return YouTube Dislike 
 | Grants | `GM.getValue`<br>`GM.setValue`<br>`GM.deleteValue`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_deleteValue`<br>`GM_addStyle` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | No additional frame rule declared |
+| Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Dislike-Counter` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Dislike-Counter/efem360-YouTube-Dislike-Counter.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Dislike-Counter/efem360-YouTube-Dislike-Counter.js` |
 
 ### Browser APIs and DOM Integration
 
