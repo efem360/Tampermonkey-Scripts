@@ -32,7 +32,7 @@
 [Features](#-3-core-features) ·
 [Architecture](#-5-system-architecture) ·
 [Limitations](#-25-known-limitations) ·
-[Source Code](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Linkedin-Externa-Viewer)
+[Source Code](https://github.com/efem360/Tampermonkey-Scripts/tree/main/LinkedIn/LinkedIn-External-Viewer)
 
 </div>
 
@@ -390,7 +390,7 @@ Install the extension from the official browser extension store or the Tampermon
 
 Use the raw GitHub source:
 
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Linkedin-Externa-Viewer/LinkedIn-External-Viewer.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/LinkedIn-External-Viewer/LinkedIn-External-Viewer.js
 
 ## 9.4. Install the Script
 
@@ -1152,7 +1152,7 @@ If you distribute modified versions, comply with the applicable GPL-3.0 requirem
 
 The project license is available in the repository:
 
-https://github.com/efem360/Tampermonkey-Scripts/tree/main/Linkedin-Externa-Viewer
+https://github.com/efem360/Tampermonkey-Scripts/tree/main/LinkedIn/LinkedIn-External-Viewer
 
 ## Third-Party Services and Platforms
 
@@ -1178,8 +1178,8 @@ LinkedIn, Google, Tampermonkey, and GitHub are third-party products and services
 Developed by **Kemal Kalender**
 
 [GitHub Profile](https://github.com/efem360) ·
-[Project Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Linkedin-Externa-Viewer) ·
-[Raw Userscript](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Linkedin-Externa-Viewer/LinkedIn-External-Viewer.js)
+[Project Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/LinkedIn/LinkedIn-External-Viewer) ·
+[Raw Userscript](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/LinkedIn-External-Viewer/LinkedIn-External-Viewer.js)
 
 </div>
 
@@ -1213,8 +1213,8 @@ Developed by **Kemal Kalender**
 
 ## Official Project Links
 
-- **Repository:** https://github.com/efem360/Tampermonkey-Scripts/tree/main/Linkedin-Externa-Viewer
-- **Userscript:** https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Linkedin-Externa-Viewer/LinkedIn-External-Viewer.js
+- **Repository:** https://github.com/efem360/Tampermonkey-Scripts/tree/main/LinkedIn/LinkedIn-External-Viewer
+- **Userscript:** https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/LinkedIn-External-Viewer/LinkedIn-External-Viewer.js
 - **GitHub profile:** https://github.com/efem360
 
 ---
