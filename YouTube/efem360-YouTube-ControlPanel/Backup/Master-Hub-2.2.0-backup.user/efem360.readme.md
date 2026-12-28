@@ -28,7 +28,7 @@ This is the standalone 2.2.0 release. It is an older version and should not be r
 
 ## Release status and version-specific notes
 
-<badge>archived snapshot</badge>
+**Status:** archived snapshot
 
 This folder preserves the 2.2.0 historical backup. Keep it unchanged; use it only when reproducing or restoring that exact release.
 
