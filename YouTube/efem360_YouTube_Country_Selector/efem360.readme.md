@@ -1,30 +1,180 @@
-# YouTube Country Selector
+<div align="center">
 
-**Script:** `efem360-YouTube-Country-Selector.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Country Selector
 
-## Problem addressed
+### Change YouTube's Region Preference
 
-Changing regional content and trend preferences requires finding the relevant country setting.
+**A lightweight userscript that applies a selected YouTube country code through the `gl` URL parameter and the `PREF` cookie.**
 
-## What it changes on the platform
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Country-Selector.js)
+[![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
-Applies a country/region preference by changing the `gl` parameter in the YouTube URL.
+**Developed by Kemal Kalender · efem360**
 
-## How it works
+</div>
 
-Writes the selected region code to the `gl` URL parameter; YouTube's own systems determine regional content.
+---
 
-## How to use
+## Overview
 
-Use the country selector control on YouTube. The selected region is applied through `gl`.
+YouTube uses a region preference to influence region-specific content and some localized discovery surfaces. This userscript provides a prompt-based country selector and applies the chosen country code to the current YouTube URL and the `PREF` cookie.
 
-## Scope and limitations
+The script changes the country/region preference. It does not change the interface language; that is controlled separately by YouTube's `hl` preference.
 
-This does not change interface language; `hl` controls language. Regional results can also depend on account and location signals.
+## Supported Country Codes
 
-## Installation and updates
+The current source defines the following choices:
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Country-Selector.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+| Code | Country / region |
+|---|---|
+| TR | Türkiye |
+| US | United States |
+| GB | United Kingdom |
+| DE | Germany |
+| FR | France |
+| CA | Canada |
+| AU | Australia |
+| JP | Japan |
+| KR | South Korea |
+| IN | India |
+| BR | Brazil |
+| MX | Mexico |
+| ES | Spain |
+| IT | Italy |
+| NL | Netherlands |
+| PL | Poland |
+| RU | Russia |
 
-[Source file](./efem360-YouTube-Country-Selector.js)
+Only the codes in this list are accepted by the current prompt flow.
+
+## How It Works
+
+1. The userscript runs on a YouTube page.
+2. It displays a prompt containing the supported country codes.
+3. The default selection is `TR`.
+4. If the input is cancelled, empty, or not in the supported list, the script stops without changing the preference.
+5. For a valid code, it sets the `gl` query parameter on the current URL.
+6. It reads the existing `PREF` cookie and preserves its other key/value entries.
+7. It updates the `gl` value in that cookie.
+8. It writes the cookie for `.youtube.com` with a one-year maximum age and navigates to the updated URL.
+
+The page is reloaded through normal navigation so YouTube can process the updated preference.
+
+## Country Preference vs. Interface Language
+
+The script changes the `gl` preference:
+
+- `gl` represents the country/region preference.
+- `hl` represents the interface-language preference.
+
+Changing `gl` does not guarantee that every recommendation, trend, advertisement, or search result will be determined only by the selected country. YouTube may also use account, location, history, and service-specific signals.
+
+## Installation
+
+1. Install and enable a userscript manager.
+2. Open the source file below.
+3. Add it to your userscript manager.
+4. Open YouTube and run the script on a supported page.
+5. Enter one of the listed country codes in the prompt.
+
+[Install / open the userscript source](./efem360-YouTube-Country-Selector.js)
+
+## Metadata and Runtime
+
+| Metadata | Value |
+|---|---|
+| Website match | `https://www.youtube.com/*` |
+| Version | `1.0.0` |
+| Execution timing | `document-idle` |
+| Grants | `none` |
+| External API | None |
+| Persistent preference | YouTube `PREF` cookie |
+| URL preference | `gl` |
+
+The script uses standard browser URL and cookie APIs. It does not require a Tampermonkey GM API grant.
+
+## Privacy and Data Handling
+
+- The selected country code is written to the YouTube `PREF` cookie.
+- The same code is added to the current YouTube URL as `gl`.
+- The script does not send the selection to a project-owned server.
+- It does not collect account information.
+- It does not use an external country lookup service.
+
+YouTube processes the resulting preference according to its own service behavior and policies.
+
+## Compatibility
+
+The metadata targets `www.youtube.com`. The cookie is written for the `.youtube.com` domain.
+
+The script depends on YouTube continuing to recognize the `gl` URL parameter and the `PREF` cookie format.
+
+## Limitations
+
+1. **Fixed choice list:** Only the country codes included in the source are accepted.
+2. **Prompt interface:** The current version uses the browser's native prompt rather than a persistent selector panel.
+3. **Preference, not geolocation:** The script changes YouTube's region preference; it does not change the device's IP address or physical location.
+4. **Recommendation variability:** YouTube may use additional account and location signals.
+5. **Language is separate:** Interface language is controlled by `hl`, not `gl`.
+6. **Cookie behavior:** Browser cookie policies and YouTube changes may affect persistence.
+7. **No guaranteed regional outcome:** The selected code does not guarantee that every YouTube surface will display content exclusively from that region.
+
+## Troubleshooting
+
+**The prompt does not appear**
+
+- Confirm that the userscript is enabled.
+- Reload a standard YouTube page.
+- Check whether another script or browser setting suppresses native prompts.
+
+**The country code is rejected**
+
+Use one of the exact codes listed in the supported-country table. The current implementation expects uppercase values.
+
+**The preference does not persist**
+
+- Check whether cookies are allowed for YouTube.
+- Confirm that the browser is not clearing site data on exit.
+- Inspect the YouTube `PREF` cookie after navigation.
+
+**The content still looks regional to another country**
+
+The script sets a preference. YouTube may also use account location, network location, viewing history, and other signals.
+
+## Development and Maintenance
+
+When updating this script:
+
+- Keep the supported country list synchronized with the prompt and documentation.
+- Preserve unrelated key/value entries in the existing `PREF` cookie.
+- Keep `gl` distinct from the `hl` language preference.
+- Recheck cookie-domain and navigation behavior after YouTube changes.
+- Update this document when country codes or persistence behavior change.
+
+## Verification Status
+
+This document reflects the current source code and metadata. It does not claim that every region has been tested or that YouTube will apply the preference identically to every account.
+
+## Version History
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | Initial documented country selector using a prompt, the `gl` URL parameter and the YouTube `PREF` cookie. |
+
+## License and Attribution
+
+Developed by **Kemal Kalender (efem360)**. See the repository license and userscript metadata for distribution terms.
+
+## Project Links
+
+- [Userscript source](./efem360-YouTube-Country-Selector.js)
+- [efem360 GitHub profile](https://github.com/efem360)
+- [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
+- [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Small Improvements. Better Experiences.**
+
+</div>
