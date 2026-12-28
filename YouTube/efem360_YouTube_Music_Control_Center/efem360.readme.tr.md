@@ -1,30 +1,220 @@
-# YouTube Music Kontrol Merkezi
+<div align="center">
 
-**Betik:** `efem360-YouTube-Music-Control-Center.js`  
-**Platform:** YouTube Music
+# ✦ efem360 YouTube Music Kontrol Merkezi
 
-## Hangi sorunu çözer?
+### Oynatma, Ses, Tema ve Yerel Ses Önbelleği İçin Yüzen Panel
 
-YouTube Music'te ses, tema, tekrar ve oynatma davranışları için merkezi özelleştirme alanı bulunmaz.
+**YouTube Music için oynatma seçeneklerini, temaları, otomatik duraklatma engelini, reklam atlamayı, beş bantlı ekolayzırı, tekli tekrarı ve yerel Opus önbelleğini tek bir yüzen panelde toplayan userscript.**
 
-## Platformda tam olarak neyi değiştirir?
+[![Platform](https://img.shields.io/badge/Platform-YouTube%20Music-FF0000?style=for-the-badge&logo=youtubemusic&logoColor=white)](https://music.youtube.com/)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Music-Control-Center.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
 
-Yüzen panelden tema, otomatik duraklatmayı engelleme, reklam atlama, 5 bantlı EQ, tek parça tekrarı ve Opus/IndexedDB önbelleğini yönetir.
+**Geliştiren Kemal Kalender · efem360**
 
-## Nasıl çalışır?
+</div>
 
-Tercihleri localStorage'da, ses parçalarının yerel önbelleğini IndexedDB'de tutar. YouTube Music oynatıcısını ve dinamik arayüzü izler.
+---
 
-## Nasıl kullanılır?
+## Genel Bakış
 
-music.youtube.com'da yüzen kontrol panelini açın. Tema, EQ, tekrar, önbellek ve oynatma seçeneklerini panelden değiştirin.
+YouTube Music; oynatma, tekrar, ses ve görünüm kontrollerini arayüzün farklı alanlarına dağıtır. Çok bantlı ekolayzır veya yerel ses önbelleği gibi ek davranışlar ise tek bir kontrol alanında sunulmaz.
 
-## Kapsam ve sınırlamalar
+efem360 YouTube Music Kontrol Merkezi bu seçenekleri tek yerde toplayan yüzen bir panel ekler. Mevcut kaynak; tema seçimi, otomatik duraklatma engeli, reklam atlama, beş bantlı ekolayzır, tekli tekrar ve Opus/IndexedDB önbelleği içerir.
 
-Önbellek yerel disk alanı kullanır. Ses akışı ve oynatıcı altyapısı değişirse EQ, Opus önbelleği, reklam atlama veya duraklatma kontrolü etkilenebilir.
+Bu userscript tarayıcı tarafındaki YouTube Music deneyimini değiştirir. YouTube Music hesap, abonelik veya yayın hizmetinin yerini almaz.
 
-## Kurulum ve güncelleme
+## Temel Özellikler
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Music-Control-Center.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+- YouTube Music üzerinde yüzen kontrol paneli.
+- Birden fazla görsel tema seçeneği.
+- Otomatik duraklatmayı önleme davranışı.
+- Desteklenen oynatıcı durumları için reklam atlama mantığı.
+- Beş bantlı ses ekolayzırı.
+- Kesintisiz tek parça tekrarı.
+- IndexedDB üzerinden Opus ses verisi önbellekleme.
+- localStorage üzerinden kalıcı ayarlar.
+- YouTube Music'in dinamik arayüzü için sayfa/oynatıcı gözlemi.
+- SPA gezinmesinde yinelenen başlatmayı önleyen çalışma zamanı koruması.
 
-[Kaynak dosyası](./efem360-YouTube-Music-Control-Center.js)
+## Kontrol Paneli Alanları
+
+### Temalar
+
+Panel, YouTube Music arayüzü için tema seçenekleri sunar. Seçilen tema sayfa stilleri üzerinden uygulanır.
+
+Temaların kullanılabilirliği ve kesin görünümü mevcut stil sayfasına ve YouTube Music DOM yapısına bağlıdır.
+
+### Otomatik Duraklatma Engeli
+
+Script, desteklenen otomatik duraklatma davranışını önlemeyi amaçlayan mantık içerir.
+
+Bu davranış geçerli oynatıcı yaşam döngüsüne ve YouTube Music'in iç durumuna bağlıdır. Her hesap, tarayıcı veya ağ koşulunda kesintisiz oynatma garantisi vermez.
+
+### Reklam Atlama
+
+Kaynak kodu desteklenen reklam oynatma durumlarını atlamaya yönelik mantık içerir.
+
+Bu bir ağ katmanı reklam engelleyicisi değildir. Mevcut kaynak kodunun tanıdığı oynatıcı davranışına göre çalışır ve YouTube Music reklam/oynatıcı uygulamasını değiştirirse çalışmayabilir.
+
+### Beş Bantlı Ekolayzır
+
+Panel ses ayarı için beş bantlı ekolayzır sunar.
+
+Ekolayzır sayfanın erişebildiği oynatma ses yolu üzerinde çalışır. Ses işleme desteği ve sonuçları tarayıcıya ve YouTube Music oynatıcı değişikliklerine göre farklılaşabilir.
+
+### Tekli Tekrar
+
+Tekli tekrar özelliği, geçerli parça sona erdiğinde sonraki parçaya geçmek yerine aynı parçanın yeniden çalmasını amaçlar.
+
+Mevcut parça/oynatıcı durumuna ve sitenin oynatma olaylarına bağlıdır.
+
+### Opus / IndexedDB Önbelleği
+
+Kaynak kodu IndexedDB kullanarak Opus ses parçalarını yerel olarak önbelleğe alır.
+
+Önbellek tarayıcının yerel site depolama alanında tutulur. Disk alanı tüketebilir ve tarayıcı site verisi temizliğiyle silinebilir. Bulut yedeği değildir ve cihazlar arasında eşitlenmez.
+
+## Ayarlar ve Kalıcılık
+
+Script yapılandırmayı `ytm-pro4-` önekiyle başlayan anahtarlar kullanarak tarayıcı localStorage alanında saklar.
+
+Ayar türüne göre boolean, sayısal değerler ve serileştirilmiş nesneler saklanabilir.
+
+Opus önbelleği yapılandırma depolamasından ayrıdır ve IndexedDB kullanır.
+
+YouTube Music için localStorage veya IndexedDB verilerinin temizlenmesi tercihleri sıfırlayabilir veya önbelleğe alınmış ses verilerini kaldırabilir.
+
+## Çalışma Zamanı ve Yinelenen Başlatma Koruması
+
+Userscript `document-start` zamanında çalışır ve sayfa bağlamına enjekte edilir.
+
+YouTube Music tek sayfa uygulamasıdır; gezinme sırasında userscript kodunu yeniden değerlendirebilir veya arayüzü yeniden oluşturabilir. Kaynak kodu aynı sayfa bağlamında panelin ve dinleyicilerin yinelenen başlatılmasını önlemek için `window` üzerinde çalışma zamanı anahtarı tanımlar.
+
+## Kurulum
+
+1. Bir userscript yöneticisi kurup etkinleştirin.
+2. Aşağıdaki kaynak dosyasını açın.
+3. Userscript'i yöneticinize ekleyin.
+4. YouTube Music'i açın.
+5. Yüzen kontrol panelini açıp mevcut özellikleri yapılandırın.
+
+[Userscript kaynak kodunu aç / kur](./efem360-YouTube-Music-Control-Center.js)
+
+## Meta Veriler ve Çalışma Ortamı
+
+| Meta veri | Değer |
+|---|---|
+| Site eşleşmesi | `https://music.youtube.com/*` |
+| Userscript sürümü | `1.0.0` |
+| Dahili çalışma etiketi | `YTM Pro v7.0` |
+| Çalıştırma zamanı | `document-start` |
+| İzinler | `none` |
+| Enjeksiyon bağlamı | Sayfa |
+| Yapılandırma depolaması | `localStorage` |
+| Ses önbelleği | IndexedDB |
+| Lisans | GPL-3.0 |
+
+Mevcut meta verilerde GM API izni tanımlanmamıştır. Tarayıcı sayfa API'leri ve yerel depolama mekanizmaları kullanılır.
+
+## Gizlilik ve Veri İşleme
+
+- Tercihler YouTube Music'in yerel tarayıcı depolamasında tutulur.
+- Opus ses parçaları yerel IndexedDB alanında önbelleğe alınır.
+- Kaynak kodu efem360 bulut hesabı veya uzak önbellek tanımlamaz.
+- Önbellek tarayıcı profiline özeldir ve otomatik olarak eşitlenmez.
+- Script YouTube Music sayfası ve oynatma hattı üzerinde çalışır.
+
+Userscript YouTube Music'in kendi yayın ve reklam davranışlarıyla etkileşime girer. YouTube'un kendi ağ istekleri ve veri işleme faaliyetleri YouTube/Google politikalarına tabidir.
+
+## Uyumluluk
+
+Script yalnızca `music.youtube.com` alan adını hedefler.
+
+YouTube Music'in mevcut oynatıcı iç yapılarına, ses hattına, reklam durumlarına, DOM yapısına, localStorage ve IndexedDB davranışına bağlıdır.
+
+Oynatıcı iç yapısındaki değişiklikler ekolayzır, Opus önbelleği, reklam atlama ve otomatik duraklatma engeli özelliklerini birbirinden bağımsız etkileyebilir.
+
+## Depolama ve Performans
+
+Opus önbelleği, saklanan ses verisi miktarına göre önemli miktarda yerel disk alanı tüketebilir.
+
+IndexedDB depolama sınırları tarayıcıya ve kullanılabilir disk alanına göre değişir. Depolama baskısı altında tarayıcı site verilerini temizleyebilir veya kullanıcı site verilerini sildiğinde önbellek kaldırılır.
+
+Ekolayzır üzerinden ses işleme de ek CPU kaynağı kullanabilir.
+
+## Sınırlamalar
+
+1. **Platforma özeldir:** Script standart YouTube izleme sayfası için değil, YouTube Music içindir.
+2. **İç API bağımlılığı:** Oynatıcı ve ses davranışı önceden haber verilmeksizin değişebilir.
+3. **Reklam davranışı:** Reklam atlama mantığı evrensel ağ katmanı reklam engelleyicisi değildir.
+4. **Oynatma sürekliliği:** Otomatik duraklatma engeli kesintisiz oynatma garantisi vermez.
+5. **Ses önbelleği boyutu:** IndexedDB önbelleği yerel depolama alanı tüketir.
+6. **Tarayıcı farklılığı:** Ses işleme ve depolama davranışı tarayıcılar arasında değişir.
+7. **Yerel kalıcılık:** Ayarlar ve önbellek cihazlar arasında otomatik eşitlenmez.
+8. **Hizmet garantisi yoktur:** YouTube Music scriptin dayandığı uygulama yollarını değiştirebilir.
+
+## Sorun Giderme
+
+**Panel görünmüyor**
+
+- Userscript'in `music.youtube.com` üzerinde etkin olduğunu doğrulayın.
+- Sayfayı yenileyin.
+- Tarayıcı konsolunda başlatma hatalarını kontrol edin.
+- Scriptin başka bir sürümünün zaten panel eklemediğini doğrulayın.
+
+**Ekolayzırın duyulabilir etkisi yok**
+
+- Geçerli oynatıcının ses yolunun script tarafından kullanılabildiğini doğrulayın.
+- Tarayıcı ses izinlerini ve çıkış ayarlarını kontrol edin.
+- Başka bir parça deneyin.
+- YouTube Music'in ses hattını değiştirip değiştirmediğini değerlendirin.
+
+**Önbellek kullanılmıyor**
+
+- Site için IndexedDB'nin kullanılabilir olduğunu kontrol edin.
+- Tarayıcı depolama kısıtlamalarını inceleyin.
+- YouTube Music site verilerini temizlemenin yerel önbelleği sildiğini unutmayın.
+
+**YouTube Music güncellemesinden sonra özellik çalışmıyor**
+
+Oynatıcı iç yapıları ve DOM farklı zamanlarda değişebilir. İlgisiz panel bileşenlerini değiştirmeden önce etkilenen özelliği belirleyin.
+
+## Geliştirme ve Bakım
+
+Scripti güncellerken:
+
+- Panel ayarlarıyla localStorage anahtarlarını eş zamanlı tutun.
+- Opus önbelleğini tercih depolamasından ayrı tutun.
+- IndexedDB temizleme ve depolama büyümesi davranışını gözden geçirin.
+- YouTube Music güncellemelerinden sonra ses işleme ve oynatıcı kancalarını yeniden kontrol edin.
+- Reklam atlamayı evrensel reklam engelleme olarak tanımlamayın.
+- Yinelenen başlatmayı önleyen çalışma zamanı korumasını koruyun.
+- Panel bölümleri, depolama anahtarları veya oynatma özellikleri değiştiğinde bu belgeyi güncelleyin.
+
+## Doğrulama Durumu
+
+Bu belge mevcut kaynak meta verilerini ve belgelenen özellikleri açıklar. Her tema, ekolayzır bandı, reklam durumu, tarayıcı veya ses önbelleği senaryosunun canlı test edildiği iddiasında bulunmaz.
+
+## Sürüm Geçmişi
+
+| Sürüm | Açıklama |
+|---|---|
+| 1.0.0 | Mevcut userscript meta veri sürümü. Kaynak çalışma zamanı dahili derleme etiketini YTM Pro v7.0 olarak tanımlar. |
+
+## Lisans ve Atıf
+
+**Kemal Kalender (efem360)** tarafından deponun GPL-3.0 lisansı kapsamında geliştirilmiştir. Dağıtım koşulları için kök lisans dosyasını inceleyin.
+
+## Proje Bağlantıları
+
+- [Userscript kaynak kodu](./efem360-YouTube-Music-Control-Center.js)
+- [efem360 GitHub profili](https://github.com/efem360)
+- [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
+- [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
+
+</div>
