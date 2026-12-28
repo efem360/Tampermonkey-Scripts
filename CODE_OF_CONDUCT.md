@@ -2,7 +2,7 @@
 
 ## Our commitment
 
-The efem360 Tampermonkey Scripts repository is a collection of independent userscripts and related projects. We want collaboration around every script, platform directory, issue, pull request, and discussion to remain respectful, constructive, and safe.
+The efem360 Userscripts repository is a collection of independent userscripts and related projects. We want collaboration around every script, platform directory, issue, pull request, and discussion to remain respectful, constructive, and safe.
 
 Everyone participating in this repository is expected to help create an environment where people can contribute regardless of experience level, background, identity, or preferred communication style.
 
