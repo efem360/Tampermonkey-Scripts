@@ -188,6 +188,78 @@ Bu belge mevcut kaynak davranışını ve meta verileri açıklar. Her telefon n
 
 **Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
 
+## Ayrıntılı Çalışma Zamanı ve Entegrasyon Başvurusu
+
+### Desteklenen Sayfa ve Çalıştırma
+
+Userscript `https://web.whatsapp.com/*` adresiyle eşleşir, `document-idle` aşamasında çalışır ve `@noframes` kullanır. `@grant none` tanımlıdır; `@connect` ana makinesi yoktur ve ayrı bir telefon numarası sorgulama servisi kullanılmaz.
+
+### Arayüz Yerleşimi
+
+Script sohbet listesi başlığını `header[data-testid="chatlist-header"]`, gezinme alt bölümünü ise `[data-testid="navbar-footer-section"]` seçicisiyle bulur. Telefon kontrolünü mevcut Medya kontrolünün yakınındaki sohbet listesi gezinme alanına yerleştirir.
+
+Düğme, giriş kapsayıcısı ve stil sayfası kendilerine ait kimlikler kullanır:
+
+- `efem360-unsaved-contact-button`
+- `efem360-unsaved-contact-input`
+- `efem360-unsaved-contact-wrapper`
+- `efem360-unsaved-contact-style`
+
+Bu kimlikler, WhatsApp gezinme arayüzünü yeniden oluşturduğunda scriptin kendi öğelerini tanımasını ve yinelenen kontroller eklenmesini önlemesini sağlar.
+
+### Numara Doğrulama ve Normalleştirme
+
+Girişte rakam olmayan tüm karakterler kaldırılır. Ortaya çıkan değer 7 ile 15 rakam arasında olmalıdır. Script ülke arama kodunu tahmin etmez; kullanıcının bu kodu açıkça girmesi gerekir.
+
+Bu kontrol yalnızca uzunluk ve rakam normalleştirmesi yapar. Ülkenin numaralandırma planını doğrulamaz, numaranın tahsis edilmiş olduğunu teyit etmez ve numaranın WhatsApp'a kayıtlı olup olmadığını belirlemez.
+
+### Sohbet Başlatma Yönlendirmesi
+
+Yerel doğrulama başarılı olduktan sonra script normalleştirilmiş numarayı `phone` parametresine yerleştirerek WhatsApp Web sohbet başlatma URL'sini oluşturur:
+
+`https://web.whatsapp.com/send/?phone=NUMBER&text&type=phone_number&app_absent=0`
+
+Bu yönlendirmeyi WhatsApp Web alır ve işler. Userscript üçüncü taraf telefon numarası veritabanı sorgulamaz ve numarayı cihazın adres defterine eklemez.
+
+### Etkileşim ve Konumlandırma
+
+Giriş alanı telefon düğmesiyle açılır, Enter ile gönderilir ve Escape veya dış alana tıklama ile kapatılır. Konumu düğmeye ve kullanılabilir ekran alanına göre hesaplanır; böylece giriş alanının komşu WhatsApp panellerinin arkasında kalması önlenir.
+
+Bir `MutationObserver`, WhatsApp gezinme arayüzündeki değişiklikleri izler. İlgili başlık veya alt bölüm yeniden oluşturulursa kontrolün geri eklenmesini sağlar.
+
+### Gizlilik ve Veri Akışı
+
+| Veri veya işlem | Davranış |
+|---|---|
+| Telefon numarası girişi | Kullanıcı tarafından elle girilir |
+| Normalleştirme | Sayfa içinde yerel olarak yapılır |
+| Numara depolama | Kalıcı numara geçmişi tutulmaz |
+| Adres defteri erişimi | İstenmez |
+| Üçüncü taraf sorgulama | Yok |
+| Yönlendirme | Numara WhatsApp Web sohbet başlatma URL'sine eklenir |
+| Mesaj gönderimi | Userscript tarafından yapılmaz |
+
+Numara, istenen sohbet yönlendirmesinin parçası olarak WhatsApp'a gönderilir. Hesap, numara ve erişilebilirlik kontrollerini WhatsApp kendi tarafında gerçekleştirir.
+
+### Manuel Regresyon Kontrol Listesi
+
+1. Düğmenin sohbet listesi gezinme alanında göründüğünü doğrulayın.
+2. Telefon düğmesiyle giriş alanını açıp kapatın.
+3. Boşluk, artı işareti, parantez ve tirelerin girişten temizlendiğini doğrulayın.
+4. 7 rakamdan kısa veya 15 rakamdan uzun değerlerin reddedildiğini kontrol edin.
+5. Ülke kodunun otomatik tahmin edilmediğini veya eklenmediğini doğrulayın.
+6. Enter tuşuna basıp hedef numaranın sohbet başlatma URL'sine yerleştirildiğini kontrol edin.
+7. Escape ve dış alana tıklama ile girişin kapandığını doğrulayın.
+8. Ekran boyutunu değiştirip giriş alanının görünür kaldığını kontrol edin.
+9. Sohbetler arasında geçiş yapıp düğmenin yinelenmeden geri geldiğini doğrulayın.
+10. Otomatik olarak mesaj oluşturulmadığını veya gönderilmediğini doğrulayın.
+
+Bunlar önerilen regresyon kontrolleridir; tüm WhatsApp düzenlerinin veya telefon numarası durumlarının canlı ortamda test edildiği iddiası değildir.
+
+### Bakım Notları
+
+WhatsApp sohbet listesi gezinme alanını değiştirdiğinde başlık ve alt bölüm seçicilerini ve Medya kontrolünün yanındaki ekleme noktasını yeniden kontrol edin. Numara uzunluğu kuralını, uluslararası ülke kodu gereksinimini ve sohbet başlatma URL'sini aynı belgede güncel tutun. Scripti mesaj gönderici olarak tanımlamayın: sorumluluğu yalnızca sohbet akışını açmaktır.
+
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-WhatsApp-Message-Unsaved-Contacts.js)
