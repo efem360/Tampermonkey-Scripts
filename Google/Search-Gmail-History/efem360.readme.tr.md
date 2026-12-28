@@ -13,13 +13,13 @@ Bir e-posta adresiyle ilişkili tüm e-postaları doğrudan Gmail üzerinden bul
 <br>
 
 [![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/Version-4.2.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History)
-[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Search-Gmail-History/LICENSE)
+[![Version](https://img.shields.io/badge/Version-4.2.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Search-Gmail-History)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/Search-Gmail-History/LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](https://mail.google.com/)
 
 <br>
 
-[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History) · [Hata Bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History/issues)
+[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Search-Gmail-History) · [Hata Bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
 
 <br>
 
@@ -647,7 +647,7 @@ Yeni bir sürüm yayınlandığında:
 
 En güncel kaynak kodu ve proje güncellemeleri için:
 
-[GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History)
+[GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Search-Gmail-History)
 
 ---
 
@@ -765,7 +765,7 @@ Uyumluluğu, performansı, erişilebilirliği ve güvenilirliği geliştiren kat
 
 **GitHub Hata Bildirimleri:**
 
-https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History/issues
+https://github.com/efem360/Tampermonkey-Scripts/issues
 
 ---
 
@@ -791,7 +791,7 @@ Ayrıntılar için proje deposundaki `LICENSE` dosyasına bakın.
 
 Geliştiren: **Kemal Kalender**
 
-[GitHub](https://github.com/efem360) · [Gmail Geçmişi Arama](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History)
+[GitHub](https://github.com/efem360) · [Gmail Geçmişi Arama](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Search-Gmail-History)
 
 <br>
 
