@@ -1167,6 +1167,8 @@ LinkedIn, Google, Tampermonkey, and GitHub are third-party products and services
 
 ---
 
+<a id="-27-project-information"></a>
+
 # ℹ️ 27. Project Information
 
 <div align="center">
