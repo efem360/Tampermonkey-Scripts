@@ -1,30 +1,179 @@
-# YouTube Akıllı Otomatik Beğeni
+<div align="center">
 
-**Betik:** `efem360-YouTube-Smart-Auto-Like.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Akıllı Otomatik Beğeni
 
-## Hangi sorunu çözer?
+### Yapılandırılan İzleme Yüzdesinden Sonra Videoyu Beğenme
 
-Videonun belirli bir bölümünü izledikten sonra beğenmek için oynatmayı takip edip düğmeye elle basmak gerekir.
+**Geçerli video, kullanıcının belirlediği izleme yüzdesine ulaştığında YouTube üzerinde gerçek Beğen işlemi gönderebilen userscript.**
 
-## Platformda tam olarak neyi değiştirir?
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Smart-Auto-Like.js)
+[![Tür](https://img.shields.io/badge/Tür-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
-Belirlenen izlenme yüzdesine ulaşıldığında videoyu otomatik beğenir; hedef oranı oynatıcı çubuğunda gösterir ve istatistik tutar.
+**Geliştiren Kemal Kalender · efem360**
 
-## Nasıl çalışır?
+</div>
 
-Oynatıcı süresinden izlenme oranını hesaplar, hedefe ulaşınca YouTube beğeni düğmesini tıklar. Eşik ve istatistikler Tampermonkey depolamasında saklanır.
+---
 
-## Nasıl kullanılır?
+## Genel Bakış
 
-Video sayfasında betiğin menü/panel kontrolünden hedef yüzdeyi ayarlayın. İzlenme oranı eşiğe ulaşınca beğeni gönderilir.
+Bir videonun belirli bir bölümünü izledikten sonra beğenmek normalde oynatmayı takip etmeyi ve Beğen düğmesine manuel tıklamayı gerektirir.
 
-## Kapsam ve sınırlamalar
+efem360 YouTube Akıllı Otomatik Beğeni, geçerli izleme sayfasını takip eder ve izlenen yüzde yapılandırılmış eşiğe ulaştığında YouTube'un Beğen kontrolüne tıklamayı dener.
 
-Bu, hesabınız adına yapılan gerçek bir beğenidir. Varsayılan eşik %50'dir; istenmeyen etkileşimleri önlemek için betiği devre dışı bırakın veya eşiği değiştirin.
+Bu işlem kullanıcının YouTube hesap durumunu değiştirir. Yalnızca görsel bir gösterge değildir. Eşik değerini gözden geçirin ve otomatik beğeni istemiyorsanız scripti devre dışı bırakın.
 
-## Kurulum ve güncelleme
+## Temel Özellikler
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Smart-Auto-Like.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+- Geçerli YouTube izleme sayfasını takip eder.
+- Video oynatma zamanı ve süresinden izlenen yüzdeyi hesaplar.
+- Yapılandırılabilir eşik kullanır.
+- Mevcut kaynakta varsayılan izleme eşiği %50'dir.
+- Hedef yüzdeyi oynatıcı çubuğunda gösterir.
+- Otomatik Beğen istatistiklerini takip eder.
+- Eşik, hata ayıklama tercihi ve istatistikleri userscript yöneticisi üzerinden saklar.
+- Yapılandırma için Tampermonkey menü komutları sunar.
 
-[Kaynak dosyası](./efem360-YouTube-Smart-Auto-Like.js)
+## Eşik Davranışı
+
+Mevcut varsayılan eşik %50'dir.
+
+Geçerli videonun izlenme yüzdesi yapılandırılan değere ulaştığında script YouTube Beğen kontrolünü etkinleştirmeyi dener.
+
+Daha düşük eşik Beğen işleminin daha erken denenmesine, daha yüksek eşik ise videonun daha büyük bir bölümünün izlenmesinin beklenmesine neden olur.
+
+## Önemli: Gerçek Beğen İşlemi Yapar
+
+Eşik değerine ulaşıldığında script YouTube'un gerçek Beğen kontrolüyle etkileşime girer.
+
+Bunun sonucunda:
+
+- Video hesabın beğenilen videolarına eklenebilir.
+- İşlem oturum açılmış YouTube hesabıyla ilişkilendirilir.
+- Script her video için ayrı onay istemeden hesap durumunu değiştirebilir.
+- Userscript'i devre dışı bırakmak gelecekteki otomatik işlemleri durdurur; daha önce gönderilmiş Beğen işlemlerini geri almaz.
+
+Otomatik beğeni istenmiyorsa scripti devre dışı bırakın veya işlemin çalışmayacağı bir eşik/yapılandırma belirleyin.
+
+## İstatistikler ve Saklanan Ayarlar
+
+Kaynak kodu şu değerleri userscript yöneticisi depolaması üzerinden kullanır:
+
+- `likePercentage`: yapılandırılmış izleme eşiği.
+- `debugMode`: tanılama kayıtları tercihi.
+- `likedCount`: otomatik Beğen sayacı.
+
+Saklanan istatistik, script tarafından tutulan bir sayaçtır. YouTube'un resmi hesap raporu değildir ve script dışında kaldırılan veya değiştirilen Beğen işlemlerini yansıtmayabilir.
+
+## Çalışma Şekli
+
+1. Userscript standart YouTube izleme URL'sinde çalışır.
+2. Yapılandırılmış eşiği ve saklanan istatistikleri okur.
+3. Geçerli video ve oynatıcıyı belirler.
+4. Oynatma ilerlemesini izler.
+5. İzlenen yüzdeyi hesaplar.
+6. Eşik aşıldığında ve geçerli çalışma sırasında video daha önce işlenmemişse Beğen kontrolüne tıklamayı dener.
+7. Yerel istatistiği ve oynatıcı çubuğundaki hedef göstergesini günceller.
+
+Kesin etkileşim YouTube'un mevcut oynatıcı ve Beğen düğmesi DOM yapısına bağlıdır.
+
+## Kurulum
+
+1. Bir userscript yöneticisi kurup etkinleştirin.
+2. Aşağıdaki kaynak dosyasını açın.
+3. Userscript'i yöneticinize ekleyin.
+4. Varsayılan eşik ve menü ayarlarını inceleyin.
+5. YouTube izleme sayfalarında etkinleştirin.
+
+[Userscript kaynak kodunu aç / kur](./efem360-YouTube-Smart-Auto-Like.js)
+
+## Meta Veriler ve Çalışma Ortamı
+
+| Meta veri | Değer |
+|---|---|
+| Site eşleşmeleri | Video kimliği içeren YouTube masaüstü ve mobil izleme URL'leri |
+| Sürüm | `1.0.0` |
+| Çalıştırma zamanı | `document-end` |
+| İzinler | `GM_getValue`, `GM_setValue`, `GM_registerMenuCommand` |
+| Harici API | Yok |
+| Kalıcı depolama | Userscript yöneticisi depolaması |
+
+## Gizlilik ve Veri İşleme
+
+- Script harici analiz uç noktası tanımlamaz.
+- İzleme yüzdesi verisini efem360 sunucusuna göndermez.
+- Eşik, hata ayıklama tercihi ve Beğen istatistiklerini userscript yöneticisi üzerinden saklar.
+- YouTube'un kendi Beğen kontrolüyle etkileşime girer.
+- Sonuçta oluşan Beğen işlemini YouTube oturum açılmış hesap altında işler.
+
+## Uyumluluk
+
+Meta veriler video kimliği içeren standart masaüstü ve mobil YouTube izleme URL'lerini hedefler.
+
+Script YouTube'un mevcut oynatıcı zaman bilgisine ve Beğen düğmesi yapısına bağlıdır. Oynatıcı, gezinme yaşam döngüsü veya düğme etiketlerindeki değişiklikler davranışı etkileyebilir.
+
+## Sınırlamalar
+
+1. **Hesap işlemi:** Script gerçek Beğen işlemi yapar.
+2. **Eşik doğruluğu:** Oynatma yüzdesi video öğesinin bildirdiği zaman ve süreye dayanır.
+3. **Oynatıcı bağımlılığı:** YouTube oynatıcı değişiklikleri ilerleme takibini etkileyebilir.
+4. **Düğme bağımlılığı:** Beğen kontrolü tanımlanabilir ve etkileşime açık olmalıdır.
+5. **Otomatik geri alma yoktur:** Scripti kapatmak daha önce gönderilen Beğen işlemlerini kaldırmaz.
+6. **Yerel istatistik:** Sayaç userscript yöneticisinde saklanır ve YouTube'un resmi metriği değildir.
+7. **Harici API yoktur:** Mevcut uygulama üçüncü taraf Beğen servisine dayanmaz.
+
+## Sorun Giderme
+
+**Video beklenen yüzdeye ulaştığında beğenilmiyor**
+
+- Yapılandırılmış eşiği kontrol edin.
+- Videonun desteklenen izleme URL'sinde olduğunu doğrulayın.
+- Beğen kontrolünün bulunduğunu kontrol edin.
+- YouTube'un oynatıcı zaman bilgisini veya düğme yapısını değiştirip değiştirmediğini inceleyin.
+
+**Videolar çok erken beğeniliyor**
+
+Eşiği yükseltin veya scripti devre dışı bırakın. Varsayılan değer %50'dir.
+
+**İstatistikler YouTube ile uyuşmuyor**
+
+Script sayacı kendi otomatik işlemlerini kaydeder. Script dışında yapılan hesap işlemlerini veya videonun Beğen durumunda sonradan gerçekleşen değişiklikleri yansıtmayabilir.
+
+## Geliştirme ve Bakım
+
+Scripti güncellerken:
+
+- Gerçek hesap işlemi yaptığını arayüzde ve belgelerde açıkça belirtin.
+- Güvenli varsayılan eşiği koruyun ve yapılandırmayı bulunabilir tutun.
+- Tek sayfa gezinmesinde aynı videonun tekrar tekrar beğenilmesini önleyin.
+- Oynatıcı değişikliklerinden sonra izleme yüzdesi hesaplamasını yeniden kontrol edin.
+- Saklanan istatistik açıklamasını doğru tutun.
+- Eşik davranışı veya menü komutları değiştiğinde bu belgeyi güncelleyin.
+
+## Doğrulama Durumu
+
+Bu belge mevcut kaynak meta verilerini ve belgelenen davranışı açıklar. Her YouTube oynatıcı durumu veya hesap yapılandırmasında canlı test yapıldığı iddiasında bulunmaz.
+
+## Sürüm Geçmişi
+
+| Sürüm | Açıklama |
+|---|---|
+| 1.0.0 | Yapılandırılabilir izleme eşiği, oynatıcı çubuğu göstergesi, otomatik Beğen işlemi ve yerel istatistikleri içeren ilk belgelenmiş sürüm. |
+
+## Lisans ve Atıf
+
+**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
+
+## Proje Bağlantıları
+
+- [Userscript kaynak kodu](./efem360-YouTube-Smart-Auto-Like.js)
+- [efem360 GitHub profili](https://github.com/efem360)
+- [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
+- [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
+
+</div>
