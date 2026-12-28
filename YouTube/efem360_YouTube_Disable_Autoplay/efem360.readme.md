@@ -1,30 +1,154 @@
-# Disable YouTube Autoplay
+<div align="center">
 
-**Script:** `efem360-YouTube-Disable-Autoplay.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Disable Autoplay
 
-## Problem addressed
+### Prevent Automatic Playback in Supported YouTube Surfaces
 
-Playlists, channel trailers, home-page previews and Shorts may start without an explicit user action.
+**A userscript that attempts to prevent autoplay in playlists, channel trailers, home-page previews and Shorts.**
 
-## What it changes on the platform
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Disable-Autoplay.js)
+[![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
-Attempts to disable autoplay for playlists, channel trailers, home-page previews and Shorts.
+**Developed by Kemal Kalender · efem360**
 
-## How it works
+</div>
 
-Observes video/preview elements and autoplay controls, then prevents supported items from starting automatically. A MutationObserver follows newly inserted content.
+---
 
-## How to use
+## Overview
 
-Open YouTube. The script automatically blocks autoplay in the supported areas; there is no panel or shortcut.
+YouTube can start playback automatically in several contexts, including playlist progression, channel trailers, home-page previews and Shorts.
 
-## Scope and limitations
+efem360 YouTube Disable Autoplay monitors supported player and preview elements and attempts to prevent those items from starting without an explicit user action.
 
-Covers only the autoplay scenarios handled in the source. Changes to YouTube playback behavior may leave some content types unaffected.
+The script is not a universal browser-level autoplay blocker. Its behavior is limited to the YouTube page elements and playback paths covered by its source code.
 
-## Installation and updates
+## Main Features
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Disable-Autoplay.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+- Targets playlist autoplay behavior.
+- Targets channel trailer playback.
+- Targets home-page video previews.
+- Targets Shorts autoplay behavior.
+- Detects dynamically inserted page elements.
+- Uses asynchronous selector handling and a MutationObserver to process new elements.
+- Runs on the standard desktop YouTube host.
+- Requires no settings panel or external service.
 
-[Source file](./efem360-YouTube-Disable-Autoplay.js)
+## Supported Contexts
+
+The current userscript description identifies these scenarios:
+
+- Playlist videos.
+- Channel trailer videos.
+- Home-page previews.
+- Shorts videos.
+
+Other video playback contexts may not be covered by the current implementation.
+
+## How It Works
+
+The script starts after YouTube's document-idle stage and establishes an observer for matching elements.
+
+When relevant elements are added to the page, the observer checks them against the configured selectors and invokes the corresponding handling logic.
+
+This approach is necessary because YouTube frequently replaces or appends page elements while scrolling and navigating without a full page reload.
+
+The script attempts to prevent supported autoplay paths. It does not remove the video element or disable the browser's media engine.
+
+## Installation
+
+1. Install and enable a userscript manager.
+2. Open the source file below.
+3. Add it to the manager.
+4. Enable it on YouTube.
+5. Reload YouTube and test the supported autoplay contexts.
+
+[Install / open the userscript source](./efem360-YouTube-Disable-Autoplay.js)
+
+## Metadata and Runtime
+
+| Metadata | Value |
+|---|---|
+| Website match | `https://www.youtube.com/*` |
+| Version | `1.0.0` |
+| Execution timing | `document-idle` |
+| Grants | `none` |
+| External API | None |
+| Persistent storage | None |
+
+## Privacy and Data Handling
+
+- No account information is collected.
+- No external service is contacted.
+- No network request is initiated by the script.
+- No playback history or preferences are stored.
+- The script observes and handles YouTube page elements locally in the browser.
+
+## Compatibility
+
+The metadata targets `www.youtube.com`. The script relies on YouTube's current player, preview, playlist and Shorts DOM structures.
+
+Because YouTube uses a dynamic single-page application, the relevant elements can be replaced after initial page load. The observer is intended to process such changes.
+
+## Limitations
+
+1. **Scenario-specific:** Only autoplay paths covered by the source are handled.
+2. **Website changes:** YouTube can change player attributes, preview renderers and Shorts behavior.
+3. **Not a global blocker:** Other websites and unrelated media elements are outside the script's scope.
+4. **User-initiated playback:** The script is intended to prevent automatic starts, not to disable normal playback after a user action.
+5. **No configuration panel:** The current version does not expose per-context enable/disable settings.
+6. **No guarantee of complete coverage:** New YouTube autoplay paths may not be recognized.
+
+## Troubleshooting
+
+**A preview still starts automatically**
+
+- Confirm that the script is enabled.
+- Reload YouTube.
+- Check whether the preview uses a renderer or element not covered by the current selectors.
+
+**Playlist videos still advance**
+
+The script may not cover every playlist/player state. Check whether YouTube changed its playlist autoplay control or player initialization behavior.
+
+**Shorts still advance or play**
+
+YouTube may have changed the Shorts renderer or playback lifecycle. Recheck the current source selectors and observer behavior.
+
+## Development and Maintenance
+
+When updating this script:
+
+- Keep the supported autoplay scenarios explicit.
+- Verify each scenario separately rather than assuming one player selector covers all of them.
+- Recheck asynchronous element discovery after YouTube DOM changes.
+- Avoid changing normal user-initiated playback unless explicitly intended.
+- Update this document when new autoplay contexts are added or removed.
+
+## Verification Status
+
+This document describes the current source metadata and declared scope. It does not claim that every autoplay scenario or YouTube page type has been tested live.
+
+## Version History
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | Initial documented version for supported playlist, trailer, home-preview and Shorts autoplay paths. |
+
+## License and Attribution
+
+Developed by **Kemal Kalender (efem360)**. Refer to the repository license and userscript metadata for distribution terms.
+
+## Project Links
+
+- [Userscript source](./efem360-YouTube-Disable-Autoplay.js)
+- [efem360 GitHub profile](https://github.com/efem360)
+- [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
+- [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Small Improvements. Better Experiences.**
+
+</div>
