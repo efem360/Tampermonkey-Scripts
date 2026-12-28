@@ -916,6 +916,8 @@ Servis tarafında yapılan değişiklikler bazı özelliklerin geçici olarak ç
 
 ---
 
+<a id="gizlilik"></a>
+
 # 🔐 Gizlilik ve Güvenlik
 
 ## 19. Kullanıcı Verileri
