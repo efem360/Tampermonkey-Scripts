@@ -23,7 +23,7 @@ Betik ayrıca dinamik olarak yüklenen içerikleri izler ve sonradan eklenen yen
 
 <br>
 
-[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button) · [Sorun Bildirimi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button/issues)
+[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button) · [Sorun Bildirimi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button/issues)
 
 <br>
 
@@ -137,7 +137,7 @@ https://www.tampermonkey.net/
 
 Aşağıdaki yükleme bağlantısını açın:
 
-**[efem360 Google Görseller Hızlı Görüntüleyici'yi Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js)**
+**[efem360 Google Görseller Hızlı Görüntüleyici'yi Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js)**
 
 Tampermonkey, kullanıcı betiği yükleme ekranını otomatik olarak açacaktır.
 
@@ -619,20 +619,20 @@ Proje, yükleme ve otomatik güncelleme kontrolleri için tek bir kullanıcı be
 **Güncelleme URL'si:**
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
 ```
 
 **İndirme URL'si:**
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
 ```
 
 Kullanıcı betiği aşağıdaki güncelleme metadata bilgilerini içerir:
 
 ```javascript
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
 ```
 
 Yeni bir sürüm yayınlandığında:
