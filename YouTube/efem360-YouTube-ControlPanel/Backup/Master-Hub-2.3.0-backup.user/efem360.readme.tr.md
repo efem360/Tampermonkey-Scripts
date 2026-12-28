@@ -28,7 +28,7 @@ Bu bağımsız 2.3.0 sürümüdür. Eski bir sürümdür ve aynı sayfa arayüz�
 
 ## Sürüm durumu ve sürüme özgü notlar
 
-<badge>archived snapshot</badge>
+**Status:** archived snapshot
 
 Bu arşivlenmiş 2.3.0 derlemesi 18 modüllü merkezi paneli başlattı: altı yerleşik modül ve 12 paketlenmiş kaynak modülü. Güncel sürüm olarak değil, sürüm karşılaştırması ve geri dönüş amacıyla korunur.
 
