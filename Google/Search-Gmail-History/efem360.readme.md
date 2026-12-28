@@ -798,3 +798,76 @@ Developed by **Kemal Kalender**
 *Making everyday browser experiences simpler, cleaner, and more efficient.*
 
 </div>
+
+## Source-Level Implementation Reference
+
+### Supported Routes and Runtime
+
+The source metadata matches Gmail, the Gmail root domain, and Google Contacts:
+
+- `mail.google.com`
+- `gmail.com`
+- `contacts.google.com`
+
+The `blank` and `help` Gmail routes are excluded. The userscript runs at `document-idle` and declares `GM_addStyle` as its only userscript-manager grant.
+
+### Email Address Recognition
+
+The implementation looks for email addresses in Gmail sender/recipient elements and mail links. The current source uses selectors including `.gD`, `a[href^="mailto:"]`, and editable message areas. It avoids inserting a search control into editable message content.
+
+A detected address is normalized and associated with the inserted search control. Duplicate checks prevent the same address element from receiving repeated controls during subsequent scans.
+
+### Search Construction
+
+The control builds a Gmail search request from the recognized email address and the selected search direction. The search is performed by Gmail itself; the userscript does not download a mailbox archive or implement a separate mail-search backend.
+
+The available workflow includes incoming, outgoing, and broader conversation-history searches. A new-tab option changes where Gmail opens the search results; it does not change the search provider or the account used by Gmail.
+
+### Dynamic DOM and Navigation
+
+Gmail changes its document structure while users navigate between messages, search results, and conversation views. The script schedules scans instead of repeatedly traversing the entire document for every individual mutation. It filters mutation records for relevant changes, manages its observer lifecycle, and responds to navigation changes.
+
+The implementation also accounts for browser-tab visibility so that unnecessary scanning can be reduced while the tab is not active. Gmail's DOM selectors and navigation behavior are implementation dependencies and can change without notice.
+
+### Context Menu, Keyboard, and Clipboard
+
+The email control supports the documented context-menu and keyboard interactions. Copying an address uses the browser clipboard API when available and a fallback path when that API is unavailable or rejected. Clipboard permission behavior remains subject to the browser and site context.
+
+### Runtime Metadata and Permissions
+
+| Metadata | Current source value |
+|---|---|
+| Version | `4.2.1` |
+| Match | Gmail, `gmail.com`, Google Contacts |
+| Excluded Gmail routes | `*/blank`, `*/help` |
+| Execution point | `document-idle` |
+| Userscript grant | `GM_addStyle` |
+| Declared external `@connect` hosts | None |
+| Persistent userscript storage | None declared |
+
+The style grant is used to apply the script's interface styling. No separate translation, analytics, or project-owned network endpoint is declared in the userscript metadata.
+
+### Data Handling and Privacy
+
+The address used in a search is already present in the Gmail or Contacts page being viewed. The userscript constructs a Gmail search navigation from that address; Gmail processes the search under the currently signed-in Google account. The script does not need to upload an address to a project-owned server.
+
+When the user chooses to copy an address, it is written to the browser clipboard through the available clipboard mechanism. The script does not maintain an independent address book or persistent history of copied addresses.
+
+### Manual Regression Checklist
+
+1. Open a Gmail conversation with visible sender and recipient addresses.
+2. Confirm that the search control appears beside supported addresses.
+3. Confirm that repeated DOM updates do not create duplicate controls.
+4. Test incoming, outgoing, and all-history search directions.
+5. Confirm that the generated Gmail query contains the intended address and direction.
+6. Test opening results in the current tab and in a new tab.
+7. Test the context-menu and keyboard interactions.
+8. Test address copying with the browser clipboard available and unavailable.
+9. Navigate between inbox, search results, and an open conversation.
+10. Confirm that the script does not insert controls into editable message text.
+
+These are recommended regression checks, not a claim that every Gmail account layout or browser clipboard permission state has been tested live.
+
+### Maintenance Notes
+
+When Gmail changes sender markup, re-check `.gD`, mailto links, and the surrounding address container before changing the recognition logic. Keep mutation filtering and scan scheduling intact so a UI update does not turn every DOM mutation into a full-document scan. If a new userscript permission or external host is introduced, update the metadata table and privacy explanation in this document.
