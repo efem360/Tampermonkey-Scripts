@@ -1,30 +1,201 @@
-# YouTube Automatic Summarizer
+<div align="center">
 
-**Script:** `efem360-YouTube-Auto-Summarizer.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Automatic Summarizer
 
-## Problem addressed
+### Automatically Request a Summary from YouTube's Native Ask Panel
 
-Opening the Ask panel and typing a summary prompt for every video is repetitive.
+**A userscript that opens YouTube's Ask panel, submits a summary prompt and provides keyboard controls for automation, chat visibility and playlist behavior.**
 
-## What it changes on the platform
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Auto-Summarizer.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
 
-Automatically opens the Ask panel and submits a summary prompt; shortcuts control automation, chat, the panel and playlist behavior.
+**Developed by Kemal Kalender · efem360**
 
-## How it works
+</div>
 
-Controls YouTube's native Ask panel through its interface and stores prompt/state preferences in localStorage. It manages panel focus to preserve player shortcuts.
+---
 
-## How to use
+## Overview
 
-Alt+S toggles automatic summaries; Alt+R runs now; Alt+X closes the panel; Alt+C toggles live chat; Alt+Shift+C hides/shows chat for this video; Alt+P sets a custom prompt; Alt+O selects playlist mode; Alt+H opens diagnostics; Alt+Q removes the first queued item.
+YouTube's Ask panel can answer questions about a video and provide a summary when the feature is available. Opening the panel and entering a summary request manually for every video can be repetitive.
 
-## Scope and limitations
+efem360 YouTube Automatic Summarizer automates that interface workflow. It opens YouTube's native Ask panel, enters a summary prompt in the selected language and submits it.
 
-The Ask feature must be available in your account. Changes to YouTube's panel markup or labels can affect automation; YouTube's own AI generates the summary.
+The userscript does not contain an independent AI model or generate the summary itself. YouTube's Ask service processes the request and returns the response.
 
-## Installation and updates
+## Main Features
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Auto-Summarizer.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+- Opens the native Ask panel on supported YouTube watch pages.
+- Submits a summary prompt automatically.
+- Supports automatic-summary enable/disable.
+- Supports an immediate manual run.
+- Supports a custom prompt.
+- Supports playlist modes: every video or once per list.
+- Provides shortcuts for closing the Ask panel.
+- Provides shortcuts for live-chat visibility.
+- Includes a diagnostic command.
+- Includes a command to remove the first queue item.
+- Manages focus so player shortcuts remain usable.
+- Avoids scrolling the page during its automation flow.
 
-[Source file](./efem360-YouTube-Auto-Summarizer.js)
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| Alt+S | Turn automatic summaries on or off |
+| Alt+R | Run a summary immediately; ignores the playlist once-per-list restriction |
+| Alt+X | Close the Ask panel |
+| Alt+C | Hide/show live chat using YouTube's own control |
+| Alt+Shift+C | Hide/show live chat for the current video |
+| Alt+P | Set a custom prompt; an empty value restores automatic prompt behavior |
+| Alt+O | Switch playlist mode between every video and once per list |
+| Alt+H | Print diagnostic information to the console |
+| Alt+Q | Remove the first queue item without confirmation |
+
+Keyboard shortcuts may conflict with browser shortcuts or other extensions. The YouTube page must be active for the script to receive the shortcut.
+
+## Playlist Modes
+
+The script supports two playlist behaviors:
+
+- **Every video:** Request a summary for each supported video as playlist navigation advances.
+- **Once per list:** Run the automatic summary flow once for the current playlist sequence.
+
+Alt+R is a manual immediate action and is documented as ignoring the once-per-list restriction.
+
+## Prompt and Language Behavior
+
+The script uses YouTube's own Ask input. It can use the default summary prompt or a custom prompt configured through Alt+P.
+
+The source description identifies a selected-language summary prompt. The language selection and prompt text are part of the userscript's own input logic; the generated summary remains YouTube's output.
+
+## How It Works
+
+1. The userscript runs on a supported YouTube page.
+2. It checks the current video and automation state.
+3. When a summary is required, it opens the native Ask panel.
+4. It waits for the panel's input control.
+5. It enters the default or custom prompt.
+6. It submits the prompt through the YouTube interface.
+7. YouTube processes the request and renders its response.
+
+The script does not call a separate summary endpoint.
+
+## Focus and Player Controls
+
+The source comments explicitly state that the automation does not scroll the page and that the Ask input/chat buttons should not retain focus.
+
+This is intended to preserve normal YouTube player shortcuts such as L, J, K and Space after the automation interacts with the panel.
+
+## Installation
+
+1. Install and enable a userscript manager.
+2. Open the source file below.
+3. Add the userscript to the manager.
+4. Open or reload a YouTube watch page.
+5. Use Alt+S to toggle automation or Alt+R to run a summary immediately.
+
+[Install / open the userscript source](./efem360-YouTube-Auto-Summarizer.js)
+
+## Metadata and Runtime
+
+| Metadata | Value |
+|---|---|
+| Website matches | `www.youtube.com`, `youtube.com`, `m.youtube.com` |
+| Version | `1.0.0` |
+| Execution timing | `document-idle` |
+| Grants | `none` |
+| Frame behavior | `@noframes` |
+| External API | None declared |
+| Persistent state | Browser `localStorage` |
+
+## Privacy and Data Handling
+
+- Prompt and automation preferences are stored in browser localStorage.
+- The script does not define a project-owned summary server.
+- It submits the prompt through YouTube's own Ask interface.
+- YouTube processes the prompt and video context.
+- The script does not claim that the request is processed only locally.
+
+Review YouTube's own privacy and service terms before submitting sensitive video or prompt context through Ask.
+
+## Compatibility
+
+The script targets standard YouTube desktop and mobile watch pages. It does not target embedded players, live-chat pages or identity-persistence routes.
+
+It depends on YouTube's current Ask panel labels, input structure, controls and page navigation behavior.
+
+## Limitations
+
+1. **Ask availability:** The feature must be enabled for the current account, region and video.
+2. **Interface dependency:** YouTube may change panel labels, input elements or DOM structure.
+3. **Service dependency:** YouTube generates the summary; the userscript only automates the interface.
+4. **Prompt dependency:** The custom prompt must be accepted by the current Ask input.
+5. **Playlist state:** Once-per-list behavior depends on local state and playlist navigation.
+6. **Keyboard conflicts:** Other browser or extension shortcuts may overlap.
+7. **No independent model:** The userscript does not host or run an AI model.
+8. **No output guarantee:** Summary quality and availability are determined by YouTube.
+
+## Troubleshooting
+
+**The Ask panel does not open**
+
+- Confirm that Ask is available for the current account and video.
+- Reload the watch page.
+- Check whether YouTube changed the Ask panel controls.
+
+**The prompt is not submitted**
+
+- Wait for the panel to finish loading.
+- Check whether the expected input field is present.
+- Inspect the browser console for errors.
+
+**Playlist automation runs only once**
+
+- Check the current mode with Alt+O.
+- Use Alt+R for an immediate manual run.
+- Confirm that the playlist navigation state is recognized.
+
+**Player shortcuts stop working**
+
+The source is designed to avoid retaining focus in the Ask input and chat controls. If YouTube changes focus behavior, the focus-management logic may need an update.
+
+## Development and Maintenance
+
+When updating this script:
+
+- Keep automatic and manual execution paths separate.
+- Keep the keyboard shortcut table synchronized with source behavior.
+- Recheck Ask panel selectors after YouTube updates.
+- Preserve the no-scroll behavior.
+- Verify that Ask controls do not retain focus after submission.
+- Keep the playlist mode and stored state consistent.
+- Do not attribute YouTube-generated summaries to the userscript.
+
+## Verification Status
+
+This document reflects the current source metadata and described interaction model. It does not claim live testing across all accounts, regions, video types or Ask feature rollouts.
+
+## Version History
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | Initial documented automatic Ask-panel summary workflow with custom prompt, playlist mode and keyboard controls. |
+
+## License and Attribution
+
+Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository license for distribution terms.
+
+## Project Links
+
+- [Userscript source](./efem360-YouTube-Auto-Summarizer.js)
+- [efem360 GitHub profile](https://github.com/efem360)
+- [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
+- [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Small Improvements. Better Experiences.**
+
+</div>
