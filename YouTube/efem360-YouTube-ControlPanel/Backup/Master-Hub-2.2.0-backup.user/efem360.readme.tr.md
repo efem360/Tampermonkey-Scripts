@@ -8,7 +8,7 @@
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
 [![Sürüm](https://img.shields.io/badge/Sürüm-2.2.0-2563EB?style=for-the-badge)](./Master-Hub-2.2.0-backup.user.js)
-[![Lisans](https://img.shields.io/badge/Lisans-MIT-2563EB?style=for-the-badge)](../../LICENSE)
+[![Lisans](https://img.shields.io/badge/Lisans-MIT-2563EB?style=for-the-badge)](../../../../LICENSE)
 
 **Geliştiren Kemal Kalender · efem360**
 
