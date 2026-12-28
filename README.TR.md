@@ -6,6 +6,8 @@
 
 [![Userscripts](https://img.shields.io/badge/Userscripts-Bağımsız%20Projeler-0F766E?style=for-the-badge)](#platform-klasörleri)
 [![Platformlar](https://img.shields.io/badge/Platformlar-Çoklu-2563EB?style=for-the-badge)](#platform-klasörleri)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0-7C3AED?style=for-the-badge)](./LICENSE)
+[![English](https://img.shields.io/badge/Language-English-1D4ED8?style=for-the-badge)](./README.md)
 
 [![YouTube](https://img.shields.io/badge/YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](./YouTube/)
 [![Google](https://img.shields.io/badge/Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](./Google/)
@@ -13,6 +15,7 @@
 [![Instagram](https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](./Instagram/)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white)](./WhatsApp/)
 
+[![Depo Yapısı](https://img.shields.io/badge/Depo%20Yapısı-2563EB?style=for-the-badge)](#depo-yapısı)
 [![Kurulum](https://img.shields.io/badge/Kurulum-0F766E?style=for-the-badge)](#betikler-nasıl-bulunur-ve-kurulur)
 [![Betik Yöneticileri](https://img.shields.io/badge/Betik%20Yöneticileri-Çoklu-2563EB?style=for-the-badge)](#hangi-kullanıcı-betiği-yöneticileriyle-kullanılabilir)
 [![Katkı Rehberi](https://img.shields.io/badge/Katkı-6D28D9?style=for-the-badge)](./CONTRIBUTING.md)
