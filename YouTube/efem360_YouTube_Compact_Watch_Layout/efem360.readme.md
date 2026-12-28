@@ -1,30 +1,155 @@
-# YouTube Compact Watch Layout
+<div align="center">
 
-**Script:** `efem360-YouTube-Compact-Watch-Layout.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Compact Watch Layout
 
-## Problem addressed
+### Reduce the Recommendation Sidebar Footprint
 
-Large thumbnails and titles in the watch-page recommendation column can consume too much screen space.
+**A CSS userscript that makes YouTube's desktop watch-page recommendation column more compact by reducing thumbnail dimensions and title typography.**
 
-## What it changes on the platform
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Compact-Watch-Layout.js)
+[![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
-Reduces thumbnail size in the side column and makes video titles more compact and readable.
+**Developed by Kemal Kalender · efem360**
 
-## How it works
+</div>
 
-Applies CSS to recommendation cards on the watch page; it does not modify playback or account actions.
+---
 
-## How to use
+## Overview
 
-Open a YouTube video page. The compact recommendation-column layout is applied automatically.
+The YouTube watch page places recommended videos in a side column. Depending on the current YouTube layout, thumbnails and titles in that column can occupy more space than desired.
 
-## Scope and limitations
+efem360 YouTube Compact Watch Layout applies CSS adjustments to reduce the visual footprint of recommendation cards and make their titles more compact.
 
-Designed for the desktop watch page. Changes to YouTube recommendation-card markup or CSS can disable the styling.
+The script is a presentation-only modification. It does not change video playback, recommendations, watch history, account settings, or network requests.
 
-## Installation and updates
+## Main Features
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Compact-Watch-Layout.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+- Targets the desktop YouTube watch page.
+- Reduces the displayed size of recommendation thumbnails.
+- Adjusts recommendation title typography.
+- Uses CSS overrides rather than changing video data.
+- Applies styles when the userscript starts.
+- Requires no settings panel or user configuration.
+- Does not store persistent preferences.
 
-[Source file](./efem360-YouTube-Compact-Watch-Layout.js)
+## Layout Changes
+
+The source applies compact typography to YouTube's newer lockup metadata title structure.
+
+The title rule sets:
+
+- Font size: `1.3rem`
+- Line height: `1.4em`
+
+Additional stylesheet rules reduce the dimensions of recommendation thumbnails and their surrounding layout.
+
+The exact visual result depends on YouTube's current recommendation renderer and the available viewport width.
+
+## How It Works
+
+1. The userscript starts after the page reaches the configured document-idle stage.
+2. It creates a style element.
+3. It inserts CSS rules targeting recommendation thumbnails and title elements.
+4. The browser applies those rules to matching elements.
+
+The script does not need to fetch data or observe video playback.
+
+## Installation
+
+1. Install and enable a userscript manager.
+2. Open the source file below.
+3. Add it to the manager.
+4. Enable it on YouTube.
+5. Open a video watch page.
+
+[Install / open the userscript source](./efem360-YouTube-Compact-Watch-Layout.js)
+
+## Metadata and Runtime
+
+| Metadata | Value |
+|---|---|
+| Website match | `https://www.youtube.com/*` |
+| Version | `1.0.0` |
+| Execution timing | `document-idle` |
+| Grants | `none` |
+| External API | None |
+| Persistent storage | None |
+
+## Privacy and Data Handling
+
+- No account information is collected.
+- No external service is contacted.
+- No network request is initiated by the script.
+- No preference or browsing history is stored.
+- The script only injects CSS into the matching YouTube page.
+
+## Compatibility
+
+The userscript matches `www.youtube.com` and is designed for the desktop watch-page recommendation sidebar.
+
+Its selectors depend on YouTube's current thumbnail and lockup metadata structures. Mobile YouTube and embedded player pages are not declared as supported matches.
+
+## Limitations
+
+1. **Watch-page scope:** The intended target is the desktop watch page, not every YouTube surface.
+2. **Selector dependency:** YouTube can rename or replace recommendation renderer classes.
+3. **Viewport variation:** The compact layout may look different at narrow widths.
+4. **Visual-only behavior:** It does not change which videos YouTube recommends.
+5. **No configuration:** The current version does not expose adjustable thumbnail or font-size controls.
+6. **No persistent settings:** No user-selected layout preference is stored.
+
+## Troubleshooting
+
+**The sidebar looks unchanged**
+
+- Confirm that the script is enabled.
+- Reload the watch page.
+- Check that the current page uses the targeted recommendation layout.
+- Inspect whether YouTube changed the thumbnail or title class names.
+
+**Only titles or thumbnails change**
+
+The stylesheet targets separate layout elements. A YouTube update may affect one selector while leaving another intact.
+
+**The layout is too compact**
+
+Disable the userscript to restore YouTube's default styling. The current version has no per-element settings.
+
+## Development and Maintenance
+
+When updating the stylesheet:
+
+- Keep thumbnail and title rules scoped to the recommendation sidebar.
+- Avoid broad selectors that alter the main video player or unrelated page cards.
+- Verify typography against YouTube's current lockup renderer.
+- Recheck the result at common desktop viewport widths.
+- Update this document when the selectors or visual values change.
+
+## Verification Status
+
+This document reflects the current source metadata and CSS behavior. It does not claim live testing across every YouTube layout or screen size.
+
+## Version History
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | Initial documented compact watch-page sidebar styling. |
+
+## License and Attribution
+
+Developed by **Kemal Kalender (efem360)**. See the repository license and userscript metadata for distribution terms.
+
+## Project Links
+
+- [Userscript source](./efem360-YouTube-Compact-Watch-Layout.js)
+- [efem360 GitHub profile](https://github.com/efem360)
+- [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
+- [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Small Improvements. Better Experiences.**
+
+</div>
