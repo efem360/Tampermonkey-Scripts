@@ -19,7 +19,7 @@
 [![Davranış Kuralları](https://img.shields.io/badge/Davranış%20Kuralları-6D28D9?style=for-the-badge)](./CODE_OF_CONDUCT.md)
 [![Güvenlik](https://img.shields.io/badge/Güvenlik-DC2626?style=for-the-badge)](./SECURITY.md)
 
-[![Hata Bildir](https://img.shields.io/badge/Hata%20Bildir-475569?style=for-the-badge)](https://github.com/efem360/userscripts/issues/new?template=userscript-bug-report.md)
+[![Hata Bildir](https://img.shields.io/badge/Hata%20Bildir-475569?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-bug-report.md)
 [![Özellik Öner](https://img.shields.io/badge/Özellik%20Öner-475569?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-feature-request.md)
 
 </div>
