@@ -28,7 +28,7 @@ This is the standalone 2.3.0 release. It is an older version and should not be r
 
 ## Release status and version-specific notes
 
-<badge>archived snapshot</badge>
+**Status:** archived snapshot
 
 This archived 2.3.0 build introduced the 18-module central panel: six built-in modules and 12 bundled source modules. It is retained for version comparison and rollback, not as the current release.
 
