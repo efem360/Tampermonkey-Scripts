@@ -310,7 +310,7 @@ The version number in the userscript header is also updated accordingly.
 Example:
 
 ```javascript
-// @version      2.4.0
+// @version      2.5.0
 ```
 
 Tampermonkey can use the userscript update information to check for newer versions.
