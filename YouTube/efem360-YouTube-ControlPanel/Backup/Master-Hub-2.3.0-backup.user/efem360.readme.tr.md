@@ -101,12 +101,12 @@ Script sayfa işlemleri için YouTube bağlantısı da tanımlar. Kurulumdan ön
 
 | Meta veri | Değer |
 |---|---|
-| Site eşleşmeleri | YouTube masaüstü ve mobil web |
+| Site eşleşmeleri | YouTube masaüstü/mobil, YouTube Music ve YouTube Studio |
 | Hariç tutulanlar | Gömülü oynatıcılar ve canlı sohbet sayfaları |
 | Sürüm | `2.3.0` |
-| Çalıştırma zamanı | `document-end` |
-| İzinler | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_registerMenuCommand`, `GM_notification`, `GM_xmlhttpRequest`, `GM.xmlHttpRequest` |
-| Bağlanılan alanlar | `returnyoutubedislikeapi.com`, `youtube.com` |
+| Çalıştırma zamanı | `document-start` |
+| İzinler | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_registerMenuCommand`, `GM_notification`, `GM_xmlhttpRequest`, `GM_addValueChangeListener`, `GM_info`, `unsafeWindow`, `GM.xmlHttpRequest` |
+| Bağlanılan alanlar | `returnyoutubedislikeapi.com`, `youtube.com`, `gist.github.com`, `gist.githubusercontent.com` |
 | Kalıcı depolama | Userscript yöneticisi depolaması |
 | Lisans | MIT |
 
@@ -123,6 +123,7 @@ Bu, kaynağın uyumluluk davranışıdır; her modülün zorunlu bir parçası d
 - Kaynak kodu sayfa işlemleri için YouTube bağlantısı tanımlar.
 - efem360 bulut hesabı veya uzak ayar veritabanı tanımlamaz.
 - Harici beğenmeme servisi YouTube ve efem360'dan bağımsızdır.
+- 2.3.x kaynak kodu modül/kaynak senkronizasyonu ve güncelleme işlemleri için GitHub Gist alanlarını da tanımlar. Bunlar efem360 deposunda barındırılmayan harici kaynaklardır.
 
 Scripti etkinleştirmeden önce mevcut kaynak kodunu ve bağlanılan alanları inceleyin. Bütün veri işlemlerinin yerel gerçekleştiğini varsaymayın.
 
