@@ -1,133 +1,95 @@
 <div align="center">
 
-# ✦ efem360 Userscripts
+<h1><img src="./assets/efem360-userscripts.webp" width="1200" alt="efem360 Userscripts"></h1>
 
-**Farklı web siteleri ve çevrim içi hizmetler için bağımsız kullanıcı betikleri.**
+**YouTube, Google, Instagram, WhatsApp ve LinkedIn için bağımsız tarayıcı betikleri.**
 
-[![Userscripts](https://img.shields.io/badge/Userscripts-Bağımsız%20Projeler-0F766E?style=for-the-badge)](#platform-klasörleri)
-[![Platformlar](https://img.shields.io/badge/Platformlar-Çoklu-2563EB?style=for-the-badge)](#platform-klasörleri)
-[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0-7C3AED?style=for-the-badge)](./LICENSE)
-[![English](https://img.shields.io/badge/Language-English-1D4ED8?style=for-the-badge)](./README.md)
-
-[![YouTube](https://img.shields.io/badge/YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](./YouTube/README.TR.md)
-[![Google](https://img.shields.io/badge/Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](./Google/README.TR.md)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](./LinkedIn/README.TR.md)
-[![Instagram](https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](./Instagram/README.TR.md)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white)](./WhatsApp/README.TR.md)
-
-[![Depo Yapısı](https://img.shields.io/badge/Depo%20Yapısı-2563EB?style=for-the-badge)](#depo-yapısı)
-[![Kurulum](https://img.shields.io/badge/Kurulum-0F766E?style=for-the-badge)](#betikler-nasıl-bulunur-ve-kurulur)
-[![Betik Yöneticileri](https://img.shields.io/badge/Betik%20Yöneticileri-Çoklu-2563EB?style=for-the-badge)](#hangi-kullanıcı-betiği-yöneticileriyle-kullanılabilir)
-[![Katkı Rehberi](https://img.shields.io/badge/Katkı-6D28D9?style=for-the-badge)](./CONTRIBUTING.md)
-[![Davranış Kuralları](https://img.shields.io/badge/Davranış%20Kuralları-6D28D9?style=for-the-badge)](./CODE_OF_CONDUCT.md)
-[![Güvenlik](https://img.shields.io/badge/Güvenlik-DC2626?style=for-the-badge)](./SECURITY.md)
-
-[![Hata Bildir](https://img.shields.io/badge/Hata%20Bildir-475569?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-bug-report.md)
-[![Özellik Öner](https://img.shields.io/badge/Özellik%20Öner-475569?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-feature-request.md)
+[Platformları keşfet](#platforms) · [Betik kurulumu](#install) · [Katkı ve destek](#contribute) · **[English](./README.md)**
 
 </div>
 
 ---
 
-Bu depo, **efem360 tarafından geliştirilen bağımsız userscript'lerin** koleksiyonudur. Betikler farklı web sitelerini ve çevrim içi hizmetleri hedefler; uyumlu kullanıcı betiği yöneticileriyle çalışabilir. Tek bir uygulama değildir: her proje kendi hedef sitesi ve işlevi kapsamında bağımsız olarak geliştirilir. YouTube, Google, LinkedIn, Instagram ve WhatsApp gibi platformlara yönelik betikler içerir.
+<a id="platform-directories"></a>
+<a id="platform-klasörleri"></a>
+<a id="repository-structure"></a>
+<a id="depo-yapısı"></a>
+<a id="platforms"></a>
 
-## Depo yapısı
+## Platformları keşfet
 
-Her platformun kendi ana klasörü bulunur. Platform klasörünün içindeki her proje/betik, mümkün olduğunda kendine ait ayrı bir klasörde tutulur. Böylece betiklerin kaynak kodu, açıklaması, sürüm geçmişi ve ilgili belgeleri birbirinden ayrılır.
+Her platform ağacında betikleri, kılavuzları ve JavaScript dosyalarını bulabilirsin.
 
-```text
-Tampermonkey-Scripts/
-├── YouTube/
-│   ├── efem360-YouTube-ControlPanel/
-│   ├── efem360_YouTube_Premium_Logo/
-│   ├── efem360_YouTube_User_Blocker/
-│   ├── ... diğer bağımsız YouTube betikleri
-│   └── ...
-├── Google/
-│   ├── efem360-Google-ControlPanel/
-│   ├── Gmail-DateTime-Formatter/
-│   ├── Google-Images-Quick-View-Button/
-│   └── Search-Gmail-History/
-├── LinkedIn/
-│   └── LinkedIn-External-Viewer/
-├── Instagram/
-│   └── ... bağımsız Instagram betikleri
-└── WhatsApp/
-    ├── efem360_Message_Unsaved_Contacts/
-    └── efem360_Translation_Center/
-```
+<table>
+<tbody>
+<tr>
+<td width="50%" valign="top">
+<a href="./YouTube/README.TR.md"><img src="https://img.shields.io/badge/YouTube-B91C1C?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" alt="YouTube proje ağacı"></a>
+<p>Oynatma, görünüm, abonelikler ve YouTube Music araçları.</p>
+</td>
+<td width="50%" valign="top">
+<a href="./Google/README.TR.md"><img src="https://img.shields.io/badge/Google-1D4ED8?style=for-the-badge&amp;logo=google&amp;logoColor=white" alt="Google proje ağacı"></a>
+<p>Google Arama, Görseller ve Gmail için kısayollar.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./Instagram/README.TR.md"><img src="https://img.shields.io/badge/Instagram-A21CAF?style=for-the-badge&amp;logo=instagram&amp;logoColor=white" alt="Instagram proje ağacı"></a>
+<p>Akış düzeni, video denetimleri ve medya araçları.</p>
+</td>
+<td width="50%" valign="top">
+<a href="./WhatsApp/README.TR.md"><img src="https://img.shields.io/badge/WhatsApp-047857?style=for-the-badge&amp;logo=whatsapp&amp;logoColor=white" alt="WhatsApp proje ağacı"></a>
+<p>Sohbet bazlı çeviri ve numaradan sohbet açma.</p>
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+<a href="./LinkedIn/README.TR.md"><img src="https://img.shields.io/badge/LinkedIn-075985?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn proje ağacı"></a>
+<p>Herkese açık profil görünümü için tarayıcı betiği.</p>
+</td>
+</tr>
+</tbody>
+</table>
 
-Klasörler ve içlerindeki projeler zamanla yeni betikler eklendikçe genişletilir. Bir platform klasöründe henüz proje bulunmaması, o alanın yeni çalışmalar için ayrıldığı anlamına gelir.
+---
 
-### Platform klasörleri
+<a id="finding-and-installing-a-script"></a>
+<a id="betikler-nasıl-bulunur-ve-kurulur"></a>
+<a id="install"></a>
 
-| Platform | İçerik |
-|---|---|
-| [YouTube](./YouTube/README.TR.md) | YouTube için bağımsız kullanıcı betikleri ve YouTube Control Panel projesi |
-| [Google](./Google/README.TR.md) | Google arama, Gmail ve diğer Google servisleri için betikler |
-| [LinkedIn](./LinkedIn/README.TR.md) | LinkedIn üzerinde çalışan bağımsız betikler |
-| [Instagram](./Instagram/README.TR.md) | Instagram için bağımsız kullanıcı betikleri |
-| [WhatsApp](./WhatsApp/README.TR.md) | WhatsApp Web için bağımsız kullanıcı betikleri |
+## Betik kurulumu
 
-## Betikler nasıl bulunur ve kurulur?
+1. Platform ağacından bir betik seç. Türkçe kılavuz <code>efem360.readme.tr.md</code>, İngilizce kılavuz <code>efem360.readme.md</code> dosyasında yer alır.
+2. Kılavuzdan desteklenen sayfaları ve istenen izinleri incele. **Kurulum dosyası** bağlantısı ham JavaScript dosyasını açar. GitHub kaynak görünümündeki **Raw** düğmesi de aynı dosyaya gider.
+3. Userscript yöneticisinde kurulumu onayla ve eşleşen sayfayı yenile. Tarayıcı JavaScript’i düz metin olarak gösterirse yöneticinin URL’den kurma veya içe aktarma seçeneğinde aynı adresi kullan.
 
-1. Yukarıdaki platform bağlantılarından ilgili platformun klasörüne girin.
-2. Kullanmak istediğiniz betiğin/projenin klasörünü açın.
-3. Projenin `efem360.readme.tr.md` (Türkçe) veya `efem360.readme.md` (İngilizce) dosyasından açıklamayı, gereksinimleri ve kurulum notlarını okuyun.
-4. Kurulacak `.js` veya `.user.js` dosyasını açın. GitHub dosya görünümündeki **Raw** seçeneğiyle ham dosyayı açın.
-5. Kurulu ve uyumlu userscript yöneticisi yükleme ekranını açmalıdır. Betik bilgilerini ve istenen izinleri kontrol edip **Yükle** seçeneğini kullanın.
+<a id="which-userscript-managers-are-supported"></a>
+<a id="hangi-kullanıcı-betiği-yöneticileriyle-kullanılabilir"></a>
 
-**Genel gereksinim:** Seçilen betiğin kullandığı API'leri destekleyen uyumlu bir tarayıcı ve userscript yöneticisi. Hedef siteler, izinler, tarayıcı desteği ve yönetici uyumluluğu projeye göre değişir. Kurulumdan önce proje açıklamasını ve `@match`, `@grant`, `@connect` gibi metadata alanlarını inceleyin.
+### Yöneticiler ve uyumluluk
 
-## Hangi kullanıcı betiği yöneticileriyle kullanılabilir?
+[Tampermonkey](https://www.tampermonkey.net/) · [Violentmonkey](https://violentmonkey.github.io/) · [Greasemonkey](https://www.greasespot.net/)
 
-Bu depodaki dosyalar tek bir yöneticiye bağlı olmayan **userscript**'lerdir. Kullandıkları API ve metadata'ya bağlı olarak **Tampermonkey**, **Greasemonkey**, **Violentmonkey** ve diğer uyumlu yöneticilerde çalışabilirler. Uyumluluk her betik için ayrıdır; test edilmemiş bir yönetici için destek garantisi verilmez.
+Uyumluluk betiğe, tarayıcıya ve yöneticinin sürümüne bağlıdır. Kılavuzdaki <code>@match</code>, <code>@grant</code> ve <code>@connect</code> alanlarını kontrol et. Eski <code>GM_getValue</code> ve <code>GM_xmlhttpRequest</code> çağrıları, eşzamansız <code>GM.getValue()</code> ve <code>GM.xmlHttpRequest()</code> çağrılarıyla aynı şekilde çalışmayabilir. <code>unsafeWindow</code> kullanan betiklerde sayfa bağlamı da önemlidir. Aynı betiği tek yöneticide etkin tut.
 
-| Yönetici | Genel bilgi | Uyumluluk notu |
-|---|---|---|
-| [Tampermonkey](https://www.tampermonkey.net/) | Chrome, Firefox, Edge ve desteklenen diğer tarayıcılar için yaygın userscript yöneticisi. | Uyumluluk, her betiğin kullandığı API'lere bağlıdır. |
-| [Greasemonkey](https://www.greasespot.net/) | Firefox için geliştirilen userscript yöneticisi. | Greasemonkey 4 ile API adları ve çalışma modeli değişmiştir. Eski `GM_getValue`, `GM_setValue`, `GM_xmlhttpRequest` gibi çağrılar yerine yeni `GM.getValue()`, `GM.setValue()`, `GM.xmlHttpRequest()` biçimi kullanılır. Eski API'lere dayanan betiklerde uyarlama gerekebilir. |
-| [Violentmonkey](https://violentmonkey.github.io/) | Firefox, Chrome ve WebExtensions destekleyen çeşitli tarayıcılarda kullanılabilen açık kaynaklı yönetici. | Yaygın userscript API'leri için uyumluluk sunar. API kullanılabilirliği ve sayfaya enjeksiyon davranışı yönetici sürümüne ve betiğe göre değişir. |
+<a id="güncelleme"></a>
 
-### Kurulum
+### Güncellemeler
 
-Kullanacağınız tarayıcıya uygun yöneticiyi yalnızca resmî mağazasından veya geliştiricisinin resmî sayfasından kurun:
+Yöneticin güncelleme denetimini destekliyorsa kurulu kopyadaki <code>@updateURL</code> ve <code>@downloadURL</code> alanlarını kullanır. Sürüm ve kurulum ayrıntıları her projenin kılavuzunda yer alır.
 
-- **Tampermonkey:** [Resmî web sitesi](https://www.tampermonkey.net/)
-- **Greasemonkey:** [Resmî web sitesi](https://www.greasespot.net/)
-- **Violentmonkey:** [Resmî web sitesi ve kurulum bağlantıları](https://violentmonkey.github.io/)
+---
 
-Yönetici kurulduktan sonra yukarıdaki [Betikler nasıl bulunur ve kurulur?](#betikler-nasıl-bulunur-ve-kurulur) bölümündeki GitHub Raw adımları izlenir. Raw betik bağlantısı, kurulu olan uyumlu userscript yöneticisinin yükleme ekranını açar.
+<a id="adding-a-new-project"></a>
+<a id="katkı-ve-yeni-proje-düzeni"></a>
+<a id="contribute"></a>
 
-### Uyumluluğu etkileyen teknik farklar
+## Katkı ve destek
 
-Userscript yöneticileri aynı temel amacı taşısa da API ve betiğin sayfaya enjekte edilme biçimi bakımından farklılık gösterebilir:
+- [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-bug-report.md) veya [özellik iste](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-feature-request.md).
+- Yeni bir betik eklerken JavaScript dosyasını ve iki dildeki kılavuzu hedef platform altında ayrı bir proje klasöründe tut. [Katkı rehberi](./CONTRIBUTING.md)
+- Katılım kuralları ve güvenlik açığı bildirimi için [Davranış Kuralları](./CODE_OF_CONDUCT.md) ve [Güvenlik](./SECURITY.md).
 
-- **GM API'leri:** `GM_getValue`, `GM_setValue`, `GM_xmlhttpRequest` gibi eski `GM_*` çağrıları ile Greasemonkey 4'te kullanılan `GM.getValue()`, `GM.setValue()`, `GM.xmlHttpRequest()` gibi yeni çağrılar aynı adlandırma ve dönüş modeline sahip değildir. Yeni API'ler çoğunlukla asenkron çalışır ve `Promise` döndürür.
-- **Sayfa bağlamı ve `unsafeWindow`:** Sayfanın JavaScript değişkenlerine, fonksiyonlarına veya iç nesnelerine erişen betikler yöneticinin enjeksiyon/sandbox yaklaşımına bağlı olabilir. Bu tür betikler yöneticiler arasında farklı davranabilir.
-- **İzinler ve metadata:** `@grant`, `@connect`, `@require`, `@resource`, `@run-at` ve `@match` gibi alanların desteklenmesi ve yorumlanması yöneticiye göre değişebilir.
-- **Tarayıcı ve site değişiklikleri:** Tarayıcı sürümü, eklenti kısıtlamaları ve hedef sitenin güncellenmesi de çalışma sonucunu etkileyebilir.
+### Lisans
 
-### Bu depodaki betikler için uyumluluk durumu
-
-Depo genelinde tek bir uyumluluk garantisi yoktur. Her userscript'in API'leri, izinleri, çalışma gereksinimleri ve bakım durumu farklıdır. Proje belgelerinde test edilen yönetici ve sürümler açıkça belirtilmiyorsa uyumluluğu doğrulanmamış kabul edin. Bir betiğin yüklenmesi, tüm özelliklerinin doğru çalıştığını kanıtlamaz.
-
-Aynı betiği birden fazla userscript yöneticisinde aynı anda etkinleştirmeyin. Aksi hâlde betik aynı sayfada iki kez çalışabilir; arayüz öğeleri, olay dinleyicileri veya otomasyonlar çakışabilir.
-
-## Güncelleme
-
-Uyumlu userscript yöneticileri, betiğin metadata bölümünde tanımlı güncelleme adresini kullanabilir. Güncelleme yöntemi ve metadata desteği yöneticiye ve projeye göre değişebilir. Betiğin `@updateURL` ve `@downloadURL` alanlarını veya proje README dosyasındaki talimatları esas alın.
-
-## Katkı ve yeni proje düzeni
-
-Yeni bir betik eklenirken:
-
-- Betik, hedef platformun klasörüne yerleştirilir.
-- Her bağımsız betik kendi proje klasöründe tutulur.
-- Betiğin kaynak dosyası ve projeye ait README, lisans, değişiklik günlüğü gibi belgeler aynı proje klasöründe bulunur.
-- Birden fazla betiği tek bir projeye aitmiş gibi bir klasörde toplamayın; yalnızca gerçekten aynı projenin parçalarıysa birlikte tutun.
-- Var olan betiklerin işlevi veya metadata bilgileri, yalnızca klasör düzenlemesi yapılırken değiştirilmez.
-
-## Lisans
-
-Depo kökündeki [LICENSE](./LICENSE) dosyasını inceleyin. Bir proje kendi klasöründe ayrıca lisans belirtiyorsa o projenin lisans koşullarını da dikkate alın. Üçüncü taraf kaynaklı betiklerde ilgili özgün lisans ve atıflar korunmalıdır.
+Depo lisansını ve varsa betiğe ait özel lisans ile üçüncü taraf atıflarını birlikte incele. [Depo lisansı](./LICENSE)
