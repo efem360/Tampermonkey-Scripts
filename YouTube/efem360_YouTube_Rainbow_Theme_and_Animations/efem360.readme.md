@@ -1,30 +1,164 @@
-# YouTube Rainbow Theme and Animations
+<div align="center">
 
-**Script:** `efem360-YouTube-Rainbow-Theme-and-Animations.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Rainbow Theme and Animations
 
-## Problem addressed
+### Animated Rainbow Styling for Player Controls and Interface Elements
 
-The standard appearance of YouTube player controls and interaction buttons may not offer the desired visual customization.
+**A CSS-focused userscript that adds animated rainbow gradients and interaction effects to selected YouTube player controls, buttons, icons and thumbnails.**
 
-## What it changes on the platform
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Rainbow-Theme-and-Animations.js)
+[![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
-Adds rainbow gradients to the player bar, buttons and icons, thumbnail enlargement effects and Like-area animations.
+**Developed by Kemal Kalender · efem360**
 
-## How it works
+</div>
 
-Injects CSS and animation rules at page startup using selectors targeting YouTube player and button elements.
+---
 
-## How to use
+## Overview
 
-Open YouTube; the theme and animations are applied automatically. There is no settings panel or keyboard shortcut.
+efem360 YouTube Rainbow Theme and Animations applies a colorful visual treatment to selected parts of the YouTube interface.
 
-## Scope and limitations
+The stylesheet targets player controls, buttons, icons, thumbnails and Like-related areas. It uses animated gradients and transitions to create a rainbow-style appearance.
 
-This is a visual interface modification. YouTube CSS-class changes can disable individual effects; it does not change video or account data.
+The script is a visual customization. It does not change video playback, account actions, recommendations or YouTube data.
 
-## Installation and updates
+## Main Features
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Rainbow-Theme-and-Animations.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+- Adds animated rainbow color transitions to supported player controls.
+- Applies rainbow styling to selected buttons and icons.
+- Adds thumbnail enlargement effects.
+- Adds Like-area visual animations.
+- Uses CSS custom properties for transition timing.
+- Applies styling at document start.
+- Includes reduced-motion handling in the integrated project implementation.
+- Does not require an external API or persistent settings.
 
-[Source file](./efem360-YouTube-Rainbow-Theme-and-Animations.js)
+## Visual Areas
+
+The source stylesheet defines rules for selected YouTube interface areas, including:
+
+- Player progress and control-bar elements.
+- Player buttons and icons.
+- Video thumbnails.
+- Like-related controls and interaction areas.
+- Selected page-level interface elements.
+
+The exact set of affected elements depends on the selectors in the current source file.
+
+## Animation and Motion
+
+The stylesheet defines a configurable transition duration and easing function through CSS custom properties.
+
+The integrated implementation also includes a `prefers-reduced-motion` rule so users who request reduced motion at the operating-system/browser level are not forced to experience the same animation behavior.
+
+The appearance depends on browser CSS support and YouTube's current player markup.
+
+## How It Works
+
+1. The userscript starts at `document-start`.
+2. It defines CSS rules for the targeted YouTube selectors.
+3. It injects the stylesheet into the page.
+4. The browser applies the visual rules to matching elements.
+5. CSS transitions and animations run according to the configured properties and user motion preference.
+
+The script does not need to read video data or call an external service to apply the visual styling.
+
+## Installation
+
+1. Install and enable a userscript manager.
+2. Open the source file below.
+3. Add the userscript to the manager.
+4. Enable it on YouTube.
+5. Reload the page.
+
+[Install / open the userscript source](./efem360-YouTube-Rainbow-Theme-and-Animations.js)
+
+## Metadata and Runtime
+
+| Metadata | Value |
+|---|---|
+| Website matches | YouTube desktop web host patterns |
+| Version | `1.0.0` |
+| Execution timing | `document-start` |
+| Grants | `none` |
+| External API | None |
+| Persistent storage | None |
+
+## Privacy and Data Handling
+
+- No account information is collected.
+- No external service is contacted.
+- No network request is initiated by the script.
+- No user preferences are stored.
+- The script injects CSS into the matching YouTube page.
+
+## Compatibility
+
+The userscript targets YouTube web pages and relies on the current player, button, icon and thumbnail DOM structures.
+
+YouTube changes its CSS classes and renderer structures over time. A selector may stop matching after a site update.
+
+## Limitations
+
+1. **CSS selector dependency:** Visual effects depend on current YouTube classes and element structures.
+2. **Visual-only behavior:** The script does not change playback, account state or recommendations.
+3. **Performance:** Animated effects may increase rendering work on some devices.
+4. **Motion preference:** Reduced-motion behavior depends on browser support for the media query and the implementation included in the active source.
+5. **No settings panel:** The current standalone version does not expose per-effect controls.
+6. **Responsive variation:** Effects may look different across player sizes and viewport widths.
+
+## Troubleshooting
+
+**No rainbow styling appears**
+
+- Confirm that the userscript is enabled.
+- Reload YouTube.
+- Check whether the current page uses the targeted player and button elements.
+- Inspect whether YouTube changed the selectors.
+
+**Some controls are styled but others are not**
+
+The stylesheet targets specific selectors. Different YouTube surfaces may use different renderers and classes.
+
+**Animations affect performance**
+
+Use the browser or operating-system reduced-motion preference where supported, or disable the userscript.
+
+## Development and Maintenance
+
+When updating this stylesheet:
+
+- Keep visual selectors scoped to the intended YouTube elements.
+- Preserve reduced-motion handling.
+- Avoid global rules that remove focus outlines or impair keyboard accessibility.
+- Recheck transitions and animations after YouTube player updates.
+- Update this document when new visual areas or motion rules are added.
+
+## Verification Status
+
+This document reflects the current source metadata and styling approach. It does not claim live testing across every YouTube page, browser or device.
+
+## Version History
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | Initial documented rainbow theme and animation stylesheet for selected YouTube interface elements. |
+
+## License and Attribution
+
+Developed by **Kemal Kalender (efem360)**. Refer to the repository license and userscript metadata for distribution terms.
+
+## Project Links
+
+- [Userscript source](./efem360-YouTube-Rainbow-Theme-and-Animations.js)
+- [efem360 GitHub profile](https://github.com/efem360)
+- [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
+- [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Small Improvements. Better Experiences.**
+
+</div>
