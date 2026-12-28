@@ -879,6 +879,8 @@ Changes made by external service providers may temporarily prevent certain featu
 
 ---
 
+<a id="privacy"></a>
+
 # 🔐 Privacy and Security
 
 ## 19. User Data
