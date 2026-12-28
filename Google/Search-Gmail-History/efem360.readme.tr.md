@@ -893,4 +893,3 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Search-Gmail-History` |
 | Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js` |
 | İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js` |
-

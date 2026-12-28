@@ -399,4 +399,3 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/WhatsApp/efem360_Translation_Center` |
 | Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Translation_Center/efem360-WhatsApp-Translation-Center.js` |
 | İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Translation_Center/efem360-WhatsApp-Translation-Center.js` |
-
