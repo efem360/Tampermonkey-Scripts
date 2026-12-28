@@ -1,30 +1,144 @@
-# YouTube Canlı Sohbeti Varsayılan Olarak Gizle
+<div align="center">
 
-**Betik:** `efem360-YouTube-Hide-Live-Chat-by-Default.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Canlı Sohbeti Varsayılan Olarak Gizle
 
-## Hangi sorunu çözer?
+### Canlı Yayınları Sohbet Kapalı Başlatma
 
-Canlı yayın sayfalarında sohbet paneli her açılışta ekran alanını kaplayabilir.
+**Desteklenen YouTube canlı yayın sayfalarında sohbet panelini otomatik kapatan ve tek sayfa gezinmesi sırasında bu tercihi yeniden uygulayan userscript.**
 
-## Platformda tam olarak neyi değiştirir?
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Hide-Live-Chat-by-Default.js)
+[![Tür](https://img.shields.io/badge/Tür-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
-YouTube canlı yayınlarında sohbeti varsayılan olarak kapalı başlatır ve sayfa geçişlerinde kapalı durumunu korumaya çalışır.
+**Geliştiren Kemal Kalender · efem360**
 
-## Nasıl çalışır?
+</div>
 
-Sayfa başlangıcında sohbet bileşenini kontrol eder; YouTube'un dinamik sohbet alanı oluştuğunda gizleme davranışını yeniden uygular.
+---
 
-## Nasıl kullanılır?
+## Genel Bakış
 
-Canlı yayın sayfasını açın; sohbet otomatik gizlenir. İsterseniz YouTube'un kendi kontrolünden tekrar açabilirsiniz.
+Canlı sohbet paneli, canlı yayın açıldığında YouTube izleme sayfasının önemli bir bölümünü kaplayabilir. Bu userscript, desteklenen canlı yayın sayfalarını sohbet kapalı başlatmayı ve YouTube tam sayfa yenilemesi olmadan başka sayfaya geçtiğinde gizli durumu yeniden uygulamayı amaçlar.
 
-## Kapsam ve sınırlamalar
+Yalnızca sayfa düzenini değiştirir. Canlı sohbeti devre dışı bırakmaz, sohbet mesajlarını engellemez, hesap ayarlarını değiştirmez ve kullanıcının YouTube'un kendi kontrolleriyle paneli yeniden açmasını önlemez.
 
-Gömülü oynatıcı kapsam dışıdır. YouTube sohbet bileşeninin yapısı veya açılma davranışı değişirse otomatik gizleme etkilenebilir.
+## Temel Özellikler
 
-## Kurulum ve güncelleme
+- Desteklenen YouTube canlı sohbet bileşenlerini algılar.
+- Sohbet panelini varsayılan olarak kapatır.
+- YouTube sayfayı güncellediğinde sohbet bileşenini yeniden kontrol eder.
+- Desteklenen tek sayfa gezinmesinde hedeflenen kapalı durumu korur.
+- Kullanıcının YouTube'un yerel arayüzüyle sohbeti yeniden açmasına izin verir.
+- Sohbet başlatmasını yakalamak için erken çalışır.
+- Gömülü oynatıcı sayfalarını hariç tutar.
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Hide-Live-Chat-by-Default.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+## Çalışma Şekli
 
-[Kaynak dosyası](./efem360-YouTube-Hide-Live-Chat-by-Default.js)
+1. Userscript `document-start` zamanında başlar.
+2. İlgili canlı sohbet bileşenini bekler veya gözlemler.
+3. Desteklenen sohbet alanı kullanılabilir olduğunda kapalı/gizli durumu uygular.
+4. YouTube yeni bir sohbet bileşeni oluşturduğunda durumun yeniden uygulanabilmesi için sayfa değişikliklerini izler.
+5. Kullanıcı YouTube'un kendi arayüzüyle sohbeti yeniden açabilir.
+
+Script sohbet hizmetini kaldırmaz ve sohbet mesajı ağ isteklerini yakalamaz.
+
+## Kurulum
+
+1. Bir userscript yöneticisi kurup etkinleştirin.
+2. Aşağıdaki kaynak dosyasını açın.
+3. Userscript'i yöneticinize ekleyin.
+4. YouTube üzerinde etkinleştirin.
+5. Bir canlı yayın izleme sayfası açın.
+
+[Userscript kaynak kodunu aç / kur](./efem360-YouTube-Hide-Live-Chat-by-Default.js)
+
+## Meta Veriler ve Çalışma Ortamı
+
+| Meta veri | Değer |
+|---|---|
+| Site eşleşmesi | `https://www.youtube.com/*` |
+| Hariç tutulan sayfa | `https://www.youtube.com/embed/*` |
+| Sürüm | `1.0.0` |
+| Çalıştırma zamanı | `document-start` |
+| İzinler | `none` |
+| Harici API | Yok |
+| Kalıcı depolama | Yok |
+
+## Gizlilik ve Veri İşleme
+
+- Script hesap veya sohbet bilgisi toplamaz.
+- Mesajları veya sohbet içeriğini projeye ait sunucuya göndermez.
+- Harici API çağırmaz.
+- Sohbet geçmişi veya kullanıcı tercihi saklamaz.
+- Tarayıcıda sohbet arayüzünün görünürlük durumunu değiştirir.
+
+YouTube canlı sohbet hizmetini işletmeye ve mesajları normal şekilde işlemeye devam eder.
+
+## Uyumluluk
+
+Userscript standart YouTube web alan adını hedefler ve gömülü oynatıcı sayfalarını hariç tutar.
+
+YouTube'un canlı sohbet bileşenine, mevcut kapatma kontrollerine ve gezinme yaşam döngüsüne bağlıdır. Bu bileşenlerdeki değişiklikler otomatik kapatmayı etkileyebilir.
+
+## Sınırlamalar
+
+1. **Canlı yayın bağlamı:** Özellik YouTube canlı sohbeti içeren sayfalar için tasarlanmıştır.
+2. **Gömülü sayfa hariçtir:** Gömülü oynatıcı sayfaları kapsama alınmaz.
+3. **DOM bağımlılığı:** YouTube sohbet bileşenini veya kontrol etiketlerini değiştirebilir.
+4. **Yalnızca görünürlük:** Script sohbet hizmetini kapatmaz veya mesajların gelmesini engellemez.
+5. **Kullanıcı müdahalesi:** Kullanıcı YouTube'un yerel kontrolüyle paneli yeniden açabilir.
+6. **Kalıcı ayar yoktur:** Mevcut sürüm kayıtlı aç/kapat tercihi sunmaz.
+
+## Sorun Giderme
+
+**Sohbet açık kalıyor**
+
+- Userscript'in etkin olduğunu doğrulayın.
+- Canlı yayın sayfasını yenileyin.
+- Sayfada beklenen canlı sohbet bileşeninin bulunduğunu kontrol edin.
+- YouTube'un sohbet kapatma kontrolünü değiştirip değiştirmediğini inceleyin.
+
+**Sohbet kapanıp tekrar açılıyor**
+
+YouTube gezinme veya oynatıcı başlatma sonrasında sohbet bileşenini yeniden oluşturuyor olabilir. Scriptin yeni bileşeni tanıyıp kapalı durumu tekrar uygulaması gerekir.
+
+**Sohbet yeniden açılamıyor**
+
+YouTube'un yerel sohbet kontrolünü kullanın. Kontrol kullanılamıyorsa userscript'i geçici olarak devre dışı bırakıp sayfayı yenileyin.
+
+## Geliştirme ve Bakım
+
+Scripti güncellerken:
+
+- Destek bilinçli olarak eklenmedikçe gömülü sayfa hariç tutmasını koruyun.
+- YouTube arayüzü değiştiğinde canlı sohbet bileşenini ve kapatma kontrolünü yeniden inceleyin.
+- Scriptin sohbet isteklerini engellemek yerine görünürlüğü değiştirdiğinden emin olun.
+- Tek sayfa gezinmesinde durumun yeniden uygulanmasını test edin.
+- Sayfa kapsamı veya durum davranışı değişirse bu belgeyi güncelleyin.
+
+## Doğrulama Durumu
+
+Bu belge mevcut kaynak meta verilerini ve tanımlanan davranışı açıklar. Her canlı yayın düzeninde, tarayıcıda veya YouTube hesabında canlı test yapıldığı iddiasında bulunmaz.
+
+## Sürüm Geçmişi
+
+| Sürüm | Açıklama |
+|---|---|
+| 1.0.0 | Varsayılan canlı sohbet kapatma ve gezinme sırasında durumu yeniden uygulama özelliğini içeren ilk belgelenmiş sürüm. |
+
+## Lisans ve Atıf
+
+**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
+
+## Proje Bağlantıları
+
+- [Userscript kaynak kodu](./efem360-YouTube-Hide-Live-Chat-by-Default.js)
+- [efem360 GitHub profili](https://github.com/efem360)
+- [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
+- [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
+
+</div>
