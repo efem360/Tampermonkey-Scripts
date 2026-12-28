@@ -1,30 +1,154 @@
-# YouTube Yorumcu İsimlerini Göster
+<div align="center">
 
-**Betik:** `efem360-YouTube-Show-Commenter-Names.js`  
-**Platform:** YouTube, YouTube Music, YouTube Studio and live chat
+# ✦ efem360 YouTube Yorumcu İsimlerini Göster
 
-## Hangi sorunu çözer?
+### @Handle Yerine Kanal Adını Görüntüleme
 
-Yorum ve canlı sohbetlerde kanal adı yerine @handle görünmesi yorum sahibini tanımayı zorlaştırabilir.
+**Gerekli ad bilgisi sayfada zaten mevcutsa desteklenen yorumcu ve canlı sohbet kullanıcı etiketlerini kanal adıyla değiştirmeye çalışan userscript.**
 
-## Platformda tam olarak neyi değiştirir?
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Show-Commenter-Names.js)
+[![Tür](https://img.shields.io/badge/Tür-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
-YouTube, YouTube Music, YouTube Studio ve canlı sohbetlerde uygun alanlarda @handle yerine kanal adını gösterir.
+**Geliştiren Kemal Kalender · efem360**
 
-## Nasıl çalışır?
+</div>
 
-Yorum/sohbet öğelerindeki kullanıcı etiketi ve kanal adı verilerini eşleştirir; yeni eklenen yorumları MutationObserver ile günceller.
+---
 
-## Nasıl kullanılır?
+## Genel Bakış
 
-Desteklenen YouTube, Music veya Studio sayfasını açın. Kanal adı verisi bulunan yorum ve sohbet alanları otomatik dönüştürülür.
+YouTube yorumlarda ve canlı sohbette giderek daha fazla `@handle` biçimindeki kanal kullanıcı adlarını gösterir. Handle benzersiz kanal referansı olarak kullanışlıdır; ancak bazı kullanıcılar konuşma içinde kanalın görünen adını tercih eder.
 
-## Kapsam ve sınırlamalar
+efem360 YouTube Yorumcu İsimlerini Göster, desteklenen YouTube alanlarında handle yerine kanal adını göstermeye çalışır.
 
-Kanal adı verisi sayfada mevcut olmalıdır. Embed ve bazı kimlik doğrulama sayfaları kapsam dışıdır; YouTube DOM değişiklikleri eşleşmeyi etkiler.
+Script, sayfanın zaten sunduğu kanal adı bilgisine bağlıdır. Ayrı bir kanal dizini sorgulamaz ve gerekli veri bulunmadığında isim uydurmaz.
 
-## Kurulum ve güncelleme
+## Desteklenen Alanlar
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Show-Commenter-Names.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+Meta veriler şunları içerir:
 
-[Kaynak dosyası](./efem360-YouTube-Show-Commenter-Names.js)
+- YouTube.
+- YouTube Music.
+- YouTube Studio.
+
+Açıklama, desteklenen canlı sohbet bağlamlarını da belirtir. Bazı kimlik, kalıcılık ve gömülü sayfalar userscript meta verileriyle açıkça hariç tutulmuştur.
+
+## Temel Özellikler
+
+- Desteklenen yorumcu ve sohbet yazarı etiketlerini algılar.
+- Handle görünümünü değiştirmek için kullanılabilir kanal adı verisini kullanır.
+- Sayfa yüklendikten sonra eklenen yorum ve sohbet girdilerini işler.
+- MutationObserver tabanlı öğe izleme kullanır.
+- Listelenen YouTube, Music ve Studio alan adlarını destekler.
+- Harici kanal adı API'si gerektirmez.
+
+## Çalışma Şekli
+
+1. Userscript belge yapılandırmasındaki idle aşamasından sonra başlar.
+2. Yeni eklenen öğeler için sayfayı gözlemler.
+3. Desteklenen yazar/handle öğelerini belirler.
+4. Geçerli sayfa bağlamında kanal adı bilgisinin bulunup bulunmadığını kontrol eder.
+5. Kullanılabilir kanal adı bulunduğunda görüntülenen etiketi günceller.
+6. Sayfa değiştikçe yeni oluşturulan yorum veya sohbet girdilerini işler.
+
+Script yazar etiketinin görünümünü değiştirir. Kanalın gerçek handle değerini veya hesap kimliğini değiştirmez.
+
+## Kurulum
+
+1. Bir userscript yöneticisi kurup etkinleştirin.
+2. Aşağıdaki kaynak dosyasını açın.
+3. Userscript'i yöneticinize ekleyin.
+4. Desteklenen YouTube alanlarında etkinleştirin.
+5. Yorum veya canlı sohbet alanını açın.
+
+[Userscript kaynak kodunu aç / kur](./efem360-YouTube-Show-Commenter-Names.js)
+
+## Meta Veriler ve Çalışma Ortamı
+
+| Meta veri | Değer |
+|---|---|
+| Site eşleşmeleri | `www.youtube.com`, `music.youtube.com`, `studio.youtube.com` |
+| Sürüm | `1.0.0` |
+| Çalıştırma zamanı | `document-idle` |
+| İzinler | `none` |
+| Hariç tutulanlar | Kimlik kalıcılık sayfaları, Studio frame ve YouTube embed |
+| Tanımlı harici API | Yok |
+| Belgelenen kalıcı depolama | Yok |
+
+## Gizlilik ve Veri İşleme
+
+- Script kanal veya hesap bilgisi toplamaz.
+- Handle veya adları projeye ait bir sunucuya göndermez.
+- Harici kanal sorgulama servisi tanımlamaz.
+- Sayfada zaten bulunan bilgileri kullanır.
+- Desteklenen yazar etiketlerinin görüntülenen metnini değiştirir.
+
+## Uyumluluk
+
+Userscript YouTube, YouTube Music ve YouTube Studio alanlarını hedefler. Belirli kimlik kalıcılık sayfalarını, Studio frame rotasını ve gömülü YouTube oynatıcılarını hariç tutar.
+
+Seçicileri ve veri çıkarımı mevcut yorum, sohbet ve yazar DOM yapılarına bağlıdır. Yalnızca handle gösteren ve kanal adı bilgisi sunmayan bir sayfada güvenilir dönüşüm yapılamaz.
+
+## Sınırlamalar
+
+1. **Veri kullanılabilirliği:** Kanal adı sayfada bulunmalı veya sayfanın sunduğu veriden çıkarılabilmelidir.
+2. **Alan farklılıkları:** Yorumlar, canlı sohbet, Music ve Studio yazar bilgisini farklı biçimde gösterebilir.
+3. **Site değişiklikleri:** YouTube yazar öğelerini, etiketleri ve DOM yapısını değiştirebilir.
+4. **Yalnızca sunum:** Script kanalları yeniden adlandırmaz veya hesap kimliğini değiştirmez.
+5. **Harici sorgu yoktur:** Eksik adları ayrı bir servisten getirmez.
+6. **Hariç tutulan sayfalar:** Meta veriler belirli kimlik ve gömülü bağlamları kapsam dışı bırakır.
+
+## Sorun Giderme
+
+**Handle görünmeye devam ediyor**
+
+- Geçerli sayfanın desteklenen alan adlarından biri olduğunu doğrulayın.
+- Sayfanın kanal görünen adını sunup sunmadığını kontrol edin.
+- Scripti etkinleştirdikten sonra sayfayı yenileyin.
+- YouTube'un yazar öğesi yapısını değiştirip değiştirmediğini inceleyin.
+
+**Bazı yorumlarda kanal adı, bazılarında handle görünüyor**
+
+Script yalnızca kullanılabilir kanal adı verisi bulunduğunda etiketi değiştirebilir. Farklı YouTube alanları farklı bilgiler sunabilir.
+
+**Kaydırdıktan sonra adlar eski hâline dönüyor**
+
+Sonradan eklenen içerik gözlemlenmelidir. YouTube renderer'ı değiştirirse veya yazar öğelerini farklı bir yapıda eklerse gözlemcinin güncellenmesi gerekebilir.
+
+## Geliştirme ve Bakım
+
+Scripti güncellerken:
+
+- Handle ve görünen kanal adı ayrımını koruyun.
+- İlgisiz metinden kanal adı çıkarsamayın.
+- Desteklenen alan adı ve hariç tutma listesini yeniden kontrol edin.
+- MutationObserver'ın işlenmiş etiketleri sürekli tekrar yazmadığını doğrulayın.
+- Yeni alanlar veya veri kaynakları desteklendiğinde bu belgeyi güncelleyin.
+
+## Doğrulama Durumu
+
+Bu belge mevcut meta verileri ve belgelenen davranışı açıklar. Her YouTube, Music, Studio veya canlı sohbet renderer'ında canlı doğrulama yapıldığı iddiasında bulunmaz.
+
+## Sürüm Geçmişi
+
+| Sürüm | Açıklama |
+|---|---|
+| 1.0.0 | Desteklenen @handle etiketlerini mevcut kanal adlarıyla değiştirmek için ilk belgelenmiş sürüm. |
+
+## Lisans ve Atıf
+
+**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
+
+## Proje Bağlantıları
+
+- [Userscript kaynak kodu](./efem360-YouTube-Show-Commenter-Names.js)
+- [efem360 GitHub profili](https://github.com/efem360)
+- [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
+- [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
+
+</div>
