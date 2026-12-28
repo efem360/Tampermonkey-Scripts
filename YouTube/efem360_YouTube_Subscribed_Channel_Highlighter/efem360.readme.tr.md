@@ -1,30 +1,176 @@
-# YouTube Abone Kanal Vurgulayıcı
+<div align="center">
 
-**Betik:** `efem360-YouTube-Subscribed-Channel-Highlighter.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Abone Olunan Kanal Vurgulayıcı
 
-## Hangi sorunu çözer?
+### Zaten Abone Olduğunuz Kanalları Vurgulama
 
-Akış veya arama sonuçlarındaki kanal bağlantılarının abone olunan kanallara ait olup olmadığını hemen anlamak zor olabilir.
+**Abone olunan kanalları kanal kimliği, kullanıcı adı ve kanal adına göre takip eden; eşleşen kanal bağlantılarını YouTube sayfalarında yeşil renkle vurgulayan userscript.**
 
-## Platformda tam olarak neyi değiştirir?
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Subscribed-Channel-Highlighter.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
 
-Abone olunan kanalları kanal kimliği, kullanıcı adı ve kanal adına göre izler; eşleşen bağlantıları yeşil renkle vurgular.
+**Bakımını yürüten Kemal Kalender · efem360**
 
-## Nasıl çalışır?
+</div>
 
-Abonelik kayıtlarını userscript depolamasında saklar, Gist senkronizasyonu için izin kullanır ve YouTube DOM'undaki kanal bağlantılarını tarar.
+---
 
-## Nasıl kullanılır?
+## Genel Bakış
 
-Abonelik kayıtlarını betiğin Tampermonkey menüsünden eşitleyin. Eşleşen kanal bağlantıları YouTube sayfasında otomatik yeşil görünür.
+YouTube akışlarında, arama sonuçlarında veya yorumlarda gezinirken bir kanala zaten abone olunup olunmadığını hemen anlamak her zaman kolay değildir.
 
-## Kapsam ve sınırlamalar
+efem360 YouTube Abone Olunan Kanal Vurgulayıcı, abonelik kayıtlarını tutar ve eşleşen kanal bağlantılarını yeşil renkle vurgular. Kanal kimliği, kullanıcı adı ve kanal adı üzerinden eşleştirme yapabilir; öncelikli tanımlayıcı kanal kimliğidir.
 
-Gist erişimi ve userscript izinleri gerekebilir. Kanal kimliği önceliklidir; sayfada kanal verisi yoksa vurgulama yapılamaz.
+Kaynak kodu GitHub Gist üzerinden senkronizasyon ve userscript menü arayüzü içerir. Senkronizasyonu etkinleştirmeden önce yapılandırılmış Gist kaynağını ve izinleri inceleyin.
 
-## Kurulum ve güncelleme
+## Temel Özellikler
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Subscribed-Channel-Highlighter.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+- Abone olunan kanalları kanal kimliğiyle takip eder.
+- İkincil tanımlayıcı olarak kullanıcı adı/handle ve kanal adı eşleştirmesini destekler.
+- Eşleşen kanal bağlantılarını yeşil renkle vurgular.
+- Abonelik kayıtlarını userscript yöneticisi depolamasında saklar.
+- Senkronizasyon ve yönetim için menü komutları sunar.
+- GitHub Gist senkronizasyonunu destekler.
+- Userscript depolama değişikliklerini dinler.
+- Dinamik güncellenen YouTube sayfalarındaki kanal bağlantılarını tarar.
+- Kaynak kodunda güncelleme kontrol mantığı içerir.
 
-[Kaynak dosyası](./efem360-YouTube-Subscribed-Channel-Highlighter.js)
+## Eşleştirme Önceliği
+
+Script birden fazla tanımlayıcıyı destekler:
+
+1. Kanal kimliği.
+2. Kullanıcı adı/handle.
+3. Kanal görünen adı.
+
+Görünen adlar ve handle değerleri değişebildiği veya her bağlamda benzersiz olmayabildiği için kanal kimliği tercih edilen eşleştirme anahtarıdır.
+
+Sayfa kullanılabilir kanal bilgisi sunmuyorsa bağlantı güvenilir biçimde vurgulanamaz.
+
+## Senkronizasyon
+
+Kaynak kodu şu alan adlarına erişim tanımlar:
+
+- `gist.github.com`
+- `gist.githubusercontent.com`
+
+Bu alanlar yapılandırılmış senkronizasyon/güncelleme akışında kullanılır.
+
+Abonelik kayıtları `GM_setValue` ile saklanır ve `GM_getValue` ile okunur. Script ayrıca userscript yöneticisi üzerinden yapılan değişiklikleri izlemek için depolama değişikliği dinleyicisi tanımlar.
+
+Yapılandırılmış Gist uç noktası harici bir kaynaktır. Sahibi ve içeriği efem360 deposunun kontrolünde değildir.
+
+## Vurgulama Davranışı
+
+Bir kanal bağlantısı bulunduğunda:
+
+1. Script bağlantıdan veya çevresindeki sayfa verisinden kullanılabilir kanal tanımlayıcılarını çıkarır.
+2. Bu değerleri saklanan abonelik kayıtlarıyla karşılaştırır.
+3. Eşleşme bulunursa bağlantıya yeşil vurgulama stili uygulanır.
+4. YouTube yeni içerik ekledikçe yeni bağlantılar da işlenir.
+
+Script yalnızca bağlantı sunumunu değiştirir. Kanala abone olmaz, aboneliği değiştirmez veya kanalın gerçek adını değiştirmez.
+
+## Kurulum
+
+1. Tanımlı GM API'lerini destekleyen bir userscript yöneticisi kurup etkinleştirin.
+2. Aşağıdaki kaynak dosyasını açın.
+3. Userscript'i yöneticinize ekleyin.
+4. Tanımlı Gist bağlantı izinlerini onaylayın.
+5. Abonelik kayıtlarını senkronize etmek için userscript menüsünü kullanın.
+
+[Userscript kaynak kodunu aç / kur](./efem360-YouTube-Subscribed-Channel-Highlighter.js)
+
+## Meta Veriler ve Çalışma Ortamı
+
+| Meta veri | Değer |
+|---|---|
+| Site eşleşmesi | `https://www.youtube.com/*` |
+| Sürüm | `1.0.0` |
+| Çalıştırma zamanı | `document-idle` |
+| İzinler | `GM_setValue`, `GM_getValue`, `GM_addValueChangeListener`, `GM_registerMenuCommand`, `GM_xmlhttpRequest`, `GM_info` |
+| Bağlanılan alanlar | `gist.github.com`, `gist.githubusercontent.com` |
+| Çerçeve davranışı | `@noframes` |
+| Kalıcı depolama | Userscript yöneticisi depolaması |
+| Lisans | GPL-3.0 |
+
+## Gizlilik ve Harici İletişim
+
+- Abonelik kayıtları userscript yöneticisi üzerinden saklanır.
+- Script yapılandırılmış GitHub Gist alanlarıyla iletişim kurabilir.
+- Gist senkronizasyon hedefi efem360 deposunun dışındadır.
+- Script efem360'a ait abonelik veritabanı tanımlamaz.
+- Senkronizasyonu kullanmadan önce yapılandırılmış Gist uç noktasını ve erişim modelini inceleyin.
+
+Gist'e senkronize edilen verilerin özel olduğunu varsaymayın. GitHub Gist görünürlüğü ve erişimi, yapılandırılmış kaynağa ve izinlerine bağlıdır.
+
+## Uyumluluk
+
+Script `www.youtube.com` alan adını hedefler ve çerçeveleri hariç tutar.
+
+YouTube'un mevcut kanal bağlantılarına ve sayfa renderer'larına bağlıdır. Bazı sayfalar kanal kimliği, bazıları yalnızca handle veya görünen ad sunabilir.
+
+## Sınırlamalar
+
+1. **Tanımlayıcı kullanılabilirliği:** Vurgulama için sayfadan kanal verisi çıkarılabilmelidir.
+2. **Ad değişiklikleri:** Kanal görünen adı eşleştirmesi kanal adını değiştirdiğinde eskiyebilir.
+3. **Harici senkronizasyon:** Gist kullanılabilirliği ve izinleri senkronizasyonu etkiler.
+4. **Üçüncü taraf kaynak:** Yapılandırılmış Gist bu deponun kontrolünde değildir.
+5. **Renderer farklılıkları:** Arama, yorumlar, akışlar ve diğer alanlar kanal bağlantılarını farklı gösterebilir.
+6. **Abonelik değiştirmez:** Script yalnızca vurgular; abone olmaz veya abonelikten çıkmaz.
+7. **Eksiksiz eşleşme garantisi yoktur:** Tanınabilir kanal verisi olmayan bağlantılar vurgulanmayabilir.
+
+## Sorun Giderme
+
+**Hiçbir kanal vurgulanmıyor**
+
+- Abonelik kayıtlarının senkronize edildiğini doğrulayın.
+- Geçerli sayfanın kanal kimliği, handle veya ad sunduğunu kontrol edin.
+- Userscript'in YouTube üzerinde etkin olduğunu doğrulayın.
+
+**Gist senkronizasyonu başarısız**
+
+- Userscript yöneticisinin `GM_xmlhttpRequest` iznini kontrol edin.
+- Yapılandırılmış Gist'in erişilebilir olduğunu doğrulayın.
+- Tarayıcı konsolu ve ağ hatalarını inceleyin.
+
+**Adını değiştiren kanal vurgulanmıyor**
+
+Saklanan kaydın geçerli kanal kimliğini içerip içermediğini kontrol edin. Kanal kimliği eşleştirmesi görünen ad eşleştirmesine tercih edilir.
+
+## Geliştirme ve Bakım
+
+Scripti güncellerken:
+
+- Eşleştirme önceliğini açık tutun.
+- Kararlı tanımlayıcı olarak kanal kimliğini tercih edin.
+- Yapılandırılmış Gist URL'sini ve izinleri inceleyin.
+- Senkronizasyon ve güncelleme kontrol hedeflerini belgelerde tutun.
+- Depolama değişikliği dinleyicisinin davranışını doğrulayın.
+- Veri biçimi, uzak hedef veya eşleştirme kuralları değişirse bu belgeyi güncelleyin.
+
+## Doğrulama Durumu
+
+Bu belge mevcut kaynak meta verilerini ve yapılandırılmış entegrasyonu açıklar. Yapılandırılmış Gist'in, her kanal tanımlayıcısının veya her YouTube sayfa renderer'ının canlı test edildiği iddiasında bulunmaz.
+
+## Üst Proje Atfı
+
+Kaynak kodu, özgün abone olunan kanal denetleyici projesiyle ilişkili harici bir güncelleme kontrol URL'si içerir. Geçerli üst proje atfı için kaynak yorumlarını ve lisans bildirimlerini inceleyin. efem360 tarafından bakımı yapılan userscript meta verilerinde yazar **Kemal Kalender** olarak belirtilmiştir.
+
+## Lisans ve Atıf
+
+**Kemal Kalender (efem360)** tarafından GPL-3.0 kapsamında yürütülmektedir. Dağıtım koşulları için depo lisansını ve kaynak bildirimlerini inceleyin.
+
+## Proje Bağlantıları
+
+- [Userscript kaynak kodu](./efem360-YouTube-Subscribed-Channel-Highlighter.js)
+- [efem360 GitHub profili](https://github.com/efem360)
+- [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
+- [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
+
+</div>
