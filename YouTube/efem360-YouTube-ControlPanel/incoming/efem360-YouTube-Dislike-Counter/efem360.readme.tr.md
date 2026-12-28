@@ -1,30 +1,169 @@
-# YouTube Beğenmeme Sayacı
+<div align="center">
 
-**Betik:** `efem360-YouTube-Dislike-Counter.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Beğenmeme Sayacı
 
-## Hangi sorunu çözer?
+### Beğenmeme Tahminlerini, Oy Durumunu ve Renk Göstergelerini Geri Getirme
 
-YouTube standart arayüzünde beğenmeme sayısı gösterilmediğinden oy bilgisi eksik kalır.
+**Return YouTube Dislike verilerini desteklenen YouTube sayfalarına entegre eden; beğenmeme/beğenme oy sunumu ekleyen ve renkler ile oy gönderimini yapılandırma seçenekleri sunan userscript.**
 
-## Platformda tam olarak neyi değiştirir?
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Dislike-Counter.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0-2563EB?style=for-the-badge)](../../../../LICENSE)
 
-Video ve Shorts sayfalarına beğenmeme göstergesi ekler; oy geçişlerini ve görünüm renklerini yönetir.
+**Geliştiren Kemal Kalender · efem360**
 
-## Nasıl çalışır?
+</div>
 
-YouTube video kimliği ve beğeni düğmesi durumunu izler; sayı/gösterge öğesini oluşturur ve DOM değişikliklerinde günceller. Tercihler ve gerekli erişim bilgileri userscript depolamasında tutulur.
+---
 
-## Nasıl kullanılır?
+## Genel Bakış
 
-YouTube video veya Shorts sayfasını açın. Betik uygun oynatıcı alanında göstergeleri otomatik ekler; görünüm seçenekleri varsa betiğin panelinden düzenlenir.
+YouTube standart arayüzünde herkese açık beğenmeme sayısı göstermez. Return YouTube Dislike bağımsız tahmin ve oy hizmeti sunar.
 
-## Kapsam ve sınırlamalar
+efem360 YouTube Beğenmeme Sayacı bu veriyi desteklenen YouTube sayfalarına entegre eder. Tahmini beğenmeme sayılarını görüntüleyebilir, oy durumu göstergeleri oluşturabilir, renkli geri bildirim uygulayabilir ve görünüm ile oy gönderme davranışı için ayarlar sunar.
 
-Gösterilen değer resmi YouTube sayısı değildir; kullanılan Return YouTube Dislike verisine ve servis erişimine bağlıdır. YouTube Music kapsam dışıdır.
+Görüntülenen beğenmeme sayısı harici servisin tahminidir; resmî YouTube metriği değildir.
 
-## Kurulum ve güncelleme
+## Temel Özellikler
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Dislike-Counter.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+- Return YouTube Dislike servisinden oy verisi alır.
+- Tahmini beğenmeme bilgisini YouTube oynatıcı kontrollerinde gösterir.
+- Beğen/beğenmeme oy durumu göstergeleri ekler.
+- Oy kontrolleri ve değerlendirme çubuğu için renkli geri bildirim kullanır.
+- Yapılandırılabilir görünüm ayarları sunar.
+- Oy gönderimini kontrol eden ayar içerir.
+- Tercihler için userscript yöneticisi depolamasını kullanır.
+- YouTube dinamik sayfa ve oynatıcı değişikliklerini gözlemler.
+- Aynı sayfa bağlamında yinelenen başlatmayı önler.
 
-[Kaynak dosyası](./efem360-YouTube-Dislike-Counter.js)
+## Veri Kaynağı ve İstekler
+
+Script şu servisle iletişim kurar:
+
+`returnyoutubedislikeapi.com`
+
+Servis YouTube ve efem360'dan bağımsızdır. Geçerli video kimliği oy bilgisini almak için kullanılır.
+
+Oy gönderimi etkinse ve kullanıcı desteklenen oy kontrolleriyle etkileşime girerse script oyu harici servise gönderebilir. Etkinleştirmeden önce oy gönderme ayarını inceleyin.
+
+## Oy Durumu ve Görünüm
+
+Kaynak kodu beğen/beğenmeme kontrolleri için durum işleme mantığı içerir ve kullanılabilir oy verisine göre görsel stil uygular.
+
+Renk ve görüntüleme ayarları yapılandırma seçenekleridir. Kesin değerleri ve varsayılanları kaynak kodu ve userscript menüsünde tanımlıdır.
+
+Script YouTube'un kendi hesap API'si üzerinden kullanıcının YouTube Beğen durumunu değiştirmez. Oy verisi ve oy gönderimi Return YouTube Dislike üzerinden işlenir.
+
+## Çalışma Şekli
+
+1. Userscript `document-start` zamanında başlar.
+2. Geçerli videoyu ve ilgili oynatıcı kontrollerini belirler.
+3. Return YouTube Dislike servisinden oy verisi ister.
+4. Dönen sayıları ve oy durumu bilgisini okur.
+5. Beğenmeme göstergesini ve renk geri bildirimini oluşturur.
+6. Yeni videoda görüntüyü güncellemek için sayfa/oynatıcı değişikliklerini izler.
+7. Etkinse oy etkileşimlerini harici servise gönderir.
+
+## Kurulum
+
+1. Tanımlı GM API'lerini destekleyen bir userscript yöneticisi kurup etkinleştirin.
+2. Aşağıdaki kaynak dosyasını açın.
+3. Userscript'i yöneticinize ekleyin.
+4. Oy gönderimi ve görünüm ayarlarını inceleyin.
+5. Desteklenen bir YouTube izleme sayfası açın.
+
+[Userscript kaynak kodunu aç / kur](./efem360-YouTube-Dislike-Counter.js)
+
+## Meta Veriler ve Çalışma Ortamı
+
+| Meta veri | Değer |
+|---|---|
+| Site eşleşmesi | `https://www.youtube.com/*` |
+| Sürüm | `1.0.0` |
+| Çalıştırma zamanı | `document-start` |
+| İzinler | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_xmlhttpRequest`, `GM_registerMenuCommand` |
+| Bağlanılan alan | `returnyoutubedislikeapi.com` |
+| Çerçeve davranışı | `@noframes` |
+| Kalıcı depolama | Userscript yöneticisi depolaması |
+| Lisans | GPL-3.0 |
+
+## Gizlilik ve Harici İletişim
+
+- Oy verisi istemek için geçerli video kimliği Return YouTube Dislike servisine gönderilir.
+- Oy gönderimi etkinse oy etkileşimleri bu servise gönderilebilir.
+- Tercihler userscript yöneticisi üzerinden saklanır.
+- Script efem360'a ait oy veritabanı tanımlamaz.
+- Return YouTube Dislike bağımsız bir harici servistir.
+
+Harici servisin gizlilik koşullarını ve scriptin oy gönderme yapılandırmasını inceleyin. Oy etkileşimlerinin yerel kaldığını varsaymayın.
+
+## Uyumluluk
+
+Script standart YouTube web sayfalarını hedefler ve çerçeveleri hariç tutar.
+
+YouTube'un mevcut oynatıcı kontrollerine ve Return YouTube Dislike API yanıt biçimine bağlıdır. Oynatıcı tasarımı veya API değişiklikleri gösterimi ve oy işlemeyi etkileyebilir.
+
+## Sınırlamalar
+
+1. **Tahmini metrik:** Beğenmeme sayıları YouTube tarafından değil bağımsız servis tarafından sağlanır.
+2. **Harici bağımlılık:** Veri kullanılabilirliği Return YouTube Dislike servisine bağlıdır.
+3. **Oy gönderimi:** Etkin olduğunda oy etkileşimleri harici servise gönderilir.
+4. **Oynatıcı DOM bağımlılığı:** YouTube oy kontrollerinin konumunu ve yapısını değiştirebilir.
+5. **Kapsam:** Bazı videolar için oy verisi bulunmayabilir.
+6. **Resmî hesap metriği değildir:** Görüntülenen sayı YouTube Studio veya hesap raporu değildir.
+7. **Yönetici depolaması:** Tercihler userscript yöneticisinin depolama uygulamasına bağlıdır.
+
+## Sorun Giderme
+
+**Beğenmeme verisi görünmüyor**
+
+- Geçerli video için Return YouTube Dislike verisi bulunup bulunmadığını kontrol edin.
+- Bağlanılan alan adına ait ağ hatalarını inceleyin.
+- Oynatıcı kontrollerinin yüklendiğini doğrulayın.
+
+**Oy durumu veya renkler yanlış görünüyor**
+
+Görünüm ayarlarını ve servisten dönen veriyi inceleyin. YouTube oynatıcı kontrol yapısını değiştirmiş olabilir.
+
+**Oy gönderimi istenmiyor**
+
+Userscript ayarlarından oy gönderme seçeneğini kapatın. Tahmin görüntüleme ile oy gönderme ayrı davranışlardır.
+
+## Geliştirme ve Bakım
+
+Scripti güncellerken:
+
+- Tahmini görüntüleme ile oy gönderimini ayrı tutun.
+- Harici oy gönderme davranışını ayarlarda açıkça belirtin.
+- API istek ve yanıt işlemesini servisle uyumlu tutun.
+- YouTube güncellemelerinden sonra oynatıcı seçicilerini yeniden kontrol edin.
+- Tahmini sayıları resmî metrik olarak tanımlamayın.
+- Ayarlar, oy işleme veya API davranışı değişirse bu belgeyi güncelleyin.
+
+## Doğrulama Durumu
+
+Bu belge mevcut kaynak meta verilerini ve entegrasyon modelini açıklar. Her videoda veri bulunduğu veya harici tahminin YouTube iç sayılarıyla aynı olduğu iddiasında bulunmaz.
+
+## Sürüm Geçmişi
+
+| Sürüm | Açıklama |
+|---|---|
+| 1.0.0 | Oy durumu gösterimi ve yapılandırılabilir oy davranışıyla ilk belgelenmiş Return YouTube Dislike entegrasyonu. |
+
+## Lisans ve Atıf
+
+**Kemal Kalender (efem360)** tarafından GPL-3.0 kapsamında geliştirilmiştir. Return YouTube Dislike bağımsız bir üçüncü taraf servisidir. Dağıtım koşulları için depo lisansını ve kaynak bildirimlerini inceleyin.
+
+## Proje Bağlantıları
+
+- [Userscript kaynak kodu](./efem360-YouTube-Dislike-Counter.js)
+- [Return YouTube Dislike](https://returnyoutubedislikeapi.com/)
+- [efem360 GitHub profili](https://github.com/efem360)
+- [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
+- [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
+
+</div>
