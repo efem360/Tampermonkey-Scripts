@@ -17,13 +17,13 @@ Betik ayrıca dinamik olarak yüklenen içerikleri izler ve sonradan eklenen yen
 <br>
 
 [![Kullanıcı Betiği](https://img.shields.io/badge/Kullanıcı%20Betiği-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
-[![Sürüm](https://img.shields.io/badge/Sürüm-1.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button)
-[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google-Images-Quick-View-Button/LICENSE)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Google-Images-Quick-View-Button)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/Google-Images-Quick-View-Button/LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Google%20Görseller-EA4335?style=for-the-badge&logo=google&logoColor=white)](https://images.google.com/)
 
 <br>
 
-[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button) · [Sorun Bildirimi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button/issues)
+[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Google-Images-Quick-View-Button) · [Sorun Bildirimi](https://github.com/efem360/Tampermonkey-Scripts/issues)
 
 <br>
 
@@ -650,7 +650,7 @@ Yeni bir sürüm yayınlandığında:
 
 En son kaynak kodu ve proje güncellemeleri için:
 
-[GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button)
+[GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Google-Images-Quick-View-Button)
 
 ---
 
@@ -761,7 +761,7 @@ Uyumluluğu, performansı, güvenilirliği ve kullanılabilirliği geliştiren k
 
 **GitHub Sorun Bildirimleri:**
 
-https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button/issues
+https://github.com/efem360/Tampermonkey-Scripts/issues
 
 ---
 
@@ -785,7 +785,7 @@ Detaylı bilgi için proje deposundaki `LICENSE` dosyasına göz atabilirsiniz.
 
 Geliştiren: **Kemal Kalender**
 
-[GitHub](https://github.com/efem360) · [Google Görseller Hızlı Görüntüleyici](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google-Images-Quick-View-Button)
+[GitHub](https://github.com/efem360) · [Google Görseller Hızlı Görüntüleyici](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Google-Images-Quick-View-Button)
 
 <br>
 
