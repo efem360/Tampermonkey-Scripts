@@ -1,6 +1,35 @@
-# efem360 Tampermonkey Scripts
+<div align="center">
+
+# ✦ efem360 Tampermonkey Scripts
+
+**A collection of independent userscripts for the websites and tools you use.**
+
+[![Userscripts](https://img.shields.io/badge/Userscripts-Independent%20Projects-0F766E?style=for-the-badge)](#platform-directories)
+[![Platforms](https://img.shields.io/badge/Platforms-Multiple-2563EB?style=for-the-badge)](#platform-directories)
+[![License](https://img.shields.io/badge/License-GPL--3.0--or--project--specific-7C3AED?style=for-the-badge)](./LICENSE)
+
+[![Browse YouTube](https://img.shields.io/badge/YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](./YouTube/)
+[![Browse Google](https://img.shields.io/badge/Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](./Google/)
+[![Browse LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](./LinkedIn/)
+[![Browse Instagram](https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](./Instagram/)
+[![Browse WhatsApp](https://img.shields.io/badge/WhatsApp-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white)](./WhatsApp/)
+
+[![Installation](https://img.shields.io/badge/Installation-0F766E?style=for-the-badge)](#finding-and-installing-a-script)
+[![Script Managers](https://img.shields.io/badge/Script%20Managers-2563EB?style=for-the-badge)](#which-userscript-managers-are-supported)
+[![Repository Structure](https://img.shields.io/badge/Structure-2563EB?style=for-the-badge)](#repository-structure)
+[![Contributing](https://img.shields.io/badge/Contributing-6D28D9?style=for-the-badge)](./CONTRIBUTING.md)
+[![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-6D28D9?style=for-the-badge)](./CODE_OF_CONDUCT.md)
+[![Security](https://img.shields.io/badge/Security-DC2626?style=for-the-badge)](./SECURITY.md)
+
+[![Report a Bug](https://img.shields.io/badge/Report%20a%20Bug-475569?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new)
+[![Request a Feature](https://img.shields.io/badge/Feature%20Request-475569?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new)
+
+</div>
+
+---
 
 This repository is the central collection of **Tampermonkey userscripts developed by efem360**. It is not a single application or a showcase for Google Control Panel alone. It organizes independent scripts and projects for platforms such as YouTube, Google, LinkedIn, Instagram, and WhatsApp.
+
 
 ## Repository structure
 
