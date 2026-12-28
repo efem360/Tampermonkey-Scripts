@@ -1,30 +1,158 @@
-# YouTube Katıla Özel Videoları Gizle
+<div align="center">
 
-**Betik:** `efem360-YouTube-Hide-Members-Only-Videos.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Katıla Özel Videoları Gizle
 
-## Hangi sorunu çözer?
+### Desteklenen Akışlardan Katıla Özel Video Kartlarını Kaldırma
 
-Üyelik gerektiren Katıl'a özel videolar ana sayfa ve öneri kartlarında görünmeye devam edebilir.
+**Masaüstü ve mobil YouTube düzenlerinde tanınan "Katıla özel" rozetini taşıyan video kartlarını gizleyen bir userscript.**
 
-## Platformda tam olarak neyi değiştirir?
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Hide-Members-Only-Videos.js)
+[![Tür](https://img.shields.io/badge/Tür-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
-Members only/Katıla özel rozeti taşıyan video kartlarını masaüstü ve mobil YouTube arayüzünde gizler.
+**Geliştiren Kemal Kalender · efem360**
 
-## Nasıl çalışır?
+</div>
 
-Video kartlarındaki rozet metni ve aria-label değerlerini denetler; eşleşen kartı gizler ve DOM değişikliklerinde yeni kartları yeniden tarar.
+---
 
-## Nasıl kullanılır?
+## Genel Bakış
 
-YouTube ana sayfasını veya önerileri açın. Tanınan Katıl'a özel kartlar otomatik gizlenir.
+Katıla özel videolar, mevcut izleyicinin erişimi olmasa bile YouTube akışlarında, arama sonuçlarında, oynatma listelerinde ve öneri alanlarında görünebilir.
 
-## Kapsam ve sınırlamalar
+efem360 YouTube Katıla Özel Videoları Gizle, desteklenen video kartı yapılarını tanınan Katıla özel rozeti için tarar ve eşleşen kartı gizler.
 
-Algılama YouTube'un rozet metni/etiketine bağlıdır. Rozet bulunmayan veya farklı işaretlenen içerikler filtrelenmez.
+Script yalnızca görünür sayfa düzenini değiştirir. Kanal üyeliği sağlamaz, kısıtlı oynatmanın kilidini açmaz ve izleyicinin hesap izinlerini değiştirmez.
 
-## Kurulum ve güncelleme
+## Temel Özellikler
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Hide-Members-Only-Videos.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+- Desteklenen video kartlarında tanınan Katıla özel etiketlerini algılar.
+- Masaüstü YouTube düzenlerinde eşleşen kartları gizler.
+- Mobil YouTube düzenlerinde eşleşen kartları gizler.
+- Birden fazla YouTube renderer yapısını destekler.
+- Rozet metnini ve erişilebilirlik etiketi değerlerini kontrol eder.
+- İlk sayfa yüklemesinden sonra eklenen içerikleri işler.
+- Dinamik sayfa güncellemelerini takip etmek için MutationObserver kullanır.
+- Kısıtlı kartların görünür kalma süresini azaltmak amacıyla erken çalışır.
 
-[Kaynak dosyası](./efem360-YouTube-Hide-Members-Only-Videos.js)
+## Algılama Kapsamı
+
+Kaynak kodu; rich-item, video, grid, compact, playlist, reel ve yeni lockup tarzı yapılar ile mobil renderer varyantları dâhil çeşitli video kartı türlerini hedefler.
+
+Her aday kart için script ilgili rozet alanını tanınan Katıla özel metni veya erişilebilir etiket değerleri açısından kontrol eder.
+
+Kesin renderer kapsamı, mevcut kaynak seçicilerine ve YouTube'un sunduğu işaretlemeye bağlıdır.
+
+## Çalışma Şekli
+
+1. Userscript `document-start` zamanında başlar.
+2. YouTube sayfa içerik kapsayıcısını gözlemler.
+3. Desteklenen video kartı öğelerini belirler.
+4. Rozet metnini ve erişilebilirlik etiketlerini kontrol eder.
+5. Katıla özel rozeti tanınırsa ilgili kartı gizler.
+6. MutationObserver kaydırma, gezinme ve akış güncellemeleri sırasında eklenen kartları işler.
+
+Scriptin üyelik verisini harici bir servisten alması gerekmez. YouTube'un sayfada zaten görüntülediği rozet bilgisini kullanır.
+
+## Kurulum
+
+1. Bir userscript yöneticisi kurup etkinleştirin.
+2. Aşağıdaki kaynak dosyasını açın.
+3. Userscript'i yöneticinize ekleyin.
+4. YouTube üzerinde etkinleştirin.
+5. Ana sayfayı veya desteklenen başka bir video kartı alanını yenileyin.
+
+[Userscript kaynak kodunu aç / kur](./efem360-YouTube-Hide-Members-Only-Videos.js)
+
+## Meta Veriler ve Çalışma Ortamı
+
+| Meta veri | Değer |
+|---|---|
+| Site eşleşmeleri | `https://www.youtube.com/*`, `https://m.youtube.com/*` |
+| Sürüm | `1.0.0` |
+| Çalıştırma zamanı | `document-start` |
+| İzinler | `none` |
+| Harici API | Yok |
+| Kalıcı depolama | Yok |
+
+## Gizlilik ve Veri İşleme
+
+- Script hesap bilgisi toplamaz.
+- Projeye ait bir sunucuyla iletişim kurmaz.
+- Harici üyelik sorgulama API'si kullanmaz.
+- Kanal veya video listesi saklamaz.
+- YouTube sayfasında zaten bulunan etiketleri inceler.
+- İşlemi eşleşen DOM öğelerini gizlemekle sınırlıdır.
+
+Üyelik durumunu, video erişimini ve tarayıcıya gönderdiği bilgileri YouTube yönetmeye devam eder.
+
+## Uyumluluk
+
+Script masaüstü ve mobil YouTube web alan adlarıyla eşleşir.
+
+YouTube'un mevcut renderer adlarına, rozet metinlerine, erişilebilirlik etiketlerine ve sayfa kapsayıcısı yapısına bağlıdır. Yeni bir kart renderer'ı veya değişen rozet etiketi, script güncellenene kadar tanınmayabilir.
+
+## Sınırlamalar
+
+1. **Rozete bağımlılık:** Kart yalnızca script Katıla özel etiketini tanıyabilirse gizlenir.
+2. **Üyelik kilidini açmaz:** Script Katıla özel videolara erişim sağlamaz.
+3. **Hesap değişikliği yapmaz:** Abonelikleri, üyelikleri veya izinleri değiştirmez.
+4. **Renderer kapsamı:** Yeni veya alışılmadık kart türleri desteklenmeyebilir.
+5. **Dil farklılığı:** Rozet ifadesi arayüz diline veya YouTube değişikliklerine göre farklılaşabilir.
+6. **Dinamik içerik:** Sonradan eklenen kartların gözlemlenip işlenmesi gerekir.
+7. **Yalnızca görsel filtreleme:** Kartı gizlemek videoyu YouTube'dan kaldırmaz veya kullanılabilirliğini değiştirmez.
+
+## Sorun Giderme
+
+**Katıla özel kartlar görünmeye devam ediyor**
+
+- Userscript'in etkin olduğunu doğrulayın.
+- Sayfayı yenileyin.
+- Kartta görünür bir Katıla özel rozeti olup olmadığını kontrol edin.
+- YouTube'un rozet metnini veya renderer yapısını değiştirip değiştirmediğini inceleyin.
+
+**Normal bir video gizleniyor**
+
+Script tanınan rozet metnine ve erişilebilirlik etiketlerine dayanır. Kartın görünür etiketini kontrol edin ve sayfa türü ile ilgili konsol ayrıntılarını bildirin.
+
+**Kaydırdıktan sonra filtreleme duruyor**
+
+YouTube dinamik renderer veya sayfa kapsayıcısını değiştirmiş olabilir. MutationObserver'ın değişiklikleri almaya devam ettiğini ve yeni kart türünün kapsandığını doğrulayın.
+
+## Geliştirme ve Bakım
+
+Scripti güncellerken:
+
+- Masaüstü ve mobil renderer listelerini gerçek kaynakla eş zamanlı tutun.
+- Geniş metin eşleştirmesi yerine açık rozet eşleştirmesini tercih edin.
+- Yalnızca hedeflenen kartın gizlendiğini doğrulayın.
+- YouTube arayüzü değiştiğinde yerelleştirilmiş rozet metinlerini yeniden kontrol edin.
+- Kart gizleme ile üyelik erişimini aşma arasındaki ayrımı açık tutun.
+- Renderer kapsamı veya eşleştirme kuralları değiştiğinde bu belgeyi güncelleyin.
+
+## Doğrulama Durumu
+
+Bu belge mevcut kaynak meta verilerini ve algılama yaklaşımını açıklar. Her YouTube kart renderer'ının, dilin veya sayfa türünün canlı ortamda test edildiği iddiasında bulunmaz.
+
+## Sürüm Geçmişi
+
+| Sürüm | Açıklama |
+|---|---|
+| 1.0.0 | Masaüstü/mobil kart algılama ve dinamik Katıla özel filtreleme içeren ilk belgelenmiş sürüm. |
+
+## Lisans ve Atıf
+
+**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
+
+## Proje Bağlantıları
+
+- [Userscript kaynak kodu](./efem360-YouTube-Hide-Members-Only-Videos.js)
+- [efem360 GitHub profili](https://github.com/efem360)
+- [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
+- [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
+
+</div>
