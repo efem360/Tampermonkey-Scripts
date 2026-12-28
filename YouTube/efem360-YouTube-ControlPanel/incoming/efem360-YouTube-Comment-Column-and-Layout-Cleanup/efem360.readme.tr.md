@@ -1,30 +1,184 @@
-# YouTube Yorum Sütunu ve Temizlik Düzeni
+<div align="center">
 
-**Betik:** `efem360-YouTube-Comment-Column-and-Layout-Cleanup.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Yorum Sütunu ve Düzen Temizliği
 
-## Hangi sorunu çözer?
+### Yorumları Videonun Yanına Taşıma ve İzleme Sayfasını Sadeleştirme
 
-Yorumların video ve öneri sütunundan ayrı konumlanması yorumları takip etmeyi zorlaştırır.
+**Masaüstü izleme sayfasında yorum alanını video sütunu ile öneriler arasına taşıyan; seçili tanıtım ve yardımcı arayüz öğelerini gizleyen userscript.**
 
-## Platformda tam olarak neyi değiştirir?
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Comment-Column-and-Layout-Cleanup.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0-2563EB?style=for-the-badge)](../../../../LICENSE)
 
-Yorumları video ile öneri sütunu arasına taşır; tanıtım, kart ipucu ve topluluk gönderisi öğelerini gizler.
+**Geliştiren Kemal Kalender · efem360**
 
-## Nasıl çalışır?
+</div>
 
-YouTube izleme sayfasının DOM/CSS düzenini değiştirir; yorum konteynerini yeniden konumlandırır ve hedeflenen arayüz öğelerini gizler.
+---
 
-## Nasıl kullanılır?
+## Genel Bakış
 
-Bir YouTube video sayfasını açın. Yorum sütunu düzeni ve temizlik otomatik uygulanır; panel veya kısayol yoktur.
+YouTube masaüstü izleme sayfasında yorumlar normalde ana video içeriğinin altında yer alır. İzleyici videoyu ve önerileri görünür tutarken yorumları okumak istediğinde bu yerleşim önemli miktarda kaydırma gerektirebilir.
 
-## Kapsam ve sınırlamalar
+efem360 YouTube Yorum Sütunu ve Düzen Temizliği, masaüstü izleme sayfasının düzenini değiştirerek yorum alanını ana video sütunu ile öneri sütunu arasındaki alana taşır.
 
-Masaüstü izleme sayfası DOM'una bağlıdır. Mobil görünümde veya YouTube arayüzü değiştiğinde aynı düzen oluşmayabilir.
+Stil sayfası ayrıca görsel kalabalığı azaltmak için seçili tanıtım, kart ipucu, topluluk gönderisi ve öneri filtresi öğelerini gizler.
 
-## Kurulum ve güncelleme
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Comment-Column-and-Layout-Cleanup.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
 
-[Kaynak dosyası](./efem360-YouTube-Comment-Column-and-Layout-Cleanup.js)
+## Arşiv Kaynak Kopyası
+
+Bu dizin, Comment Column and Layout Cleanup userscript'inin YouTube ControlPanel kaynak koleksiyonundaki kopyasını korur. Bağımsız olarak sürdürülen scriptin ana konumu kendi proje klasörüdür. Bu kopya kaynak karşılaştırması ve ControlPanel entegrasyon çalışmaları için saklanır.
+
+## Temel Özellikler
+
+- Yorum alanını videonun yanındaki ayrı bir sütuna taşır.
+- Ana video ve öneri sütunlarını ayrı düzen alanları olarak korur.
+- Yorum sütununu 380px olarak tanımlar.
+- Sağ öneri sütununu 350px olarak tanımlar.
+- Sütun aralığını 24px olarak belirler.
+- Çok sütunlu düzeni en az 830px ekran genişliğinde uygular.
+- Seçili tanıtım ve yardımcı kart öğelerini gizler.
+- Seçili topluluk gönderisi ve öneri filtresi öğelerini gizler.
+- Video veya yorum verisini değiştirmek yerine CSS düzen kuralları kullanır.
+
+## Düzen Boyutları
+
+Kaynak kodu şu CSS özel değişkenlerini tanımlar:
+
+| Özellik | Değer |
+|---|---|
+| `--comment-column-width` | `380px` |
+| `--right-column-width` | `350px` |
+| `--column-spacing` | `24px` |
+| Düzen eşiği | `830px` |
+
+Yapılandırılmış eşik değerinin altında masaüstü çok sütun kuralları aynı şekilde uygulanmaz. Sonuç YouTube'un duyarlı düzenine bağlıdır.
+
+## Sayfa Alanları
+
+### Ana Video Sütunu
+
+Ana sütun video oynatıcıyı ve ilişkili meta verileri korur. Stil sayfası, ana içeriğin yorum ve öneri alanlarının yanında yer alabilmesi için genişlik sınırlarını düzenler.
+
+### Yorum Sütunu
+
+Yorum kapsayıcısı ek sütuna taşınır. Amaç, yorum bölümünü tüm video alanının altına indirmeden yorumların okunabilmesidir.
+
+### Öneri Sütunu
+
+Sağ taraftaki öneri alanı ayrı genişlik sınırını korur. Genişliği ve aralığı yorum sütunuyla birlikte düzenlenir.
+
+### Arayüz Temizliği
+
+Stil sayfası hedeflenen kart ipuçları ve topluluk gönderisi alanları dâhil seçili tanıtım ve yardımcı öğeleri gizler. Kesin öğe listesi mevcut CSS seçicilerinde tanımlıdır.
+
+## Çalışma Şekli
+
+1. Userscript `document-start` zamanında başlar.
+2. Sütun genişlikleri ve aralıkları için CSS özel değişkenlerini tanımlar.
+3. İzleme sayfasındaki ana ve video altı düzen kapsayıcılarını düzenler.
+4. Yapılandırılmış ekran eşiğinde çok sütun kurallarını uygular.
+5. Yorum alanını taşır ve seçili arayüz öğelerini CSS ile gizler.
+
+Script yorumları getirmez, yorum metinlerini yeniden yazmaz ve öneri verilerini değiştirmez.
+
+## Kurulum
+
+1. Bir userscript yöneticisi kurup etkinleştirin.
+2. Aşağıdaki kaynak dosyasını açın.
+3. Userscript'i yöneticinize ekleyin.
+4. YouTube üzerinde etkinleştirin.
+5. Masaüstü video izleme sayfası açın.
+
+[Userscript kaynak kodunu aç / kur](./efem360-YouTube-Comment-Column-and-Layout-Cleanup.js)
+
+## Meta Veriler ve Çalışma Ortamı
+
+| Meta veri | Değer |
+|---|---|
+| Site eşleşmeleri | `www.youtube.com` ve eşleşen alt alan adı deseni |
+| Sürüm | `1.0.0` |
+| Çalıştırma zamanı | `document-start` |
+| İzinler | `none` |
+| Harici API | Yok |
+| Kalıcı depolama | Yok |
+| Lisans | GPL-3.0 |
+
+## Gizlilik ve Veri İşleme
+
+- Hesap bilgisi toplanmaz.
+- Yorum veya öneri verisi iletilmez.
+- Harici servisle iletişim kurulmaz.
+- Stil sayfası tarafından ağ isteği başlatılmaz.
+- Mevcut sayfa öğelerinin sunumu ve konumu değiştirilir.
+
+## Uyumluluk
+
+Userscript YouTube masaüstü izleme sayfası için tasarlanmıştır. Çok sütunlu düzen en az 830px ekran genişliğini hedefler.
+
+YouTube'un mevcut `#columns`, `#primary`, `#below`, yorum ve öneri yapılarına bağlıdır. Mobil düzenler ve gömülü oynatıcılar bu stil sayfasının hedefi değildir.
+
+## Sınırlamalar
+
+1. **Masaüstü düzeni:** Amaçlanan çok sütunlu deneyim masaüstü izleme sayfaları içindir.
+2. **Eşik:** Ana sütun kuralları 830px ve üzerindeki genişliklerde uygulanır.
+3. **DOM bağımlılığı:** YouTube izleme sayfası kapsayıcılarını değiştirebilir.
+4. **CSS etkileşimi:** Diğer eklentiler veya özel stiller aynı düzen özelliklerini geçersiz kılabilir.
+5. **Duyarlı davranış:** Dar pencerelerde bütün sütunlar için yeterli alan bulunmayabilir.
+6. **Yalnızca görsel:** Script yorum veya öneri verilerini değiştirmez.
+7. **Gizlenen içerik:** Bazı tanıtım veya topluluk öğeleri YouTube'dan silinmez, yalnızca gizlenir.
+
+## Sorun Giderme
+
+**Yorumlar videonun altında kalıyor**
+
+- Userscript'in etkin olduğunu doğrulayın.
+- İzleme sayfasını yenileyin.
+- Ekran genişliğinin en az 830px olduğunu kontrol edin.
+- YouTube'un yorum kapsayıcısını veya izleme sütunu kimliklerini değiştirip değiştirmediğini inceleyin.
+
+**Sütunlar üst üste biniyor**
+
+Düzen kullanılabilir ekran genişliğine ve tanımlı 380px/350px sütun boyutlarına bağlıdır. Diğer özel stiller de sonucu etkileyebilir.
+
+**Tanıtım öğeleri görünmeye devam ediyor**
+
+Temizlik yalnızca mevcut CSS seçicilerinin eşleştiği öğelere uygulanır. Yeni YouTube renderer'ı ek seçici gerektirebilir.
+
+## Geliştirme ve Bakım
+
+Stil sayfasını güncellerken:
+
+- Üç genişlik/aralık değişkenini düzen kurallarıyla eş zamanlı tutun.
+- Düzen yeniden tasarlanmadıkça minimum ekran eşiğini koruyun.
+- Temel oynatıcı kontrollerini veya erişilebilirlik öğelerini gizlemeyin.
+- YouTube izleme sayfası değişikliklerinden sonra yorum kapsayıcısının konumunu yeniden kontrol edin.
+- Gizlenen arayüz öğelerinin listesini seçiciler değiştiğinde güncelleyin.
+
+## Doğrulama Durumu
+
+Bu belge mevcut CSS kaynağını ve meta verileri açıklar. Her ekran boyutunda, tarayıcıda veya YouTube izleme sayfası varyantında canlı test yapıldığı iddiasında bulunmaz.
+
+## Sürüm Geçmişi
+
+| Sürüm | Açıklama |
+|---|---|
+| 1.0.0 | İlk belgelenmiş masaüstü yorum sütunu düzeni ve seçili arayüz temizliği. |
+
+## Lisans ve Atıf
+
+**Kemal Kalender (efem360)** tarafından GPL-3.0 lisansı kapsamında geliştirilmiştir. Dağıtım koşulları için depo lisansını inceleyin.
+
+## Proje Bağlantıları
+
+- [Userscript kaynak kodu](./efem360-YouTube-Comment-Column-and-Layout-Cleanup.js)
+- [efem360 GitHub profili](https://github.com/efem360)
+- [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
+- [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
+
+</div>
