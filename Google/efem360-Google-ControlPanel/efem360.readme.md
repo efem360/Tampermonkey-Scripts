@@ -13,14 +13,14 @@ Designed to simplify complex search workflows, efem360 Google Control Panel brin
 <br>
 
 [![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel)
-[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-Google-ControlPanel/LICENSE)
+[![Version](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/efem360-Google-ControlPanel/LICENSE)
 [![Languages](https://img.shields.io/badge/Languages-130%2B-DC2626?style=for-the-badge)](#language-system)
 [![Platform](https://img.shields.io/badge/Platform-Google%20Search-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://www.google.com/)
 
 <br>
 
-[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Release History](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Module Guide](#modules)
+[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel) · [Release History](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel) · [Module Guide](#modules)
 
 <br>
 
@@ -118,7 +118,7 @@ The selected interface language is saved and can be changed from the panel's lan
 
 ---
 
-[Installation Guide](#installation) · [Features](#features) · [Privacy](#privacy) · [Releases](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel)
+[Installation Guide](#installation) · [Features](#features) · [Privacy](#privacy) · [Releases](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel)
 
 ---
 
@@ -201,7 +201,7 @@ Tampermonkey can check for new versions through the update URL.
 
 Version history and published releases:
 
-https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel
+https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel
 
 ---
 
@@ -1128,8 +1128,8 @@ See the `LICENSE` file in the project repository for details.
 
 | Resource | Link |
 |---|---|
-| GitHub Repository | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel |
-| Releases | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel |
+| GitHub Repository | https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel |
+| Releases | https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel |
 | Userscript | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js |
 | Tampermonkey | https://www.tampermonkey.net/ |
 
