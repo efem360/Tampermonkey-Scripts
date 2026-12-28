@@ -28,7 +28,7 @@ Bu bağımsız 2.3.1 sürümüdür. Eski bir sürümdür ve aynı sayfa arayüz�
 
 ## Sürüm durumu ve sürüme özgü notlar
 
-<badge>archived snapshot</badge>
+**Status:** archived snapshot
 
 Bu arşivlenmiş 2.3.1 derlemesi Gökkuşağı Teması ve Animasyonlar modülünü ekleyerek paneli 19 modüle çıkardı. Sürüm karşılaştırması ve geri dönüş amacıyla korunur.
 
