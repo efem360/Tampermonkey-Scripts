@@ -2,25 +2,48 @@
 
 # ✦ efem360 YouTube Age Restriction Bypass
 
-### Alternative Playback Flow for Restricted YouTube Videos
-
 **A userscript that attempts an alternative playback route for selected age-restricted or warning-gated YouTube videos.**
 
-[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-Age-Restriction-Bypass.js)
-[![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
+[![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
+[![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
+[![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Age-Restriction-Bypass.js)
+[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-**Maintained by Kemal Kalender · efem360**
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Age_Restriction_Bypass/efem360-YouTube-Age-Restriction-Bypass.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
 
-[Türkçe](./efem360.readme.tr.md)
-
-[Installation](#guide-installation) · [Troubleshooting](#guide-troubleshooting)
+**Kemal Kalender · efem360**
 
 </div>
 
 ---
 
-## Overview
+## 📖 Table of contents
+
+- [1. About the project](#guide-project)
+- [2. Features](#guide-features)
+- [3. Supported pages and requirements](#guide-requirements)
+- [4. Installation and updates](#guide-installation)
+- [5. Usage and configuration](#guide-usage)
+- [6. Architecture and source reference](#guide-implementation)
+  - [How It Works at a High Level](#chapter-implementation-1)
+  - [Metadata and Runtime](#chapter-implementation-2)
+  - [Source-Level Technical Reference](#chapter-implementation-3)
+- [7. Permissions, data and privacy](#guide-privacy)
+- [8. Compatibility and limitations](#guide-limits)
+- [9. Troubleshooting](#guide-troubleshooting)
+- [10. Verification scenarios](#guide-verification)
+- [11. Maintenance and version history](#guide-maintenance)
+- [12. License and project links](#guide-license)
+
+---
+
+<a id="guide-project"></a>
+
+## 🔎 1. About the project
+
+<a id="chapter-project-1"></a>
+
+### Overview
 
 YouTube may apply age checks or warning screens to selected videos. This userscript attempts to use an alternative playback flow when it detects a supported restricted-video context.
 
@@ -28,7 +51,44 @@ The source is a transpiled userscript adaptation of the external Simple YouTube 
 
 This is not an official YouTube feature. It does not guarantee that every restricted video can be played, and it does not change the user's age, account status, location, or entitlement.
 
-## Supported Website Contexts
+
+---
+
+<a id="guide-features"></a>
+
+## ✨ 2. Features
+
+<a id="chapter-features-1"></a>
+
+### Main Behavior
+
+- Detects supported age-restricted or warning-gated playback contexts.
+- Attempts an alternative playback route when applicable.
+- Includes logic intended to operate across standard YouTube, mobile YouTube, YouTube Music and embedded-player hostnames.
+- Uses page-context injection logic for compatibility with userscript sandbox restrictions.
+- Stores selected preference/state values in localStorage, according to the current project documentation.
+
+The exact result depends on the current source implementation, the availability of the alternative route, and YouTube's server-side checks.
+
+
+---
+
+<a id="guide-requirements"></a>
+
+## 🖥️ 3. Supported pages and requirements
+
+| Requirement | Value in the source header |
+|---|---|
+| Page matches | `https://www.youtube.com/*`, `https://www.youtube-nocookie.com/*`, `https://m.youtube.com/*`, `https://music.youtube.com/*` |
+| Excluded pages | none declared |
+| Startup phase | `document-start` |
+| Requested grants | `none` |
+
+This script requests no privileged GM APIs. The manager still needs to honor its matching and startup rules.
+
+<a id="chapter-requirements-1"></a>
+
+### Supported Website Contexts
 
 The metadata includes:
 
@@ -39,17 +99,40 @@ The metadata includes:
 
 The script runs at `document-start` so its request and player hooks can be installed before the page completes initialization.
 
-## Main Behavior
 
-- Detects supported age-restricted or warning-gated playback contexts.
-- Attempts an alternative playback route when applicable.
-- Includes logic intended to operate across standard YouTube, mobile YouTube, YouTube Music and embedded-player hostnames.
-- Uses page-context injection logic for compatibility with userscript sandbox restrictions.
-- Stores selected preference/state values in localStorage, according to the current project documentation.
+---
 
-The exact result depends on the current source implementation, the availability of the alternative route, and YouTube's server-side checks.
+<a id="guide-installation"></a>
 
-## How It Works at a High Level
+## 📥 4. Installation and updates
+
+1. Enable a userscript manager that supports the grants in the script header.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Age_Restriction_Bypass/efem360-YouTube-Age-Restriction-Bypass.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `1.0.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+4. Reload a matching page and try the [usage scenario](#guide-usage).
+
+To browse the code on GitHub first, open the [source file](./efem360-YouTube-Age-Restriction-Bypass.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+
+
+---
+
+<a id="guide-usage"></a>
+
+## 🎛️ 5. Usage and configuration
+
+1. Compare playback of a video already available to your account.
+2. **Expected result.** Check ordinary playback on a supported page and review the declared external hosts.
+
+
+---
+
+<a id="guide-implementation"></a>
+
+## 🏗️ 6. Architecture and source reference
+
+<a id="chapter-implementation-1"></a>
+
+### How It Works at a High Level
 
 1. The userscript starts early on a matching YouTube host.
 2. It checks whether it is executing in the page context or an isolated userscript context.
@@ -60,19 +143,9 @@ The exact result depends on the current source implementation, the availability 
 
 The script does not itself host video files.
 
-<a id="guide-installation"></a>
+<a id="chapter-implementation-2"></a>
 
-## Installation
-
-1. Install and enable a userscript manager.
-2. Open the source file below.
-3. Add the userscript to your manager.
-4. Review the source and any external request behavior before enabling it.
-5. Open a supported YouTube video page.
-
-[Install / open the userscript source](./efem360-YouTube-Age-Restriction-Bypass.js)
-
-## Metadata and Runtime
+### Metadata and Runtime
 
 | Metadata | Value |
 |---|---|
@@ -85,77 +158,11 @@ The script does not itself host video files.
 
 The userscript metadata does not declare GM API grants. The source includes page-context injection logic.
 
-## External Requests and Privacy
+<a id="chapter-implementation-3"></a>
 
-The source uses alternative playback infrastructure rather than relying exclusively on YouTube's standard playback route.
+### Source-Level Technical Reference
 
-This has privacy and trust implications:
-
-- Video identifiers and request metadata may be sent to third-party infrastructure as part of the alternative playback flow.
-- A third-party proxy is not controlled by the efem360 project.
-- The proxy may be unavailable, change its behavior, or stop supporting the current request format.
-- The userscript does not provide a guarantee about the third party's retention or processing practices.
-
-Review the current source and the destinations it contacts before installation. Do not assume that all playback requests remain within YouTube.
-
-## Limitations and Compatibility
-
-1. **No guaranteed access:** The alternative route may fail for some videos.
-2. **Service dependency:** The script depends on external infrastructure and its availability.
-3. **YouTube changes:** Player APIs, request formats, authentication checks and host behavior can change.
-4. **Account and region restrictions:** The script cannot guarantee that account, region, rights-holder or server-side restrictions will be bypassed.
-5. **Browser compatibility:** Page-context injection and media playback behavior can vary by browser and userscript manager.
-6. **Privacy trade-off:** Alternative playback may disclose video identifiers or request details to third-party services.
-7. **No video hosting:** The script does not host or permanently store video files.
-8. **Terms and local law:** Users are responsible for understanding the applicable platform terms and local legal requirements.
-
-<a id="guide-troubleshooting"></a>
-
-## Troubleshooting
-
-**The video still shows an age or warning screen**
-
-- Confirm that the script is enabled on the current host.
-- Reload the page after enabling it.
-- Check whether the alternative playback service is available.
-- Review the browser console for request or injection errors.
-
-**Playback starts but fails later**
-
-The alternative route may have changed or may not support the current video. YouTube can also change its playback response format.
-
-**The script has no effect on an embedded video**
-
-Confirm that the embedded page uses one of the hostnames declared in the metadata. Some embeds or third-party wrappers may not match.
-
-## Security and Maintenance Notes
-
-Because this script interacts with playback requests and uses alternative infrastructure:
-
-- Review all external destinations before enabling a new version.
-- Do not add unrelated permissions.
-- Keep third-party dependency disclosures current.
-- Recheck the page-context injection path after browser/userscript-manager updates.
-- Do not claim guaranteed playback or universal compatibility.
-- Update this document when the external route or persistence behavior changes.
-
-## Verification Status
-
-This document describes the current source metadata and high-level behavior. It does not claim that the alternative playback route has been tested against every restricted video, browser, account, or region.
-
-## Version History
-
-| Version | Notes |
-|---|---|
-| 1.0.0 | Initial efem360 userscript adaptation documented for supported YouTube hostnames. |
-
-## Upstream Attribution
-
-The source comments identify the underlying implementation as a transpiled version of [Simple YouTube Age Restriction Bypass](https://github.com/zerodytrash/Simple-YouTube-Age-Restriction-Bypass). Review that project's license and notices alongside this repository's licensing information.
-
-## Source-Level Technical Reference
-
-### Userscript Metadata
+#### Userscript Metadata
 
 This table describes the outer header read by the userscript manager during installation.
 
@@ -175,20 +182,20 @@ This table describes the outer header read by the userscript manager during inst
 | Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Age_Restriction_Bypass/efem360-YouTube-Age-Restriction-Bypass.js` |
 | Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Age_Restriction_Bypass/efem360-YouTube-Age-Restriction-Bypass.js` |
 
-### Browser APIs and DOM Integration
+#### Browser APIs and DOM Integration
 
 APIs found in source: `XMLHttpRequest`, `setInterval`, `setTimeout`, `localStorage/sessionStorage`
 
 Example selectors found in source: `:scope > div`, `:scope > *`, `.notification-action-response-text`
 
-### Storage, Network, and Dependencies
+#### Storage, Network, and Dependencies
 
 Literal storage keys: No literal-key storage call found.
 
 No additional `@connect` permission is declared.
 No `@require` dependency is declared.
 
-### Manual Verification and Maintenance
+#### Manual Verification and Maintenance
 
 1. Check initialization and the primary feature on a matching page.
 2. If DOM observation is used, test dynamic content and SPA navigation.
@@ -199,7 +206,150 @@ No `@require` dependency is declared.
 
 This section is based on source inspection; it is not a claim that live browser tests were performed.
 
-## Project Links
+
+---
+
+<a id="guide-privacy"></a>
+
+## 🔐 7. Permissions, data and privacy
+
+| Header declaration | Value |
+|---|---|
+| Cross-origin permission, `@connect` | not declared |
+| Loaded dependency, `@require` | not declared |
+
+These rows describe declarations read by the userscript manager. Review ordinary site requests and the script’s page-context behavior separately.
+
+<a id="chapter-privacy-1"></a>
+
+### External Requests and Privacy
+
+The source uses alternative playback infrastructure rather than relying exclusively on YouTube's standard playback route.
+
+This has privacy and trust implications:
+
+- Video identifiers and request metadata may be sent to third-party infrastructure as part of the alternative playback flow.
+- A third-party proxy is not controlled by the efem360 project.
+- The proxy may be unavailable, change its behavior, or stop supporting the current request format.
+- The userscript does not provide a guarantee about the third party's retention or processing practices.
+
+Review the current source and the destinations it contacts before installation. Do not assume that all playback requests remain within YouTube.
+
+
+---
+
+<a id="guide-limits"></a>
+
+## ⚠️ 8. Compatibility and limitations
+
+<a id="chapter-limits-1"></a>
+
+### Limitations and Compatibility
+
+1. **No guaranteed access:** The alternative route may fail for some videos.
+2. **Service dependency:** The script depends on external infrastructure and its availability.
+3. **YouTube changes:** Player APIs, request formats, authentication checks and host behavior can change.
+4. **Account and region restrictions:** The script cannot guarantee that account, region, rights-holder or server-side restrictions will be bypassed.
+5. **Browser compatibility:** Page-context injection and media playback behavior can vary by browser and userscript manager.
+6. **Privacy trade-off:** Alternative playback may disclose video identifiers or request details to third-party services.
+7. **No video hosting:** The script does not host or permanently store video files.
+8. **Terms and local law:** Users are responsible for understanding the applicable platform terms and local legal requirements.
+
+
+---
+
+<a id="guide-troubleshooting"></a>
+
+## 🧰 9. Troubleshooting
+
+If the feature is missing, check the [page match](#guide-requirements) and confirm the script is enabled. Reload the same page with overlapping scripts temporarily disabled.
+
+<a id="chapter-troubleshooting-1"></a>
+
+### Troubleshooting
+
+**The video still shows an age or warning screen**
+
+- Confirm that the script is enabled on the current host.
+- Reload the page after enabling it.
+- Check whether the alternative playback service is available.
+- Review the browser console for request or injection errors.
+
+**Playback starts but fails later**
+
+The alternative route may have changed or may not support the current video. YouTube can also change its playback response format.
+
+**The script has no effect on an embedded video**
+
+Confirm that the embedded page uses one of the hostnames declared in the metadata. Some embeds or third-party wrappers may not match.
+
+
+---
+
+<a id="guide-verification"></a>
+
+## ✅ 10. Verification scenarios
+
+| Scenario | Manual check |
+|---|---|
+| First use | Compare playback of a video already available to your account. Check ordinary playback on a supported page and review the declared external hosts. |
+| Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
+| Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
+
+This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+
+<a id="chapter-verification-1"></a>
+
+### Verification Status
+
+This document describes the current source metadata and high-level behavior. It does not claim that the alternative playback route has been tested against every restricted video, browser, account, or region.
+
+
+---
+
+<a id="guide-maintenance"></a>
+
+## 🛠️ 11. Maintenance and version history
+
+<a id="chapter-maintenance-1"></a>
+
+### Security and Maintenance Notes
+
+Because this script interacts with playback requests and uses alternative infrastructure:
+
+- Review all external destinations before enabling a new version.
+- Do not add unrelated permissions.
+- Keep third-party dependency disclosures current.
+- Recheck the page-context injection path after browser/userscript-manager updates.
+- Do not claim guaranteed playback or universal compatibility.
+- Update this document when the external route or persistence behavior changes.
+
+<a id="chapter-maintenance-2"></a>
+
+### Version History
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | Initial efem360 userscript adaptation documented for supported YouTube hostnames. |
+
+
+---
+
+<a id="guide-license"></a>
+
+## 📄 12. License and project links
+
+[License file](../../LICENSE) · [Source code](./efem360-YouTube-Age-Restriction-Bypass.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+
+<a id="chapter-license-1"></a>
+
+### Upstream Attribution
+
+The source comments identify the underlying implementation as a transpiled version of [Simple YouTube Age Restriction Bypass](https://github.com/zerodytrash/Simple-YouTube-Age-Restriction-Bypass). Review that project's license and notices alongside this repository's licensing information.
+
+<a id="chapter-license-2"></a>
+
+### Project Links
 
 - [Userscript source](./efem360-YouTube-Age-Restriction-Bypass.js)
 - [efem360 GitHub profile](https://github.com/efem360)

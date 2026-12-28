@@ -28,11 +28,12 @@
 
 **A browser userscript designed to assist with LinkedIn public-profile viewing during the access periods and conditions permitted by LinkedIn.**
 
+[Install userscript](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/LinkedIn-External-Viewer/LinkedIn-External-Viewer.js) ·
 [Installation](#section-9-installation) ·
 [Features](#section-3-core-features) ·
 [Architecture](#section-5-system-architecture) ·
 [Limitations](#section-25-known-limitations) ·
-[Source Code](https://github.com/efem360/Tampermonkey-Scripts/tree/main/LinkedIn/LinkedIn-External-Viewer)
+[Source Code](./LinkedIn-External-Viewer.js)
 
 [Türkçe](./efem360.readme.tr.md)
 
@@ -236,7 +237,7 @@ The userscript operates inside the LinkedIn page context and coordinates navigat
 
 ```mermaid
 flowchart TD
-    A["LinkedIn Page"] --> B["Tampermonkey Userscript"]
+    A["LinkedIn Page"] --> B["Userscript"]
     B --> C["URL and Authwall Detection"]
     B --> D["Navigation Hooks"]
     B --> E["Network Hooks"]
@@ -287,7 +288,7 @@ MutationObserver watches dynamic page changes. The callback schedules the cleanu
 | Technology | Purpose |
 |---|---|
 | JavaScript | Main userscript language |
-| Tampermonkey | Userscript installation and execution |
+| Userscript manager | Installation and execution |
 | Browser DOM API | Reading and modifying page elements |
 | History API | Intercepting selected SPA navigation |
 | Location API | Handling selected navigation destinations |
@@ -303,9 +304,9 @@ MutationObserver watches dynamic page changes. The callback schedules the cleanu
 
 The project is written in native JavaScript and uses browser-provided APIs.
 
-## 6.2. Tampermonkey
+## 6.2. Userscript manager
 
-Tampermonkey manages the userscript installation, matching rules, execution, and update checks.
+The manager handles installation, matching rules, execution and update checks. Verify page-context behavior separately when using a different manager.
 
 ## 6.3. Browser APIs
 
@@ -327,15 +328,15 @@ The userscript does not require a package manager, build step, remote JavaScript
 |---|---|
 | Operating system | Windows, macOS, Linux, or another supported browser platform |
 | Browser | A current browser supported by Tampermonkey |
-| Userscript manager | Tampermonkey |
+| Userscript manager | A manager that supports the header and page execution context |
 | Website | LinkedIn |
 | Internet connection | Required to access LinkedIn |
 | JavaScript | Enabled in the browser |
 
 ## Recommended Environment
 
-- A current Chromium-based browser or another browser supported by Tampermonkey.
-- The latest stable Tampermonkey release.
+- A current browser supported by your userscript manager.
+- The latest stable release of a compatible userscript manager.
 - A current LinkedIn web interface.
 - Automatic userscript updates enabled.
 
@@ -383,9 +384,9 @@ It contains:
 - Company and school name extraction.
 - DOM observation and periodic authentication-wall checks.
 
-## 8.2. `README.md`
+## 8.2. Guides
 
-The project documentation, installation instructions, architecture notes, limitations, and version information.
+The [English guide](./efem360.readme.md) and [Turkish guide](./efem360.readme.tr.md) cover installation, architecture, limitations and version information.
 
 ## 8.3. `LICENSE`
 
@@ -399,33 +400,24 @@ The project license is GNU General Public License version 3.0.
 
 ## 9.1. Install a Supported Browser
 
-Use a browser supported by Tampermonkey.
+Use a current browser supported by your userscript manager.
 
-## 9.2. Install Tampermonkey
+## 9.2. Install a userscript manager
 
-Official website:
-
-https://www.tampermonkey.net/
-
-Install the extension from the official browser extension store or the Tampermonkey website.
+Install a compatible userscript manager from your browser’s official extension store. Tampermonkey is one option. Check matching, startup timing and the page execution context separately if you use Violentmonkey or Greasemonkey.
 
 ## 9.3. Open the Userscript Source
 
-Use the raw GitHub source:
-
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/LinkedIn-External-Viewer/LinkedIn-External-Viewer.js
+[Open the raw installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/LinkedIn/LinkedIn-External-Viewer/LinkedIn-External-Viewer.js). If you open the [source file on GitHub](./LinkedIn-External-Viewer.js) first, choose **Raw** to reach the same URL.
 
 ## 9.4. Install the Script
 
-1. Open the raw userscript URL.
-2. Tampermonkey should recognize the userscript.
-3. Review the displayed script information.
-4. Select **Install**.
-5. Confirm that the script appears in the Tampermonkey dashboard.
+1. Review version `6.6.0`, the LinkedIn URL matches and `@grant none` in the installer.
+2. Confirm installation. If your browser displays plain text, use the same raw URL in your manager’s install-from-URL or import option.
 
 ## 9.5. Verify Installation
 
-Open the Tampermonkey dashboard and check that **LinkedIN Dışarıdan Görüntüleme** is listed and enabled.
+Open your manager’s dashboard and check that **LinkedIN Dışarıdan Görüntüleme** is listed and enabled.
 
 The installed version should be:
 
@@ -435,7 +427,7 @@ The installed version should be:
 
 ## 9.6. Update an Existing Installation
 
-If the script is already installed, use Tampermonkey's update check or open the raw source and install the updated version.
+If the script is already installed, use your manager’s update check or open the raw source and install the updated version.
 
 The userscript metadata includes `@updateURL` and `@downloadURL` entries for update discovery and download.
 
@@ -1350,4 +1342,4 @@ No `@require` dependency is declared in metadata.
 6. Confirm that the script does not run on excluded URLs.
 7. Re-check the selectors and metadata when the target website changes its interface.
 
-This section is a source-derived technical reference; it is not a claim that live browser tests were performed.
+This section describes the source. The installation file was verified during this documentation revision. Live LinkedIn features were not tested.

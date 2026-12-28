@@ -2,25 +2,50 @@
 
 # ✦ efem360 Instagram Video Scrub Bar
 
-### Custom Seeking, Buffer Progress and Playback-Speed Controls
-
 **A video-control userscript for Instagram feed and Reels videos, adding a draggable timeline, time feedback, speed selection and keyboard seeking.**
 
-[![Platform](https://img.shields.io/badge/Platform-Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/)
-[![Version](https://img.shields.io/badge/Version-2.1.11?style=for-the-badge)](./efem360-Instagram-Video-Scrub-Bar.js)
-[![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
+[![Platform: Instagram](https://img.shields.io/badge/Platform-Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](#guide-requirements)
+[![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
+[![Version 2.1.11](https://img.shields.io/badge/Version-2.1.11-2563EB?style=for-the-badge)](./efem360-Instagram-Video-Scrub-Bar.js)
+[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-**Developed by Kemal Kalender · efem360**
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
 
-[Türkçe](./efem360.readme.tr.md)
-
-[Main Features](#guide-features) · [Installation](#guide-installation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+**Kemal Kalender · efem360**
 
 </div>
 
 ---
 
-## Overview
+## 📖 Table of contents
+
+- [1. About the project](#guide-project)
+- [2. Features](#guide-features)
+- [3. Supported pages and requirements](#guide-requirements)
+- [4. Installation and updates](#guide-installation)
+- [5. Usage and configuration](#guide-usage)
+- [6. Architecture and source reference](#guide-implementation)
+  - [Playback Controls](#chapter-implementation-1)
+  - [Video Discovery and Lifecycle](#chapter-implementation-2)
+  - [Interaction Handling](#chapter-implementation-3)
+  - [Metadata and Runtime](#chapter-implementation-4)
+  - [Source-Level Technical Reference](#chapter-implementation-5)
+- [7. Permissions, data and privacy](#guide-privacy)
+- [8. Compatibility and limitations](#guide-limits)
+- [9. Troubleshooting](#guide-troubleshooting)
+- [10. Verification scenarios](#guide-verification)
+- [11. Maintenance and version history](#guide-maintenance)
+- [12. License and project links](#guide-license)
+
+---
+
+<a id="guide-project"></a>
+
+## 🔎 1. About the project
+
+<a id="chapter-project-1"></a>
+
+### Overview
 
 Instagram's native video interface does not always provide the seeking precision or playback-speed controls users want across feed and Reels playback.
 
@@ -28,9 +53,16 @@ efem360 Instagram Video Scrub Bar attaches a custom control bar to eligible vide
 
 The script modifies the browser-side video controls. It does not download videos, change account settings, or send media to an external service.
 
+
+---
+
 <a id="guide-features"></a>
 
-## Main Features
+## ✨ 2. Features
+
+<a id="chapter-features-1"></a>
+
+### Main Features
 
 - Adds a custom seek bar below supported Instagram videos.
 - Supports pointer-based seeking by dragging or clicking the timeline.
@@ -44,19 +76,68 @@ The script modifies the browser-side video controls. It does not download videos
 - Avoids binding the same video more than once.
 - Uses animation-frame scheduling to update visual progress efficiently.
 
-## Playback Controls
 
-### Timeline Seeking
+---
+
+<a id="guide-requirements"></a>
+
+## 🖥️ 3. Supported pages and requirements
+
+| Requirement | Value in the source header |
+|---|---|
+| Page matches | `https://www.instagram.com/*`, `https://instagram.com/*` |
+| Excluded pages | none declared |
+| Startup phase | `document-start` |
+| Requested grants | `unsafeWindow`, `GM_addStyle` |
+
+With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager supports the exact API names requested by the header.
+
+
+---
+
+<a id="guide-installation"></a>
+
+## 📥 4. Installation and updates
+
+1. Enable a userscript manager that supports the grants in the script header.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `2.1.11`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+4. Reload a matching page and try the [usage scenario](#guide-usage).
+
+To browse the code on GitHub first, open the [source file](./efem360-Instagram-Video-Scrub-Bar.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+
+
+---
+
+<a id="guide-usage"></a>
+
+## 🎛️ 5. Usage and configuration
+
+1. Open a Reel, drag the timeline and select a playback speed.
+2. **Expected result.** The video seeks and plays at the chosen speed.
+
+
+---
+
+<a id="guide-implementation"></a>
+
+## 🏗️ 6. Architecture and source reference
+
+<a id="chapter-implementation-1"></a>
+
+### Playback Controls
+
+#### Timeline Seeking
 
 The custom timeline represents the video's duration. Pointer interaction selects a target position and updates the video playback time.
 
 The tooltip displays the target time and total duration while the user interacts with the timeline.
 
-### Buffered Progress
+#### Buffered Progress
 
 The bar distinguishes the portion of the video that has been buffered from the current playback position. This is a visual representation of the media element's available buffered ranges.
 
-### Playback Speed
+#### Playback Speed
 
 The speed menu offers the following rates:
 
@@ -71,7 +152,7 @@ The speed menu offers the following rates:
 
 The selected rate is applied to the relevant video element through its playback-rate property.
 
-### Keyboard Seeking
+#### Keyboard Seeking
 
 The script supports two-second seek steps for the active video:
 
@@ -82,7 +163,9 @@ The script supports two-second seek steps for the active video:
 
 Keyboard seeking is intended for use when a text-entry field is not focused, so normal text editing is not disrupted.
 
-## Video Discovery and Lifecycle
+<a id="chapter-implementation-2"></a>
+
+### Video Discovery and Lifecycle
 
 Instagram dynamically creates and replaces video elements as users scroll and navigate.
 
@@ -96,25 +179,17 @@ The script uses several mechanisms to keep controls attached:
 
 The control bar is associated with the relevant video/container rather than being a separate global player.
 
-## Interaction Handling
+<a id="chapter-implementation-3"></a>
+
+### Interaction Handling
 
 The script uses pointer interaction for the custom timeline and handles events in a way intended to prevent Instagram's native video controls from consuming the same interaction.
 
 The active-video reference is used for keyboard seeking. When the page changes or a video is replaced, the script's discovery and binding logic must identify the current eligible element.
 
-<a id="guide-installation"></a>
+<a id="chapter-implementation-4"></a>
 
-## Installation
-
-1. Install and enable a userscript manager.
-2. Open the JavaScript source file below.
-3. Add it to your userscript manager.
-4. Reload Instagram.
-5. Open a feed, Explore, Reels, profile, or post page containing a supported video.
-
-[Install / open the userscript source](./efem360-Instagram-Video-Scrub-Bar.js)
-
-## Metadata and Runtime
+### Metadata and Runtime
 
 | Metadata | Value |
 |---|---|
@@ -126,7 +201,86 @@ The active-video reference is used for keyboard seeking. When the page changes o
 | External API | None declared |
 | Persistent user settings | None documented |
 
-## Permissions and Page Context
+<a id="chapter-implementation-5"></a>
+
+### Source-Level Technical Reference
+
+#### Userscript Metadata
+
+This table describes the outer header read by the userscript manager during installation.
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 Instagram Sürükleme Çubuğu` |
+| Version | `2.1.11` |
+| Matched URLs | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-start` |
+| Grants | `unsafeWindow`<br>`GM_addStyle` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | `@noframes` |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Video_Scrub_Bar` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js` |
+
+#### Browser APIs Used in the Source
+
+- `MutationObserver`
+- `requestAnimationFrame`
+- `setInterval`
+- `setTimeout`
+- `unsafeWindow`
+
+This list records API usage found in the source file; it does not guarantee that every API path is exercised on every page state.
+
+#### DOM Integration Points
+
+- `article`
+- `video`
+- `.ib-yt-bar`
+- `.ib-yt-host`
+- `.ib-yt-rate-menu.open`
+
+Selectors depend on the website's current interface. Re-check these integration points if the site changes its DOM or accessibility attributes.
+
+#### Storage and Data Flow
+
+No userscript/localStorage operation with a literal key was found in the source scan.
+
+No additional `@connect` permission is declared. This alone does not make a claim about ordinary requests to the page's own origin.
+No `@require` dependency is declared in metadata.
+
+#### Manual Verification and Maintenance
+
+1. Enable the userscript on a matching page and inspect its initialization behavior.
+2. Verify the primary feature against an actual target element.
+3. If the source uses `MutationObserver`, verify that it reacts after dynamic content or SPA navigation.
+4. If the source uses storage APIs, verify whether settings persist after reload.
+5. If `@connect` or `@require` is declared, separately verify availability of the external resource.
+6. Confirm that the script does not run on excluded URLs.
+7. Re-check the selectors and metadata when the target website changes its interface.
+
+This section is a source-derived technical reference; it is not a claim that live browser tests were performed.
+
+
+---
+
+<a id="guide-privacy"></a>
+
+## 🔐 7. Permissions, data and privacy
+
+| Header declaration | Value |
+|---|---|
+| Cross-origin permission, `@connect` | not declared |
+| Loaded dependency, `@require` | not declared |
+
+These rows describe declarations read by the userscript manager. Review ordinary site requests and the script’s page-context behavior separately.
+
+<a id="chapter-privacy-1"></a>
+
+### Permissions and Page Context
 
 The script declares `unsafeWindow` for page-context access and `GM_addStyle` for stylesheet injection.
 
@@ -134,7 +288,9 @@ The page-context reference is used to coordinate with Instagram's browser-side e
 
 The script does not declare cross-origin request, download, clipboard, or userscript storage grants.
 
-## Privacy and Data Handling
+<a id="chapter-privacy-2"></a>
+
+### Privacy and Data Handling
 
 - No account registration or project backend is defined.
 - No external translation, analytics, or media service is used.
@@ -144,15 +300,24 @@ The script does not declare cross-origin request, download, clipboard, or usersc
 
 Instagram's own media delivery and data processing remain outside the scope of this userscript.
 
-## Compatibility
+
+---
+
+<a id="guide-limits"></a>
+
+## ⚠️ 8. Compatibility and limitations
+
+<a id="chapter-limits-1"></a>
+
+### Compatibility
 
 The metadata matches the Instagram web domains and excludes frames. The source targets feed and Reels video experiences and their dynamically generated page elements.
 
 The implementation depends on Instagram's current video containers, page routes, and DOM structure. Changes to those structures may affect where the control bar appears or whether a video is recognized.
 
-<a id="guide-limits"></a>
+<a id="chapter-limits-2"></a>
 
-## Limitations
+### Limitations
 
 1. **DOM dependency:** Instagram can change video wrappers and element placement.
 2. **Video availability:** A control can only be attached after an eligible video element is present.
@@ -162,9 +327,18 @@ The implementation depends on Instagram's current video containers, page routes,
 6. **Dynamic page behavior:** Route changes and lazy-loaded videos require the discovery logic to run successfully.
 7. **No external playback engine:** The script controls Instagram's existing HTML video elements; it does not replace the player.
 
+
+---
+
 <a id="guide-troubleshooting"></a>
 
-## Troubleshooting
+## 🧰 9. Troubleshooting
+
+If the feature is missing, check the [page match](#guide-requirements) and confirm the script is enabled. Reload the same page with overlapping scripts temporarily disabled.
+
+<a id="chapter-troubleshooting-1"></a>
+
+### Troubleshooting
 
 **The control bar is missing**
 
@@ -190,7 +364,37 @@ The implementation depends on Instagram's current video containers, page routes,
 
 The available rates are applied to the browser's video element. Some media or browser states may constrain playback-rate changes.
 
-## Development and Maintenance
+
+---
+
+<a id="guide-verification"></a>
+
+## ✅ 10. Verification scenarios
+
+| Scenario | Manual check |
+|---|---|
+| First use | Open a Reel, drag the timeline and select a playback speed. The video seeks and plays at the chosen speed. |
+| Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
+| Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
+
+This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+
+<a id="chapter-verification-1"></a>
+
+### Verification Status
+
+This document reflects the source metadata and documented implementation. It does not claim live browser verification for every Instagram route, video type, or browser.
+
+
+---
+
+<a id="guide-maintenance"></a>
+
+## 🛠️ 11. Maintenance and version history
+
+<a id="chapter-maintenance-1"></a>
+
+### Development and Maintenance
 
 When updating the script:
 
@@ -201,82 +405,32 @@ When updating the script:
 - Confirm that keyboard handling respects editable fields.
 - Update route coverage and lifecycle documentation when navigation logic changes.
 
-## Verification Status
+<a id="chapter-maintenance-2"></a>
 
-This document reflects the source metadata and documented implementation. It does not claim live browser verification for every Instagram route, video type, or browser.
-
-## Version History
+### Version History
 
 | Version | Notes |
 |---|---|
 | 2.1.11 | Current documented version with custom seeking, time/buffer display, six playback rates, keyboard seek steps and dynamic video discovery. |
 
-## License and Attribution
+
+---
+
+<a id="guide-license"></a>
+
+## 📄 12. License and project links
+
+[License file](../../LICENSE) · [Source code](./efem360-Instagram-Video-Scrub-Bar.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+
+<a id="chapter-license-1"></a>
+
+### License and Attribution
 
 Developed by **Kemal Kalender (efem360)**. See the repository license and userscript metadata for distribution terms.
 
-## Source-Level Technical Reference
+<a id="chapter-license-2"></a>
 
-### Userscript Metadata
-
-This table describes the outer header read by the userscript manager during installation.
-
-| Field | Source value |
-|---|---|
-| Script name | `efem360 Instagram Sürükleme Çubuğu` |
-| Version | `2.1.11` |
-| Matched URLs | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
-| Excluded URLs | Not declared |
-| Execution stage | `document-start` |
-| Grants | `unsafeWindow`<br>`GM_addStyle` |
-| External connection permissions | Not declared |
-| External dependencies | Not declared |
-| Frame scope | `@noframes` |
-| Injection context | Not declared |
-| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Video_Scrub_Bar` |
-| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js` |
-| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js` |
-
-### Browser APIs Used in the Source
-
-- `MutationObserver`
-- `requestAnimationFrame`
-- `setInterval`
-- `setTimeout`
-- `unsafeWindow`
-
-This list records API usage found in the source file; it does not guarantee that every API path is exercised on every page state.
-
-### DOM Integration Points
-
-- `article`
-- `video`
-- `.ib-yt-bar`
-- `.ib-yt-host`
-- `.ib-yt-rate-menu.open`
-
-Selectors depend on the website's current interface. Re-check these integration points if the site changes its DOM or accessibility attributes.
-
-### Storage and Data Flow
-
-No userscript/localStorage operation with a literal key was found in the source scan.
-
-No additional `@connect` permission is declared. This alone does not make a claim about ordinary requests to the page's own origin.
-No `@require` dependency is declared in metadata.
-
-### Manual Verification and Maintenance
-
-1. Enable the userscript on a matching page and inspect its initialization behavior.
-2. Verify the primary feature against an actual target element.
-3. If the source uses `MutationObserver`, verify that it reacts after dynamic content or SPA navigation.
-4. If the source uses storage APIs, verify whether settings persist after reload.
-5. If `@connect` or `@require` is declared, separately verify availability of the external resource.
-6. Confirm that the script does not run on excluded URLs.
-7. Re-check the selectors and metadata when the target website changes its interface.
-
-This section is a source-derived technical reference; it is not a claim that live browser tests were performed.
-
-## Project Links
+### Project Links
 
 - [Userscript source](./efem360-Instagram-Video-Scrub-Bar.js)
 - [efem360 GitHub profile](https://github.com/efem360)

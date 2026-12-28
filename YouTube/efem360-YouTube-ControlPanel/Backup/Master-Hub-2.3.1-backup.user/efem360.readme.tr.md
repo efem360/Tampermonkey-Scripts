@@ -2,25 +2,52 @@
 
 # ✦ efem360 YouTube Kontrol Merkezi · Master Hub 2.3.1
 
-### Bağımsız YouTube Yardımcı Modülleri İçin Merkezi Panel
-
 **Entegre YouTube yardımcı özelliklerini tek panel üzerinden yöneten; modül durumlarını saklayan, dinamik sayfa değişikliklerini işleyen ve Return YouTube Dislike entegrasyonu içeren bağımsız userscript.**
 
-[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Sürüm](https://img.shields.io/badge/Sürüm-2.3.1-2563EB?style=for-the-badge)](./Master-Hub-2.3.1-backup.user.js)
-[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0-2563EB?style=for-the-badge)](../../../../LICENSE)
+[![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
+[![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
+[![Sürüm 2.3.1](https://img.shields.io/badge/Version-2.3.1-2563EB?style=for-the-badge)](./Master-Hub-2.3.1-backup.user.js)
+[![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Arşiv](https://img.shields.io/badge/Status-Ar%C5%9Fiv-B45309?style=for-the-badge)](#guide-project)
 
-**Geliştiren Kemal Kalender · efem360**
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.3.1-backup.user/Master-Hub-2.3.1-backup.user.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
 
-[English](./efem360.readme.md)
-
-[Temel Özellikler](#guide-features) · [Kurulum](#guide-installation) · [Sınırlamalar](#guide-limits) · [Sorun Giderme](#guide-troubleshooting)
+**Kemal Kalender · efem360**
 
 </div>
 
 ---
 
-## Genel Bakış
+## 📖 İçindekiler
+
+- [1. Proje hakkında](#guide-project)
+- [2. Özellikler](#guide-features)
+- [3. Desteklenen sayfalar ve gereksinimler](#guide-requirements)
+- [4. Kurulum ve güncelleme](#guide-installation)
+- [5. Kullanım ve ayarlar](#guide-usage)
+- [6. Mimari ve kaynak kod başvurusu](#guide-implementation)
+  - [Merkezi Panel](#chapter-implementation-1)
+  - [Modül Durumu ve Depolama](#chapter-implementation-2)
+  - [Dinamik Sayfa ve Gezinme Yönetimi](#chapter-implementation-3)
+  - [Return YouTube Dislike Entegrasyonu](#chapter-implementation-4)
+  - [Meta Veriler ve Çalışma Ortamı](#chapter-implementation-5)
+  - [Kaynak Kod Düzeyinde Teknik Başvuru](#chapter-implementation-6)
+- [7. İzinler, veri ve gizlilik](#guide-privacy)
+- [8. Uyumluluk ve sınırlamalar](#guide-limits)
+- [9. Sorun giderme](#guide-troubleshooting)
+- [10. Doğrulama senaryoları](#guide-verification)
+- [11. Bakım ve sürüm geçmişi](#guide-maintenance)
+- [12. Lisans ve proje bağlantıları](#guide-license)
+
+---
+
+<a id="guide-project"></a>
+
+## 🔎 1. Proje hakkında
+
+<a id="chapter-project-1"></a>
+
+### Genel Bakış
 
 YouTube yardımcı scriptleri çoğu zaman ayrı kurulum, yapılandırma ve bakım gerektirir. Master Hub 2.3.1, entegre yardımcı modülleri tek bir merkezi panel altında toplar.
 
@@ -28,9 +55,9 @@ Panel, kullanıcının mevcut modülleri açıp kapatmasına ve modül yapıland
 
 Bu bağımsız 2.3.1 sürümüdür. Eski bir sürümdür ve aynı sayfa arayüzünü veya depolama anahtarlarını kullanan başka bir Master Hub sürümüyle birlikte çalıştırılmamalıdır.
 
+<a id="chapter-project-2"></a>
 
-
-## Sürüm durumu ve sürüme özgü notlar
+### Sürüm durumu ve sürüme özgü notlar
 
 **Status:** archived snapshot
 
@@ -40,9 +67,16 @@ Gökkuşağı Teması 19. modül (13. paketlenmiş modül) olarak eklendi; Point
 
 Bu dosya belirli bir sürümün anlık görüntüsüdür. Başka bir Master Hub sürümünün yerine geçen dosya olarak değerlendirilmemelidir.
 
+
+---
+
 <a id="guide-features"></a>
 
-## Temel Özellikler
+## ✨ 2. Özellikler
+
+<a id="chapter-features-1"></a>
+
+### Temel Özellikler
 
 - Entegre YouTube yardımcı modülleri için merkezi panel.
 - Modül bazında aç/kapat durumu.
@@ -56,7 +90,70 @@ Bu dosya belirli bir sürümün anlık görüntüsüdür. Başka bir Master Hub 
 
 Kesin modül listesi ve ayarlar 2.3.1 kaynak dosyasında tanımlıdır.
 
-## Merkezi Panel
+
+---
+
+<a id="guide-requirements"></a>
+
+## 🖥️ 3. Desteklenen sayfalar ve gereksinimler
+
+| Gereksinim | Kaynak başlığındaki değer |
+|---|---|
+| Sayfa eşleşmeleri | `https://www.youtube.com/*`, `https://m.youtube.com/*`, `https://music.youtube.com/*`, `https://studio.youtube.com/*` |
+| Hariç tutulan sayfalar | `*://*.youtube.com/embed/*`, `*://*.youtube.com/live_chat*` |
+| Başlatma aşaması | `document-start` |
+| İstenen izinler | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_registerMenuCommand`, `GM_notification`, `GM_xmlhttpRequest`, `GM_addValueChangeListener`, `GM_info`, `unsafeWindow`, `GM.xmlHttpRequest` |
+
+Tampermonkey, Violentmonkey veya Greasemonkey kullanıyorsan yöneticinin başlıkta istenen API adlarını desteklediğini kontrol et. Başlıkta eski biçimde GM API’leri bulunuyor. Yalnızca modern GM API’lerini sunan yöneticilerde uyarlama gerekebilir.
+
+
+---
+
+<a id="guide-installation"></a>
+
+## 📥 4. Kurulum ve güncelleme
+
+Arşiv kopyasını yalnızca bu sürümü incelemek veya yeniden üretmek için ayrı bir test profilinde kullan.
+
+1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
+2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.3.1-backup.user/Master-Hub-2.3.1-backup.user.js). Bu bağlantı doğrudan ham dosyayı açar.
+3. Yönetici kurulum ekranını gösterirse adı, `2.3.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
+
+GitHub’da önce incelemek için [kaynak dosyasına](./Master-Hub-2.3.1-backup.user.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+
+<a id="chapter-installation-1"></a>
+
+### Kurulum
+
+1. Tanımlı GM API'lerini destekleyen bir userscript yöneticisi kurup etkinleştirin.
+2. Aşağıdaki kaynak dosyasını açın.
+3. Userscript'i yöneticinize ekleyin.
+4. YouTube'u yenileyin.
+5. Master Hub panelini açıp kullanılabilir modülleri yapılandırın.
+
+[Userscript kaynak kodunu aç / kur](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.3.1-backup.user/Master-Hub-2.3.1-backup.user.js)
+
+
+---
+
+<a id="guide-usage"></a>
+
+## 🎛️ 5. Kullanım ve ayarlar
+
+1. Arşivdeki Master Hub’ı ayrı test profilinde aç ve bir modülün durumunu değiştir.
+2. **Beklenen sonuç.** Görünür etkiyi ve sayfa yenilenince durumun korunup korunmadığını kontrol et.
+
+
+---
+
+<a id="guide-implementation"></a>
+
+## 🏗️ 6. Mimari ve kaynak kod başvurusu
+
+<a id="chapter-implementation-1"></a>
+
+### Merkezi Panel
 
 Panel, entegre modüllerin yönetimi için ana giriş noktasıdır.
 
@@ -64,7 +161,9 @@ Bir modül, o modül için ayrı bir userscript kurmadan etkinleştirilebilir ve
 
 Panelin görünümü ve modül kullanılabilirliği geçerli kaynak yapılandırmasına ve YouTube sayfa bağlamına bağlıdır.
 
-## Modül Durumu ve Depolama
+<a id="chapter-implementation-2"></a>
+
+### Modül Durumu ve Depolama
 
 Kaynak kodu modül durumlarını ve tercihleri saklamak için userscript yöneticisi depolamasını kullanır.
 
@@ -75,7 +174,9 @@ Tanımlı depolama API'leri:
 
 Bu depolama userscript yöneticisi profiliyle ilişkilidir. efem360 bulut hesabı veya cihazlar arası eşitleme hizmeti değildir.
 
-## Dinamik Sayfa ve Gezinme Yönetimi
+<a id="chapter-implementation-3"></a>
+
+### Dinamik Sayfa ve Gezinme Yönetimi
 
 YouTube tek sayfa uygulamasıdır. Videolar ve sayfa bölümleri arasında tam belge yenilemesi olmadan gezinilebilir.
 
@@ -83,7 +184,9 @@ Master Hub 2.3.1 ilgili DOM değişikliklerini gözlemler ve entegre modüllerin
 
 Başka bir Master Hub sürümü veya aynı arayüzü değiştiren başka bir script etkinse yinelenen çalıştırma ve eski sayfa öğeleri sorun oluşturabilir.
 
-## Return YouTube Dislike Entegrasyonu
+<a id="chapter-implementation-4"></a>
+
+### Return YouTube Dislike Entegrasyonu
 
 Kaynak kodu şu bağlantıyı tanımlar:
 
@@ -93,19 +196,9 @@ Bu servis bağımsız beğenmeme bilgisi sağlar. Dönen değerler resmî YouTub
 
 Script sayfa işlemleri için YouTube bağlantısı da tanımlar. Kurulumdan önce kaynak kodundaki güncel istek yollarını ve izinleri inceleyin.
 
-<a id="guide-installation"></a>
+<a id="chapter-implementation-5"></a>
 
-## Kurulum
-
-1. Tanımlı GM API'lerini destekleyen bir userscript yöneticisi kurup etkinleştirin.
-2. Aşağıdaki kaynak dosyasını açın.
-3. Userscript'i yöneticinize ekleyin.
-4. YouTube'u yenileyin.
-5. Master Hub panelini açıp kullanılabilir modülleri yapılandırın.
-
-[Userscript kaynak kodunu aç / kur](./Master-Hub-2.3.1-backup.user.js)
-
-## Meta Veriler ve Çalışma Ortamı
+### Meta Veriler ve Çalışma Ortamı
 
 | Meta veri | Değer |
 |---|---|
@@ -118,13 +211,79 @@ Script sayfa işlemleri için YouTube bağlantısı da tanımlar. Kurulumdan ön
 | Kalıcı depolama | Userscript yöneticisi depolaması |
 | Lisans | MIT |
 
-## Trusted Types Notu
+<a id="chapter-implementation-6"></a>
+
+### Kaynak Kod Düzeyinde Teknik Başvuru
+
+#### Userscript Meta Verileri
+
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `YouTube Kontrol Merkezi • Master Hub` |
+| Sürüm | `2.3.1` |
+| Eşleşen adresler | `https://www.youtube.com/*`<br>`https://m.youtube.com/*`<br>`https://music.youtube.com/*`<br>`https://studio.youtube.com/*` |
+| Hariç tutulan adresler | `*://*.youtube.com/embed/*`<br>`*://*.youtube.com/live_chat*` |
+| Çalıştırma aşaması | `document-start` |
+| İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM_addValueChangeListener`<br>`GM_info`<br>`unsafeWindow`<br>`GM.xmlHttpRequest` |
+| Harici bağlantı izinleri | `returnyoutubedislikeapi.com`<br>`youtube.com`<br>`gist.github.com`<br>`gist.githubusercontent.com` |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.3.1-backup.user` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.3.1-backup.user/Master-Hub-2.3.1-backup.user.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.3.1-backup.user/Master-Hub-2.3.1-backup.user.js` |
+
+#### Tarayıcı API'leri ve DOM Entegrasyonu
+
+Kaynakta görülen API'ler: `MutationObserver`, `fetch`, `XMLHttpRequest`, `requestAnimationFrame`, `setInterval`, `setTimeout`, `GM storage APIs`, `local/session storage`, `IndexedDB`, `cookies`, `unsafeWindow`, `Trusted Types`
+
+Kaynakta tanımlanan örnek DOM seçicileri: `#autoLikerMarker`, `.ytp-progress-bar`, `video`, `#al-percent`, `#al-percent-val`, `#al-save`, `#al-debug`, `#al-reset`
+
+#### Depolama, Ağ ve Bağımlılıklar
+
+Kaynakta sabit anahtarla kullanılan depolama adları: `autoLiker_percent`, `autoLiker_debug`, `autoLiker_liked`, `blacklist_pro_data`, `savedwhites_pro`, `timer_pro`, `hidecomments_pro`, `enablepause_pro`, `hideshorts_pro`, `showbuttons_pro`, `shorts_gecikme`, `yt_subs_only_mode`, `yt_subs_db_v3`, `yt_subs_list`, `yt_auto_sync`, `yt_sync_return_url`, `slopout_`
+
+Kurulumda verilen ağ izinleri yukarıdaki tabloda listelenir.
+Meta veride `@require` bağımlılığı tanımlanmamıştır.
+
+#### Manuel Doğrulama ve Bakım
+
+1. Eşleşen sayfada başlangıç ve ana özelliği kontrol edin.
+2. DOM gözlemi varsa dinamik içerik ve SPA gezinmesini test edin.
+3. Depolama varsa ayarların yeniden yüklemeden sonra korunduğunu doğrulayın.
+4. Harici izin veya bağımlılık varsa erişilebilirliğini kontrol edin.
+5. Hariç tutulan URL'lerde scriptin çalışmadığını doğrulayın.
+6. Site güncellemelerinde meta verileri ve seçicileri yeniden inceleyin.
+
+Bu bölüm kaynak kodu incelemesine dayanır; canlı tarayıcı testi yapıldığı anlamına gelmez.
+
+
+---
+
+<a id="guide-privacy"></a>
+
+## 🔐 7. İzinler, veri ve gizlilik
+
+| Başlık bildirimi | Değer |
+|---|---|
+| Harici bağlantı izni, `@connect` | `returnyoutubedislikeapi.com`, `youtube.com`, `gist.github.com`, `gist.githubusercontent.com` |
+| Yüklenen bağımlılık, `@require` | belirtilmemiş |
+
+Bu satırlar userscript yöneticisinin okuduğu başlığı özetler. Sitenin normal istekleri ve betiğin sayfa bağlamında yaptığı işlemler ayrıca değerlendirilir.
+
+<a id="chapter-privacy-1"></a>
+
+### Trusted Types Notu
 
 Kaynak kodu, tarayıcı Trusted Types desteği sunduğunda ve varsayılan politika bulunmadığında geçişe izin veren bir varsayılan Trusted Types politikası oluşturur.
 
 Bu, kaynağın uyumluluk davranışıdır; her modülün zorunlu bir parçası değildir. Geçişe izin veren bir politika sayfanın Trusted Types koruma düzeyini etkileyebilir. Sıkı Trusted Types korumasına dayanan ortamlarda scripti etkinleştirmeden önce bu kodu inceleyin.
 
-## Gizlilik ve Harici İletişim
+<a id="chapter-privacy-2"></a>
+
+### Gizlilik ve Harici İletişim
 
 - Modül durumları ve tercihler userscript yöneticisi üzerinden saklanır.
 - Script beğenmeme verisi özelliği için Return YouTube Dislike servisiyle iletişim kurar.
@@ -135,15 +294,24 @@ Bu, kaynağın uyumluluk davranışıdır; her modülün zorunlu bir parçası d
 
 Scripti etkinleştirmeden önce mevcut kaynak kodunu ve bağlanılan alanları inceleyin. Bütün veri işlemlerinin yerel gerçekleştiğini varsaymayın.
 
-## Uyumluluk
+
+---
+
+<a id="guide-limits"></a>
+
+## ⚠️ 8. Uyumluluk ve sınırlamalar
+
+<a id="chapter-limits-1"></a>
+
+### Uyumluluk
 
 Script YouTube masaüstü ve mobil web sayfalarını hedefler. Gömülü oynatıcı ve canlı sohbet rotaları hariç tutulur.
 
 YouTube'un mevcut DOM yapısına, oynatıcı kontrollerine, gezinme yaşam döngüsüne ve Return YouTube Dislike kullanılabilirliğine bağlıdır.
 
-<a id="guide-limits"></a>
+<a id="chapter-limits-2"></a>
 
-## Sınırlamalar
+### Sınırlamalar
 
 1. **Eski sürüm:** 2.3.1, Master Hub'ın en yeni nesli değildir.
 2. **Sürüm çakışmaları:** Başka bir Master Hub sürümüyle birlikte çalıştırılması yinelenen panel, olay dinleyicisi veya ortak depolama çakışmalarına neden olabilir.
@@ -153,9 +321,18 @@ YouTube'un mevcut DOM yapısına, oynatıcı kontrollerine, gezinme yaşam döng
 6. **Trusted Types:** Geçiş politikası sıkı güvenlik ortamlarında incelenmelidir.
 7. **Modül kapsamı:** Yalnızca bu 2.3.1 kaynak dosyasında bulunan modüller kullanılabilir.
 
+
+---
+
 <a id="guide-troubleshooting"></a>
 
-## Sorun Giderme
+## 🧰 9. Sorun giderme
+
+Özellik görünmüyorsa önce adresin [sayfa eşleşmesine](#guide-requirements) uyduğunu ve betiğin yöneticide etkin olduğunu doğrula. Ardından aynı sayfayı benzer işlevli betikler geçici olarak devre dışıyken yeniden yükle.
+
+<a id="chapter-troubleshooting-1"></a>
+
+### Sorun Giderme
 
 **Panel görünmüyor**
 
@@ -176,7 +353,37 @@ YouTube'un mevcut DOM yapısına, oynatıcı kontrollerine, gezinme yaşam döng
 - Tanımlı API alanına ait ağ hatalarını inceleyin.
 - Serviste her video için tahmin bulunmayabileceğini unutmayın.
 
-## Geliştirme ve Bakım
+
+---
+
+<a id="guide-verification"></a>
+
+## ✅ 10. Doğrulama senaryoları
+
+| Senaryo | Elle kontrol |
+|---|---|
+| İlk kullanım | Arşivdeki Master Hub’ı ayrı test profilinde aç ve bir modülün durumunu değiştir. Görünür etkiyi ve sayfa yenilenince durumun korunup korunmadığını kontrol et. |
+| Yenileme ve gezinme | Aynı senaryoyu sayfayı yeniledikten ve site içinde başka bir sayfadan döndükten sonra tekrarla. |
+| Betik etkisini ayırt etme | Yöneticiden betiği devre dışı bırak, sayfayı yenile ve aynı senaryoyu tekrar dene. |
+
+Bu tablo manuel kontrol adımlarını gösterir. Bu belgenin yeniden düzenlenmesi sırasında canlı site veya farklı yöneticilerde işlev testi yapılmadı.
+
+<a id="chapter-verification-1"></a>
+
+### Doğrulama Durumu
+
+Bu belge 2.3.1 kaynak meta verilerini ve belgelenen mimariyi açıklar. Her modülün, YouTube sayfa türünün veya Return YouTube Dislike yanıtının canlı test edildiği iddiasında bulunmaz.
+
+
+---
+
+<a id="guide-maintenance"></a>
+
+## 🛠️ 11. Bakım ve sürüm geçmişi
+
+<a id="chapter-maintenance-1"></a>
+
+### Geliştirme ve Bakım
 
 Bu sürümü güncellerken:
 
@@ -188,67 +395,32 @@ Bu sürümü güncellerken:
 - Trusted Types davranışını modül mantığından ayrı inceleyin.
 - Modül ayarları veya entegrasyonlar değiştiğinde bu belgeyi güncelleyin.
 
-## Doğrulama Durumu
+<a id="chapter-maintenance-2"></a>
 
-Bu belge 2.3.1 kaynak meta verilerini ve belgelenen mimariyi açıklar. Her modülün, YouTube sayfa türünün veya Return YouTube Dislike yanıtının canlı test edildiği iddiasında bulunmaz.
-
-## Sürüm Geçmişi
+### Sürüm Geçmişi
 
 | Sürüm | Açıklama |
 |---|---|
 | 2.3.1 | Gökkuşağı Teması 19. modül (13. paketlenmiş modül) olarak eklendi; Pointer Events/AbortController tabanlı panel sürükleme, azaltılmış hareket desteği, hata güvenli temizleme ve daha güvenli erken bildirimler getirildi. Paketlenmiş modüllerin tümü yerinde temizleme geri çağrısı sunmadığından aç/kapat işlemi sayfayı yenileyebiliyordu. |
 
-## Lisans ve Atıf
+
+---
+
+<a id="guide-license"></a>
+
+## 📄 12. Lisans ve proje bağlantıları
+
+[Lisans belgesi](../../LICENSE) · [Kaynak kod](./Master-Hub-2.3.1-backup.user.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+
+<a id="chapter-license-1"></a>
+
+### Lisans ve Atıf
 
 **Kemal Kalender (efem360)** tarafından userscript meta verilerinde belirtilen GPL-3.0 kapsamında geliştirilmiştir. Dağıtım koşulları için depo lisansını inceleyin.
 
-## Kaynak Kod Düzeyinde Teknik Başvuru
+<a id="chapter-license-2"></a>
 
-### Userscript Meta Verileri
-
-Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
-
-| Alan | Kaynak değeri |
-|---|---|
-| Script adı | `YouTube Kontrol Merkezi • Master Hub` |
-| Sürüm | `2.3.1` |
-| Eşleşen adresler | `https://www.youtube.com/*`<br>`https://m.youtube.com/*`<br>`https://music.youtube.com/*`<br>`https://studio.youtube.com/*` |
-| Hariç tutulan adresler | `*://*.youtube.com/embed/*`<br>`*://*.youtube.com/live_chat*` |
-| Çalıştırma aşaması | `document-start` |
-| İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM_addValueChangeListener`<br>`GM_info`<br>`unsafeWindow`<br>`GM.xmlHttpRequest` |
-| Harici bağlantı izinleri | `returnyoutubedislikeapi.com`<br>`youtube.com`<br>`gist.github.com`<br>`gist.githubusercontent.com` |
-| Harici bağımlılıklar | Belirtilmemiş |
-| Çerçeve kapsamı | Belirtilmemiş |
-| Enjeksiyon bağlamı | Belirtilmemiş |
-| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.3.1-backup.user` |
-| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.3.1-backup.user/Master-Hub-2.3.1-backup.user.js` |
-| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/Backup/Master-Hub-2.3.1-backup.user/Master-Hub-2.3.1-backup.user.js` |
-
-### Tarayıcı API'leri ve DOM Entegrasyonu
-
-Kaynakta görülen API'ler: `MutationObserver`, `fetch`, `XMLHttpRequest`, `requestAnimationFrame`, `setInterval`, `setTimeout`, `GM storage APIs`, `local/session storage`, `IndexedDB`, `cookies`, `unsafeWindow`, `Trusted Types`
-
-Kaynakta tanımlanan örnek DOM seçicileri: `#autoLikerMarker`, `.ytp-progress-bar`, `video`, `#al-percent`, `#al-percent-val`, `#al-save`, `#al-debug`, `#al-reset`
-
-### Depolama, Ağ ve Bağımlılıklar
-
-Kaynakta sabit anahtarla kullanılan depolama adları: `autoLiker_percent`, `autoLiker_debug`, `autoLiker_liked`, `blacklist_pro_data`, `savedwhites_pro`, `timer_pro`, `hidecomments_pro`, `enablepause_pro`, `hideshorts_pro`, `showbuttons_pro`, `shorts_gecikme`, `yt_subs_only_mode`, `yt_subs_db_v3`, `yt_subs_list`, `yt_auto_sync`, `yt_sync_return_url`, `slopout_`
-
-Kurulumda verilen ağ izinleri yukarıdaki tabloda listelenir.
-Meta veride `@require` bağımlılığı tanımlanmamıştır.
-
-### Manuel Doğrulama ve Bakım
-
-1. Eşleşen sayfada başlangıç ve ana özelliği kontrol edin.
-2. DOM gözlemi varsa dinamik içerik ve SPA gezinmesini test edin.
-3. Depolama varsa ayarların yeniden yüklemeden sonra korunduğunu doğrulayın.
-4. Harici izin veya bağımlılık varsa erişilebilirliğini kontrol edin.
-5. Hariç tutulan URL'lerde scriptin çalışmadığını doğrulayın.
-6. Site güncellemelerinde meta verileri ve seçicileri yeniden inceleyin.
-
-Bu bölüm kaynak kodu incelemesine dayanır; canlı tarayıcı testi yapıldığı anlamına gelmez.
-
-## Proje Bağlantıları
+### Proje Bağlantıları
 
 - [Userscript kaynak kodu](./Master-Hub-2.3.1-backup.user.js)
 - [efem360 GitHub profili](https://github.com/efem360)
