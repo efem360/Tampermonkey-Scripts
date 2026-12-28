@@ -417,6 +417,70 @@ See the `LICENSE` file in the project repository for details.
 
 <div align="center">
 
+## Source-Level Implementation Reference
+
+### Supported Gmail Pages
+
+The metadata targets `https://mail.google.com/mail/*` and excludes the `blank` and `help` routes. The userscript runs at `document-idle`, after Gmail has started constructing its page interface.
+
+### Date-Formatting Pipeline
+
+The implementation separates locale recognition from display formatting:
+
+1. It reads the visible date/time text and the associated title or accessibility label from the targeted Gmail elements.
+2. It normalizes localized digits and text so that date components can be compared consistently.
+3. It builds a month-name lookup using the locale catalogue and the browser's `Intl.DateTimeFormat` implementation.
+4. It recognizes supported month names and common numeric date arrangements.
+5. It identifies time values and localized AM/PM markers where they are present.
+6. It formats recognized values into the configured compact display form: `DD.MM.YY HH:MM`.
+7. It updates only the matching display element; it does not change the message's stored timestamp.
+
+### Dynamic Gmail Interface
+
+Gmail is a single-page application. Message rows and conversation details can be inserted or updated after the first page load. The script therefore performs an initial scan and uses a `MutationObserver` to process relevant content that appears later.
+
+The current source targets elements matching `span[title][aria-label]` and inspects the associated visible span. This is an implementation dependency on Gmail's current DOM and accessibility attributes, not a public Gmail API.
+
+### Runtime Metadata and Permissions
+
+| Metadata | Current source value |
+|---|---|
+| Version | `2.5.0` |
+| Match | `https://mail.google.com/mail/*` |
+| Excluded routes | `*/blank`, `*/help` |
+| Execution point | `document-idle` |
+| Userscript grants | `none` |
+| External `@connect` hosts | None declared |
+| Persistent userscript storage | None used by the date formatter |
+
+Because the script declares `@grant none`, it does not request a userscript-manager storage or network permission for its date-formatting operation.
+
+### Data Handling and Privacy
+
+Date text is interpreted in the browser and updated in the page DOM. The script does not need to send message contents or timestamps to a project-owned server, and it declares no external translation or date-conversion endpoint. Gmail itself remains responsible for retrieving and storing the underlying messages.
+
+### Compatibility Boundaries
+
+The output depends on the text Gmail exposes for each date element. A change to Gmail's localized wording, accessibility labels, title attributes, or message-row structure can prevent a date from being recognized. Unrecognized text should remain untouched rather than being forced into an incorrect date.
+
+### Manual Regression Checklist
+
+1. Open Gmail in Turkish and English.
+2. Check a message from today and a message from an earlier date.
+3. Check date strings containing localized month names.
+4. Check date strings using numeric month/day arrangements.
+5. Check both 12-hour and 24-hour time displays where Gmail provides them.
+6. Navigate between inbox, search results, and an open conversation.
+7. Confirm that newly rendered messages are formatted after navigation.
+8. Confirm that unrecognized or incomplete date text is not replaced with a fabricated value.
+9. Confirm that Gmail's message content and stored timestamps are unchanged.
+
+These are recommended regression checks; they are not a claim that every locale or Gmail layout has been tested live.
+
+### Maintenance Notes
+
+When changing the locale catalogue or parser, update the supported-language description and test month names, digit normalization, and AM/PM markers together. When Gmail changes its DOM, verify the target selector and the relationship between the title, accessibility label, and visible text before changing the parser.
+
 ## ✦ efem360
 
 **Small Improvements. Better Experiences.**
