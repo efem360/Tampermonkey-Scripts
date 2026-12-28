@@ -4,7 +4,7 @@
 // @version      36.19
 // @description  Abone olunan kanalları kanal kimliklerine göre takip eder ve YouTube arayüzündeki ilgili kanal bağlantılarını yeşil renkle vurgular.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Youtube_Abone_Kontrolu_yap
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Subscribed_Channel_Tracker
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js

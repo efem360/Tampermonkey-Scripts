@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  YouTube Music için yüzen kontrol paneli, tema seçenekleri, otomatik duraklatma engeli, reklam atlama, 5 bantlı ekolayzır, kesintisiz tekli tekrar ve Opus/IndexedDB önbellek desteği sunar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Music_Kontrol_Merkezi
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Music_Control_Center
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Music_Control_Center/efem360-YouTube-Music-Control-Center.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Music_Control_Center/efem360-YouTube-Music-Control-Center.js

@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  YouTube önerilerini yalnızca abone olunan kanallarla sınırlar, abonelikleri senkronize eder ve özel kanal filtreleri sunar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_onerilerini_yalnizca_abone_olunan_kanallarla_sinirlandirin
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Subscription_Only_Recommendations
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscription_Only_Recommendations/YouTube-Subscription-Only-Recommendations.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscription_Only_Recommendations/YouTube-Subscription-Only-Recommendations.js

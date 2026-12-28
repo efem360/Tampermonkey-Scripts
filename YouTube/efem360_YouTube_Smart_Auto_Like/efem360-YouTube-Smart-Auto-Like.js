@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  İzleme yüzdesi belirlenen seviyeye ulaştığında videoları otomatik olarak beğenir; hedef yüzdesini oynatıcı çubuğunda gösterir ve istatistik paneli sunar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Akilli_Otomatik_Begeni
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Smart_Auto_Like
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Smart_Auto_Like/efem360-YouTube-Smart-Auto-Like.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Smart_Auto_Like/efem360-YouTube-Smart-Auto-Like.js

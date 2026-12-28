@@ -4,7 +4,7 @@
 // @version      0.19
 // @description  YouTube izleme sayfasındaki Soru (Ask) panelini otomatik açar ve özet istemini gönderir. Kısayollar ve desteklenen özellikler betik içindeki açıklamalarda belirtilmiştir.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/Youtube_Otomatik_Soru_Sordur
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Auto_Summary_Prompt
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Auto_Summary_Prompt/YouTube-Auto-Summary-Prompt.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Auto_Summary_Prompt/YouTube-Auto-Summary-Prompt.js

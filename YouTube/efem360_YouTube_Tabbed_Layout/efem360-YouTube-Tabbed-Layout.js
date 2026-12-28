@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  Dış kaynak gerektirmeden YouTube videolarında açıklama, yorumlar ve önerilen videoları sağ panel sekmelerinde sunar ve durum penceresi sağlar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Sekmeli_Gorunum
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Tabbed_Layout
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js

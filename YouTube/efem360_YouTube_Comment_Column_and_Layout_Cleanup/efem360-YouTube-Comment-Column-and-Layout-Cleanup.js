@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  Yorum bölümünü video ile öneri sütunu arasına yerleştirerek eşzamanlı okuma sağlar; tanıtımları, kart ipuçlarını, topluluk gönderilerini ve öneri filtrelerini gizler.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Yorum_Sutunu_ve_Temizlik_Duzeni
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Comment_Column_and_Layout_Cleanup
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Comment_Column_and_Layout_Cleanup/efem360-YouTube-Comment-Column-and-Layout-Cleanup.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Comment_Column_and_Layout_Cleanup/efem360-YouTube-Comment-Column-and-Layout-Cleanup.js

@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  YouTube videolarında yorum sıralama, filtreleme, açılır yorum penceresi ve gelişmiş oynatıcı/arayüz kontrol eklentileri sunar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Gelismis-Kontrol-Paneli
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Advanced-Control-Panel
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Advanced-Control-Panel/efem360-YouTube-Advanced-Control-Panel.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Advanced-Control-Panel/efem360-YouTube-Advanced-Control-Panel.js

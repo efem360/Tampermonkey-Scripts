@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  YouTube videolarını ve Shorts içeriklerini "Yapay zeka ile oluşturuldu" (Made with AI) etiketine göre gizler, soluklaştırır veya yalnızca bu içerikleri gösterir.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Yapay_Zeka_Icerik_Filtresi
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_AI_Content_Filter
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_AI_Content_Filter/efem360-YouTube-AI-Content-Filter.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_AI_Content_Filter/efem360-YouTube-AI-Content-Filter.js
