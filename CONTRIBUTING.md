@@ -1,8 +1,8 @@
 # Contributing
 
-Thank you for considering a contribution to **efem360 Tampermonkey Scripts**.
+Thank you for considering a contribution to **efem360 Userscripts**.
 
-This repository is a maintained collection of independent userscripts. It is not one application with a single runtime, release cycle, or shared feature set. A contribution should therefore be scoped to the specific script or project it changes.
+This repository is a maintained collection of independent userscripts intended for use across different websites and online services. Scripts are not inherently tied to Tampermonkey; compatibility with Tampermonkey, Greasemonkey, Violentmonkey, or another manager depends on each script's APIs, metadata, and tested behavior. It is not one application with a single runtime, release cycle, or shared feature set. A contribution should therefore be scoped to the specific script or project it changes.
 
 ## 1. Choose the correct project
 
@@ -21,7 +21,7 @@ Do not assume that scripts targeting the same website are parts of one applicati
 Use the following structure for new work:
 
 ```text
-Tampermonkey-Scripts/
+efem360-Userscripts/
 ├── Platform/
 │   └── Script-or-Project/
 │       ├── script-name.user.js
@@ -93,7 +93,7 @@ Where applicable, include:
 
 At minimum, check that the script parses, its metadata is valid, and the changed workflow behaves as expected on the target site. Test installation and update behavior when metadata URLs or file paths change.
 
-Compatibility with Tampermonkey, Greasemonkey, or Violentmonkey must be stated only when it has actually been tested. API differences between managers can affect behavior.
+Compatibility with Tampermonkey, Greasemonkey, Violentmonkey, or any other userscript manager must be stated only when it has actually been tested. Do not describe a script as universally compatible based only on successful installation. API names, asynchronous behavior, sandboxing, permissions, and injection models can differ between managers and versions.
 
 ## 7. Pull request process
 
