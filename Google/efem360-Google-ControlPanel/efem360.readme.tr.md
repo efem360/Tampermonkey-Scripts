@@ -20,7 +20,7 @@ efem360 Google Control Panel, karmaşık arama işlemlerini kolaylaştırmak ve 
 
 <br>
 
-[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Sürüm Geçmişi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Modül Rehberi](#modules)
+[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Sürüm Geçmişi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Modül Rehberi](#modules)
 
 <br>
 
@@ -200,7 +200,7 @@ https://www.tampermonkey.net/
 
 Aşağıdaki bağlantıyı açarak kurulum ekranına ulaşabilirsiniz:
 
-**[efem360 Google ControlPanel – Betiği Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
+**[efem360 Google ControlPanel – Betiği Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
 
 Tampermonkey kurulum ekranında **Yükle** seçeneğine tıklayın.
 
@@ -219,7 +219,7 @@ Proje, sabit bir kullanıcı betiği dosyası üzerinden güncellenmektedir.
 Güncelleme adresi:
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
 ```
 
 **Önemli:** Her yeni sürümde farklı bir JavaScript dosyası oluşturulmaz. Aynı dosyanın içeriği güncellenir ve betik başlığındaki `@version` değeri değiştirilir.
@@ -1165,7 +1165,7 @@ Detaylı bilgi için proje deposundaki `LICENSE` dosyasına göz atabilirsiniz.
 |---|---|
 | GitHub Deposu | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel |
 | Sürümler | https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel |
-| Kullanıcı Betiği | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js |
+| Kullanıcı Betiği | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js |
 | Tampermonkey | https://www.tampermonkey.net/ |
 
 ---
