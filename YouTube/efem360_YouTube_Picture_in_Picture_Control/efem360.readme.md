@@ -1,30 +1,139 @@
-# YouTube Picture-in-Picture Control
+<div align="center">
 
-**Script:** `efem360-YouTube-Picture-in-Picture-Control.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Picture-in-Picture Control
 
-## Problem addressed
+### Prevent YouTube Videos from Entering PiP Mode
 
-A user may not want a video element to move into a separate Picture-in-Picture window.
+**A small userscript that disables Picture-in-Picture on YouTube video elements and hides the corresponding player control.**
 
-## What it changes on the platform
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Picture-in-Picture-Control.js)
+[![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
-Prevents YouTube video elements from entering Picture-in-Picture mode.
+**Developed by Kemal Kalender · efem360**
 
-## How it works
+</div>
 
-Applies properties/event handling that block PiP behavior on video elements and uses a MutationObserver to process videos inserted later.
+---
 
-## How to use
+## Overview
 
-Open a YouTube video page. PiP entry is blocked automatically; no panel or shortcut is required.
+Picture-in-Picture (PiP) allows a video to be displayed in a separate floating browser window. Some users prefer to keep playback inside the YouTube page and avoid accidentally opening a separate PiP window.
 
-## Scope and limitations
+efem360 YouTube Picture-in-Picture Control disables PiP on video elements found on the page and hides YouTube's PiP player button.
 
-Matches www.youtube.com only. Browser PiP API behavior and YouTube changes can affect the result.
+The script does not disable normal video playback or change playback quality.
 
-## Installation and updates
+## Main Features
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Picture-in-Picture-Control.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+- Sets `disablePictureInPicture` on existing video elements.
+- Adds the `disablepictureinpicture` attribute.
+- Processes video elements inserted after initial page load.
+- Uses a MutationObserver to inspect newly added elements and descendants.
+- Hides the YouTube player PiP button through CSS.
+- Requires no configuration panel or persistent settings.
 
-[Source file](./efem360-YouTube-Picture-in-Picture-Control.js)
+## How It Works
+
+1. The userscript runs after document idle.
+2. It finds existing `video` elements and disables their PiP capability.
+3. It observes the document for newly inserted elements.
+4. When a new element is added, it checks the element itself and any nested video elements.
+5. It injects a CSS rule that hides `.ytp-pip-button`.
+
+The implementation uses the browser's video-element PiP property and attribute, alongside YouTube's player-button styling.
+
+## Installation
+
+1. Install and enable a userscript manager.
+2. Open the source file below.
+3. Add the userscript to the manager.
+4. Enable it on YouTube.
+5. Reload a video page.
+
+[Install / open the userscript source](./efem360-YouTube-Picture-in-Picture-Control.js)
+
+## Metadata and Runtime
+
+| Metadata | Value |
+|---|---|
+| Website match | `https://www.youtube.com/*` |
+| Version | `1.0.0` |
+| Execution timing | `document-idle` |
+| Grants | `none` |
+| External API | None |
+| Persistent storage | None |
+
+## Privacy and Data Handling
+
+- No account information is collected.
+- No external service is contacted.
+- No network request is initiated.
+- No user preference is stored.
+- The script changes video-element properties and player-button visibility locally.
+
+## Compatibility
+
+The script matches `www.youtube.com`. It relies on browser support for the HTML video element's Picture-in-Picture controls and YouTube's current player button class.
+
+Other websites and native browser PiP controls outside the matching YouTube page are not targeted.
+
+## Limitations
+
+1. **Browser support:** PiP behavior depends on browser implementation.
+2. **YouTube selector dependency:** YouTube may rename or replace the player PiP button.
+3. **Dynamic content:** Newly inserted video elements must be processed by the observer.
+4. **Page scope:** The script targets YouTube's video elements, not all browser media.
+5. **No settings:** The current version does not provide an on/off control within the page.
+6. **Native browser behavior:** The script cannot guarantee control over every browser-level PiP entry point.
+
+## Troubleshooting
+
+**The PiP button is still visible**
+
+- Confirm that the userscript is enabled.
+- Reload the YouTube page.
+- Check whether YouTube changed the `.ytp-pip-button` class.
+
+**A video still enters PiP**
+
+- Confirm that the video element has been processed.
+- Check whether another extension modifies the video element's PiP properties.
+- Review browser-specific PiP behavior.
+
+## Development and Maintenance
+
+When updating this script:
+
+- Keep the video property and attribute handling aligned.
+- Ensure newly inserted video elements are processed.
+- Recheck the YouTube PiP button selector after player updates.
+- Avoid changing normal playback behavior.
+- Update this document if the browser API or supported host scope changes.
+
+## Verification Status
+
+This document reflects the current source metadata and implementation. It does not claim live testing across every browser or operating system.
+
+## Version History
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | Initial documented version with video-element PiP disabling, dynamic element observation and player-button hiding. |
+
+## License and Attribution
+
+Developed by **Kemal Kalender (efem360)**. Refer to the repository license and userscript metadata for distribution terms.
+
+## Project Links
+
+- [Userscript source](./efem360-YouTube-Picture-in-Picture-Control.js)
+- [efem360 GitHub profile](https://github.com/efem360)
+- [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
+- [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Small Improvements. Better Experiences.**
+
+</div>
