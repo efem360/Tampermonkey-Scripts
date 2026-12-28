@@ -171,6 +171,51 @@ Bu belge mevcut kaynak meta verilerini ve belgelenen davranışı açıklar. Her
 
 **Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
 
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 YouTube Akıllı Otomatik Beğeni` |
+| Sürüm | `1.0.0` |
+| Eşleşen adresler | `https://www.youtube.com/watch?v=*`<br>`https://m.youtube.com/watch?v=*` |
+| Hariç tutulan adresler | Not declared |
+| Çalıştırma aşaması | `document-end` |
+| İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand` |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Smart-Auto-Like` |
+
+### Tarayıcı API'leri ve DOM Entegrasyonu
+
+Kaynakta görülen API'ler: `MutationObserver`, `setInterval`, `setTimeout`, `GM storage APIs`
+
+Kaynakta tanımlanan örnek DOM seçicileri: `video`, `button`, `#autoLikerMarker`, `.ytp-progress-bar`
+
+Bu API ve seçiciler kaynak koddan çıkarılmıştır. Hedef sitenin DOM veya erişilebilirlik değişiklikleri bunların yeniden doğrulanmasını gerektirebilir.
+
+### Depolama, Ağ ve Bağımlılıklar
+
+Kaynakta sabit anahtarla kullanılan depolama adları: `likePercentage`, `debugMode`, `likedCount`, `totalWatchTime`
+
+Meta veride ayrıca `@connect` izni tanımlanmamıştır.
+Meta veride `@require` bağımlılığı tanımlanmamıştır.
+
+### Manuel Doğrulama ve Bakım
+
+1. Scripti eşleşen bir sayfada etkinleştirip başlangıç davranışını kontrol edin.
+2. Ana özelliği hedef sayfa öğesi üzerinde doğrulayın.
+3. DOM gözlemi varsa dinamik içerik ve SPA gezinmesi sonrasında yeniden çalışmayı kontrol edin.
+4. Depolama varsa ayarların sayfa yenilemesinden sonra korunmasını doğrulayın.
+5. Harici bağlantı veya bağımlılık varsa erişilebilirliğini ayrıca kontrol edin.
+6. Hariç tutulan URL'lerde scriptin çalışmadığını doğrulayın.
+7. Site güncellemelerinde meta verileri ve seçicileri yeniden inceleyin.
+
+Bu bölüm kaynak kodu incelemesine dayanır; canlı tarayıcı testi yapıldığı anlamına gelmez.
+
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-YouTube-Smart-Auto-Like.js)

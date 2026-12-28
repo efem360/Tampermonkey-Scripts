@@ -168,6 +168,48 @@ Bu belge mevcut kaynak meta verilerini ve açıklanan algılama modelini açıkl
 
 Kaynak kodundaki açıklamalar, projenin masteranza tarafından geliştirilen Weedout for YouTube çalışmasının userscript uyarlaması olduğunu belirtir. Özgün projenin lisans ve atıf koşulları için kaynak dosyayı inceleyin. efem360 uyarlamasının bakımı **Kemal Kalender** tarafından yürütülür.
 
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 YouTube Yapay Zeka İçerik Filtresi` |
+| Sürüm | `1.0.0` |
+| Eşleşen adresler | `https://www.youtube.com/*`<br>`https://m.youtube.com/*` |
+| Hariç tutulan adresler | Not declared |
+| Çalıştırma aşaması | `document-start` |
+| İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand`<br>`GM_addStyle` |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | `@noframes` |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_AI_Content_Filter` |
+
+### Tarayıcı API'leri ve DOM Entegrasyonu
+
+Kaynakta görülen API'ler: `MutationObserver`, `fetch`, `setInterval`, `setTimeout`, `GM_getValue/GM_setValue`, `localStorage/sessionStorage`
+
+Kaynakta tanımlanan seçici örnekleri: Sabit seçici bulunmadı.
+
+### Depolama, Ağ ve Bağımlılıklar
+
+Kaynakta sabit anahtarla kullanılan depolama adları: `slopout_`
+
+Meta veride ayrıca `@connect` izni tanımlanmamıştır.
+Meta veride `@require` bağımlılığı tanımlanmamıştır.
+
+### Manuel Doğrulama ve Bakım
+
+1. Eşleşen sayfada başlatmayı ve ana özelliği kontrol edin.
+2. DOM gözlemi varsa dinamik içerik ve SPA gezinmesini test edin.
+3. Depolama varsa yeniden yükleme sonrasında kalıcılığı doğrulayın.
+4. Harici izin ve bağımlılıkların erişilebilirliğini kontrol edin.
+5. Hariç tutulan URL'lerde çalışmadığını doğrulayın.
+6. Site güncellemelerinde seçicileri ve meta verileri yeniden inceleyin.
+
+Bu bölüm kaynak kodu incelemesine dayanır; canlı tarayıcı testi yapıldığı anlamına gelmez.
+
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-YouTube-AI-Content-Filter.js)

@@ -7,7 +7,7 @@
 **A prompt-based userscript that updates YouTube's `hl` preference in the current URL and the `PREF` cookie.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Language-Selector.js)
+[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-Language-Selector.js)
 [![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
 **Developed by Kemal Kalender · efem360**
@@ -155,6 +155,48 @@ This document reflects the current source code and metadata. It does not claim t
 
 Developed by **Kemal Kalender (efem360)**. See the repository license and userscript metadata for distribution terms.
 
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Dil Seçimi` |
+| Version | `1.0.0` |
+| Matched URLs | `https://www.youtube.com/*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-idle` |
+| Grants | `none` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | No additional frame rule |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Language_Selector` |
+
+### Browser APIs and DOM Integration
+
+APIs found in source: `document.cookie`
+
+Example DOM selectors: No fixed DOM selector was found.
+
+### Storage, Network, and Dependencies
+
+Literal storage keys: No persistent storage call with a literal key was found.
+
+No additional `@connect` permission is declared.
+
+No `@require` dependency is declared.
+
+### Manual Verification and Maintenance
+
+1. Check initialization and the primary feature on a matching page.
+2. If DOM observation is used, test dynamic content and SPA navigation.
+3. If storage is used, verify persistence after reload.
+4. Verify declared external permissions and dependencies.
+5. Confirm excluded URLs do not run the script.
+6. Re-check selectors and metadata after site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 ## Project Links
 
 - [Userscript source](./efem360-YouTube-Language-Selector.js)

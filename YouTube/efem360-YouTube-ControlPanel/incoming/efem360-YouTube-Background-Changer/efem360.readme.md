@@ -7,7 +7,7 @@
 **A CSS userscript that applies a fixed background image and dark/blue visual styling to supported YouTube pages.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Background-Changer.js)
+[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-Background-Changer.js)
 [![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../../../LICENSE)
 
 **Developed by Kemal Kalender · efem360**
@@ -138,6 +138,51 @@ This document reflects the current source metadata and CSS behavior. It does not
 ## License and Attribution
 
 Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository license for distribution terms.
+
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 Youtube Arka Planı Değiştir` |
+| Version | `1.0.0` |
+| Matched URLs | `*://youtube.com/*`<br>`*://*.youtube.com/*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-start` |
+| Grants | `none` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | No additional frame rule declared |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Background-Changer` |
+
+### Browser APIs and DOM Integration
+
+APIs found in the source: No additional API pattern found.
+
+Example DOM selectors found in the source: No fixed DOM selector was found.
+
+These APIs and selectors are source-derived. Changes to the target site's DOM or accessibility attributes may require re-validation.
+
+### Storage, Network, and Dependencies
+
+Literal storage keys found in the source: No persistent storage call with a literal key was found.
+
+No additional `@connect` permission is declared.
+No `@require` dependency is declared in metadata.
+
+### Manual Verification and Maintenance
+
+1. Enable the script on a matching page and inspect initialization.
+2. Verify the primary feature against its target page element.
+3. If DOM observation is used, check behavior after dynamic content and SPA navigation.
+4. If storage is used, verify that settings persist after a page reload.
+5. If an external host or dependency is declared, verify its availability separately.
+6. Confirm that the script does not run on excluded URLs.
+7. Re-check metadata and selectors after target-site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 
 ## Project Links
 

@@ -7,7 +7,7 @@
 **A userscript that opens YouTube's native Ask panel and submits a summary prompt, with keyboard controls for automation, chat visibility and playlist behavior.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-0.19-2563EB?style=for-the-badge)](./YouTube-Auto-Summary-Prompt.js)
+[![Version](https://img.shields.io/badge/Version-0.19?style=for-the-badge)](./YouTube-Auto-Summary-Prompt.js)
 [![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
 **Developed by Kemal Kalender · efem360**
@@ -176,6 +176,67 @@ This document describes the current source metadata and documented interaction m
 ## License and Attribution
 
 Developed by **Kemal Kalender (efem360)**. Refer to the repository license and userscript metadata for distribution terms.
+
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Otomatik Özetleyici` |
+| Version | `0.19` |
+| Matched URLs | `*://www.youtube.com/*`<br>`*://youtube.com/*`<br>`*://m.youtube.com/*`<br>`now covers all YouTube pages so the script stays alive across` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-idle` |
+| Grants | `none` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | `@noframes` |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Auto_Summary_Prompt` |
+
+### Browser APIs Used in the Source
+
+- `MutationObserver`
+- `requestAnimationFrame`
+- `setInterval`
+- `setTimeout`
+- `localStorage / sessionStorage`
+- `document.cookie`
+
+This list records API usage found in the source file; it does not guarantee that every API path is exercised on every page state.
+
+### DOM Integration Points
+
+- `ytd-engagement-panel-section-list-renderer`
+- `yt-chat-input-view-model`
+- `button,chip-shape,yt-chip-cloud-chip-renderer,ytd-button-renderer,.yt-spec-button-shape-next`
+- `ytd-engagement-panel-section-list-renderer[target-id]`
+- `#chat-container`
+- `#panels-full-bleed-container`
+- `#panels`
+- `ytd-live-chat-frame`
+
+Selectors depend on the website's current interface. Re-check these integration points if the site changes its DOM or accessibility attributes.
+
+### Storage and Data Flow
+
+No userscript/localStorage operation with a literal key was found in the source scan.
+
+No additional `@connect` permission is declared. This alone does not make a claim about ordinary requests to the page's own origin.
+No `@require` dependency is declared in metadata.
+
+### Manual Verification and Maintenance
+
+1. Enable the userscript on a matching page and inspect its initialization behavior.
+2. Verify the primary feature against an actual target element.
+3. If the source uses `MutationObserver`, verify that it reacts after dynamic content or SPA navigation.
+4. If the source uses storage APIs, verify whether settings persist after reload.
+5. If `@connect` or `@require` is declared, separately verify availability of the external resource.
+6. Confirm that the script does not run on excluded URLs.
+7. Re-check the selectors and metadata when the target website changes its interface.
+
+This section is a source-derived technical reference; it is not a claim that live browser tests were performed.
 
 ## Project Links
 

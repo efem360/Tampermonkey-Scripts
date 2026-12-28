@@ -7,7 +7,7 @@
 **A userscript that stores subscribed-channel records, prioritizes channel IDs and highlights matching YouTube channel links in green, with Gist synchronization support.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-36.19-2563EB?style=for-the-badge)](./YouTube-Subscribed-Channel-Tracker.js)
+[![Version](https://img.shields.io/badge/Version-36.19?style=for-the-badge)](./YouTube-Subscribed-Channel-Tracker.js)
 [![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
 
 **Maintained by Kemal Kalender · efem360**
@@ -157,6 +157,67 @@ The source contains an external update-check URL associated with an earlier subs
 ## License and Attribution
 
 Maintained by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository license and source notices for distribution terms.
+
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Abone Olunan Kanal Denetleyicisi` |
+| Version | `36.19` |
+| Matched URLs | `https://www.youtube.com/*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-idle` |
+| Grants | `GM_setValue`<br>`GM_getValue`<br>`GM_addValueChangeListener`<br>`GM_registerMenuCommand`<br>`GM_xmlhttpRequest`<br>`GM_info` |
+| External connection permissions | `gist.github.com`<br>`gist.githubusercontent.com` |
+| External dependencies | Not declared |
+| Frame scope | `@noframes` |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Subscribed_Channel_Tracker` |
+
+### Browser APIs Used in the Source
+
+- `MutationObserver`
+- `fetch`
+- `setInterval`
+- `setTimeout`
+- `GM storage APIs`
+- `document.cookie`
+
+This list records API usage found in the source file; it does not guarantee that every API path is exercised on every page state.
+
+### DOM Integration Points
+
+- `ytd-channel-name #text`
+- `#channel-title #text`
+- `.yt-lockup-metadata-view-model__title`
+- `ytd-channel-name`
+- `ytd-channel-renderer, ytd-grid-channel-renderer, ytd-rich-item-renderer, `
+- `ytd-guide-renderer, #guide, #sections, ytd-mini-guide-renderer, ytd-searchbox, #masthead`
+- `ytd-channel-name #text, #channel-header-container #text, `
+- `ytd-subscribe-button-renderer button, `
+
+Selectors depend on the website's current interface. Re-check these integration points if the site changes its DOM or accessibility attributes.
+
+### Storage and Data Flow
+
+No userscript/localStorage operation with a literal key was found in the source scan.
+
+External hosts authorized in metadata: `gist.github.com`, `gist.githubusercontent.com`.
+No `@require` dependency is declared in metadata.
+
+### Manual Verification and Maintenance
+
+1. Enable the userscript on a matching page and inspect its initialization behavior.
+2. Verify the primary feature against an actual target element.
+3. If the source uses `MutationObserver`, verify that it reacts after dynamic content or SPA navigation.
+4. If the source uses storage APIs, verify whether settings persist after reload.
+5. If `@connect` or `@require` is declared, separately verify availability of the external resource.
+6. Confirm that the script does not run on excluded URLs.
+7. Re-check the selectors and metadata when the target website changes its interface.
+
+This section is a source-derived technical reference; it is not a claim that live browser tests were performed.
 
 ## Project Links
 

@@ -337,3 +337,63 @@ Bu liste bakım sırasında kullanılacak kontrol senaryolarıdır; LinkedIn'in 
 ### Bakım İlkeleri
 
 LinkedIn DOM seçicileri, kimlik doğrulama URL'leri ve ağ uç noktaları değişebileceğinden, her güncellemede ilgili kaynak bölümlerini birlikte inceleyin. Bir ağ kancasını değiştirirken eşleşmeyen isteklerin özgün işleyicilere aktarılmasını koruyun. Sentetik yanıtların kapsamını genişletmeyin ve erişim kısıtlamalarının kaldırıldığı yönünde garanti vermeyin.
+
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `LinkedIN Dışarıdan Görüntüleme` |
+| Sürüm | `6.6.0` |
+| Eşleşen adresler | `https://www.linkedin.com/*`<br>`https://linkedin.com/*`<br>`http://www.linkedin.com/*`<br>`http://linkedin.com/*` |
+| Hariç tutulan adresler | Not declared |
+| Çalıştırma aşaması | `document-idle` |
+| İzinler | `none` |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/LinkedIn/LinkedIn-External-Viewer` |
+
+### Kaynakta Kullanılan Tarayıcı API'leri
+
+- `MutationObserver`
+- `XMLHttpRequest`
+- `sendBeacon`
+- `requestAnimationFrame`
+- `setInterval`
+
+Bu liste kaynak dosyada bulunan API kullanımlarını gösterir; her API'nin her sayfa durumunda çalıştığını garanti etmez.
+
+### DOM Entegrasyon Noktaları
+
+- `.blurred-overlay`
+- `.blurred-content`
+- `.blurred-list`
+- `p.blur`
+- `.sign-in-modal`
+- `.blurred-overlay__sign-in-cta`
+- `.blurred_overlay__title, .blurred_overlay__sub_title`
+- `.blurred-overlay > .container-raised, .blurred-overlay > .container-lined`
+
+Seçiciler web sitesinin mevcut arayüz yapısına bağlıdır. Site DOM'u veya erişilebilirlik niteliklerini değiştirdiğinde ilgili entegrasyon noktaları yeniden kontrol edilmelidir.
+
+### Depolama ve Veri Akışı
+
+Kaynak taramasında sabit anahtarla çağrılan bir userscript/localStorage depolama işlemi bulunmadı.
+
+Meta veride ayrıca `@connect` izni tanımlanmamıştır. Bu durum, sayfanın kendi kaynaklarına yaptığı normal istekler hakkında tek başına hüküm vermez.
+Meta veride `@require` bağımlılığı tanımlanmamıştır.
+
+### Manuel Doğrulama ve Bakım
+
+1. Userscript'i eşleşen bir sayfada etkinleştirin ve başlangıç davranışını kontrol edin.
+2. Scriptin temel özelliğini gerçek hedef öğe üzerinde doğrulayın.
+3. Kaynakta `MutationObserver` varsa dinamik içerik veya SPA gezinmesi sonrasında yeniden çalıştığını kontrol edin.
+4. Kaynakta depolama API'si varsa ayarların yeniden yükleme sonrasında korunup korunmadığını kontrol edin.
+5. `@connect` veya `@require` tanımlıysa ilgili harici kaynağın erişilebilirliğini ayrıca kontrol edin.
+6. Hariç tutulan URL'lerde scriptin çalışmaması gerektiğini doğrulayın.
+7. Site arayüzü değiştiğinde yukarıdaki seçicileri ve meta verileri yeniden inceleyin.
+
+Bu bölüm kaynak kodundan çıkarılan teknik başvuru bilgisidir; canlı tarayıcı testi yapıldığı anlamına gelmez.

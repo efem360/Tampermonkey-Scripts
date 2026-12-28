@@ -152,6 +152,48 @@ Bu belge mevcut kaynak meta verilerini ve açıklanan filtreleme modelini açık
 
 **Kemal Kalender (efem360)** tarafından GPL-3.0 kapsamında geliştirilmiştir. Dağıtım koşulları için depo lisansını inceleyin.
 
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 YouTube Abonelik Filtresi` |
+| Sürüm | `1.0.0` |
+| Eşleşen adresler | `*://*.youtube.com/*`<br>`*://*.youtube-nocookie.com/*` |
+| Hariç tutulan adresler | Not declared |
+| Çalıştırma aşaması | `document-idle` |
+| İzinler | `GM_setValue`<br>`GM_getValue`<br>`unsafeWindow` |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | Ek çerçeve kuralı yok |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Subscription_Feed_Filter` |
+
+### Tarayıcı API'leri ve DOM Entegrasyonu
+
+Kaynakta görülen API'ler: `MutationObserver`, `XMLHttpRequest`, `setInterval`, `setTimeout`, `GM_getValue/GM_setValue`, `unsafeWindow`
+
+Örnek DOM seçicileri: `a[href]`, `ytd-channel-renderer, ytd-grid-channel-renderer`, `#channel-title, ytd-channel-name #text, #text.ytd-channel-name`, `ytd-guide-section-renderer`, `ytd-guide-entry-renderer a#endpoint`, `.title`, `ytd-watch-metadata #owner, ytd-video-owner-renderer`, `ytd-subscribe-button-renderer, yt-subscribe-button-view-model`
+
+### Depolama, Ağ ve Bağımlılıklar
+
+Sabit anahtarlı depolama adları: `yt_subs_only_mode`, `yt_subs_db_v3`, `yt_subs_list`, `yt_auto_sync`, `yt_sync_return_url`
+
+Meta veride `@connect` izni tanımlanmamıştır.
+
+Meta veride `@require` bağımlılığı yoktur.
+
+### Manuel Doğrulama ve Bakım
+
+1. Eşleşen sayfada başlangıç ve ana özelliği kontrol edin.
+2. DOM gözlemi varsa dinamik içerik ve SPA gezinmesini test edin.
+3. Depolama varsa yeniden yükleme sonrasında kalıcılığı doğrulayın.
+4. Harici izin ve bağımlılıkların erişilebilirliğini kontrol edin.
+5. Hariç tutulan URL'lerde çalışmadığını doğrulayın.
+6. Site güncellemelerinde seçicileri ve meta verileri yeniden inceleyin.
+
+Bu bölüm kaynak kodu incelemesine dayanır; canlı tarayıcı testi yapıldığı anlamına gelmez.
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-YouTube-Subscription-Feed-Filter.js)

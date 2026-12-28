@@ -145,6 +145,48 @@ Bu belge mevcut kaynak meta verilerini ve genel davranışı açıklar. Alternat
 
 Kaynak kodundaki açıklamalar, temel uygulamanın [Simple YouTube Age Restriction Bypass](https://github.com/zerodytrash/Simple-YouTube-Age-Restriction-Bypass) projesinin dönüştürülmüş sürümü olduğunu belirtir. Bu deponun lisans bilgileriyle birlikte ilgili projenin lisans ve bildirimlerini de inceleyin.
 
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 YouTube Yaş Sınırı Atlama` |
+| Sürüm | `1.0.0` |
+| Eşleşen adresler | `https://www.youtube.com/*`<br>`https://www.youtube-nocookie.com/*`<br>`https://m.youtube.com/*`<br>`https://music.youtube.com/*` |
+| Hariç tutulan adresler | Not declared |
+| Çalıştırma aşaması | `document-start` |
+| İzinler | `none` |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | Ek çerçeve kuralı yok |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Age_Restriction_Bypass` |
+
+### Tarayıcı API'leri ve DOM Entegrasyonu
+
+Kaynakta görülen API'ler: `XMLHttpRequest`, `setInterval`, `setTimeout`, `localStorage/sessionStorage`
+
+Kaynakta tanımlanan seçici örnekleri: `:scope > div`, `:scope > *`, `.notification-action-response-text`
+
+### Depolama, Ağ ve Bağımlılıklar
+
+Kaynakta sabit anahtarla kullanılan depolama adları: Sabit anahtarlı depolama çağrısı bulunmadı.
+
+Meta veride ayrıca `@connect` izni tanımlanmamıştır.
+Meta veride `@require` bağımlılığı tanımlanmamıştır.
+
+### Manuel Doğrulama ve Bakım
+
+1. Eşleşen sayfada başlatmayı ve ana özelliği kontrol edin.
+2. DOM gözlemi varsa dinamik içerik ve SPA gezinmesini test edin.
+3. Depolama varsa yeniden yükleme sonrasında kalıcılığı doğrulayın.
+4. Harici izin ve bağımlılıkların erişilebilirliğini kontrol edin.
+5. Hariç tutulan URL'lerde çalışmadığını doğrulayın.
+6. Site güncellemelerinde seçicileri ve meta verileri yeniden inceleyin.
+
+Bu bölüm kaynak kodu incelemesine dayanır; canlı tarayıcı testi yapıldığı anlamına gelmez.
+
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-YouTube-Age-Restriction-Bypass.js)

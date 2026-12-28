@@ -179,6 +179,51 @@ Bu belge mevcut kaynak meta verilerini ve belgelenen davranışı açıklar. Her
 
 **Kemal Kalender (efem360)** tarafından GPL-3.0 kapsamında geliştirilmiştir. Dağıtım koşulları için depo lisansını inceleyin.
 
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 YouTube Kullanıcı Engelleyici` |
+| Sürüm | `1.0.0` |
+| Eşleşen adresler | `https://www.youtube.com/*` |
+| Hariç tutulan adresler | `*://*.youtube.com/embed/*`<br>`*://*.youtube.com/live_chat*` |
+| Çalıştırma aşaması | `document-end` |
+| İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_notification`<br>`GM.getValue`<br>`GM.setValue`<br>`GM.notification` |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | `https://greasemonkey.github.io/gm4-polyfill/gm4-polyfill.js` |
+| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-User-Blocker` |
+
+### Tarayıcı API'leri ve DOM Entegrasyonu
+
+Kaynakta görülen API'ler: `setInterval`, `setTimeout`, `GM storage APIs`, `Trusted Types`
+
+Kaynakta tanımlanan örnek DOM seçicileri: `.byu-add`
+
+Bu API ve seçiciler kaynak koddan çıkarılmıştır. Hedef sitenin DOM veya erişilebilirlik değişiklikleri bunların yeniden doğrulanmasını gerektirebilir.
+
+### Depolama, Ağ ve Bağımlılıklar
+
+Kaynakta sabit anahtarla kullanılan depolama adları: `byuver`, `sep`, `timer`, `hidecomments`, `enablepause`, `enableadd`, `hideshorts`, `videoowner`, `savedblocks`, `savedwhites`
+
+Meta veride ayrıca `@connect` izni tanımlanmamıştır.
+Yüklenen harici bağımlılıklar: `https://greasemonkey.github.io/gm4-polyfill/gm4-polyfill.js`.
+
+### Manuel Doğrulama ve Bakım
+
+1. Scripti eşleşen bir sayfada etkinleştirip başlangıç davranışını kontrol edin.
+2. Ana özelliği hedef sayfa öğesi üzerinde doğrulayın.
+3. DOM gözlemi varsa dinamik içerik ve SPA gezinmesi sonrasında yeniden çalışmayı kontrol edin.
+4. Depolama varsa ayarların sayfa yenilemesinden sonra korunmasını doğrulayın.
+5. Harici bağlantı veya bağımlılık varsa erişilebilirliğini ayrıca kontrol edin.
+6. Hariç tutulan URL'lerde scriptin çalışmadığını doğrulayın.
+7. Site güncellemelerinde meta verileri ve seçicileri yeniden inceleyin.
+
+Bu bölüm kaynak kodu incelemesine dayanır; canlı tarayıcı testi yapıldığı anlamına gelmez.
+
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-YouTube-User-Blocker.js)

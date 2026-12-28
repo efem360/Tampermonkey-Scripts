@@ -172,6 +172,55 @@ Kaynak kodu incelemesi, Instagram'ın güncel web sitesinde hedeflenen bütün s
 
 **Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
 
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 Instagram Akış ve Gönderi Genişletici` |
+| Sürüm | `1.0.0` |
+| Eşleşen adresler | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
+| Hariç tutulan adresler | Not declared |
+| Çalıştırma aşaması | `document-start` |
+| İzinler | `GM_addStyle` |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | `@noframes` |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Feed_and_Post_Expander` |
+
+### Kaynakta Kullanılan Tarayıcı API'leri
+
+Kaynak taramasında ayrıca listelenen bir tarayıcı API kalıbı bulunmadı.
+
+Bu liste kaynak dosyada bulunan API kullanımlarını gösterir; her API'nin her sayfa durumunda çalıştığını garanti etmez.
+
+### DOM Entegrasyon Noktaları
+
+Kaynakta sabit metin olarak tanımlanmış bir DOM seçicisi bulunmadı.
+
+Seçiciler web sitesinin mevcut arayüz yapısına bağlıdır. Site DOM'u veya erişilebilirlik niteliklerini değiştirdiğinde ilgili entegrasyon noktaları yeniden kontrol edilmelidir.
+
+### Depolama ve Veri Akışı
+
+Kaynak taramasında sabit anahtarla çağrılan bir userscript/localStorage depolama işlemi bulunmadı.
+
+Meta veride ayrıca `@connect` izni tanımlanmamıştır. Bu durum, sayfanın kendi kaynaklarına yaptığı normal istekler hakkında tek başına hüküm vermez.
+Meta veride `@require` bağımlılığı tanımlanmamıştır.
+
+### Manuel Doğrulama ve Bakım
+
+1. Userscript'i eşleşen bir sayfada etkinleştirin ve başlangıç davranışını kontrol edin.
+2. Scriptin temel özelliğini gerçek hedef öğe üzerinde doğrulayın.
+3. Kaynakta `MutationObserver` varsa dinamik içerik veya SPA gezinmesi sonrasında yeniden çalıştığını kontrol edin.
+4. Kaynakta depolama API'si varsa ayarların yeniden yükleme sonrasında korunup korunmadığını kontrol edin.
+5. `@connect` veya `@require` tanımlıysa ilgili harici kaynağın erişilebilirliğini ayrıca kontrol edin.
+6. Hariç tutulan URL'lerde scriptin çalışmaması gerektiğini doğrulayın.
+7. Site arayüzü değiştiğinde yukarıdaki seçicileri ve meta verileri yeniden inceleyin.
+
+Bu bölüm kaynak kodundan çıkarılan teknik başvuru bilgisidir; canlı tarayıcı testi yapıldığı anlamına gelmez.
+
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-Instagram-Feed-and-Post-Expander.js)

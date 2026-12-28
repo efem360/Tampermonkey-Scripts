@@ -180,6 +180,51 @@ Bu belge mevcut kaynak meta verilerini ve açıklanan düzen modelini açıklar.
 
 **Kemal Kalender (efem360)** tarafından GPL-3.0 kapsamında geliştirilmiştir. Dağıtım koşulları için depo lisansını inceleyin.
 
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 YouTube Sekmeli Görünüm (Bağımsız)` |
+| Sürüm | `1.0.0` |
+| Eşleşen adresler | `https://www.youtube.com/*`<br>`https://www.youtube.com/embed/*`<br>`https://www.youtube-nocookie.com/embed/*`<br>`https://m.youtube.com/*` |
+| Hariç tutulan adresler | `https://www.youtube.com/live_chat*`<br>`https://www.youtube.com/live_chat_replay*`<br>`https://www.youtube.com/persist_identity*`<br>`/^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/` |
+| Çalıştırma aşaması | `document-start` |
+| İzinler | `GM_registerMenuCommand`<br>`GM_unregisterMenuCommand`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_deleteValue`<br>`GM_listValues`<br>`GM_addValueChangeListener` |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | `@allFrames` |
+| Enjeksiyon bağlamı | `page` |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Tabbed-Watch-Layout` |
+
+### Tarayıcı API'leri ve DOM Entegrasyonu
+
+Kaynakta görülen API'ler: `MutationObserver`, `requestAnimationFrame`, `setTimeout`, `GM storage APIs`, `local/session storage`, `Trusted Types`
+
+Kaynakta tanımlanan örnek DOM seçicileri: `.tyt-tab-btn`, `.tyt-panel`, `ytd-watch-flexy`, `#secondary-inner`, `#secondary`, `#tyt-panel-info`, `#tyt-panel-comments`, `#tyt-panel-related`
+
+Bu API ve seçiciler kaynak koddan çıkarılmıştır. Hedef sitenin DOM veya erişilebilirlik değişiklikleri bunların yeniden doğrulanmasını gerektirebilir.
+
+### Depolama, Ağ ve Bağımlılıklar
+
+Kaynakta sabit anahtarla kullanılan depolama adları: Sabit anahtarlı kalıcı depolama çağrısı bulunmadı.
+
+Meta veride ayrıca `@connect` izni tanımlanmamıştır.
+Meta veride `@require` bağımlılığı tanımlanmamıştır.
+
+### Manuel Doğrulama ve Bakım
+
+1. Scripti eşleşen bir sayfada etkinleştirip başlangıç davranışını kontrol edin.
+2. Ana özelliği hedef sayfa öğesi üzerinde doğrulayın.
+3. DOM gözlemi varsa dinamik içerik ve SPA gezinmesi sonrasında yeniden çalışmayı kontrol edin.
+4. Depolama varsa ayarların sayfa yenilemesinden sonra korunmasını doğrulayın.
+5. Harici bağlantı veya bağımlılık varsa erişilebilirliğini ayrıca kontrol edin.
+6. Hariç tutulan URL'lerde scriptin çalışmadığını doğrulayın.
+7. Site güncellemelerinde meta verileri ve seçicileri yeniden inceleyin.
+
+Bu bölüm kaynak kodu incelemesine dayanır; canlı tarayıcı testi yapıldığı anlamına gelmez.
+
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-YouTube-Tabbed-Watch-Layout.js)

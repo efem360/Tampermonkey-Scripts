@@ -158,6 +158,67 @@ Kaynak kodu, önceki bir abone olunan kanal denetleyicisi uygulamasıyla ilişki
 
 **Kemal Kalender (efem360)** tarafından GPL-3.0 kapsamında yürütülmektedir. Dağıtım koşulları için depo lisansını ve kaynak bildirimlerini inceleyin.
 
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 YouTube Abone Olunan Kanal Denetleyicisi` |
+| Sürüm | `36.19` |
+| Eşleşen adresler | `https://www.youtube.com/*` |
+| Hariç tutulan adresler | Not declared |
+| Çalıştırma aşaması | `document-idle` |
+| İzinler | `GM_setValue`<br>`GM_getValue`<br>`GM_addValueChangeListener`<br>`GM_registerMenuCommand`<br>`GM_xmlhttpRequest`<br>`GM_info` |
+| Harici bağlantı izinleri | `gist.github.com`<br>`gist.githubusercontent.com` |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | `@noframes` |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Subscribed_Channel_Tracker` |
+
+### Kaynakta Kullanılan Tarayıcı API'leri
+
+- `MutationObserver`
+- `fetch`
+- `setInterval`
+- `setTimeout`
+- `GM storage APIs`
+- `document.cookie`
+
+Bu liste kaynak dosyada bulunan API kullanımlarını gösterir; her API'nin her sayfa durumunda çalıştığını garanti etmez.
+
+### DOM Entegrasyon Noktaları
+
+- `ytd-channel-name #text`
+- `#channel-title #text`
+- `.yt-lockup-metadata-view-model__title`
+- `ytd-channel-name`
+- `ytd-channel-renderer, ytd-grid-channel-renderer, ytd-rich-item-renderer, `
+- `ytd-guide-renderer, #guide, #sections, ytd-mini-guide-renderer, ytd-searchbox, #masthead`
+- `ytd-channel-name #text, #channel-header-container #text, `
+- `ytd-subscribe-button-renderer button, `
+
+Seçiciler web sitesinin mevcut arayüz yapısına bağlıdır. Site DOM'u veya erişilebilirlik niteliklerini değiştirdiğinde ilgili entegrasyon noktaları yeniden kontrol edilmelidir.
+
+### Depolama ve Veri Akışı
+
+Kaynak taramasında sabit anahtarla çağrılan bir userscript/localStorage depolama işlemi bulunmadı.
+
+Meta veride izin verilen harici ana makineler: `gist.github.com`, `gist.githubusercontent.com`.
+Meta veride `@require` bağımlılığı tanımlanmamıştır.
+
+### Manuel Doğrulama ve Bakım
+
+1. Userscript'i eşleşen bir sayfada etkinleştirin ve başlangıç davranışını kontrol edin.
+2. Scriptin temel özelliğini gerçek hedef öğe üzerinde doğrulayın.
+3. Kaynakta `MutationObserver` varsa dinamik içerik veya SPA gezinmesi sonrasında yeniden çalıştığını kontrol edin.
+4. Kaynakta depolama API'si varsa ayarların yeniden yükleme sonrasında korunup korunmadığını kontrol edin.
+5. `@connect` veya `@require` tanımlıysa ilgili harici kaynağın erişilebilirliğini ayrıca kontrol edin.
+6. Hariç tutulan URL'lerde scriptin çalışmaması gerektiğini doğrulayın.
+7. Site arayüzü değiştiğinde yukarıdaki seçicileri ve meta verileri yeniden inceleyin.
+
+Bu bölüm kaynak kodundan çıkarılan teknik başvuru bilgisidir; canlı tarayıcı testi yapıldığı anlamına gelmez.
+
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./YouTube-Subscribed-Channel-Tracker.js)

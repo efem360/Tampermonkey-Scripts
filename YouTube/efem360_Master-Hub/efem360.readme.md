@@ -7,7 +7,7 @@
 **A standalone userscript that manages integrated YouTube helper features through one panel, with stored module states, dynamic-page handling and Return YouTube Dislike integration.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-2.2.0-2563EB?style=for-the-badge)](./efem360-Master-Hub.js)
+[![Version](https://img.shields.io/badge/Version-2.2.0?style=for-the-badge)](./efem360-Master-Hub.js)
 [![License](https://img.shields.io/badge/License-MIT-2563EB?style=for-the-badge)](../../LICENSE)
 
 **Developed by Kemal Kalender · efem360**
@@ -176,6 +176,48 @@ This document reflects the 2.2.0 source metadata and documented architecture. It
 ## License and Attribution
 
 Developed by **Kemal Kalender (efem360)** under the MIT license declared in the userscript metadata. Refer to the repository license for distribution terms.
+
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `YouTube Kontrol Merkezi • Master Hub` |
+| Version | `2.2.0` |
+| Matched URLs | `https://www.youtube.com/*`<br>`https://m.youtube.com/*` |
+| Excluded URLs | `*://*.youtube.com/embed/*`<br>`*://*.youtube.com/live_chat*` |
+| Execution stage | `document-end` |
+| Grants | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM.xmlHttpRequest` |
+| External connection permissions | `returnyoutubedislikeapi.com`<br>`youtube.com` |
+| External dependencies | Not declared |
+| Frame scope | No additional frame rule |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_Master-Hub` |
+
+### Browser APIs and DOM Integration
+
+APIs found in source: `MutationObserver`, `setInterval`, `setTimeout`, `GM_getValue/GM_setValue`, `trustedTypes`
+
+Example selectors found in source: `#autoLikerMarker`, `.ytp-progress-bar`, `video`, `#al-percent`, `#al-percent-val`, `#al-save`, `#al-debug`, `#al-reset`
+
+### Storage, Network, and Dependencies
+
+Literal storage keys: `autoLiker_percent`, `autoLiker_debug`, `autoLiker_liked`, `blacklist_pro_data`, `savedwhites_pro`, `timer_pro`, `hidecomments_pro`, `enablepause_pro`, `hideshorts_pro`, `showbuttons_pro`, `shorts_gecikme`
+
+External hosts authorized by metadata: `returnyoutubedislikeapi.com`<br>`youtube.com`.
+No `@require` dependency is declared.
+
+### Manual Verification and Maintenance
+
+1. Check initialization and the primary feature on a matching page.
+2. If DOM observation is used, test dynamic content and SPA navigation.
+3. If storage is used, verify persistence after reload.
+4. Verify declared external permissions and dependencies.
+5. Confirm excluded URLs do not run the script.
+6. Re-check selectors and metadata after site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 
 ## Project Links
 

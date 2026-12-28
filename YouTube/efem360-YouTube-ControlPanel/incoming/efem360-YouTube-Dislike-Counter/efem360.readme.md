@@ -7,7 +7,7 @@
 **A userscript that integrates Return YouTube Dislike data into supported YouTube pages, adds dislike/like vote presentation and exposes configuration for colors and vote submission.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Dislike-Counter.js)
+[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-Dislike-Counter.js)
 [![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../../../LICENSE)
 
 **Developed by Kemal Kalender · efem360**
@@ -153,6 +153,51 @@ This document reflects the current source metadata and integration model. It doe
 ## License and Attribution
 
 Developed by **Kemal Kalender (efem360)** under GPL-3.0. Return YouTube Dislike is an independent third-party service. Refer to the repository license and source notices for distribution terms.
+
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Beğenmeme Sayacı` |
+| Version | `1.0.0` |
+| Matched URLs | `*://*.youtube.com/*` |
+| Excluded URLs | `*://music.youtube.com/*`<br>`*://*.music.youtube.com/*` |
+| Execution stage | `document-end` |
+| Grants | `GM.getValue`<br>`GM.setValue`<br>`GM.deleteValue`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_deleteValue`<br>`GM_addStyle` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | No additional frame rule declared |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Dislike-Counter` |
+
+### Browser APIs and DOM Integration
+
+APIs found in the source: `MutationObserver`, `setInterval`, `setTimeout`, `GM storage APIs`
+
+Example DOM selectors found in the source: `svg`, `like-button-view-model`, `button`, `[data-ryd-video-id]`, `button, tp-yt-paper-button#button`, `ytd-watch-flexy, ytd-watch-grid`, `ytd-reel-video-renderer`, `reel-action-bar-view-model`
+
+These APIs and selectors are source-derived. Changes to the target site's DOM or accessibility attributes may require re-validation.
+
+### Storage, Network, and Dependencies
+
+Literal storage keys found in the source: No persistent storage call with a literal key was found.
+
+No additional `@connect` permission is declared.
+No `@require` dependency is declared in metadata.
+
+### Manual Verification and Maintenance
+
+1. Enable the script on a matching page and inspect initialization.
+2. Verify the primary feature against its target page element.
+3. If DOM observation is used, check behavior after dynamic content and SPA navigation.
+4. If storage is used, verify that settings persist after a page reload.
+5. If an external host or dependency is declared, verify its availability separately.
+6. Confirm that the script does not run on excluded URLs.
+7. Re-check metadata and selectors after target-site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 
 ## Project Links
 

@@ -7,7 +7,7 @@
 **A userscript that synchronizes YouTube subscription records and filters supported recommendations so that only subscribed channels remain visible when the mode is enabled.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./YouTube-Subscription-Only-Recommendations.js)
+[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./YouTube-Subscription-Only-Recommendations.js)
 [![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
 
 **Developed by Kemal Kalender · efem360**
@@ -148,6 +148,51 @@ This document reflects the current source metadata and documented behavior. It d
 ## License and Attribution
 
 Developed by **Kemal Kalender (efem360)** under GPL-3.0. See the repository license for distribution terms.
+
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Önerilerini Yalnızca Abone Olunan Kanallarla Sınırla` |
+| Version | `1.0.0` |
+| Matched URLs | `*://*.youtube.com/*`<br>`*://*.youtube-nocookie.com/*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-idle` |
+| Grants | `GM_setValue`<br>`GM_getValue`<br>`unsafeWindow` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | No additional frame rule declared |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Subscription_Only_Recommendations` |
+
+### Browser APIs and DOM Integration
+
+APIs found in the source: `MutationObserver`, `XMLHttpRequest`, `setInterval`, `setTimeout`, `GM storage APIs`, `unsafeWindow`
+
+Example DOM selectors found in the source: `a[href]`, `ytd-channel-renderer, ytd-grid-channel-renderer`, `#channel-title, ytd-channel-name #text, #text.ytd-channel-name`, `ytd-guide-section-renderer`, `ytd-guide-entry-renderer a#endpoint`, `.title`, `ytd-watch-metadata #owner, ytd-video-owner-renderer`, `ytd-subscribe-button-renderer, yt-subscribe-button-view-model`
+
+These APIs and selectors are source-derived. Changes to the target site's DOM or accessibility attributes may require re-validation.
+
+### Storage, Network, and Dependencies
+
+Literal storage keys found in the source: `yt_subs_only_mode`, `yt_subs_db_v3`, `yt_subs_list`, `yt_auto_sync`, `yt_sync_return_url`
+
+No additional `@connect` permission is declared.
+No `@require` dependency is declared in metadata.
+
+### Manual Verification and Maintenance
+
+1. Enable the script on a matching page and inspect initialization.
+2. Verify the primary feature against its target page element.
+3. If DOM observation is used, check behavior after dynamic content and SPA navigation.
+4. If storage is used, verify that settings persist after a page reload.
+5. If an external host or dependency is declared, verify its availability separately.
+6. Confirm that the script does not run on excluded URLs.
+7. Re-check metadata and selectors after target-site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 
 ## Project Links
 

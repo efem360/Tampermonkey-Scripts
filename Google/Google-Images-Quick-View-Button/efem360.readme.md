@@ -796,3 +796,52 @@ Developed by **Kemal Kalender**
 *Making everyday browser experiences simpler, cleaner, and more efficient.*
 
 </div>
+
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | Not declared |
+| Version | Not declared |
+| Matched URLs | Not declared |
+| Excluded URLs | Not declared |
+| Execution stage | Not declared |
+| Grants | Not declared |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | No additional frame rule declared |
+| Injection context | Not declared |
+| Project homepage | Not declared |
+
+### Browser APIs Used in the Source
+
+- `setTimeout`
+
+This list records API usage found in the source file; it does not guarantee that every API path is exercised on every page state.
+
+### DOM Integration Points
+
+- `[jsname], [data-attrid]`
+
+Selectors depend on the website's current interface. Re-check these integration points if the site changes its DOM or accessibility attributes.
+
+### Storage and Data Flow
+
+No userscript/localStorage operation with a literal key was found in the source scan.
+
+No additional `@connect` permission is declared. This alone does not make a claim about ordinary requests to the page's own origin.
+No `@require` dependency is declared in metadata.
+
+### Manual Verification and Maintenance
+
+1. Enable the userscript on a matching page and inspect its initialization behavior.
+2. Verify the primary feature against an actual target element.
+3. If the source uses `MutationObserver`, verify that it reacts after dynamic content or SPA navigation.
+4. If the source uses storage APIs, verify whether settings persist after reload.
+5. If `@connect` or `@require` is declared, separately verify availability of the external resource.
+6. Confirm that the script does not run on excluded URLs.
+7. Re-check the selectors and metadata when the target website changes its interface.
+
+This section is a source-derived technical reference; it is not a claim that live browser tests were performed.

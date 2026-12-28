@@ -7,7 +7,7 @@
 **A browser userscript that adds download actions to supported Instagram posts and Reels by resolving media URLs from page data and visible media elements.**
 
 [![Platform](https://img.shields.io/badge/Platform-Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/)
-[![Version](https://img.shields.io/badge/Version-2.6.0-2563EB?style=for-the-badge)](./efem360-Instagram-Media-Downloader.js)
+[![Version](https://img.shields.io/badge/Version-2.6.0?style=for-the-badge)](./efem360-Instagram-Media-Downloader.js)
 [![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
 **Developed by Kemal Kalender · efem360**
@@ -213,6 +213,65 @@ This document describes the source implementation and its declared permissions. 
 ## License and Attribution
 
 Developed by **Kemal Kalender (efem360)**. See the repository license and userscript metadata for distribution terms.
+
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 Instagram Medya İndirici` |
+| Version | `2.6.0` |
+| Matched URLs | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-start` |
+| Grants | `unsafeWindow`<br>`GM_openInTab`<br>`GM_download`<br>`GM_setClipboard` |
+| External connection permissions | `instagram.com`<br>`cdninstagram.com`<br>`fbcdn.net` |
+| External dependencies | Not declared |
+| Frame scope | `@noframes` |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Media_Downloader` |
+
+### Browser APIs Used in the Source
+
+- `MutationObserver`
+- `XMLHttpRequest`
+- `unsafeWindow`
+- `clipboard API`
+
+This list records API usage found in the source file; it does not guarantee that every API path is exercised on every page state.
+
+### DOM Integration Points
+
+- `script`
+- `div.x6s0dn4.x78zum5.x1a02dak, section, div`
+- `svg`
+- `div.x1a02dak`
+- `video`
+- `img`
+- `header`
+- `.ig_clean_dl`
+
+Selectors depend on the website's current interface. Re-check these integration points if the site changes its DOM or accessibility attributes.
+
+### Storage and Data Flow
+
+No userscript/localStorage operation with a literal key was found in the source scan.
+
+External hosts authorized in metadata: `instagram.com`, `cdninstagram.com`, `fbcdn.net`.
+No `@require` dependency is declared in metadata.
+
+### Manual Verification and Maintenance
+
+1. Enable the userscript on a matching page and inspect its initialization behavior.
+2. Verify the primary feature against an actual target element.
+3. If the source uses `MutationObserver`, verify that it reacts after dynamic content or SPA navigation.
+4. If the source uses storage APIs, verify whether settings persist after reload.
+5. If `@connect` or `@require` is declared, separately verify availability of the external resource.
+6. Confirm that the script does not run on excluded URLs.
+7. Re-check the selectors and metadata when the target website changes its interface.
+
+This section is a source-derived technical reference; it is not a claim that live browser tests were performed.
 
 ## Project Links
 

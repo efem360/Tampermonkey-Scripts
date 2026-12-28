@@ -792,3 +792,52 @@ Geliştiren: **Kemal Kalender**
 *Günlük tarayıcı deneyimlerini daha basit, daha temiz ve daha verimli hâle getiriyoruz.*
 
 </div>
+
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | Not declared |
+| Sürüm | Not declared |
+| Eşleşen adresler | Not declared |
+| Hariç tutulan adresler | Not declared |
+| Çalıştırma aşaması | Not declared |
+| İzinler | Not declared |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | Not declared |
+
+### Kaynakta Kullanılan Tarayıcı API'leri
+
+- `setTimeout`
+
+Bu liste kaynak dosyada bulunan API kullanımlarını gösterir; her API'nin her sayfa durumunda çalıştığını garanti etmez.
+
+### DOM Entegrasyon Noktaları
+
+- `[jsname], [data-attrid]`
+
+Seçiciler web sitesinin mevcut arayüz yapısına bağlıdır. Site DOM'u veya erişilebilirlik niteliklerini değiştirdiğinde ilgili entegrasyon noktaları yeniden kontrol edilmelidir.
+
+### Depolama ve Veri Akışı
+
+Kaynak taramasında sabit anahtarla çağrılan bir userscript/localStorage depolama işlemi bulunmadı.
+
+Meta veride ayrıca `@connect` izni tanımlanmamıştır. Bu durum, sayfanın kendi kaynaklarına yaptığı normal istekler hakkında tek başına hüküm vermez.
+Meta veride `@require` bağımlılığı tanımlanmamıştır.
+
+### Manuel Doğrulama ve Bakım
+
+1. Userscript'i eşleşen bir sayfada etkinleştirin ve başlangıç davranışını kontrol edin.
+2. Scriptin temel özelliğini gerçek hedef öğe üzerinde doğrulayın.
+3. Kaynakta `MutationObserver` varsa dinamik içerik veya SPA gezinmesi sonrasında yeniden çalıştığını kontrol edin.
+4. Kaynakta depolama API'si varsa ayarların yeniden yükleme sonrasında korunup korunmadığını kontrol edin.
+5. `@connect` veya `@require` tanımlıysa ilgili harici kaynağın erişilebilirliğini ayrıca kontrol edin.
+6. Hariç tutulan URL'lerde scriptin çalışmaması gerektiğini doğrulayın.
+7. Site arayüzü değiştiğinde yukarıdaki seçicileri ve meta verileri yeniden inceleyin.
+
+Bu bölüm kaynak kodundan çıkarılan teknik başvuru bilgisidir; canlı tarayıcı testi yapıldığı anlamına gelmez.

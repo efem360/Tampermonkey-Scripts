@@ -7,7 +7,7 @@
 **A standalone userscript that reorganizes YouTube watch-page description, comments and recommendations into selectable tabs in a right-side panel.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Tabbed-Layout.js)
+[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-Tabbed-Layout.js)
 [![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
 
 **Developed by Kemal Kalender · efem360**
@@ -174,6 +174,48 @@ This document reflects the current source metadata and described layout model. I
 
 Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository license for distribution terms.
 
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Sekmeli Görünüm (Bağımsız)` |
+| Version | `1.0.0` |
+| Matched URLs | `https://www.youtube.com/*`<br>`https://www.youtube.com/embed/*`<br>`https://www.youtube-nocookie.com/embed/*`<br>`https://m.youtube.com/*` |
+| Excluded URLs | `https://www.youtube.com/live_chat*`<br>`https://www.youtube.com/live_chat_replay*`<br>`https://www.youtube.com/persist_identity*`<br>`/^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/` |
+| Execution stage | `document-start` |
+| Grants | `GM_registerMenuCommand`<br>`GM_unregisterMenuCommand`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_deleteValue`<br>`GM_listValues`<br>`GM_addValueChangeListener` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | `@allFrames` |
+| Injection context | `page` |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Tabbed_Layout` |
+
+### Browser APIs and DOM Integration
+
+APIs found in source: `MutationObserver`, `requestAnimationFrame`, `setTimeout`, `GM_getValue/GM_setValue`, `localStorage/sessionStorage`, `trustedTypes`
+
+Example DOM selectors: `.tyt-tab-btn`, `.tyt-panel`, `ytd-watch-flexy`, `#secondary-inner`, `#secondary`, `#tyt-panel-info`, `#tyt-panel-comments`, `#tyt-panel-related`
+
+### Storage, Network, and Dependencies
+
+Literal storage keys: No literal-key storage call was found.
+
+No additional `@connect` permission is declared.
+
+No `@require` dependency is declared.
+
+### Manual Verification and Maintenance
+
+1. Check initialization and the primary feature on a matching page.
+2. If DOM observation is used, test dynamic content and SPA navigation.
+3. If storage is used, verify persistence after reload.
+4. Verify declared external permissions and dependencies.
+5. Confirm excluded URLs do not run the script.
+6. Re-check selectors and metadata after site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 ## Project Links
 
 - [Userscript source](./efem360-YouTube-Tabbed-Layout.js)

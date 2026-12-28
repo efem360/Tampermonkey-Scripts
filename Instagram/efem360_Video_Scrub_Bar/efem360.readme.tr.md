@@ -203,6 +203,63 @@ Bu belge kaynak meta verilerini ve belgelenen uygulamayı açıklar. Her Instagr
 
 **Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
 
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 Instagram Sürükleme Çubuğu` |
+| Sürüm | `2.1.11` |
+| Eşleşen adresler | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
+| Hariç tutulan adresler | Not declared |
+| Çalıştırma aşaması | `document-start` |
+| İzinler | `unsafeWindow`<br>`GM_addStyle` |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | `@noframes` |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Video_Scrub_Bar` |
+
+### Kaynakta Kullanılan Tarayıcı API'leri
+
+- `MutationObserver`
+- `requestAnimationFrame`
+- `setInterval`
+- `setTimeout`
+- `unsafeWindow`
+
+Bu liste kaynak dosyada bulunan API kullanımlarını gösterir; her API'nin her sayfa durumunda çalıştığını garanti etmez.
+
+### DOM Entegrasyon Noktaları
+
+- `article`
+- `video`
+- `.ib-yt-bar`
+- `.ib-yt-host`
+- `.ib-yt-rate-menu.open`
+
+Seçiciler web sitesinin mevcut arayüz yapısına bağlıdır. Site DOM'u veya erişilebilirlik niteliklerini değiştirdiğinde ilgili entegrasyon noktaları yeniden kontrol edilmelidir.
+
+### Depolama ve Veri Akışı
+
+Kaynak taramasında sabit anahtarla çağrılan bir userscript/localStorage depolama işlemi bulunmadı.
+
+Meta veride ayrıca `@connect` izni tanımlanmamıştır. Bu durum, sayfanın kendi kaynaklarına yaptığı normal istekler hakkında tek başına hüküm vermez.
+Meta veride `@require` bağımlılığı tanımlanmamıştır.
+
+### Manuel Doğrulama ve Bakım
+
+1. Userscript'i eşleşen bir sayfada etkinleştirin ve başlangıç davranışını kontrol edin.
+2. Scriptin temel özelliğini gerçek hedef öğe üzerinde doğrulayın.
+3. Kaynakta `MutationObserver` varsa dinamik içerik veya SPA gezinmesi sonrasında yeniden çalıştığını kontrol edin.
+4. Kaynakta depolama API'si varsa ayarların yeniden yükleme sonrasında korunup korunmadığını kontrol edin.
+5. `@connect` veya `@require` tanımlıysa ilgili harici kaynağın erişilebilirliğini ayrıca kontrol edin.
+6. Hariç tutulan URL'lerde scriptin çalışmaması gerektiğini doğrulayın.
+7. Site arayüzü değiştiğinde yukarıdaki seçicileri ve meta verileri yeniden inceleyin.
+
+Bu bölüm kaynak kodundan çıkarılan teknik başvuru bilgisidir; canlı tarayıcı testi yapıldığı anlamına gelmez.
+
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-Instagram-Video-Scrub-Bar.js)

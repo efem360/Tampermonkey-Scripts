@@ -139,6 +139,51 @@ Bu belge mevcut kaynak meta verilerini ve CSS davranışını açıklar. Harici 
 
 **Kemal Kalender (efem360)** tarafından GPL-3.0 kapsamında geliştirilmiştir. Dağıtım koşulları için depo lisansını inceleyin.
 
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 Youtube Arka Planı Değiştir` |
+| Sürüm | `1.0.0` |
+| Eşleşen adresler | `*://youtube.com/*`<br>`*://*.youtube.com/*` |
+| Hariç tutulan adresler | Not declared |
+| Çalıştırma aşaması | `document-start` |
+| İzinler | `none` |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | Ek çerçeve kuralı tanımlanmamış |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Background-Changer` |
+
+### Tarayıcı API'leri ve DOM Entegrasyonu
+
+Kaynakta görülen API'ler: Ek bir API kalıbı bulunmadı.
+
+Kaynakta tanımlanan örnek DOM seçicileri: Sabit DOM seçicisi bulunmadı.
+
+Bu API ve seçiciler kaynak koddan çıkarılmıştır. Hedef sitenin DOM veya erişilebilirlik değişiklikleri bunların yeniden doğrulanmasını gerektirebilir.
+
+### Depolama, Ağ ve Bağımlılıklar
+
+Kaynakta sabit anahtarla kullanılan depolama adları: Sabit anahtarlı kalıcı depolama çağrısı bulunmadı.
+
+Meta veride ayrıca `@connect` izni tanımlanmamıştır.
+Meta veride `@require` bağımlılığı tanımlanmamıştır.
+
+### Manuel Doğrulama ve Bakım
+
+1. Scripti eşleşen bir sayfada etkinleştirip başlangıç davranışını kontrol edin.
+2. Ana özelliği hedef sayfa öğesi üzerinde doğrulayın.
+3. DOM gözlemi varsa dinamik içerik ve SPA gezinmesi sonrasında yeniden çalışmayı kontrol edin.
+4. Depolama varsa ayarların sayfa yenilemesinden sonra korunmasını doğrulayın.
+5. Harici bağlantı veya bağımlılık varsa erişilebilirliğini ayrıca kontrol edin.
+6. Hariç tutulan URL'lerde scriptin çalışmadığını doğrulayın.
+7. Site güncellemelerinde meta verileri ve seçicileri yeniden inceleyin.
+
+Bu bölüm kaynak kodu incelemesine dayanır; canlı tarayıcı testi yapıldığı anlamına gelmez.
+
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-YouTube-Background-Changer.js)

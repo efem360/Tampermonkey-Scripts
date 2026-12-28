@@ -7,7 +7,7 @@
 **A userscript that retrieves estimated dislike information from Return YouTube Dislike and displays it beside YouTube's Like controls on supported video and Shorts pages.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Show-Dislike-Counts.js)
+[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-Show-Dislike-Counts.js)
 [![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
 **Developed by Kemal Kalender · efem360**
@@ -164,6 +164,48 @@ This document describes the current source metadata and API integration. It does
 
 Developed by **Kemal Kalender (efem360)**. Return YouTube Dislike is an independent third-party service. Refer to the repository license and userscript metadata for distribution terms.
 
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Beğenmeme Sayılarını Göster` |
+| Version | `1.0.0` |
+| Matched URLs | `https://www.youtube.com/*`<br>`https://m.youtube.com/*` |
+| Excluded URLs | `*://music.youtube.com/*` |
+| Execution stage | `document-idle` |
+| Grants | `none` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | No additional frame rule |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Show_Dislike_Counts` |
+
+### Browser APIs and DOM Integration
+
+APIs found in source: `MutationObserver`, `fetch`, `setTimeout`
+
+Example DOM selectors: `#segmented-like-button`, `ytd-segmented-like-dislike-button-renderer #top-level-buttons-computed`, `#top-level-buttons-computed`
+
+### Storage, Network, and Dependencies
+
+Literal storage keys: No persistent storage call with a literal key was found.
+
+No additional `@connect` permission is declared.
+
+No `@require` dependency is declared.
+
+### Manual Verification and Maintenance
+
+1. Check initialization and the primary feature on a matching page.
+2. If DOM observation is used, test dynamic content and SPA navigation.
+3. If storage is used, verify persistence after reload.
+4. Verify declared external permissions and dependencies.
+5. Confirm excluded URLs do not run the script.
+6. Re-check selectors and metadata after site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 ## Project Links
 
 - [Userscript source](./efem360-YouTube-Show-Dislike-Counts.js)

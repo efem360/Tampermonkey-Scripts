@@ -140,6 +140,48 @@ Bu belge mevcut meta verileri ve belgelenen davranışı açıklar. Her YouTube,
 
 **Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
 
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 YouTube Yorumcu İsimlerini Göster` |
+| Sürüm | `1.0.0` |
+| Eşleşen adresler | `https://www.youtube.com/*`<br>`https://music.youtube.com/*`<br>`https://studio.youtube.com/*` |
+| Hariç tutulan adresler | `https://www.youtube.com/persist_identity`<br>`https://studio.youtube.com/persist_identity`<br>`https://studio.youtube.com/ytscframe`<br>`https://www.youtube.com/embed/*` |
+| Çalıştırma aşaması | `document-idle` |
+| İzinler | `none` |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | Ek çerçeve kuralı yok |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Show_Commenter_Names` |
+
+### Tarayıcı API'leri ve DOM Entegrasyonu
+
+Kaynakta görülen API'ler: `MutationObserver`, `fetch`
+
+Örnek DOM seçicileri: `#author-name`, `#banner-text .bold`, `span`, `#before-content-buttons > :last-child .ytSpecButtonShapeNextButtonTextContent`, `#author-name-v2`, `#message .bold`, `#text`, `.author-text`
+
+### Depolama, Ağ ve Bağımlılıklar
+
+Sabit anahtarlı depolama adları: Sabit anahtarlı kalıcı depolama çağrısı bulunmadı.
+
+Meta veride `@connect` izni tanımlanmamıştır.
+
+Meta veride `@require` bağımlılığı yoktur.
+
+### Manuel Doğrulama ve Bakım
+
+1. Eşleşen sayfada başlangıç ve ana özelliği kontrol edin.
+2. DOM gözlemi varsa dinamik içerik ve SPA gezinmesini test edin.
+3. Depolama varsa yeniden yükleme sonrasında kalıcılığı doğrulayın.
+4. Harici izin ve bağımlılıkların erişilebilirliğini kontrol edin.
+5. Hariç tutulan URL'lerde çalışmadığını doğrulayın.
+6. Site güncellemelerinde seçicileri ve meta verileri yeniden inceleyin.
+
+Bu bölüm kaynak kodu incelemesine dayanır; canlı tarayıcı testi yapıldığı anlamına gelmez.
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-YouTube-Show-Commenter-Names.js)

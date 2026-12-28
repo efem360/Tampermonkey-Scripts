@@ -7,7 +7,7 @@
 **A userscript that filters supported YouTube home, recommendation and Explore feeds against the user's subscription list, with synchronization and a subscribed-only mode.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Subscription-Feed-Filter.js)
+[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-Subscription-Feed-Filter.js)
 [![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
 
 **Developed by Kemal Kalender · efem360**
@@ -152,6 +152,48 @@ This document reflects the current source metadata and described filtering model
 
 Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository license for distribution terms.
 
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Abonelik Filtresi` |
+| Version | `1.0.0` |
+| Matched URLs | `*://*.youtube.com/*`<br>`*://*.youtube-nocookie.com/*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-idle` |
+| Grants | `GM_setValue`<br>`GM_getValue`<br>`unsafeWindow` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | No additional frame rule |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Subscription_Feed_Filter` |
+
+### Browser APIs and DOM Integration
+
+APIs found in source: `MutationObserver`, `XMLHttpRequest`, `setInterval`, `setTimeout`, `GM_getValue/GM_setValue`, `unsafeWindow`
+
+Example DOM selectors: `a[href]`, `ytd-channel-renderer, ytd-grid-channel-renderer`, `#channel-title, ytd-channel-name #text, #text.ytd-channel-name`, `ytd-guide-section-renderer`, `ytd-guide-entry-renderer a#endpoint`, `.title`, `ytd-watch-metadata #owner, ytd-video-owner-renderer`, `ytd-subscribe-button-renderer, yt-subscribe-button-view-model`
+
+### Storage, Network, and Dependencies
+
+Literal storage keys: `yt_subs_only_mode`, `yt_subs_db_v3`, `yt_subs_list`, `yt_auto_sync`, `yt_sync_return_url`
+
+No additional `@connect` permission is declared.
+
+No `@require` dependency is declared.
+
+### Manual Verification and Maintenance
+
+1. Check initialization and the primary feature on a matching page.
+2. If DOM observation is used, test dynamic content and SPA navigation.
+3. If storage is used, verify persistence after reload.
+4. Verify declared external permissions and dependencies.
+5. Confirm excluded URLs do not run the script.
+6. Re-check selectors and metadata after site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 ## Project Links
 
 - [Userscript source](./efem360-YouTube-Subscription-Feed-Filter.js)

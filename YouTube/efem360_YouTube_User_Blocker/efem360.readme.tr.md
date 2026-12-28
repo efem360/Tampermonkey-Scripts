@@ -165,6 +165,48 @@ Bu belge mevcut kaynak meta verilerini ve belgelenen davranışı açıklar. Her
 
 **Kemal Kalender (efem360)** tarafından GPL-3.0 kapsamında geliştirilmiştir. Dağıtım koşulları için depo lisansını inceleyin.
 
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 YouTube Kullanıcı Engelleyici` |
+| Sürüm | `1.0.0` |
+| Eşleşen adresler | `https://www.youtube.com/*` |
+| Hariç tutulan adresler | `*://*.youtube.com/embed/*`<br>`*://*.youtube.com/live_chat*` |
+| Çalıştırma aşaması | `document-end` |
+| İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_notification`<br>`GM.getValue`<br>`GM.setValue`<br>`GM.notification` |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | Ek çerçeve kuralı yok |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_User_Blocker` |
+
+### Tarayıcı API'leri ve DOM Entegrasyonu
+
+Kaynakta görülen API'ler: `setInterval`, `setTimeout`, `GM_getValue/GM_setValue`, `trustedTypes`
+
+Örnek DOM seçicileri: `.byu-add`
+
+### Depolama, Ağ ve Bağımlılıklar
+
+Sabit anahtarlı depolama adları: `byuver`, `sep`, `timer`, `hidecomments`, `enablepause`, `enableadd`, `hideshorts`, `videoowner`, `savedblocks`, `savedwhites`
+
+Meta veride `@connect` izni tanımlanmamıştır.
+
+Meta veride `@require` bağımlılığı yoktur.
+
+### Manuel Doğrulama ve Bakım
+
+1. Eşleşen sayfada başlangıç ve ana özelliği kontrol edin.
+2. DOM gözlemi varsa dinamik içerik ve SPA gezinmesini test edin.
+3. Depolama varsa yeniden yükleme sonrasında kalıcılığı doğrulayın.
+4. Harici izin ve bağımlılıkların erişilebilirliğini kontrol edin.
+5. Hariç tutulan URL'lerde çalışmadığını doğrulayın.
+6. Site güncellemelerinde seçicileri ve meta verileri yeniden inceleyin.
+
+Bu bölüm kaynak kodu incelemesine dayanır; canlı tarayıcı testi yapıldığı anlamına gelmez.
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-YouTube-User-Blocker.js)

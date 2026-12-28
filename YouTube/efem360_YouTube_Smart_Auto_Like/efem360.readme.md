@@ -7,7 +7,7 @@
 **A userscript that can submit a real YouTube Like action when the current video reaches the user's configured watched-percentage threshold.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Smart-Auto-Like.js)
+[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-Smart-Auto-Like.js)
 [![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
 **Developed by Kemal Kalender · efem360**
@@ -165,6 +165,48 @@ This document reflects the current source metadata and documented behavior. It d
 
 Developed by **Kemal Kalender (efem360)**. Refer to the repository license and userscript metadata for distribution terms.
 
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Akıllı Otomatik Beğeni` |
+| Version | `1.0.0` |
+| Matched URLs | `https://www.youtube.com/watch?v=*`<br>`https://m.youtube.com/watch?v=*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-end` |
+| Grants | `GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | No additional frame rule |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Smart_Auto_Like` |
+
+### Browser APIs and DOM Integration
+
+APIs found in source: `MutationObserver`, `setInterval`, `setTimeout`, `GM_getValue/GM_setValue`
+
+Example DOM selectors: `video`, `button`, `#autoLikerMarker`, `.ytp-progress-bar`
+
+### Storage, Network, and Dependencies
+
+Literal storage keys: `likePercentage`, `debugMode`, `likedCount`, `totalWatchTime`
+
+No additional `@connect` permission is declared.
+
+No `@require` dependency is declared.
+
+### Manual Verification and Maintenance
+
+1. Check initialization and the primary feature on a matching page.
+2. If DOM observation is used, test dynamic content and SPA navigation.
+3. If storage is used, verify persistence after reload.
+4. Verify declared external permissions and dependencies.
+5. Confirm excluded URLs do not run the script.
+6. Re-check selectors and metadata after site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 ## Project Links
 
 - [Userscript source](./efem360-YouTube-Smart-Auto-Like.js)

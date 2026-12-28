@@ -7,7 +7,7 @@
 **A YouTube Music userscript that brings playback options, themes, anti-auto-pause behavior, ad skipping, a five-band equalizer, single-track repeat and local Opus caching into one floating panel.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube%20Music-FF0000?style=for-the-badge&logo=youtubemusic&logoColor=white)](https://music.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Music-Control-Center.js)
+[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-Music-Control-Center.js)
 [![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
 
 **Developed by Kemal Kalender · efem360**
@@ -206,6 +206,48 @@ This document reflects the current source metadata and documented feature set. I
 
 Developed by **Kemal Kalender (efem360)** under the repository's GPL-3.0 license. Refer to the root license file for distribution terms.
 
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Music Kontrol Merkezi` |
+| Version | `1.0.0` |
+| Matched URLs | `https://music.youtube.com/*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-start` |
+| Grants | `none` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | No additional frame rule |
+| Injection context | `page` |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Music_Control_Center` |
+
+### Browser APIs and DOM Integration
+
+APIs found in source: `MutationObserver`, `XMLHttpRequest`, `requestAnimationFrame`, `setInterval`, `setTimeout`, `localStorage/sessionStorage`, `indexedDB`
+
+Example DOM selectors: `ytmusic-player-bar`, `ytmusic-player-bar ytmusic-repeat-button-renderer`, `ytmusic-repeat-button-renderer`, `video`, `#player`, `#movie_player`, `ytmusic-you-there-renderer`, `yt-button-shape button, tp-yt-paper-button, button`
+
+### Storage, Network, and Dependencies
+
+Literal storage keys: No persistent storage call with a literal key was found.
+
+No additional `@connect` permission is declared.
+
+No `@require` dependency is declared.
+
+### Manual Verification and Maintenance
+
+1. Check initialization and the primary feature on a matching page.
+2. If DOM observation is used, test dynamic content and SPA navigation.
+3. If storage is used, verify persistence after reload.
+4. Verify declared external permissions and dependencies.
+5. Confirm excluded URLs do not run the script.
+6. Re-check selectors and metadata after site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 ## Project Links
 
 - [Userscript source](./efem360-YouTube-Music-Control-Center.js)

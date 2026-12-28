@@ -164,6 +164,48 @@ Bu belge mevcut CSS kaynağını ve meta verileri açıklar. Her ekran boyutunda
 
 **Kemal Kalender (efem360)** tarafından GPL-3.0 lisansı kapsamında geliştirilmiştir. Dağıtım koşulları için depo lisansını inceleyin.
 
+## Kaynak Kod Düzeyinde Teknik Başvuru
+
+### Userscript Meta Verileri
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 YouTube Yorum Sütunu ve Temizlik Düzeni` |
+| Sürüm | `1.0.0` |
+| Eşleşen adresler | `*://www.youtube.com/*`<br>`*://*.www.youtube.com/*` |
+| Hariç tutulan adresler | Not declared |
+| Çalıştırma aşaması | `document-start` |
+| İzinler | `none` |
+| Harici bağlantı izinleri | Not declared |
+| Harici bağımlılıklar | Not declared |
+| Çerçeve kapsamı | Ek çerçeve kuralı yok |
+| Enjeksiyon bağlamı | Not declared |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Comment_Column_and_Layout_Cleanup` |
+
+### Tarayıcı API'leri ve DOM Entegrasyonu
+
+Kaynakta görülen API'ler: Ek API kalıbı bulunmadı.
+
+Örnek DOM seçicileri: Sabit seçici bulunmadı.
+
+### Depolama, Ağ ve Bağımlılıklar
+
+Sabit anahtarlı depolama adları: Sabit anahtarlı depolama çağrısı bulunmadı.
+
+Meta veride `@connect` izni tanımlanmamıştır.
+
+Meta veride `@require` bağımlılığı yoktur.
+
+### Manuel Doğrulama ve Bakım
+
+1. Eşleşen sayfada başlangıç ve ana özelliği kontrol edin.
+2. DOM gözlemi varsa dinamik içerik ve SPA gezinmesini test edin.
+3. Depolama varsa yeniden yükleme sonrasında kalıcılığı doğrulayın.
+4. Harici izin ve bağımlılıkların erişilebilirliğini kontrol edin.
+5. Hariç tutulan URL'lerde çalışmadığını doğrulayın.
+6. Site güncellemelerinde seçicileri ve meta verileri yeniden inceleyin.
+
+Bu bölüm kaynak kodu incelemesine dayanır; canlı tarayıcı testi yapıldığı anlamına gelmez.
 ## Proje Bağlantıları
 
 - [Userscript kaynak kodu](./efem360-YouTube-Comment-Column-and-Layout-Cleanup.js)

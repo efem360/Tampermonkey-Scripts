@@ -7,7 +7,7 @@
 **A userscript that opens YouTube's Ask panel, submits a summary prompt and provides keyboard controls for automation, chat visibility and playlist behavior.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Auto-Summarizer.js)
+[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-Auto-Summarizer.js)
 [![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
 
 **Developed by Kemal Kalender · efem360**
@@ -187,6 +187,48 @@ This document reflects the current source metadata and described interaction mod
 
 Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository license for distribution terms.
 
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Otomatik Özetleyici` |
+| Version | `1.0.0` |
+| Matched URLs | `*://www.youtube.com/*`<br>`*://youtube.com/*`<br>`*://m.youtube.com/*`<br>`now covers all YouTube pages so the script stays alive across` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-idle` |
+| Grants | `none` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | `@noframes` |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Auto_Summarizer` |
+
+### Browser APIs and DOM Integration
+
+APIs found in source: `MutationObserver`, `requestAnimationFrame`, `setInterval`, `setTimeout`, `localStorage/sessionStorage`, `document.cookie`
+
+Example DOM selectors: `ytd-engagement-panel-section-list-renderer`, `yt-chat-input-view-model`, `button,chip-shape,yt-chip-cloud-chip-renderer,ytd-button-renderer,.yt-spec-button-shape-next`, `ytd-engagement-panel-section-list-renderer[target-id]`, `#chat-container`, `#panels-full-bleed-container`, `#panels`, `ytd-live-chat-frame`
+
+### Storage, Network, and Dependencies
+
+Literal storage keys: No literal-key storage call found.
+
+No additional `@connect` permission is declared.
+
+No `@require` dependency is declared.
+
+### Manual Verification and Maintenance
+
+1. Check initialization and the primary feature on a matching page.
+2. If DOM observation is used, test dynamic content and SPA navigation.
+3. If storage is used, verify persistence after reload.
+4. Verify declared external permissions and dependencies.
+5. Confirm excluded URLs do not run the script.
+6. Re-check selectors and metadata after site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 ## Project Links
 
 - [Userscript source](./efem360-YouTube-Auto-Summarizer.js)

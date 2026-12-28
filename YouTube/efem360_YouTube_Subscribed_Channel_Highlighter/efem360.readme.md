@@ -7,7 +7,7 @@
 **A userscript that tracks subscribed channels by channel ID, username and channel name, then highlights matching channel links in green across YouTube pages.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Subscribed-Channel-Highlighter.js)
+[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-Subscribed-Channel-Highlighter.js)
 [![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
 
 **Maintained by Kemal Kalender · efem360**
@@ -162,6 +162,48 @@ The source includes an external update-check URL associated with the original su
 
 Maintained by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository license and source notices for distribution terms.
 
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Abone Kanal Vurgulayıcı` |
+| Version | `1.0.0` |
+| Matched URLs | `https://www.youtube.com/*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-idle` |
+| Grants | `GM_setValue`<br>`GM_getValue`<br>`GM_addValueChangeListener`<br>`GM_registerMenuCommand`<br>`GM_xmlhttpRequest`<br>`GM_info` |
+| External connection permissions | `gist.github.com`<br>`gist.githubusercontent.com` |
+| External dependencies | Not declared |
+| Frame scope | `@noframes` |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Subscribed_Channel_Highlighter` |
+
+### Browser APIs and DOM Integration
+
+APIs found in source: `MutationObserver`, `fetch`, `setInterval`, `setTimeout`, `GM_getValue/GM_setValue`, `document.cookie`
+
+Example DOM selectors: `ytd-channel-name #text`, `#channel-title #text`, `.yt-lockup-metadata-view-model__title`, `ytd-channel-name`, `ytd-channel-renderer, ytd-grid-channel-renderer, ytd-rich-item-renderer, `, `ytd-guide-renderer, #guide, #sections, ytd-mini-guide-renderer, ytd-searchbox, #masthead`, `ytd-channel-name #text, #channel-header-container #text, `, `ytd-subscribe-button-renderer button, `
+
+### Storage, Network, and Dependencies
+
+Literal storage keys: No persistent storage call with a literal key was found.
+
+External hosts authorized by metadata: `gist.github.com`<br>`gist.githubusercontent.com`.
+
+No `@require` dependency is declared.
+
+### Manual Verification and Maintenance
+
+1. Check initialization and the primary feature on a matching page.
+2. If DOM observation is used, test dynamic content and SPA navigation.
+3. If storage is used, verify persistence after reload.
+4. Verify declared external permissions and dependencies.
+5. Confirm excluded URLs do not run the script.
+6. Re-check selectors and metadata after site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 ## Project Links
 
 - [Userscript source](./efem360-YouTube-Subscribed-Channel-Highlighter.js)

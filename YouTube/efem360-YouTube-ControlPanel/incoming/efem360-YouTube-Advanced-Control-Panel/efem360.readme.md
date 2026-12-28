@@ -7,7 +7,7 @@
 **A standalone userscript that adds a configurable control panel with approximately 80 feature plugins for comments, descriptions, navigation, thumbnails, the player, playlists and page layout.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Advanced-Control-Panel.js)
+[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-Advanced-Control-Panel.js)
 [![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../../../LICENSE)
 
 **Developed by Kemal Kalender · efem360**
@@ -222,6 +222,51 @@ This document reflects the current source metadata and plugin definitions. It do
 ## License and Attribution
 
 Developed and maintained by **Kemal Kalender (efem360)** under GPL-3.0. The source includes a broad plugin implementation with its own internal notices; preserve applicable upstream attribution and license notices when modifying or redistributing it.
+
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Gelişmiş Kontrol Paneli` |
+| Version | `1.0.0` |
+| Matched URLs | `*://www.youtube.com/*`<br>`*://m.youtube.com/*`<br>`*://*.youtube-nocookie.com/embed/*`<br>`*://youtube.googleapis.com/embed/*`<br>`*://raingart.github.io/options.html*` |
+| Excluded URLs | `*://*.youtube.com/*.xml*`<br>`*://*.youtube.com/error*`<br>`*://music.youtube.com/*`<br>`*://accounts.youtube.com/*`<br>`*://studio.youtube.com/*`<br>`*://*.youtube.com/redirect?*`<br>`*://*.youtubetranscript.com/*` |
+| Execution stage | `document-start` |
+| Grants | `GM_getResourceText`<br>`GM_getResourceURL`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_openInTab`<br>`unsafeWindow` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | No additional frame rule declared |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/incoming/efem360-YouTube-Advanced-Control-Panel` |
+
+### Browser APIs and DOM Integration
+
+APIs found in the source: `MutationObserver`, `fetch`, `setInterval`, `setTimeout`, `GM storage APIs`, `local/session storage`, `unsafeWindow`, `clipboard`
+
+Example DOM selectors found in the source: `td label[for]`, `.sortable`, `[data-modal]`, `#expander[collapsed]`, `#meta [collapsed] #more, [description-collapsed] #description #expand`, `span.bold.yt-formatted-string:not(:empty)`, `tp-yt-paper-dialog`, `input[type=search]`
+
+These APIs and selectors are source-derived. Changes to the target site's DOM or accessibility attributes may require re-validation.
+
+### Storage, Network, and Dependencies
+
+Literal storage keys found in the source: No persistent storage call with a literal key was found.
+
+No additional `@connect` permission is declared.
+No `@require` dependency is declared in metadata.
+
+### Manual Verification and Maintenance
+
+1. Enable the script on a matching page and inspect initialization.
+2. Verify the primary feature against its target page element.
+3. If DOM observation is used, check behavior after dynamic content and SPA navigation.
+4. If storage is used, verify that settings persist after a page reload.
+5. If an external host or dependency is declared, verify its availability separately.
+6. Confirm that the script does not run on excluded URLs.
+7. Re-check metadata and selectors after target-site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 
 ## Project Links
 

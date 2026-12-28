@@ -7,7 +7,7 @@
 **A standalone YouTube Music userscript with a floating panel for themes, anti-auto-pause, ad skipping, a five-band equalizer, single-track repeat and local audio caching.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube%20Music-FF0000?style=for-the-badge&logo=youtubemusic&logoColor=white)](https://music.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-7.0.0-2563EB?style=for-the-badge)](./YouTube-Music-Control-Panel.js)
+[![Version](https://img.shields.io/badge/Version-7.0.0?style=for-the-badge)](./YouTube-Music-Control-Panel.js)
 [![License](https://img.shields.io/badge/License-MIT-2563EB?style=for-the-badge)](../../LICENSE)
 
 **Developed by Kemal Kalender · efem360**
@@ -189,6 +189,68 @@ This document reflects the current source metadata and documented feature set. I
 ## License and Attribution
 
 Developed by **Kemal Kalender (efem360)** under the MIT license declared in the userscript metadata. Refer to the repository license for distribution terms.
+
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Music Kontrol Merkezi` |
+| Version | `7.0.0` |
+| Matched URLs | `https://music.youtube.com/*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-start` |
+| Grants | `none` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | No additional frame rule declared |
+| Injection context | `page` |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/YouTube_Music_Control_Panel` |
+
+### Browser APIs Used in the Source
+
+- `MutationObserver`
+- `XMLHttpRequest`
+- `requestAnimationFrame`
+- `setInterval`
+- `setTimeout`
+- `localStorage / sessionStorage`
+- `IndexedDB`
+
+This list records API usage found in the source file; it does not guarantee that every API path is exercised on every page state.
+
+### DOM Integration Points
+
+- `ytmusic-player-bar`
+- `ytmusic-player-bar ytmusic-repeat-button-renderer`
+- `ytmusic-repeat-button-renderer`
+- `video`
+- `#player`
+- `#movie_player`
+- `ytmusic-you-there-renderer`
+- `yt-button-shape button, tp-yt-paper-button, button`
+
+Selectors depend on the website's current interface. Re-check these integration points if the site changes its DOM or accessibility attributes.
+
+### Storage and Data Flow
+
+No userscript/localStorage operation with a literal key was found in the source scan.
+
+No additional `@connect` permission is declared. This alone does not make a claim about ordinary requests to the page's own origin.
+No `@require` dependency is declared in metadata.
+
+### Manual Verification and Maintenance
+
+1. Enable the userscript on a matching page and inspect its initialization behavior.
+2. Verify the primary feature against an actual target element.
+3. If the source uses `MutationObserver`, verify that it reacts after dynamic content or SPA navigation.
+4. If the source uses storage APIs, verify whether settings persist after reload.
+5. If `@connect` or `@require` is declared, separately verify availability of the external resource.
+6. Confirm that the script does not run on excluded URLs.
+7. Re-check the selectors and metadata when the target website changes its interface.
+
+This section is a source-derived technical reference; it is not a claim that live browser tests were performed.
 
 ## Project Links
 

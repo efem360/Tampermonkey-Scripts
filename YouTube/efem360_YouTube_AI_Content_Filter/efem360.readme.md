@@ -7,7 +7,7 @@
 **A userscript that filters supported YouTube video and Shorts cards according to the AI-disclosure label shown by YouTube.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-AI-Content-Filter.js)
+[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-AI-Content-Filter.js)
 [![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
 **Developed by Kemal Kalender · efem360**
@@ -167,6 +167,48 @@ This document describes the current source metadata and disclosed detection mode
 ## Attribution
 
 The source comments identify the project as a userscript adaptation of Weedout for YouTube, originally associated with masteranza. Review the source file for the original project's license and attribution details. The efem360 adaptation is maintained by **Kemal Kalender**.
+
+## Source-Level Technical Reference
+
+### Userscript Metadata
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 YouTube Yapay Zeka İçerik Filtresi` |
+| Version | `1.0.0` |
+| Matched URLs | `https://www.youtube.com/*`<br>`https://m.youtube.com/*` |
+| Excluded URLs | Not declared |
+| Execution stage | `document-start` |
+| Grants | `GM_getValue`<br>`GM_setValue`<br>`GM_registerMenuCommand`<br>`GM_addStyle` |
+| External connection permissions | Not declared |
+| External dependencies | Not declared |
+| Frame scope | `@noframes` |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_AI_Content_Filter` |
+
+### Browser APIs and DOM Integration
+
+APIs found in source: `MutationObserver`, `fetch`, `setInterval`, `setTimeout`, `GM_getValue/GM_setValue`, `localStorage/sessionStorage`
+
+Example selectors found in source: No fixed selector found.
+
+### Storage, Network, and Dependencies
+
+Literal storage keys: `slopout_`
+
+No additional `@connect` permission is declared.
+No `@require` dependency is declared.
+
+### Manual Verification and Maintenance
+
+1. Check initialization and the primary feature on a matching page.
+2. If DOM observation is used, test dynamic content and SPA navigation.
+3. If storage is used, verify persistence after reload.
+4. Verify declared external permissions and dependencies.
+5. Confirm excluded URLs do not run the script.
+6. Re-check selectors and metadata after site updates.
+
+This section is based on source inspection; it is not a claim that live browser tests were performed.
 
 ## Project Links
 
