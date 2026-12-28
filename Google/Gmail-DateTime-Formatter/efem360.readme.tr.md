@@ -19,7 +19,7 @@ Gmail Türkçe, İngilizce, Almanca, Fransızca veya desteklenen başka bir dild
 
 <br>
 
-[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Gmail-DateTime-Formatter) · [Sürüm Geçmişi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Gmail-DateTime-Formatter)
+[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Gmail-DateTime-Formatter) · [Sürüm Geçmişi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Gmail-DateTime-Formatter)
 
 <br>
 
@@ -114,7 +114,7 @@ https://www.tampermonkey.net/
 
 Aşağıdaki yükleme bağlantısını açın:
 
-**[efem360 Gmail DateTime Formatter'ı Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)**
+**[efem360 Gmail DateTime Formatter'ı Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)**
 
 Tampermonkey, kullanıcı betiğinin kurulum ekranını açacaktır.
 
@@ -298,7 +298,7 @@ Proje, kurulum ve güncellemeler için tek bir kullanıcı betiği dosyası kull
 **Güncelleme URL'si:**
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
 ```
 
 Yeni bir sürüm yayımlandığında mevcut kullanıcı betiği dosyası güncellenir.
