@@ -19,7 +19,7 @@ Bir e-posta adresiyle ilişkili tüm e-postaları doğrudan Gmail üzerinden bul
 
 <br>
 
-[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History) · [Hata Bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History/issues)
+[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History) · [Hata Bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Search-Gmail-History/issues)
 
 <br>
 
@@ -131,7 +131,7 @@ https://www.tampermonkey.net/
 
 Aşağıdaki yükleme bağlantısını açın:
 
-**[efem360 Gmail Geçmişi Arama'yı Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js)**
+**[efem360 Gmail Geçmişi Arama'yı Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js)**
 
 Tampermonkey otomatik olarak userscript yükleme ekranını açacaktır.
 
@@ -616,20 +616,20 @@ Proje, kurulum ve otomatik güncelleme kontrolleri için tek bir userscript dosy
 **Güncelleme URL'si:**
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js
 ```
 
 **İndirme URL'si:**
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js
 ```
 
 Userscript aşağıdaki güncelleme meta verilerini içerir:
 
 ```javascript
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Search-Gmail-History/Search-Gmail-History.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js
 ```
 
 Yeni bir sürüm yayınlandığında:
