@@ -2,25 +2,50 @@
 
 # ✦ efem360 YouTube Subscription-Only Recommendations
 
-### Restrict YouTube Feeds to Channels You Follow
-
 **A userscript that synchronizes YouTube subscription records and filters supported recommendations so that only subscribed channels remain visible when the mode is enabled.**
 
-[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./YouTube-Subscription-Only-Recommendations.js)
-[![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
+[![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
+[![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
+[![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./YouTube-Subscription-Only-Recommendations.js)
+[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-**Developed by Kemal Kalender · efem360**
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscription_Only_Recommendations/YouTube-Subscription-Only-Recommendations.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
 
-[Türkçe](./efem360.readme.tr.md)
-
-[Main Features](#guide-features) · [Installation](#guide-installation) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+**Kemal Kalender · efem360**
 
 </div>
 
 ---
 
-## Overview
+## 📖 Table of contents
+
+- [1. About the project](#guide-project)
+- [2. Features](#guide-features)
+- [3. Supported pages and requirements](#guide-requirements)
+- [4. Installation and updates](#guide-installation)
+- [5. Usage and configuration](#guide-usage)
+- [6. Architecture and source reference](#guide-implementation)
+  - [Subscription Synchronization](#chapter-implementation-1)
+  - [Filtering Workflow](#chapter-implementation-2)
+  - [Dynamic Page Handling](#chapter-implementation-3)
+  - [Metadata and Runtime](#chapter-implementation-4)
+  - [Source-Level Technical Reference](#chapter-implementation-5)
+- [7. Permissions, data and privacy](#guide-privacy)
+- [8. Compatibility and limitations](#guide-limits)
+- [9. Troubleshooting](#guide-troubleshooting)
+- [10. Verification scenarios](#guide-verification)
+- [11. Maintenance and version history](#guide-maintenance)
+- [12. License and project links](#guide-license)
+
+---
+
+<a id="guide-project"></a>
+
+## 🔎 1. About the project
+
+<a id="chapter-project-1"></a>
+
+### Overview
 
 YouTube recommendation feeds combine videos from subscribed channels with videos selected through broader recommendation signals. Manually removing unwanted channels from each feed is repetitive.
 
@@ -28,9 +53,16 @@ efem360 YouTube Subscription-Only Recommendations keeps a local subscription map
 
 The script does not modify the actual subscription list or account relationships.
 
+
+---
+
 <a id="guide-features"></a>
 
-## Main Features
+## ✨ 2. Features
+
+<a id="chapter-features-1"></a>
+
+### Main Features
 
 - Synchronizes channel records from the user's YouTube subscriptions.
 - Stores subscription records through userscript manager storage.
@@ -41,7 +73,56 @@ The script does not modify the actual subscription list or account relationships
 - Uses a MutationObserver to process newly inserted cards.
 - Includes a predefined allowlist for selected YouTube system channels.
 
-## Subscription Synchronization
+
+---
+
+<a id="guide-requirements"></a>
+
+## 🖥️ 3. Supported pages and requirements
+
+| Requirement | Value in the source header |
+|---|---|
+| Page matches | `*://*.youtube.com/*`, `*://*.youtube-nocookie.com/*` |
+| Excluded pages | none declared |
+| Startup phase | `document-idle` |
+| Requested grants | `GM_setValue`, `GM_getValue`, `unsafeWindow` |
+
+With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager supports the exact API names requested by the header. This header declares legacy GM APIs. Managers that only expose modern GM APIs may need an adaptation.
+
+
+---
+
+<a id="guide-installation"></a>
+
+## 📥 4. Installation and updates
+
+1. Enable a userscript manager that supports the grants in the script header.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscription_Only_Recommendations/YouTube-Subscription-Only-Recommendations.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `1.0.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+4. Reload a matching page and try the [usage scenario](#guide-usage).
+
+To browse the code on GitHub first, open the [source file](./YouTube-Subscription-Only-Recommendations.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+
+
+---
+
+<a id="guide-usage"></a>
+
+## 🎛️ 5. Usage and configuration
+
+1. Synchronize subscriptions and revisit recommendations.
+2. **Expected result.** Check a subscribed channel, an unsubscribed channel and any configured exception separately.
+
+
+---
+
+<a id="guide-implementation"></a>
+
+## 🏗️ 6. Architecture and source reference
+
+<a id="chapter-implementation-1"></a>
+
+### Subscription Synchronization
 
 The initial synchronization requires access to the user's YouTube subscriptions page.
 
@@ -49,7 +130,9 @@ The script reads channel records from the page and stores them through `GM_setVa
 
 Channel IDs are preferred because channel names may change or may be shared by different channels.
 
-## Filtering Workflow
+<a id="chapter-implementation-2"></a>
+
+### Filtering Workflow
 
 1. Open the YouTube subscriptions page.
 2. Run the synchronization control provided by the script.
@@ -59,26 +142,17 @@ Channel IDs are preferred because channel names may change or may be shared by d
 6. Cards without a matching subscribed channel are filtered according to the current implementation.
 7. Disable the mode to return to the regular feed behavior.
 
-## Dynamic Page Handling
+<a id="chapter-implementation-3"></a>
+
+### Dynamic Page Handling
 
 YouTube uses a single-page application and loads additional cards as the user scrolls.
 
 The script uses a MutationObserver to detect newly inserted page content and process eligible video cards. It also relies on the current renderer structure and channel metadata exposed by each card.
 
-<a id="guide-installation"></a>
+<a id="chapter-implementation-4"></a>
 
-## Installation
-
-1. Install and enable a userscript manager.
-2. Open the source file below.
-3. Add the userscript to your manager.
-4. Open YouTube and visit the subscriptions page.
-5. Synchronize the subscription list.
-6. Enable subscribed-only mode on supported recommendation surfaces.
-
-[Install / open the userscript source](./YouTube-Subscription-Only-Recommendations.js)
-
-## Metadata and Runtime
+### Metadata and Runtime
 
 | Metadata | Value |
 |---|---|
@@ -90,80 +164,11 @@ The script uses a MutationObserver to detect newly inserted page content and pro
 | Persistent storage | Userscript manager storage |
 | License | GPL-3.0 |
 
-## Privacy and Data Handling
+<a id="chapter-implementation-5"></a>
 
-- Subscription records are stored locally through the userscript manager.
-- The script does not declare a project-owned cloud subscription database.
-- It does not declare an external Gist synchronization endpoint.
-- Feed matching is performed in the browser.
-- The initial data source is the signed-in user's YouTube subscriptions page.
+### Source-Level Technical Reference
 
-Subscription records are account-related information. Protect the userscript manager profile and review any manager-level storage synchronization before using it on a shared browser profile.
-
-## Compatibility
-
-The script targets YouTube web and no-cookie host patterns.
-
-It depends on the current subscriptions page, video-card renderers and channel identifiers exposed by YouTube. Cards with missing or changed channel metadata may not be classified correctly.
-
-<a id="guide-limits"></a>
-
-## Limitations
-
-1. **Initial sync required:** Filtering accuracy depends on a current subscription list.
-2. **Channel metadata required:** Cards without recognizable channel information may not match.
-3. **Renderer changes:** YouTube can change the card structures used by recommendations.
-4. **Dynamic loading:** Newly inserted cards must be detected by the observer.
-5. **No account modification:** The script does not subscribe or unsubscribe.
-6. **System-channel exceptions:** Selected YouTube system channels may be handled through a predefined allowlist.
-7. **No remote backup:** Subscription data is not backed up to an efem360 service.
-
-<a id="guide-troubleshooting"></a>
-
-## Troubleshooting
-
-**No recommendations remain**
-
-- Synchronize the subscription list again.
-- Check whether the current cards expose channel IDs.
-- Turn subscribed-only mode off to confirm that YouTube's feed is loading normally.
-
-**Unsubscribed channels remain**
-
-The card may not expose a channel ID or may be covered by the system-channel allowlist.
-
-**The filter stops after scrolling**
-
-YouTube may have changed the renderer used for newly loaded cards. Recheck the MutationObserver and channel extraction logic.
-
-## Development and Maintenance
-
-When updating this script:
-
-- Keep storage keys and subscription record structure consistent.
-- Prefer channel IDs over display-name matching.
-- Review system-channel exceptions.
-- Test initial synchronization separately from feed filtering.
-- Verify the home and recommendation surfaces independently.
-- Update this document when supported feeds or synchronization behavior changes.
-
-## Verification Status
-
-This document reflects the current source metadata and documented behavior. It does not claim live verification across every YouTube feed renderer or subscription account.
-
-## Version History
-
-| Version | Notes |
-|---|---|
-| 1.0.0 | Initial documented subscription synchronization and subscribed-only recommendation filtering. |
-
-## License and Attribution
-
-Developed by **Kemal Kalender (efem360)** under GPL-3.0. See the repository license for distribution terms.
-
-## Source-Level Technical Reference
-
-### Userscript Metadata
+#### Userscript Metadata
 
 This table describes the outer header read by the userscript manager during installation.
 
@@ -183,7 +188,7 @@ This table describes the outer header read by the userscript manager during inst
 | Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscription_Only_Recommendations/YouTube-Subscription-Only-Recommendations.js` |
 | Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscription_Only_Recommendations/YouTube-Subscription-Only-Recommendations.js` |
 
-### Browser APIs and DOM Integration
+#### Browser APIs and DOM Integration
 
 APIs found in the source: `MutationObserver`, `XMLHttpRequest`, `setInterval`, `setTimeout`, `GM storage APIs`, `unsafeWindow`
 
@@ -191,14 +196,14 @@ Example DOM selectors found in the source: `a[href]`, `ytd-channel-renderer, ytd
 
 These APIs and selectors are source-derived. Changes to the target site's DOM or accessibility attributes may require re-validation.
 
-### Storage, Network, and Dependencies
+#### Storage, Network, and Dependencies
 
 Literal storage keys found in the source: `yt_subs_only_mode`, `yt_subs_db_v3`, `yt_subs_list`, `yt_auto_sync`, `yt_sync_return_url`
 
 No additional `@connect` permission is declared.
 No `@require` dependency is declared in metadata.
 
-### Manual Verification and Maintenance
+#### Manual Verification and Maintenance
 
 1. Enable the script on a matching page and inspect initialization.
 2. Verify the primary feature against its target page element.
@@ -210,7 +215,153 @@ No `@require` dependency is declared in metadata.
 
 This section is based on source inspection; it is not a claim that live browser tests were performed.
 
-## Project Links
+
+---
+
+<a id="guide-privacy"></a>
+
+## 🔐 7. Permissions, data and privacy
+
+| Header declaration | Value |
+|---|---|
+| Cross-origin permission, `@connect` | not declared |
+| Loaded dependency, `@require` | not declared |
+
+These rows describe declarations read by the userscript manager. Review ordinary site requests and the script’s page-context behavior separately.
+
+<a id="chapter-privacy-1"></a>
+
+### Privacy and Data Handling
+
+- Subscription records are stored locally through the userscript manager.
+- The script does not declare a project-owned cloud subscription database.
+- It does not declare an external Gist synchronization endpoint.
+- Feed matching is performed in the browser.
+- The initial data source is the signed-in user's YouTube subscriptions page.
+
+Subscription records are account-related information. Protect the userscript manager profile and review any manager-level storage synchronization before using it on a shared browser profile.
+
+
+---
+
+<a id="guide-limits"></a>
+
+## ⚠️ 8. Compatibility and limitations
+
+<a id="chapter-limits-1"></a>
+
+### Compatibility
+
+The script targets YouTube web and no-cookie host patterns.
+
+It depends on the current subscriptions page, video-card renderers and channel identifiers exposed by YouTube. Cards with missing or changed channel metadata may not be classified correctly.
+
+<a id="chapter-limits-2"></a>
+
+### Limitations
+
+1. **Initial sync required:** Filtering accuracy depends on a current subscription list.
+2. **Channel metadata required:** Cards without recognizable channel information may not match.
+3. **Renderer changes:** YouTube can change the card structures used by recommendations.
+4. **Dynamic loading:** Newly inserted cards must be detected by the observer.
+5. **No account modification:** The script does not subscribe or unsubscribe.
+6. **System-channel exceptions:** Selected YouTube system channels may be handled through a predefined allowlist.
+7. **No remote backup:** Subscription data is not backed up to an efem360 service.
+
+
+---
+
+<a id="guide-troubleshooting"></a>
+
+## 🧰 9. Troubleshooting
+
+If the feature is missing, check the [page match](#guide-requirements) and confirm the script is enabled. Reload the same page with overlapping scripts temporarily disabled.
+
+<a id="chapter-troubleshooting-1"></a>
+
+### Troubleshooting
+
+**No recommendations remain**
+
+- Synchronize the subscription list again.
+- Check whether the current cards expose channel IDs.
+- Turn subscribed-only mode off to confirm that YouTube's feed is loading normally.
+
+**Unsubscribed channels remain**
+
+The card may not expose a channel ID or may be covered by the system-channel allowlist.
+
+**The filter stops after scrolling**
+
+YouTube may have changed the renderer used for newly loaded cards. Recheck the MutationObserver and channel extraction logic.
+
+
+---
+
+<a id="guide-verification"></a>
+
+## ✅ 10. Verification scenarios
+
+| Scenario | Manual check |
+|---|---|
+| First use | Synchronize subscriptions and revisit recommendations. Check a subscribed channel, an unsubscribed channel and any configured exception separately. |
+| Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
+| Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
+
+This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+
+<a id="chapter-verification-1"></a>
+
+### Verification Status
+
+This document reflects the current source metadata and documented behavior. It does not claim live verification across every YouTube feed renderer or subscription account.
+
+
+---
+
+<a id="guide-maintenance"></a>
+
+## 🛠️ 11. Maintenance and version history
+
+<a id="chapter-maintenance-1"></a>
+
+### Development and Maintenance
+
+When updating this script:
+
+- Keep storage keys and subscription record structure consistent.
+- Prefer channel IDs over display-name matching.
+- Review system-channel exceptions.
+- Test initial synchronization separately from feed filtering.
+- Verify the home and recommendation surfaces independently.
+- Update this document when supported feeds or synchronization behavior changes.
+
+<a id="chapter-maintenance-2"></a>
+
+### Version History
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | Initial documented subscription synchronization and subscribed-only recommendation filtering. |
+
+
+---
+
+<a id="guide-license"></a>
+
+## 📄 12. License and project links
+
+[License file](../../LICENSE) · [Source code](./YouTube-Subscription-Only-Recommendations.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+
+<a id="chapter-license-1"></a>
+
+### License and Attribution
+
+Developed by **Kemal Kalender (efem360)** under GPL-3.0. See the repository license for distribution terms.
+
+<a id="chapter-license-2"></a>
+
+### Project Links
 
 - [Userscript source](./YouTube-Subscription-Only-Recommendations.js)
 - [efem360 GitHub profile](https://github.com/efem360)

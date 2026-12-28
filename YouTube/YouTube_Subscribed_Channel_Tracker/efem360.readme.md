@@ -2,25 +2,53 @@
 
 # ✦ efem360 YouTube Subscribed Channel Tracker
 
-### Track Subscriptions and Highlight Matching Channel Links
-
 **A userscript that stores subscribed-channel records, prioritizes channel IDs and highlights matching YouTube channel links in green, with Gist synchronization support.**
 
-[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-36.19?style=for-the-badge)](./YouTube-Subscribed-Channel-Tracker.js)
-[![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
+[![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
+[![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
+[![Version 36.19](https://img.shields.io/badge/Version-36.19-2563EB?style=for-the-badge)](./YouTube-Subscribed-Channel-Tracker.js)
+[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-**Maintained by Kemal Kalender · efem360**
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
 
-[Türkçe](./efem360.readme.tr.md)
-
-[Main Features](#guide-features) · [Limitations](#guide-limits) · [Troubleshooting](#guide-troubleshooting)
+**Kemal Kalender · efem360**
 
 </div>
 
 ---
 
-## Overview
+## 📖 Table of contents
+
+- [1. About the project](#guide-project)
+- [2. Features](#guide-features)
+- [3. Supported pages and requirements](#guide-requirements)
+- [4. Installation and updates](#guide-installation)
+- [5. Usage and configuration](#guide-usage)
+- [6. Architecture and source reference](#guide-implementation)
+  - [Channel Identity](#chapter-implementation-1)
+  - [Subscription Records and Synchronization](#chapter-implementation-2)
+  - [Highlighting Behavior](#chapter-implementation-3)
+  - [Metadata and Runtime](#chapter-implementation-4)
+  - [Source-Level Technical Reference](#chapter-implementation-5)
+- [7. Permissions, data and privacy](#guide-privacy)
+- [8. Compatibility and limitations](#guide-limits)
+- [9. Troubleshooting](#guide-troubleshooting)
+- [10. Verification scenarios](#guide-verification)
+- [11. Maintenance and version history](#guide-maintenance)
+- [12. License and project links](#guide-license)
+  - [Upstream Attribution](#chapter-license-1)
+  - [License and Attribution](#chapter-license-2)
+  - [Project Links](#chapter-license-3)
+
+---
+
+<a id="guide-project"></a>
+
+## 🔎 1. About the project
+
+<a id="chapter-project-1"></a>
+
+### Overview
 
 YouTube pages contain channel links across feeds, search results, comments and other surfaces. It can be difficult to identify subscribed channels immediately when the same page also displays channels the user does not follow.
 
@@ -28,9 +56,16 @@ efem360 YouTube Subscribed Channel Tracker keeps subscription records and highli
 
 The source includes userscript-menu operations, storage synchronization and a configured GitHub Gist integration.
 
+
+---
+
 <a id="guide-features"></a>
 
-## Main Features
+## ✨ 2. Features
+
+<a id="chapter-features-1"></a>
+
+### Main Features
 
 - Maintains a record of subscribed channels.
 - Uses channel IDs as the preferred identity key.
@@ -42,7 +77,68 @@ The source includes userscript-menu operations, storage synchronization and a co
 - Observes dynamic YouTube page changes.
 - Includes a configured external update-check URL.
 
-## Channel Identity
+
+---
+
+<a id="guide-requirements"></a>
+
+## 🖥️ 3. Supported pages and requirements
+
+| Requirement | Value in the source header |
+|---|---|
+| Page matches | `https://www.youtube.com/*` |
+| Excluded pages | none declared |
+| Startup phase | `document-idle` |
+| Requested grants | `GM_setValue`, `GM_getValue`, `GM_addValueChangeListener`, `GM_registerMenuCommand`, `GM_xmlhttpRequest`, `GM_info` |
+
+With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager supports the exact API names requested by the header. This header declares legacy GM APIs. Managers that only expose modern GM APIs may need an adaptation.
+
+
+---
+
+<a id="guide-installation"></a>
+
+## 📥 4. Installation and updates
+
+1. Enable a userscript manager that supports the grants in the script header.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `36.19`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+4. Reload a matching page and try the [usage scenario](#guide-usage).
+
+To browse the code on GitHub first, open the [source file](./YouTube-Subscribed-Channel-Tracker.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+
+<a id="chapter-installation-1"></a>
+
+### Installation and Initial Setup
+
+1. Install and enable a userscript manager that supports the declared GM APIs.
+2. Open the source file below.
+3. Add the userscript to your manager.
+4. Review the configured Gist connection and update-check destination.
+5. Use the userscript menu commands to create or synchronize subscription records.
+
+[Install / open the userscript source](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js)
+
+
+---
+
+<a id="guide-usage"></a>
+
+## 🎛️ 5. Usage and configuration
+
+1. Synchronize subscriptions and compare two channel links.
+2. **Expected result.** The known subscribed channel is highlighted according to its channel ID.
+
+
+---
+
+<a id="guide-implementation"></a>
+
+## 🏗️ 6. Architecture and source reference
+
+<a id="chapter-implementation-1"></a>
+
+### Channel Identity
 
 Channel ID is preferred because it is more stable than a display name.
 
@@ -50,7 +146,9 @@ The script may also use username/handle or channel-name information when it is a
 
 If a page exposes no recognizable channel identity, the script cannot reliably determine whether the channel is subscribed.
 
-## Subscription Records and Synchronization
+<a id="chapter-implementation-2"></a>
+
+### Subscription Records and Synchronization
 
 The source uses the userscript manager's value storage functions:
 
@@ -63,7 +161,9 @@ The source also declares `GM_xmlhttpRequest` and connections to GitHub Gist host
 
 The configured Gist and update-check URL are external resources. They are not hosted or controlled by the efem360 repository.
 
-## Highlighting Behavior
+<a id="chapter-implementation-3"></a>
+
+### Highlighting Behavior
 
 When a channel link is found:
 
@@ -74,17 +174,9 @@ When a channel link is found:
 
 The script does not change the subscription relationship itself. It only marks matching links visually.
 
-## Installation and Initial Setup
+<a id="chapter-implementation-4"></a>
 
-1. Install and enable a userscript manager that supports the declared GM APIs.
-2. Open the source file below.
-3. Add the userscript to your manager.
-4. Review the configured Gist connection and update-check destination.
-5. Use the userscript menu commands to create or synchronize subscription records.
-
-[Install / open the userscript source](./YouTube-Subscribed-Channel-Tracker.js)
-
-## Metadata and Runtime
+### Metadata and Runtime
 
 | Metadata | Value |
 |---|---|
@@ -97,80 +189,11 @@ The script does not change the subscription relationship itself. It only marks m
 | Persistent storage | Userscript manager storage |
 | License | GPL-3.0 |
 
-## Privacy and External Communication
+<a id="chapter-implementation-5"></a>
 
-- Subscription records are stored through the userscript manager.
-- The script can communicate with the configured GitHub Gist hosts.
-- The Gist resource is external to the efem360 repository.
-- The configured update-check URL is also external.
-- Review the remote resource's visibility and access settings before synchronizing.
+### Source-Level Technical Reference
 
-A GitHub Gist should not be assumed private merely because it is used as a synchronization destination. The actual visibility and access model depend on the configured Gist.
-
-## Compatibility
-
-The script targets `www.youtube.com` and excludes frames.
-
-It depends on YouTube's current channel links and DOM renderers. Search, feed, comments and other page areas may expose different identity data.
-
-<a id="guide-limits"></a>
-
-## Limitations
-
-1. **Channel ID preferred:** Matching is less reliable when only names or handles are available.
-2. **External Gist:** Synchronization depends on the configured third-party resource.
-3. **Update-check dependency:** The source includes an external update-check URL.
-4. **DOM changes:** YouTube can change channel-link markup.
-5. **No subscription modification:** The script does not subscribe or unsubscribe.
-6. **Storage dependency:** Saved records depend on the userscript manager's storage.
-7. **Incomplete identity data:** Links without recognizable channel information may remain unhighlighted.
-
-<a id="guide-troubleshooting"></a>
-
-## Troubleshooting
-
-**No channel links are highlighted**
-
-- Confirm that subscription records exist in userscript storage.
-- Run the available synchronization command.
-- Check whether the current page exposes channel IDs or other identity data.
-
-**Gist synchronization fails**
-
-- Check the `GM_xmlhttpRequest` permission.
-- Verify access to the configured Gist hosts.
-- Review the remote Gist's current availability and visibility.
-
-**A channel with a changed name is not matched**
-
-Use the channel ID as the stable reference. Display-name-only records may become stale after a rename.
-
-## Development and Maintenance
-
-When updating this script:
-
-- Preserve channel ID as the primary identity key.
-- Keep storage record structure consistent.
-- Review the Gist and update-check destinations.
-- Keep all external communication documented.
-- Verify the storage-change listener after manager updates.
-- Update this document when matching, synchronization or remote-source behavior changes.
-
-## Verification Status
-
-This document reflects the current source metadata and configured integrations. It does not claim that the external Gist, every channel record or every YouTube renderer has been tested live.
-
-## Upstream Attribution
-
-The source contains an external update-check URL associated with an earlier subscribed-channel checker implementation. Review source comments and license notices for upstream attribution. The userscript metadata in this repository identifies **Kemal Kalender** as author.
-
-## License and Attribution
-
-Maintained by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository license and source notices for distribution terms.
-
-## Source-Level Technical Reference
-
-### Userscript Metadata
+#### Userscript Metadata
 
 This table describes the outer header read by the userscript manager during installation.
 
@@ -190,7 +213,7 @@ This table describes the outer header read by the userscript manager during inst
 | Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js` |
 | Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js` |
 
-### Browser APIs Used in the Source
+#### Browser APIs Used in the Source
 
 - `MutationObserver`
 - `fetch`
@@ -201,7 +224,7 @@ This table describes the outer header read by the userscript manager during inst
 
 This list records API usage found in the source file; it does not guarantee that every API path is exercised on every page state.
 
-### DOM Integration Points
+#### DOM Integration Points
 
 - `ytd-channel-name #text`
 - `#channel-title #text`
@@ -214,14 +237,14 @@ This list records API usage found in the source file; it does not guarantee that
 
 Selectors depend on the website's current interface. Re-check these integration points if the site changes its DOM or accessibility attributes.
 
-### Storage and Data Flow
+#### Storage and Data Flow
 
 No userscript/localStorage operation with a literal key was found in the source scan.
 
 External hosts authorized in metadata: `gist.github.com`, `gist.githubusercontent.com`.
 No `@require` dependency is declared in metadata.
 
-### Manual Verification and Maintenance
+#### Manual Verification and Maintenance
 
 1. Enable the userscript on a matching page and inspect its initialization behavior.
 2. Verify the primary feature against an actual target element.
@@ -233,7 +256,153 @@ No `@require` dependency is declared in metadata.
 
 This section is a source-derived technical reference; it is not a claim that live browser tests were performed.
 
-## Project Links
+
+---
+
+<a id="guide-privacy"></a>
+
+## 🔐 7. Permissions, data and privacy
+
+| Header declaration | Value |
+|---|---|
+| Cross-origin permission, `@connect` | `gist.github.com`, `gist.githubusercontent.com` |
+| Loaded dependency, `@require` | not declared |
+
+These rows describe declarations read by the userscript manager. Review ordinary site requests and the script’s page-context behavior separately.
+
+<a id="chapter-privacy-1"></a>
+
+### Privacy and External Communication
+
+- Subscription records are stored through the userscript manager.
+- The script can communicate with the configured GitHub Gist hosts.
+- The Gist resource is external to the efem360 repository.
+- The configured update-check URL is also external.
+- Review the remote resource's visibility and access settings before synchronizing.
+
+A GitHub Gist should not be assumed private merely because it is used as a synchronization destination. The actual visibility and access model depend on the configured Gist.
+
+
+---
+
+<a id="guide-limits"></a>
+
+## ⚠️ 8. Compatibility and limitations
+
+<a id="chapter-limits-1"></a>
+
+### Compatibility
+
+The script targets `www.youtube.com` and excludes frames.
+
+It depends on YouTube's current channel links and DOM renderers. Search, feed, comments and other page areas may expose different identity data.
+
+<a id="chapter-limits-2"></a>
+
+### Limitations
+
+1. **Channel ID preferred:** Matching is less reliable when only names or handles are available.
+2. **External Gist:** Synchronization depends on the configured third-party resource.
+3. **Update-check dependency:** The source includes an external update-check URL.
+4. **DOM changes:** YouTube can change channel-link markup.
+5. **No subscription modification:** The script does not subscribe or unsubscribe.
+6. **Storage dependency:** Saved records depend on the userscript manager's storage.
+7. **Incomplete identity data:** Links without recognizable channel information may remain unhighlighted.
+
+
+---
+
+<a id="guide-troubleshooting"></a>
+
+## 🧰 9. Troubleshooting
+
+If the feature is missing, check the [page match](#guide-requirements) and confirm the script is enabled. Reload the same page with overlapping scripts temporarily disabled.
+
+<a id="chapter-troubleshooting-1"></a>
+
+### Troubleshooting
+
+**No channel links are highlighted**
+
+- Confirm that subscription records exist in userscript storage.
+- Run the available synchronization command.
+- Check whether the current page exposes channel IDs or other identity data.
+
+**Gist synchronization fails**
+
+- Check the `GM_xmlhttpRequest` permission.
+- Verify access to the configured Gist hosts.
+- Review the remote Gist's current availability and visibility.
+
+**A channel with a changed name is not matched**
+
+Use the channel ID as the stable reference. Display-name-only records may become stale after a rename.
+
+
+---
+
+<a id="guide-verification"></a>
+
+## ✅ 10. Verification scenarios
+
+| Scenario | Manual check |
+|---|---|
+| First use | Synchronize subscriptions and compare two channel links. The known subscribed channel is highlighted according to its channel ID. |
+| Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
+| Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
+
+This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+
+<a id="chapter-verification-1"></a>
+
+### Verification Status
+
+This document reflects the current source metadata and configured integrations. It does not claim that the external Gist, every channel record or every YouTube renderer has been tested live.
+
+
+---
+
+<a id="guide-maintenance"></a>
+
+## 🛠️ 11. Maintenance and version history
+
+<a id="chapter-maintenance-1"></a>
+
+### Development and Maintenance
+
+When updating this script:
+
+- Preserve channel ID as the primary identity key.
+- Keep storage record structure consistent.
+- Review the Gist and update-check destinations.
+- Keep all external communication documented.
+- Verify the storage-change listener after manager updates.
+- Update this document when matching, synchronization or remote-source behavior changes.
+
+
+---
+
+<a id="guide-license"></a>
+
+## 📄 12. License and project links
+
+[License file](../../LICENSE) · [Source code](./YouTube-Subscribed-Channel-Tracker.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+
+<a id="chapter-license-1"></a>
+
+### Upstream Attribution
+
+The source contains an external update-check URL associated with an earlier subscribed-channel checker implementation. Review source comments and license notices for upstream attribution. The userscript metadata in this repository identifies **Kemal Kalender** as author.
+
+<a id="chapter-license-2"></a>
+
+### License and Attribution
+
+Maintained by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository license and source notices for distribution terms.
+
+<a id="chapter-license-3"></a>
+
+### Project Links
 
 - [Userscript source](./YouTube-Subscribed-Channel-Tracker.js)
 - [efem360 GitHub profile](https://github.com/efem360)

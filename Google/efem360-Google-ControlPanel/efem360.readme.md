@@ -2,43 +2,81 @@
 
 # ✦ efem360 Google Control Panel
 
-### Google Search, Advanced Operators & OSINT Research Panel
-
 **An advanced, multilingual Google Search enhancement toolkit for Tampermonkey.**
 
-Build precise search queries, combine advanced Google operators, apply detailed filters, explore open-source information, and access practical research tools — all from one integrated panel.
+[![Platform: Google](https://img.shields.io/badge/Platform-Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](#guide-requirements)
+[![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
+[![Version 4.1.9](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](./efem360-Google-ControlPanel.js)
+[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-Designed to simplify complex search workflows, efem360 Google Control Panel brings search management and essential research utilities together in a streamlined interface.
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
 
-<br>
-
-[![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel)
-[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/efem360-Google-ControlPanel/LICENSE)
-[![Languages](https://img.shields.io/badge/Languages-130%2B-DC2626?style=for-the-badge)](#language-system)
-[![Platform](https://img.shields.io/badge/Platform-Google%20Search-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://www.google.com/)
-
-<br>
-
-[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel) · [Release History](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel) · [Module Guide](#modules)
-
-<br>
-
-**Search Smarter. Research Deeper. Work Faster.**
-
-[Türkçe](./efem360.readme.tr.md)
+**Kemal Kalender · efem360**
 
 </div>
 
 ---
 
-## Overview
+## 📖 Table of contents
+
+- [1. About the project](#guide-project)
+- [2. Features](#guide-features)
+  - [Modules](#chapter-features-1)
+  - [Language System](#chapter-features-2)
+  - [1. Advanced Google Search](#chapter-features-3)
+  - [2. Advanced Search Filters](#chapter-features-4)
+  - [3. Discover Center](#chapter-features-5)
+  - [4. Football Center](#chapter-features-6)
+  - [5. AI Center](#chapter-features-7)
+  - [6. Language Translation](#chapter-features-8)
+  - [7. Currency Converter](#chapter-features-9)
+  - [8. Flight Search](#chapter-features-10)
+  - [9. Hotel Search](#chapter-features-11)
+  - [10. System Information](#chapter-features-12)
+  - [11. Search and Activity History](#chapter-features-13)
+  - [12. Google Tools](#chapter-features-14)
+- [3. Supported pages and requirements](#guide-requirements)
+- [4. Installation and updates](#guide-installation)
+- [5. Usage and configuration](#guide-usage)
+- [6. Architecture and source reference](#guide-implementation)
+- [7. Permissions, data and privacy](#guide-privacy)
+  - [16. Tampermonkey Permissions](#chapter-privacy-1)
+  - [17. Data Storage](#chapter-privacy-2)
+  - [18. External Data Sources](#chapter-privacy-3)
+  - [19. User Data](#chapter-privacy-4)
+- [8. Compatibility and limitations](#guide-limits)
+- [9. Troubleshooting](#guide-troubleshooting)
+  - [22. The Panel Does Not Open](#chapter-troubleshooting-1)
+  - [23. Language Switching Does Not Work](#chapter-troubleshooting-2)
+  - [24. Translation Does Not Work](#chapter-troubleshooting-3)
+  - [25. Currency Data Is Not Displayed](#chapter-troubleshooting-4)
+  - [26. History Records Are Missing](#chapter-troubleshooting-5)
+- [10. Verification scenarios](#guide-verification)
+- [11. Maintenance and version history](#guide-maintenance)
+  - [v4.1.9](#chapter-maintenance-1)
+  - [v4.1.7](#chapter-maintenance-2)
+  - [v4.1.2](#chapter-maintenance-3)
+  - [v4.1.0](#chapter-maintenance-4)
+  - [v4.0.0](#chapter-maintenance-5)
+  - [v3.0.0](#chapter-maintenance-6)
+  - [Contributing](#chapter-maintenance-7)
+- [12. License and project links](#guide-license)
+
+---
+
+<a id="guide-project"></a>
+
+## 🔎 1. About the project
+
+<a id="chapter-project-1"></a>
+
+### Overview
 
 efem360 Google Control Panel is a Tampermonkey userscript that enhances Google Search with advanced query-building tools, search operators, precision filters, and integrated research utilities.
 
 Instead of manually constructing complicated search expressions or switching between multiple websites, users can manage many search and research operations through a single floating panel.
 
-### Key Highlights
+#### Key Highlights
 
 - **Advanced Search Builder:** Create complex Google search queries using an organized interface.
 - **Search Operators:** Combine supported Google operators and logical expressions.
@@ -49,9 +87,40 @@ Instead of manually constructing complicated search expressions or switching bet
 - **Search History:** Review supported operations and export records in CSV or TXT format.
 - **Seamless Integration:** Access the panel directly from Google Search through a floating interface.
 
-<a id="modules"></a>
+<a id="chapter-project-2"></a>
 
-## Modules
+### 📌 About the Project
+
+**efem360 Google Control Panel** is a userscript that integrates directly into Google Search, bringing advanced search operators, query-building tools, filters, and various utility services together in a single control panel.
+
+The primary goal of the project is to make Google searches easier to manage and to consolidate different search tools within a single interface.
+
+Instead of manually writing complex Google search queries, users can build them using visual controls, preview queries in real time, and apply their preferred filters.
+
+The project is more than just a Google search shortcut. It is a comprehensive browser panel that combines search, discovery, translation, currency conversion, flights, accommodation, history, and utility tools.
+
+#### Main Objectives
+
+- Simplify Google search operations.
+- Manage advanced search operators through a visual interface.
+- Automatically build complex search queries.
+- Control search filters from a single location.
+- Provide quick access to different Google services.
+- Combine utility tools within the same panel.
+- Offer a multilingual user interface.
+- Keep the user experience as simple and functional as possible.
+
+
+---
+
+<a id="guide-features"></a>
+
+## ✨ 2. Features
+
+<a id="modules"></a>
+<a id="chapter-features-1"></a>
+
+### Modules
 
 | Module | Description |
 |---|---|
@@ -69,14 +138,14 @@ Instead of manually constructing complicated search expressions or switching bet
 | Search History | Review, manage, and export supported operations |
 | Google Tools | Access commonly used Google services |
 
-
 <a id="language-system"></a>
+<a id="chapter-features-2"></a>
 
-## Language System
+### Language System
 
 efem360 Google Control Panel includes a multilingual interface with more than 130 language options. Users can select their preferred interface language directly from the panel.
 
-### Supported Languages
+#### Supported Languages
 
 | | | | |
 |---|---|---|---|
@@ -120,102 +189,17 @@ The selected interface language is saved and can be changed from the panel's lan
 
 ---
 
-[Installation Guide](#installation) · [Features](#features) · [Privacy](#privacy) · [Releases](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel)
+[Installation Guide](#installation) · [Features](#features) · [Privacy](#guide-privacy) · [Releases](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel)
 
----
+<a id="chapter-features-3"></a>
 
-## 📌 About the Project
-
-**efem360 Google Control Panel** is a userscript that integrates directly into Google Search, bringing advanced search operators, query-building tools, filters, and various utility services together in a single control panel.
-
-The primary goal of the project is to make Google searches easier to manage and to consolidate different search tools within a single interface.
-
-Instead of manually writing complex Google search queries, users can build them using visual controls, preview queries in real time, and apply their preferred filters.
-
-The project is more than just a Google search shortcut. It is a comprehensive browser panel that combines search, discovery, translation, currency conversion, flights, accommodation, history, and utility tools.
-
-### Main Objectives
-
-- Simplify Google search operations.
-- Manage advanced search operators through a visual interface.
-- Automatically build complex search queries.
-- Control search filters from a single location.
-- Provide quick access to different Google services.
-- Combine utility tools within the same panel.
-- Offer a multilingual user interface.
-- Keep the user experience as simple and functional as possible.
-
-<a id="installation"></a>
-
-## 🚀 Installation
-
-### Requirements
-
-The following are required to run the project:
-
-- A supported desktop or mobile browser.
-- The Tampermonkey browser extension.
-- An internet connection.
-
-### 1. Install Tampermonkey
-
-First, install the Tampermonkey extension in your browser.
-
-https://www.tampermonkey.net/
-
-### 2. Install the Userscript
-
-Open the following link to access the installation page:
-
-**[Install efem360 Google ControlPanel](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
-
-Click **Install** on the Tampermonkey installation screen.
-
-### 3. Getting Started
-
-After installation, open or refresh a Google Search page.
-
-The panel can be opened using the control button located in the bottom-right corner of the page.
-
----
-
-## 🔄 Update System
-
-The project is updated through a single, stable userscript file.
-
-Update URL:
-
-```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
-```
-
-**Important:** A separate JavaScript file is not created for every new release. The contents of the same file are updated, and the `@version` value in the userscript header is changed.
-
-For example:
-
-```javascript
-// @version      4.1.9
-```
-
-This value is changed to the new version number for the next release.
-
-Tampermonkey can check for new versions through the update URL.
-
-Version history and published releases:
-
-https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel
-
----
-
-# ✨ Features
-
-## 1. Advanced Google Search
+### 1. Advanced Google Search
 
 The core module of the panel allows users to build Google search queries using advanced operators.
 
 Users can combine different search parameters, create queries through visual controls, and perform searches directly on Google.
 
-### Supported Search Operators
+#### Supported Search Operators
 
 | Operator | Description |
 |---|---|
@@ -230,7 +214,7 @@ Users can combine different search parameters, create queries through visual con
 
 Some operators are converted into the format supported by Google while the query is being built.
 
-### Query Logic and Utility Functions
+#### Query Logic and Utility Functions
 
 - Exact phrase search.
 - OR operator.
@@ -240,7 +224,7 @@ Some operators are converted into the format supported by Google while the query
 - Combining multiple operators.
 - Live query preview.
 
-### Live Query Preview
+#### Live Query Preview
 
 Search parameters selected in the panel are displayed instantly in the generated query.
 
@@ -254,11 +238,13 @@ This allows users to:
 
 The query-building interface is designed to make complex search combinations easier to understand.
 
-## 2. Advanced Search Filters
+<a id="chapter-features-4"></a>
+
+### 2. Advanced Search Filters
 
 Various filters are available to provide greater control over search operations.
 
-### Site Filter
+#### Site Filter
 
 Allows searches to be restricted to a specific website or domain.
 
@@ -268,15 +254,15 @@ Example:
 site:example.com
 ```
 
-### URL Path Filter
+#### URL Path Filter
 
 Helps search within a specific URL path or directory.
 
-### Excluded Words
+#### Excluded Words
 
 Words that should not appear in search results can be excluded from the query.
 
-### File Type Filter
+#### File Type Filter
 
 Searches can be performed according to specific file extensions.
 
@@ -313,24 +299,24 @@ xml
 sql
 ```
 
-### Date Filters
+#### Date Filters
 
 - Start date.
 - End date.
 - Search for content published within a specific date range.
 
-### Country and Google Domain Selection
+#### Country and Google Domain Selection
 
 - Select a country through its Google domain.
 - Extensive country and domain list.
 - Detect the active Google domain.
 - Manual country selection.
 
-### Result Language
+#### Result Language
 
 Supported language filters can be used to specify the language of Google search results.
 
-### Search Modes
+#### Search Modes
 
 The panel provides different Google search modes:
 
@@ -338,15 +324,15 @@ The panel provides different Google search modes:
 - Forum search.
 - AI-powered search.
 
-### Additional Google Filters
+#### Additional Google Filters
 
 - Disable personalized results.
 - Show only exact-match results.
 - Sort results by date.
 
----
+<a id="chapter-features-5"></a>
 
-## 3. Discover Center
+### 3. Discover Center
 
 The Discover section provides quick access to different Google services and predefined search categories.
 
@@ -375,13 +361,13 @@ These tools redirect users to the relevant Google services or Google search resu
 
 When the search field is empty, some predefined searches use Ankara as the default location.
 
----
+<a id="chapter-features-6"></a>
 
-## 4. Football Center
+### 4. Football Center
 
 The Football Center is a shortcut section that provides quick access to information about football matches, leagues, and teams.
 
-### Supported Searches
+#### Supported Searches
 
 - League standings.
 - Fixtures.
@@ -400,9 +386,9 @@ The Football Center is a shortcut section that provides quick access to informat
 
 This section searches for relevant football information through Google. It is not an independent live-score or statistics database.
 
----
+<a id="chapter-features-7"></a>
 
-## 5. AI Center
+### 5. AI Center
 
 Quick access to different AI services is available directly from the panel.
 
@@ -419,13 +405,13 @@ Supported services:
 
 **Important:** This section consists of shortcuts that redirect users to the websites of the respective services. AI models do not run directly inside the userscript.
 
----
+<a id="chapter-features-8"></a>
 
-## 6. Language Translation
+### 6. Language Translation
 
 The translation section allows users to translate text into different languages.
 
-### Features
+#### Features
 
 - Source language selection.
 - Target language selection.
@@ -437,7 +423,7 @@ The translation section allows users to translate text into different languages.
 - Copy translation.
 - Extensive language support.
 
-### Translation System
+#### Translation System
 
 Translation operations are performed through the Google Translate service endpoint:
 
@@ -451,19 +437,19 @@ The translation operation may fail if the translation service is unavailable.
 
 **Privacy Note:** Text entered for translation is sent to Google's translation service. Avoid entering confidential or sensitive information into the translation field.
 
----
+<a id="chapter-features-9"></a>
 
-## 7. Currency Converter
+### 7. Currency Converter
 
 The Currency Converter allows users to convert between currencies using exchange-rate information obtained from different data sources.
 
-### Data Sources
+#### Data Sources
 
 - Google Search.
 - Free market.
 - Banking sources.
 
-### Supported Banking Sources
+#### Supported Banking Sources
 
 - Akbank.
 - Albaraka Türk.
@@ -491,7 +477,7 @@ The Currency Converter allows users to convert between currencies using exchange
 - Ziraat Bankası.
 - Ziraat Katılım.
 
-### Currency Features
+#### Currency Features
 
 - Data source selection.
 - Free market option.
@@ -505,7 +491,7 @@ The Currency Converter allows users to convert between currencies using exchange
 - Automatic data refresh.
 - Error notifications when data cannot be retrieved.
 
-### Data Source
+#### Data Source
 
 Piyasadöviz data service:
 
@@ -515,7 +501,7 @@ https://www.piyasadoviz.com/eklenti/veri.json
 
 While the currency panel is open, automatic refresh is performed at approximately 60-second intervals.
 
-### About Data Accuracy
+#### About Data Accuracy
 
 Exchange-rate values depend on the selected data source.
 
@@ -523,13 +509,13 @@ Due to the provider's update frequency, availability, and bank pricing policies,
 
 Therefore, displayed values should not be considered a guarantee of final transaction or investment prices.
 
----
+<a id="chapter-features-10"></a>
 
-## 8. Flight Search
+### 8. Flight Search
 
 The flight search section creates Google Flights links using information selected by the user.
 
-### Supported Fields
+#### Supported Fields
 
 - Departure location.
 - Destination.
@@ -542,18 +528,18 @@ The flight search section creates Google Flights links using information selecte
 - Language selection.
 - Currency selection.
 
-### Passenger Options
+#### Passenger Options
 
 Users can select between 1 and 9 passengers.
 
-### Cabin Classes
+#### Cabin Classes
 
 - Economy.
 - Premium Economy.
 - Business.
 - First.
 
-### Additional Features
+#### Additional Features
 
 - Date validation.
 - Flight URL generation.
@@ -562,13 +548,13 @@ Users can select between 1 and 9 passengers.
 
 **Note:** This section does not purchase flight tickets or make reservations. It opens the Google Flights search page.
 
----
+<a id="chapter-features-11"></a>
 
-## 9. Hotel Search
+### 9. Hotel Search
 
 The hotel search section creates accommodation search links through Google Travel.
 
-### Supported Fields
+#### Supported Fields
 
 - City or location.
 - Check-in date.
@@ -576,19 +562,19 @@ The hotel search section creates accommodation search links through Google Trave
 - Number of guests.
 - Currency.
 
-### How It Works
+#### How It Works
 
 A Google Travel search link is generated using the information specified by the user.
 
 **Note:** Hotel reservations and payment transactions are not performed.
 
----
+<a id="chapter-features-12"></a>
 
-## 10. System Information
+### 10. System Information
 
 The system information section displays general information about the browser and device.
 
-### Displayed Information
+#### Displayed Information
 
 - Public IP address.
 - Browser information.
@@ -597,7 +583,7 @@ The system information section displays general information about the browser an
 - Browser language.
 - Time zone.
 
-### IP Lookup System
+#### IP Lookup System
 
 Different services may be used to identify the public IP address:
 
@@ -611,13 +597,13 @@ If the first service does not return a result, the other services may be tried.
 
 **Important:** The IP address displayed here is the public IP address of the internet connection. It is not the local network IP address and does not represent a complete analysis of all network connections on the device.
 
----
+<a id="chapter-features-13"></a>
 
-## 11. Search and Activity History
+### 11. Search and Activity History
 
 Supported operations performed through the panel can be viewed in the history section.
 
-### History Records
+#### History Records
 
 - Search operations.
 - Discover operations.
@@ -627,7 +613,7 @@ Supported operations performed through the panel can be viewed in the history se
 - Operation dates.
 - Operation times.
 
-### History Management
+#### History Management
 
 - Group records by day.
 - Delete individual records.
@@ -636,32 +622,32 @@ Supported operations performed through the panel can be viewed in the history se
 - Export daily records.
 - Export all history.
 
-### Export Formats
+#### Export Formats
 
 - CSV.
 - TXT.
 
 CSV files may contain fields such as date, time, search or operation information, and the associated URL.
 
-### History Limit
+#### History Limit
 
 A maximum of 100 records are kept in the history list.
 
 **Storage Note:** History records are stored in `sessionStorage`, so they depend on the browser session and tab lifecycle. This is not a permanent cloud history or a cross-device synchronization system.
 
----
+<a id="chapter-features-14"></a>
 
-## 12. Google Tools
+### 12. Google Tools
 
 Shortcuts to Google services are collected in one place within the panel.
 
-### Communication and Accounts
+#### Communication and Accounts
 
 - Gmail.
 - Google Messages.
 - Google Contacts.
 
-### Files and Productivity
+#### Files and Productivity
 
 - Google Drive.
 - Google Photos.
@@ -674,14 +660,14 @@ Shortcuts to Google services are collected in one place within the panel.
 - Google Tasks.
 - Google One.
 
-### Media and Discovery
+#### Media and Discovery
 
 - YouTube.
 - YouTube Music.
 - Google Lens.
 - Google Earth.
 
-### Security and Account Management
+#### Security and Account Management
 
 - Google Security.
 - Privacy settings.
@@ -693,7 +679,7 @@ Shortcuts to Google services are collected in one place within the panel.
 - Add account.
 - Create account.
 
-### Browser Tools
+#### Browser Tools
 
 - Chrome download.
 - Chrome offline installer download.
@@ -701,15 +687,114 @@ Shortcuts to Google services are collected in one place within the panel.
 
 This section redirects users to the corresponding Google service pages.
 
+
 ---
 
-# 🌍 Interface and Language System
+<a id="guide-requirements"></a>
 
-## 13. Multilingual Interface
+## 🖥️ 3. Supported pages and requirements
+
+| Requirement | Value in the source header |
+|---|---|
+| Page matches | `*://www.google.com/*`, `*://www.google.com.tr/*`, `*://www.google.*/*` |
+| Excluded pages | `*://*.google.com/recaptcha/*`, `*://*.google.com/sorry/*` |
+| Startup phase | `document-idle` |
+| Requested grants | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_registerMenuCommand`, `GM_notification`, `GM_xmlhttpRequest`, `GM.xmlHttpRequest` |
+
+With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager supports the exact API names requested by the header. This header declares legacy GM APIs. Managers that only expose modern GM APIs may need an adaptation.
+
+
+---
+
+<a id="guide-installation"></a>
+
+## 📥 4. Installation and updates
+
+1. Enable a userscript manager that supports the grants in the script header.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `4.1.9`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+4. Reload a matching page and try the [usage scenario](#guide-usage).
+
+To browse the code on GitHub first, open the [source file](./efem360-Google-ControlPanel.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+
+<a id="installation"></a>
+<a id="chapter-installation-1"></a>
+
+### 🚀 Installation
+
+#### Requirements
+
+The following are required to run the project:
+
+- A supported desktop or mobile browser.
+- The Tampermonkey browser extension.
+- An internet connection.
+
+#### 1. Install Tampermonkey
+
+First, install the Tampermonkey extension in your browser.
+
+https://www.tampermonkey.net/
+
+#### 2. Install the Userscript
+
+Open the following link to access the installation page:
+
+**[Install efem360 Google ControlPanel](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
+
+Click **Install** on the Tampermonkey installation screen.
+
+#### 3. Getting Started
+
+After installation, open or refresh a Google Search page.
+
+The panel can be opened using the control button located in the bottom-right corner of the page.
+
+<a id="chapter-installation-2"></a>
+
+### 🔄 Update System
+
+The project is updated through a single, stable userscript file.
+
+Update URL:
+
+```text
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
+```
+
+**Important:** A separate JavaScript file is not created for every new release. The contents of the same file are updated, and the `@version` value in the userscript header is changed.
+
+For example:
+
+```javascript
+// @version      4.1.9
+```
+
+This value is changed to the new version number for the next release.
+
+Tampermonkey can check for new versions through the update URL.
+
+Version history and published releases:
+
+https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel
+
+
+---
+
+<a id="guide-usage"></a>
+
+## 🎛️ 5. Usage and configuration
+
+1. Try a search operator in the panel and switch the panel language.
+2. **Expected result.** The query uses the expected operator and the panel labels change language.
+
+<a id="chapter-usage-1"></a>
+
+### 13. Multilingual Interface
 
 The panel is designed with Turkish as its default language.
 
-### Language System Features
+#### Language System Features
 
 - Turkish interface on first launch.
 - Interface language package support for more than 130 languages.
@@ -718,7 +803,7 @@ The panel is designed with Turkish as its default language.
 - Caching loaded language packages.
 - Fallback to Turkish when a language package is unavailable.
 
-### How Language Packages Work
+#### How Language Packages Work
 
 Interface language packages can be retrieved from an external source when needed and stored on the user's side.
 
@@ -726,11 +811,9 @@ This system aims to prevent all language packages from being downloaded again ev
 
 The interface language is independent of the source and target languages used in the translation section.
 
----
+<a id="chapter-usage-2"></a>
 
-# ⌨️ Keyboard Shortcuts
-
-## 14. Panel Controls
+### 14. Panel Controls
 
 | Shortcut | Function |
 |---|---|
@@ -741,15 +824,20 @@ The panel can also be opened and closed using the control button in the bottom-r
 
 The minimize and close controls in the panel header can be used to manage the interface.
 
+
 ---
 
-# ⚙️ Technical Architecture
+<a id="guide-implementation"></a>
 
-## 15. Runtime Environment
+## 🏗️ 6. Architecture and source reference
+
+<a id="chapter-implementation-1"></a>
+
+### 15. Runtime Environment
 
 The project is a JavaScript-based Tampermonkey userscript that runs in the browser.
 
-### Technologies Used
+#### Technologies Used
 
 - JavaScript.
 - HTML.
@@ -759,7 +847,7 @@ The project is a JavaScript-based Tampermonkey userscript that runs in the brows
 - External HTTP requests.
 - Browser storage APIs.
 
-### Supported URLs
+#### Supported URLs
 
 The userscript is configured to run on Google domains, including:
 
@@ -769,12 +857,12 @@ The userscript is configured to run on Google domains, including:
 *://www.google.*/*
 ```
 
-### Excluded Pages
+#### Excluded Pages
 
 - Google reCAPTCHA pages.
 - Google access and verification warning pages.
 
-### Duplicate Panel Prevention
+#### Duplicate Panel Prevention
 
 The userscript includes checks that prevent execution inside iframes and prevent a second panel from being created on the same page.
 
@@ -786,9 +874,91 @@ The panel's root element is:
 
 This check helps prevent multiple instances of the panel from appearing on the same page.
 
+<a id="chapter-implementation-2"></a>
+
+### Source-Level Technical Reference
+
+#### Userscript Metadata
+
+This table describes the outer header read by the userscript manager during installation.
+
+| Field | Source value |
+|---|---|
+| Script name | `efem360 Google Control Panel` |
+| Version | `4.1.9` |
+| Matched URLs | `*://www.google.com/*`<br>`*://www.google.com.tr/*`<br>`*://www.google.*/*` |
+| Excluded URLs | `*://*.google.com/recaptcha/*`<br>`*://*.google.com/sorry/*` |
+| Execution stage | `document-idle` |
+| Grants | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM.xmlHttpRequest` |
+| External connection permissions | `www.piyasadoviz.com`<br>`piyasadoviz.com`<br>`translate.googleapis.com` |
+| External dependencies | Not declared |
+| Frame scope | Not declared |
+| Injection context | Not declared |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
+
+#### Browser APIs Used in the Source
+
+- `MutationObserver`
+- `fetch`
+- `setInterval`
+- `setTimeout`
+- `GM storage APIs`
+- `localStorage / sessionStorage`
+- `clipboard API`
+
+This list records API usage found in the source file; it does not guarantee that every API path is exercised on every page state.
+
+#### DOM Integration Points
+
+- `#goai-dynamic-slogan`
+- `.goai-choice,.goai-history,.goai-day-drawer`
+- `.goai-grid`
+- `.goai-choice`
+- `.goai-title`
+- `details.goai-drawer`
+- `:scope > summary`
+- `.goai-history-more`
+
+Selectors depend on the website's current interface. Re-check these integration points if the site changes its DOM or accessibility attributes.
+
+#### Storage and Data Flow
+
+No userscript/localStorage operation with a literal key was found in the source scan.
+
+No additional `@connect` permission is declared. This alone does not make a claim about ordinary requests to the page's own origin.
+No `@require` dependency is declared in metadata.
+
+#### Manual Verification and Maintenance
+
+1. Enable the userscript on a matching page and inspect its initialization behavior.
+2. Verify the primary feature against an actual target element.
+3. If the source uses `MutationObserver`, verify that it reacts after dynamic content or SPA navigation.
+4. If the source uses storage APIs, verify whether settings persist after reload.
+5. If `@connect` or `@require` is declared, separately verify availability of the external resource.
+6. Confirm that the script does not run on excluded URLs.
+7. Re-check the selectors and metadata when the target website changes its interface.
+
+This section is a source-derived technical reference; it is not a claim that live browser tests were performed.
+
+
 ---
 
-## 16. Tampermonkey Permissions
+<a id="guide-privacy"></a>
+
+## 🔐 7. Permissions, data and privacy
+
+| Header declaration | Value |
+|---|---|
+| Cross-origin permission, `@connect` | `www.piyasadoviz.com`, `piyasadoviz.com`, `translate.googleapis.com` |
+| Loaded dependency, `@require` | not declared |
+
+These rows describe declarations read by the userscript manager. Review ordinary site requests and the script’s page-context behavior separately.
+
+<a id="chapter-privacy-1"></a>
+
+### 16. Tampermonkey Permissions
 
 The following permissions are declared in the userscript header:
 
@@ -802,7 +972,7 @@ The following permissions are declared in the userscript header:
 | `GM_xmlhttpRequest` | External HTTP request support |
 | `GM.xmlHttpRequest` | External HTTP request support |
 
-### External Connection Permissions
+#### External Connection Permissions
 
 ```text
 www.piyasadoviz.com
@@ -812,13 +982,13 @@ translate.googleapis.com
 
 These domains are declared to allow access to the external services required by the userscript.
 
----
+<a id="chapter-privacy-2"></a>
 
-## 17. Data Storage
+### 17. Data Storage
 
 The project uses browser and Tampermonkey storage mechanisms for different types of data.
 
-### Tampermonkey Storage
+#### Tampermonkey Storage
 
 The following mechanisms are used as the primary storage method:
 
@@ -829,11 +999,11 @@ GM_setValue()
 
 These mechanisms allow user settings to be stored.
 
-### localStorage
+#### localStorage
 
 Local storage is available as a fallback mechanism when Tampermonkey storage cannot be used.
 
-### sessionStorage
+#### sessionStorage
 
 Used for session state and history records.
 
@@ -843,7 +1013,7 @@ Example key:
 goai_mini_v3
 ```
 
-### Language Package Cache
+#### Language Package Cache
 
 Language packages can be stored using the following naming pattern:
 
@@ -859,9 +1029,9 @@ goai_ui_language
 
 **Important:** Different storage mechanisms have different lifetimes and behaviors. In particular, `sessionStorage` should not be considered permanent storage.
 
----
+<a id="chapter-privacy-3"></a>
 
-## 18. External Data Sources
+### 18. External Data Sources
 
 Some project features operate through external services.
 
@@ -879,13 +1049,9 @@ The project does not control the availability, terms of use, or data update freq
 
 Changes made by external service providers may temporarily prevent certain features from working.
 
----
+<a id="chapter-privacy-4"></a>
 
-<a id="privacy"></a>
-
-# 🔐 Privacy and Security
-
-## 19. User Data
+### 19. User Data
 
 efem360 Google Control Panel is a userscript that runs inside the browser.
 
@@ -893,7 +1059,7 @@ User settings and history records are managed through the specified browser and 
 
 The project description does not include a separate user account, centralized user database, or account system running on a project server.
 
-### Data Sent to External Services
+#### Data Sent to External Services
 
 Some features require information entered by the user to be sent to the relevant external services.
 
@@ -905,7 +1071,7 @@ Examples:
 - IP information may be retrieved through external IP lookup services.
 - Flight and hotel searches are redirected to Google services.
 
-### What Users Should Keep in Mind
+#### What Users Should Keep in Mind
 
 - Do not include sensitive information in search queries.
 - Do not submit confidential text to the translation field.
@@ -913,23 +1079,28 @@ Examples:
 - Do not install userscripts from untrusted sources.
 - Review the source code before installing the userscript.
 
-### Security Limitations
+#### Security Limitations
 
 This project is not a security scanner, antivirus program, or network monitoring tool.
 
 Displaying IP information does not mean that the project analyzes all network traffic generated by the user.
 
+
 ---
 
-# ⚖️ Responsible OSINT Usage
+<a id="guide-limits"></a>
 
-## 20. OSINT and Open-Source Research
+## ⚠️ 8. Compatibility and limitations
+
+<a id="chapter-limits-1"></a>
+
+### 20. OSINT and Open-Source Research
 
 OSINT is an approach to researching and analyzing information available from open sources.
 
 efem360 Google Control Panel provides tools that can help facilitate open-source research through Google search operators and filters.
 
-### Use Cases
+#### Use Cases
 
 - Open-source research.
 - Academic research.
@@ -940,7 +1111,7 @@ efem360 Google Control Panel provides tools that can help facilitate open-source
 - Organizing research queries.
 - Tracking search operations through history.
 
-### Responsible Use
+#### Responsible Use
 
 When using these tools:
 
@@ -953,11 +1124,9 @@ When using these tools:
 
 **Important:** This project is not designed to perform unauthorized access, account hijacking, data theft, or any other unlawful activity.
 
----
+<a id="chapter-limits-2"></a>
 
-# ⚠️ Known Limitations and Considerations
-
-## 21. Project Limitations
+### 21. Project Limitations
 
 - Google search results depend on Google's own algorithms.
 - Some search operators may not be supported by Google or may change over time.
@@ -973,11 +1142,18 @@ When using these tools:
 
 The project does not guarantee that external services will operate continuously or without changes.
 
+
 ---
 
-# 🛠️ Troubleshooting
+<a id="guide-troubleshooting"></a>
 
-## 22. The Panel Does Not Open
+## 🧰 9. Troubleshooting
+
+If the feature is missing, check the [page match](#guide-requirements) and confirm the script is enabled. Reload the same page with overlapping scripts temporarily disabled.
+
+<a id="chapter-troubleshooting-1"></a>
+
+### 22. The Panel Does Not Open
 
 Check the following steps:
 
@@ -987,38 +1163,66 @@ Check the following steps:
 4. Check that the correct userscript version is installed.
 5. Check the browser console for JavaScript errors.
 
-## 23. Language Switching Does Not Work
+<a id="chapter-troubleshooting-2"></a>
+
+### 23. Language Switching Does Not Work
 
 1. Check your internet connection.
 2. Make sure the language package can be loaded.
 3. Refresh the page.
 4. Check whether the selected language is supported.
 
-## 24. Translation Does Not Work
+<a id="chapter-troubleshooting-3"></a>
+
+### 24. Translation Does Not Work
 
 1. Check access to the Google Translate service.
 2. Check the source and target languages.
 3. Try the translation again.
 4. Check the browser console for errors.
 
-## 25. Currency Data Is Not Displayed
+<a id="chapter-troubleshooting-4"></a>
+
+### 25. Currency Data Is Not Displayed
 
 1. Check your internet connection.
 2. Change the selected data source.
 3. Check whether the data service is accessible.
 4. Try again later.
 
-## 26. History Records Are Missing
+<a id="chapter-troubleshooting-5"></a>
+
+### 26. History Records Are Missing
 
 Remember that history records are stored in `sessionStorage`.
 
 Closing the browser session or clearing session data may cause records to disappear.
 
+
 ---
 
-# 📦 Version History
+<a id="guide-verification"></a>
 
-## v4.1.9
+## ✅ 10. Verification scenarios
+
+| Scenario | Manual check |
+|---|---|
+| First use | Try a search operator in the panel and switch the panel language. The query uses the expected operator and the panel labels change language. |
+| Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
+| Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
+
+This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+
+
+---
+
+<a id="guide-maintenance"></a>
+
+## 🛠️ 11. Maintenance and version history
+
+<a id="chapter-maintenance-1"></a>
+
+### v4.1.9
 
 - Advanced search panel.
 - Multiple search operator support.
@@ -1042,7 +1246,9 @@ Closing the browser session or clearing session data may cause records to disapp
 - CSV and TXT export.
 - Storage and user interface improvements.
 
-## v4.1.7
+<a id="chapter-maintenance-2"></a>
+
+### v4.1.7
 
 - Advanced Google search panel.
 - Search operators.
@@ -1056,7 +1262,9 @@ Closing the browser session or clearing session data may cause records to disapp
 - Flight and hotel search links.
 - History and export features.
 
-## v4.1.2
+<a id="chapter-maintenance-3"></a>
+
+### v4.1.2
 
 - Flight search system.
 - One-way and round-trip options.
@@ -1066,12 +1274,16 @@ Closing the browser session or clearing session data may cause records to disapp
 - Google Travel links.
 - Account and history tools.
 
-## v4.1.0
+<a id="chapter-maintenance-4"></a>
+
+### v4.1.0
 
 - User interface improvements.
 - Improvements to panel tools and functionality.
 
-## v4.0.0
+<a id="chapter-maintenance-5"></a>
+
+### v4.0.0
 
 - Redesigned panel interface.
 - Keyboard shortcuts.
@@ -1084,7 +1296,9 @@ Closing the browser session or clearing session data may cause records to disapp
 - System information.
 - History management.
 
-## v3.0.0
+<a id="chapter-maintenance-6"></a>
+
+### v3.0.0
 
 - Basic OSINT search panel.
 - Dynamic search query building.
@@ -1093,20 +1307,20 @@ Closing the browser session or clearing session data may cause records to disapp
 - Keyboard shortcuts.
 - Core panel architecture.
 
----
+<a id="chapter-maintenance-7"></a>
 
-# 🤝 Contributing
+### 🤝 Contributing
 
 Anyone interested in improving the project, reporting bugs, or suggesting new features can contribute through the GitHub repository.
 
-### How to Contribute
+#### How to Contribute
 
 1. Review the project repository.
 2. Prepare your development suggestion or bug report.
 3. Create an Issue on GitHub.
 4. If you want to contribute code, use the Fork and Pull Request workflow.
 
-### Development Guidelines
+#### Development Guidelines
 
 - Preserve the functionality of existing features.
 - Maintain the integrity of the user interface.
@@ -1114,9 +1328,18 @@ Anyone interested in improving the project, reporting bugs, or suggesting new fe
 - Clearly document the use of external services.
 - Ensure that new features are compatible with the existing architecture.
 
+
 ---
 
-# 📄 License
+<a id="guide-license"></a>
+
+## 📄 12. License and project links
+
+[License file](LICENSE) · [Source code](./efem360-Google-ControlPanel.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+
+<a id="chapter-license-1"></a>
+
+### 📄 License
 
 **Copyright:** © 2026 Kemal Kalender (efem360). Original project code is licensed under [GPL-3.0-only](./LICENSE). Distributed derivatives must comply with GPL terms; private modifications need not be published. Third-party components retain their respective licenses.
 
@@ -1126,9 +1349,9 @@ The GNU GPL-3.0 permits the use, study, modification, and distribution of the so
 
 See the `LICENSE` file in the project repository for details.
 
----
+<a id="chapter-license-2"></a>
 
-# 🔗 Project Links
+### 🔗 Project Links
 
 | Resource | Link |
 |---|---|
@@ -1148,69 +1371,3 @@ Developer: **Kemal Kalender**
 Bring your Google search experience together in one panel.
 
 </div>
-
-## Source-Level Technical Reference
-
-### Userscript Metadata
-
-This table describes the outer header read by the userscript manager during installation.
-
-| Field | Source value |
-|---|---|
-| Script name | `efem360 Google Control Panel` |
-| Version | `4.1.9` |
-| Matched URLs | `*://www.google.com/*`<br>`*://www.google.com.tr/*`<br>`*://www.google.*/*` |
-| Excluded URLs | `*://*.google.com/recaptcha/*`<br>`*://*.google.com/sorry/*` |
-| Execution stage | `document-idle` |
-| Grants | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM.xmlHttpRequest` |
-| External connection permissions | `www.piyasadoviz.com`<br>`piyasadoviz.com`<br>`translate.googleapis.com` |
-| External dependencies | Not declared |
-| Frame scope | Not declared |
-| Injection context | Not declared |
-| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel` |
-| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
-| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
-
-### Browser APIs Used in the Source
-
-- `MutationObserver`
-- `fetch`
-- `setInterval`
-- `setTimeout`
-- `GM storage APIs`
-- `localStorage / sessionStorage`
-- `clipboard API`
-
-This list records API usage found in the source file; it does not guarantee that every API path is exercised on every page state.
-
-### DOM Integration Points
-
-- `#goai-dynamic-slogan`
-- `.goai-choice,.goai-history,.goai-day-drawer`
-- `.goai-grid`
-- `.goai-choice`
-- `.goai-title`
-- `details.goai-drawer`
-- `:scope > summary`
-- `.goai-history-more`
-
-Selectors depend on the website's current interface. Re-check these integration points if the site changes its DOM or accessibility attributes.
-
-### Storage and Data Flow
-
-No userscript/localStorage operation with a literal key was found in the source scan.
-
-No additional `@connect` permission is declared. This alone does not make a claim about ordinary requests to the page's own origin.
-No `@require` dependency is declared in metadata.
-
-### Manual Verification and Maintenance
-
-1. Enable the userscript on a matching page and inspect its initialization behavior.
-2. Verify the primary feature against an actual target element.
-3. If the source uses `MutationObserver`, verify that it reacts after dynamic content or SPA navigation.
-4. If the source uses storage APIs, verify whether settings persist after reload.
-5. If `@connect` or `@require` is declared, separately verify availability of the external resource.
-6. Confirm that the script does not run on excluded URLs.
-7. Re-check the selectors and metadata when the target website changes its interface.
-
-This section is a source-derived technical reference; it is not a claim that live browser tests were performed.

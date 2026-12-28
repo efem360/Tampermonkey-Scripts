@@ -2,43 +2,85 @@
 
 # ✦ efem360 Google Kontrol Paneli
 
-### Google Arama, Gelişmiş Operatörler ve OSINT Araştırma Paneli
-
 **Tampermonkey için geliştirilmiş, çok dilli ve gelişmiş bir Google Arama yardımcı araç seti.**
 
-Daha hassas arama sorguları oluşturun, gelişmiş Google operatörlerini birleştirin, ayrıntılı filtreler uygulayın, açık kaynak araştırmaları yapın ve kullanışlı araştırma araçlarına tek bir panel üzerinden erişin.
+[![Platform: Google](https://img.shields.io/badge/Platform-Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](#guide-requirements)
+[![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
+[![Sürüm 4.1.9](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](./efem360-Google-ControlPanel.js)
+[![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-efem360 Google Control Panel, karmaşık arama işlemlerini kolaylaştırmak ve farklı araçlar arasında geçiş ihtiyacını azaltmak amacıyla geliştirilmiştir. Arama yönetimini ve temel araştırma yardımcılarını tek bir bütünleşik arayüzde bir araya getirir.
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
 
-<br>
-
-[![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel)
-[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/efem360-Google-ControlPanel/LICENSE)
-[![Languages](https://img.shields.io/badge/Languages-130%2B-DC2626?style=for-the-badge)](#dil-sistemi)
-[![Platform](https://img.shields.io/badge/Platform-Google%20Search-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://www.google.com/)
-
-<br>
-
-[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel) · [Sürüm Geçmişi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel) · [Modül Rehberi](#moduller)
-
-<br>
-
-**Daha Akıllı Ara. Daha Derin Araştır. Daha Hızlı Çalış.**
-
-[English](./efem360.readme.md)
+**Kemal Kalender · efem360**
 
 </div>
 
 ---
 
-## Genel Bakış
+## 📖 İçindekiler
+
+- [1. Proje hakkında](#guide-project)
+  - [Genel Bakış](#chapter-project-1)
+  - [Genel Bakış](#chapter-project-2)
+  - [Proje Hakkında](#chapter-project-3)
+- [2. Özellikler](#guide-features)
+  - [Modüller](#chapter-features-1)
+  - [Dil Sistemi](#chapter-features-2)
+  - [Modüller](#chapter-features-3)
+  - [1. Gelişmiş Google Arama](#chapter-features-4)
+  - [2. Gelişmiş Arama Filtreleri](#chapter-features-5)
+  - [3. Keşfet Merkezi](#chapter-features-6)
+  - [4. Futbol Merkezi](#chapter-features-7)
+  - [5. Yapay Zekâ Merkezi](#chapter-features-8)
+  - [6. Dil Çevirisi](#chapter-features-9)
+  - [7. Döviz Çevirici](#chapter-features-10)
+  - [8. Uçak Bileti Arama](#chapter-features-11)
+  - [9. Otel Arama](#chapter-features-12)
+  - [10. Sistem Bilgileri](#chapter-features-13)
+  - [11. Arama ve İşlem Geçmişi](#chapter-features-14)
+  - [12. Google Araçları](#chapter-features-15)
+- [3. Desteklenen sayfalar ve gereksinimler](#guide-requirements)
+- [4. Kurulum ve güncelleme](#guide-installation)
+- [5. Kullanım ve ayarlar](#guide-usage)
+- [6. Mimari ve kaynak kod başvurusu](#guide-implementation)
+- [7. İzinler, veri ve gizlilik](#guide-privacy)
+  - [16. Tampermonkey İzinleri](#chapter-privacy-1)
+  - [17. Veri Saklama ve Depolama](#chapter-privacy-2)
+  - [18. Harici Veri Kaynakları](#chapter-privacy-3)
+  - [19. Kullanıcı Verileri](#chapter-privacy-4)
+- [8. Uyumluluk ve sınırlamalar](#guide-limits)
+- [9. Sorun giderme](#guide-troubleshooting)
+  - [22. Panel Açılmıyor](#chapter-troubleshooting-1)
+  - [23. Dil Değişikliği Çalışmıyor](#chapter-troubleshooting-2)
+  - [24. Çeviri Yapılamıyor](#chapter-troubleshooting-3)
+  - [25. Döviz Verileri Görüntülenmiyor](#chapter-troubleshooting-4)
+  - [26. Geçmiş Kayıtları Görünmüyor](#chapter-troubleshooting-5)
+- [10. Doğrulama senaryoları](#guide-verification)
+- [11. Bakım ve sürüm geçmişi](#guide-maintenance)
+  - [v4.1.9](#chapter-maintenance-1)
+  - [v4.1.7](#chapter-maintenance-2)
+  - [v4.1.2](#chapter-maintenance-3)
+  - [v4.1.0](#chapter-maintenance-4)
+  - [v4.0.0](#chapter-maintenance-5)
+  - [v3.0.0](#chapter-maintenance-6)
+  - [Katkıda Bulunma](#chapter-maintenance-7)
+- [12. Lisans ve proje bağlantıları](#guide-license)
+
+---
+
+<a id="guide-project"></a>
+
+## 🔎 1. Proje hakkında
+
+<a id="chapter-project-1"></a>
+
+### Genel Bakış
 
 efem360 Google Control Panel, Google Arama deneyimini gelişmiş sorgu oluşturma araçları, arama operatörleri, hassas filtreler ve bütünleşik araştırma yardımcılarıyla geliştiren bir Tampermonkey userscript'idir.
 
 Kullanıcıların karmaşık arama ifadelerini elle oluşturmak veya farklı web siteleri arasında sürekli geçiş yapmak yerine, birçok arama ve araştırma işlemini tek bir kayan panel üzerinden yönetmesini sağlar.
 
-### Öne Çıkan Özellikler
+#### Öne Çıkan Özellikler
 
 - **Gelişmiş Arama Oluşturucu:** Düzenli ve kullanışlı bir arayüz üzerinden karmaşık Google arama sorguları oluşturun.
 - **Arama Operatörleri:** Desteklenen Google operatörlerini ve mantıksal ifadeleri bir arada kullanın.
@@ -49,9 +91,59 @@ Kullanıcıların karmaşık arama ifadelerini elle oluşturmak veya farklı web
 - **Arama Geçmişi:** Desteklenen işlemleri görüntüleyin ve CSV veya TXT formatında dışa aktarın.
 - **Google ile Bütünleşik Kullanım:** Google Arama sayfasından kayan panel aracılığıyla araçlara doğrudan erişin.
 
-<a id="moduller"></a>
+<a id="chapter-project-2"></a>
 
-## Modüller
+### Genel Bakış
+
+efem360 Google Control Panel; güçlü sorgu oluşturma yeteneklerini, arama operatörlerini, filtreleme araçlarını ve pratik araştırma yardımcı programlarını tek bir entegre arayüzde birleştirerek Google Arama deneyimini geliştiren gelişmiş bir Tampermonkey kullanıcı betiğidir (userscript).
+
+Kullanıcılar, karmaşık arama ifadelerini manuel olarak oluşturmak veya birden fazla web sitesi ile araç arasında geçiş yapmak yerine, arama iş akışlarını merkezi bir panel üzerinden yönetebilirler.
+
+#### Onu Farklı Kılan Nedir?
+
+- **Gelişmiş Arama Oluşturucu:** Her bir operatörü manuel olarak yazmak yerine görsel kontroller kullanarak karmaşık Google sorguları oluşturun.
+- **Operatör Yönetimi:** Arama sonuçlarını daraltmak için desteklenen arama operatörlerini ve mantıksal ifadeleri birleştirin.
+- **Hassas Filtreleme:** Aramaları alan adı (domain), URL yolu, dosya türü, hariç tutulan terimler, tarihler, ülke ve sonuç diline göre daraltın.
+- **OSINT Araştırma Araçları:** Google arama yeteneklerini ve önceden tanımlanmış arama kısayollarını kullanarak açık kaynak istihbaratı (OSINT) araştırma iş akışlarını düzenleyin.
+- **Entegre Yardımcı Araçlar:** Çeviri, döviz çevirici, uçuş arama, otel arama, futbol aramaları ve diğer kullanışlı araçlara erişin.
+- **Çok Dilli Arayüz:** Paneli 130'dan fazla arayüz dili desteğiyle kullanın.
+- **Arama Geçmişi:** Desteklenen işlemleri inceleyin ve geçmişi CSV veya TXT formatında dışa aktarın.
+- **Sorunsuz Entegrasyon:** Doğrudan Google Arama içinde çalışmak üzere tasarlanmış yüzen (floating) bir arayüz.
+
+<a id="chapter-project-3"></a>
+
+### 📌 Proje Hakkında
+
+**efem360 Google Kontrol Paneli**, Google arama sayfasına doğrudan entegre olan, gelişmiş arama operatörlerini, sorgu oluşturma araçlarını, filtreleri ve çeşitli yardımcı servisleri tek bir kontrol panelinde birleştiren bir kullanıcı betiğidir.
+
+Projenin temel amacı, Google arama işlemlerini daha kolay yönetilebilir hâle getirmek ve farklı arama araçlarını tek bir arayüz altında toplamaktır.
+
+Kullanıcılar karmaşık Google arama sorgularını elle yazmak yerine paneldeki kontrolleri kullanarak oluşturabilir, sorgularını anlık olarak görüntüleyebilir ve istedikleri filtreleri uygulayabilir.
+
+Proje yalnızca bir Google arama kısayolu değildir. Arama, keşif, çeviri, döviz, uçuş, konaklama, geçmiş ve yardımcı araçları bir araya getiren kapsamlı bir tarayıcı panelidir.
+
+#### Projenin temel hedefleri
+
+- Google arama işlemlerini kolaylaştırmak.
+- Gelişmiş arama operatörlerini görsel bir arayüzle yönetmek.
+- Karmaşık sorguları otomatik oluşturmak.
+- Arama filtrelerini tek merkezden kontrol etmek.
+- Farklı Google servislerine hızlı erişim sağlamak.
+- Yardımcı araçları aynı panelde birleştirmek.
+- Çok dilli bir kullanıcı arayüzü sunmak.
+- Kullanıcı deneyimini mümkün olduğunca sade ve işlevsel tutmak.
+
+
+---
+
+<a id="guide-features"></a>
+
+## ✨ 2. Özellikler
+
+<a id="moduller"></a>
+<a id="chapter-features-1"></a>
+
+### Modüller
 
 | Modül | Açıklama |
 |---|---|
@@ -69,14 +161,14 @@ Kullanıcıların karmaşık arama ifadelerini elle oluşturmak veya farklı web
 | Arama Geçmişi | Desteklenen işlemleri görüntüleme, yönetme ve dışa aktarma |
 | Google Araçları | Sık kullanılan Google servislerine erişme |
 
-
 <a id="dil-sistemi"></a>
+<a id="chapter-features-2"></a>
 
-## Dil Sistemi
+### Dil Sistemi
 
 efem360 Google Control Panel, 130'dan fazla dil seçeneğine sahip çok dilli bir arayüz sunar. Kullanıcılar tercih ettikleri arayüz dilini doğrudan panel üzerinden seçebilir.
 
-### Desteklenen Diller
+#### Desteklenen Diller
 
 | | | | |
 |---|---|---|---|
@@ -120,28 +212,11 @@ Seçilen arayüz dili kaydedilir ve panelin dil seçim alanından değiştirileb
 
 ---
 
-[Kurulum Rehberi](#kurulum) · [Özellikler](#özellikler) · [Gizlilik](#gizlilik) · [Sürümler](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel)
+[Kurulum Rehberi](#kurulum) · [Özellikler](#özellikler) · [Gizlilik](#guide-privacy) · [Sürümler](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel)
 
----
+<a id="chapter-features-3"></a>
 
-## Genel Bakış
-
-efem360 Google Control Panel; güçlü sorgu oluşturma yeteneklerini, arama operatörlerini, filtreleme araçlarını ve pratik araştırma yardımcı programlarını tek bir entegre arayüzde birleştirerek Google Arama deneyimini geliştiren gelişmiş bir Tampermonkey kullanıcı betiğidir (userscript).
-
-Kullanıcılar, karmaşık arama ifadelerini manuel olarak oluşturmak veya birden fazla web sitesi ile araç arasında geçiş yapmak yerine, arama iş akışlarını merkezi bir panel üzerinden yönetebilirler.
-
-### Onu Farklı Kılan Nedir?
-
-- **Gelişmiş Arama Oluşturucu:** Her bir operatörü manuel olarak yazmak yerine görsel kontroller kullanarak karmaşık Google sorguları oluşturun.
-- **Operatör Yönetimi:** Arama sonuçlarını daraltmak için desteklenen arama operatörlerini ve mantıksal ifadeleri birleştirin.
-- **Hassas Filtreleme:** Aramaları alan adı (domain), URL yolu, dosya türü, hariç tutulan terimler, tarihler, ülke ve sonuç diline göre daraltın.
-- **OSINT Araştırma Araçları:** Google arama yeteneklerini ve önceden tanımlanmış arama kısayollarını kullanarak açık kaynak istihbaratı (OSINT) araştırma iş akışlarını düzenleyin.
-- **Entegre Yardımcı Araçlar:** Çeviri, döviz çevirici, uçuş arama, otel arama, futbol aramaları ve diğer kullanışlı araçlara erişin.
-- **Çok Dilli Arayüz:** Paneli 130'dan fazla arayüz dili desteğiyle kullanın.
-- **Arama Geçmişi:** Desteklenen işlemleri inceleyin ve geçmişi CSV veya TXT formatında dışa aktarın.
-- **Sorunsuz Entegrasyon:** Doğrudan Google Arama içinde çalışmak üzere tasarlanmış yüzen (floating) bir arayüz.
-
-## Modüller
+### Modüller
 
 | Modül | Açıklama |
 |---|---|
@@ -159,100 +234,15 @@ Kullanıcılar, karmaşık arama ifadelerini manuel olarak oluşturmak veya bird
 | Arama Geçmişi | Desteklenen işlemleri inceleyin, yönetin ve dışa aktarın |
 | Google Araçları | Sık kullanılan Google hizmetlerine erişin |
 
----
+<a id="chapter-features-4"></a>
 
-## 📌 Proje Hakkında
-
-**efem360 Google Kontrol Paneli**, Google arama sayfasına doğrudan entegre olan, gelişmiş arama operatörlerini, sorgu oluşturma araçlarını, filtreleri ve çeşitli yardımcı servisleri tek bir kontrol panelinde birleştiren bir kullanıcı betiğidir.
-
-Projenin temel amacı, Google arama işlemlerini daha kolay yönetilebilir hâle getirmek ve farklı arama araçlarını tek bir arayüz altında toplamaktır.
-
-Kullanıcılar karmaşık Google arama sorgularını elle yazmak yerine paneldeki kontrolleri kullanarak oluşturabilir, sorgularını anlık olarak görüntüleyebilir ve istedikleri filtreleri uygulayabilir.
-
-Proje yalnızca bir Google arama kısayolu değildir. Arama, keşif, çeviri, döviz, uçuş, konaklama, geçmiş ve yardımcı araçları bir araya getiren kapsamlı bir tarayıcı panelidir.
-
-### Projenin temel hedefleri
-
-- Google arama işlemlerini kolaylaştırmak.
-- Gelişmiş arama operatörlerini görsel bir arayüzle yönetmek.
-- Karmaşık sorguları otomatik oluşturmak.
-- Arama filtrelerini tek merkezden kontrol etmek.
-- Farklı Google servislerine hızlı erişim sağlamak.
-- Yardımcı araçları aynı panelde birleştirmek.
-- Çok dilli bir kullanıcı arayüzü sunmak.
-- Kullanıcı deneyimini mümkün olduğunca sade ve işlevsel tutmak.
-
-<a id="kurulum"></a>
-
-## 🚀 Kurulum
-
-### Gereksinimler
-
-Projenin çalışması için aşağıdakiler gereklidir:
-
-- Desteklenen bir masaüstü veya mobil tarayıcı.
-- Tampermonkey tarayıcı eklentisi.
-- İnternet bağlantısı.
-
-### 1. Tampermonkey kurulumu
-
-Öncelikle tarayıcınıza Tampermonkey eklentisini yükleyin.
-
-https://www.tampermonkey.net/
-
-### 2. Kullanıcı betiğini yükleme
-
-Aşağıdaki bağlantıyı açarak kurulum ekranına ulaşabilirsiniz:
-
-**[efem360 Google ControlPanel – Betiği Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
-
-Tampermonkey kurulum ekranında **Yükle** seçeneğine tıklayın.
-
-### 3. Kullanıma başlama
-
-Kurulum tamamlandıktan sonra Google arama sayfasını açın veya yenileyin.
-
-Panel, sayfanın sağ alt bölümünde bulunan kontrol düğmesi üzerinden açılabilir.
-
----
-
-## 🔄 Güncelleme Sistemi
-
-Proje, sabit bir kullanıcı betiği dosyası üzerinden güncellenmektedir.
-
-Güncelleme adresi:
-
-```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
-```
-
-**Önemli:** Her yeni sürümde farklı bir JavaScript dosyası oluşturulmaz. Aynı dosyanın içeriği güncellenir ve betik başlığındaki `@version` değeri değiştirilir.
-
-Örneğin:
-
-```javascript
-// @version      4.1.9
-```
-
-Bir sonraki sürümde bu değer yeni sürüm numarasıyla değiştirilir.
-
-Tampermonkey, güncelleme adresi üzerinden yeni sürümü kontrol edebilir.
-
-Sürüm geçmişi ve yayımlanan sürümler:
-
-https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel
-
----
-
-# ✨ Özellikler
-
-## 1. Gelişmiş Google Arama
+### 1. Gelişmiş Google Arama
 
 Panelin temel modülü, Google arama sorgularını gelişmiş operatörlerle oluşturmayı sağlar.
 
 Kullanıcı, farklı arama parametrelerini bir araya getirerek sorgusunu oluşturabilir ve arama işlemini Google üzerinde gerçekleştirebilir.
 
-### Desteklenen arama operatörleri
+#### Desteklenen arama operatörleri
 
 | Operatör | Açıklama |
 |---|---|
@@ -267,7 +257,7 @@ Kullanıcı, farklı arama parametrelerini bir araya getirerek sorgusunu oluştu
 
 Bazı operatörler sorgu oluşturulurken Google'ın desteklediği biçime dönüştürülür.
 
-### Sorgu mantığı ve yardımcı işlemler
+#### Sorgu mantığı ve yardımcı işlemler
 
 - Tam ifade araması.
 - OR operatörü.
@@ -277,7 +267,7 @@ Bazı operatörler sorgu oluşturulurken Google'ın desteklediği biçime dönü
 - Birden fazla operatörü bir arada kullanma.
 - Sorgu önizlemesi.
 
-### Canlı sorgu önizlemesi
+#### Canlı sorgu önizlemesi
 
 Panelde seçilen arama parametreleri, oluşturulan sorgu üzerinde anlık olarak gösterilir.
 
@@ -291,11 +281,13 @@ Bu bölüm sayesinde kullanıcı:
 
 Sorgu oluşturma alanı, karmaşık arama kombinasyonlarını daha anlaşılır hâle getirmek için tasarlanmıştır.
 
-## 2. Gelişmiş Arama Filtreleri
+<a id="chapter-features-5"></a>
+
+### 2. Gelişmiş Arama Filtreleri
 
 Arama işlemlerini daha kontrollü hâle getirmek için çeşitli filtreler kullanılabilir.
 
-### Site filtresi
+#### Site filtresi
 
 Belirli bir internet sitesi veya alan adı içerisinde arama yapılmasını sağlar.
 
@@ -305,15 +297,15 @@ Belirli bir internet sitesi veya alan adı içerisinde arama yapılmasını sağ
 site:example.com
 ```
 
-### URL yolu filtresi
+#### URL yolu filtresi
 
 Belirli bir URL yolu veya dizin içerisinde arama yapılmasına yardımcı olur.
 
-### Hariç tutulan kelimeler
+#### Hariç tutulan kelimeler
 
 Arama sonuçlarında bulunması istenmeyen kelimeler sorguya eklenebilir.
 
-### Dosya türü filtresi
+#### Dosya türü filtresi
 
 Belirli dosya uzantılarına göre arama yapılabilir.
 
@@ -350,24 +342,24 @@ xml
 sql
 ```
 
-### Tarih filtreleri
+#### Tarih filtreleri
 
 - Başlangıç tarihi.
 - Bitiş tarihi.
 - Belirli tarih aralığında yayımlanan içerikleri arama.
 
-### Ülke ve Google alan adı seçimi
+#### Ülke ve Google alan adı seçimi
 
 - Google alan adı üzerinden ülke seçimi.
 - Geniş ülke ve alan adı listesi.
 - Aktif Google alan adını algılama.
 - Manuel ülke seçimi.
 
-### Sonuç dili
+#### Sonuç dili
 
 Google arama sonuçlarının dilini belirlemek için desteklenen dil filtreleri kullanılabilir.
 
-### Arama modları
+#### Arama modları
 
 Panelde farklı Google arama modları bulunur:
 
@@ -375,15 +367,15 @@ Panelde farklı Google arama modları bulunur:
 - Forum araması.
 - Yapay zekâ destekli arama.
 
-### Ek Google filtreleri
+#### Ek Google filtreleri
 
 - Kişiselleştirilmiş sonuçları devre dışı bırakma.
 - Yalnızca tam eşleşen sonuçları gösterme.
 - Sonuçları tarihe göre sıralama.
 
----
+<a id="chapter-features-6"></a>
 
-## 3. Keşfet Merkezi
+### 3. Keşfet Merkezi
 
 Keşfet bölümü, farklı Google servislerine ve hazır arama kategorilerine hızlı erişim sağlar.
 
@@ -412,13 +404,13 @@ Bu araçlar ilgili Google servislerine veya Google arama sonuçlarına yönlendi
 
 Arama alanı boş bırakıldığında bazı hazır aramalar varsayılan olarak Ankara konumunu kullanır.
 
----
+<a id="chapter-features-7"></a>
 
-## 4. Futbol Merkezi
+### 4. Futbol Merkezi
 
 Futbol Merkezi, futbol karşılaşmaları, ligler ve takımlarla ilgili bilgilere hızlı erişim sağlayan bir kısayol bölümüdür.
 
-### Desteklenen aramalar
+#### Desteklenen aramalar
 
 - Puan durumu.
 - Fikstür.
@@ -437,9 +429,9 @@ Futbol Merkezi, futbol karşılaşmaları, ligler ve takımlarla ilgili bilgiler
 
 Bu bölüm, ilgili futbol bilgilerini Google üzerinden aratır. Bağımsız bir canlı skor veya istatistik veri tabanı değildir.
 
----
+<a id="chapter-features-8"></a>
 
-## 5. Yapay Zekâ Merkezi
+### 5. Yapay Zekâ Merkezi
 
 Panel içerisinden farklı yapay zekâ servislerine hızlı erişim sağlanabilir.
 
@@ -456,13 +448,13 @@ Desteklenen servisler:
 
 **Önemli:** Bu bölüm, ilgili servislerin internet sitelerine yönlendirme yapan kısayollardan oluşur. Yapay zekâ modelleri doğrudan kullanıcı betiğinin içerisinde çalışmaz.
 
----
+<a id="chapter-features-9"></a>
 
-## 6. Dil Çevirisi
+### 6. Dil Çevirisi
 
 Çeviri bölümü, metinlerin farklı dillere çevrilmesini sağlar.
 
-### Özellikler
+#### Özellikler
 
 - Kaynak dil seçimi.
 - Hedef dil seçimi.
@@ -474,7 +466,7 @@ Desteklenen servisler:
 - Sonucu kopyalama.
 - Geniş dil desteği.
 
-### Çeviri sistemi
+#### Çeviri sistemi
 
 Çeviri işlemleri Google Translate servisinin aşağıdaki uç noktası üzerinden gerçekleştirilir:
 
@@ -488,19 +480,19 @@ https://translate.googleapis.com/
 
 **Gizlilik notu:** Çeviri için girilen metin Google'ın çeviri servisine gönderilir. Gizli veya hassas bilgilerin çeviri alanına yazılmaması önerilir.
 
----
+<a id="chapter-features-10"></a>
 
-## 7. Döviz Çevirici
+### 7. Döviz Çevirici
 
 Döviz Çevirici, farklı veri kaynaklarından alınan döviz bilgileriyle para birimleri arasında dönüşüm yapılmasını sağlar.
 
-### Veri kaynakları
+#### Veri kaynakları
 
 - Google araması.
 - Serbest piyasa.
 - Banka kaynakları.
 
-### Desteklenen banka kaynakları
+#### Desteklenen banka kaynakları
 
 - Akbank.
 - Albaraka Türk.
@@ -528,7 +520,7 @@ Döviz Çevirici, farklı veri kaynaklarından alınan döviz bilgileriyle para 
 - Ziraat Bankası.
 - Ziraat Katılım.
 
-### Döviz özellikleri
+#### Döviz özellikleri
 
 - Veri kaynağı seçimi.
 - Serbest piyasa seçeneği.
@@ -542,7 +534,7 @@ Döviz Çevirici, farklı veri kaynaklarından alınan döviz bilgileriyle para 
 - Otomatik veri yenileme.
 - Veri alınamadığında hata bildirimi.
 
-### Veri kaynağı
+#### Veri kaynağı
 
 Piyasadöviz veri servisi:
 
@@ -552,7 +544,7 @@ https://www.piyasadoviz.com/eklenti/veri.json
 
 Döviz paneli açıkken otomatik yenileme yaklaşık 60 saniyelik aralıklarla gerçekleştirilir.
 
-### Veri doğruluğu hakkında
+#### Veri doğruluğu hakkında
 
 Döviz değerleri seçilen veri kaynağına bağlıdır.
 
@@ -560,13 +552,13 @@ Veri sağlayıcısının güncelleme sıklığı, erişilebilirliği ve banka fi
 
 Bu nedenle gösterilen değerler kesin işlem veya yatırım fiyatı garantisi olarak değerlendirilmemelidir.
 
----
+<a id="chapter-features-11"></a>
 
-## 8. Uçak Bileti Arama
+### 8. Uçak Bileti Arama
 
 Uçuş arama bölümü, kullanıcı tarafından seçilen bilgilerle Google Flights bağlantısı oluşturur.
 
-### Desteklenen alanlar
+#### Desteklenen alanlar
 
 - Kalkış noktası.
 - Varış noktası.
@@ -579,18 +571,18 @@ Uçuş arama bölümü, kullanıcı tarafından seçilen bilgilerle Google Fligh
 - Dil seçimi.
 - Para birimi seçimi.
 
-### Yolcu seçenekleri
+#### Yolcu seçenekleri
 
 1–9 yolcu arasında seçim yapılabilir.
 
-### Kabin sınıfları
+#### Kabin sınıfları
 
 - Economy.
 - Premium Economy.
 - Business.
 - First.
 
-### Ek özellikler
+#### Ek özellikler
 
 - Tarih doğrulaması.
 - Uçuş bağlantısı oluşturma.
@@ -599,13 +591,13 @@ Uçuş arama bölümü, kullanıcı tarafından seçilen bilgilerle Google Fligh
 
 **Not:** Bu bölüm uçak bileti satın almaz ve rezervasyon gerçekleştirmez. Google Flights arama sayfasını açar.
 
----
+<a id="chapter-features-12"></a>
 
-## 9. Otel Arama
+### 9. Otel Arama
 
 Otel arama bölümü, Google Travel üzerinden konaklama araması oluşturur.
 
-### Desteklenen alanlar
+#### Desteklenen alanlar
 
 - Şehir veya konum.
 - Giriş tarihi.
@@ -613,19 +605,19 @@ Otel arama bölümü, Google Travel üzerinden konaklama araması oluşturur.
 - Misafir sayısı.
 - Para birimi.
 
-### Çalışma mantığı
+#### Çalışma mantığı
 
 Kullanıcının belirlediği bilgiler kullanılarak Google Travel arama bağlantısı hazırlanır.
 
 **Not:** Otel rezervasyonu veya ödeme işlemi gerçekleştirilmez.
 
----
+<a id="chapter-features-13"></a>
 
-## 10. Sistem Bilgileri
+### 10. Sistem Bilgileri
 
 Panelin sistem bilgileri bölümü, tarayıcı ve cihaz hakkında bazı genel bilgileri görüntüler.
 
-### Görüntülenen bilgiler
+#### Görüntülenen bilgiler
 
 - Genel IP adresi.
 - Tarayıcı bilgisi.
@@ -634,7 +626,7 @@ Panelin sistem bilgileri bölümü, tarayıcı ve cihaz hakkında bazı genel bi
 - Tarayıcı dili.
 - Saat dilimi.
 
-### IP sorgulama sistemi
+#### IP sorgulama sistemi
 
 Genel IP adresini belirlemek için farklı servisler kullanılabilir:
 
@@ -648,13 +640,13 @@ https://ipwho.is/
 
 **Önemli:** Burada görüntülenen IP adresi internet bağlantısının genel IP adresidir. Yerel ağ IP adresi veya cihazın bütün ağ bağlantılarını gösteren bir analiz değildir.
 
----
+<a id="chapter-features-14"></a>
 
-## 11. Arama ve İşlem Geçmişi
+### 11. Arama ve İşlem Geçmişi
 
 Panel üzerinden gerçekleştirilen desteklenen işlemler geçmiş bölümünde görüntülenebilir.
 
-### Geçmiş kayıtları
+#### Geçmiş kayıtları
 
 - Arama işlemleri.
 - Keşfet işlemleri.
@@ -664,7 +656,7 @@ Panel üzerinden gerçekleştirilen desteklenen işlemler geçmiş bölümünde 
 - İşlem tarihleri.
 - İşlem saatleri.
 
-### Geçmiş yönetimi
+#### Geçmiş yönetimi
 
 - Günlere göre gruplandırma.
 - Tek bir kaydı silme.
@@ -673,32 +665,32 @@ Panel üzerinden gerçekleştirilen desteklenen işlemler geçmiş bölümünde 
 - Günlük dışa aktarma.
 - Tüm geçmişi dışa aktarma.
 
-### Dışa aktarma biçimleri
+#### Dışa aktarma biçimleri
 
 - CSV.
 - TXT.
 
 CSV dosyalarında tarih, saat, arama veya işlem bilgisi ve ilgili URL gibi alanlar bulunabilir.
 
-### Geçmiş sınırı
+#### Geçmiş sınırı
 
 Geçmiş listesinde en fazla 100 kayıt tutulur.
 
 **Depolama notu:** Geçmiş kayıtları `sessionStorage` üzerinde tutulduğu için tarayıcı oturumu ve sekme yaşam döngüsüne bağlıdır. Kalıcı bir bulut geçmişi veya cihazlar arası senkronizasyon sistemi değildir.
 
----
+<a id="chapter-features-15"></a>
 
-## 12. Google Araçları
+### 12. Google Araçları
 
 Google servislerine hızlı erişim sağlayan kısayollar panel içerisinde bir araya getirilmiştir.
 
-### İletişim ve hesap
+#### İletişim ve hesap
 
 - Gmail.
 - Google Mesajlar.
 - Google Kişiler.
 
-### Dosya ve üretkenlik
+#### Dosya ve üretkenlik
 
 - Google Drive.
 - Google Fotoğraflar.
@@ -711,14 +703,14 @@ Google servislerine hızlı erişim sağlayan kısayollar panel içerisinde bir 
 - Google Tasks.
 - Google One.
 
-### Medya ve keşif
+#### Medya ve keşif
 
 - YouTube.
 - YouTube Music.
 - Google Lens.
 - Google Earth.
 
-### Güvenlik ve hesap yönetimi
+#### Güvenlik ve hesap yönetimi
 
 - Google Güvenlik.
 - Gizlilik ayarları.
@@ -730,7 +722,7 @@ Google servislerine hızlı erişim sağlayan kısayollar panel içerisinde bir 
 - Hesap ekleme.
 - Hesap oluşturma.
 
-### Tarayıcı araçları
+#### Tarayıcı araçları
 
 - Chrome indirme.
 - Chrome çevrimdışı indirme.
@@ -738,15 +730,114 @@ Google servislerine hızlı erişim sağlayan kısayollar panel içerisinde bir 
 
 Bu bölüm, ilgili Google servislerinin sayfalarına yönlendirme yapar.
 
+
 ---
 
-# 🌍 Arayüz ve Dil Sistemi
+<a id="guide-requirements"></a>
 
-## 13. Çok Dilli Arayüz
+## 🖥️ 3. Desteklenen sayfalar ve gereksinimler
+
+| Gereksinim | Kaynak başlığındaki değer |
+|---|---|
+| Sayfa eşleşmeleri | `*://www.google.com/*`, `*://www.google.com.tr/*`, `*://www.google.*/*` |
+| Hariç tutulan sayfalar | `*://*.google.com/recaptcha/*`, `*://*.google.com/sorry/*` |
+| Başlatma aşaması | `document-idle` |
+| İstenen izinler | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_registerMenuCommand`, `GM_notification`, `GM_xmlhttpRequest`, `GM.xmlHttpRequest` |
+
+Tampermonkey, Violentmonkey veya Greasemonkey kullanıyorsan yöneticinin başlıkta istenen API adlarını desteklediğini kontrol et. Başlıkta eski biçimde GM API’leri bulunuyor. Yalnızca modern GM API’lerini sunan yöneticilerde uyarlama gerekebilir.
+
+
+---
+
+<a id="guide-installation"></a>
+
+## 📥 4. Kurulum ve güncelleme
+
+1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
+2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js). Bu bağlantı doğrudan ham dosyayı açar.
+3. Yönetici kurulum ekranını gösterirse adı, `4.1.9` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
+
+GitHub’da önce incelemek için [kaynak dosyasına](./efem360-Google-ControlPanel.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+
+<a id="kurulum"></a>
+<a id="chapter-installation-1"></a>
+
+### 🚀 Kurulum
+
+#### Gereksinimler
+
+Projenin çalışması için aşağıdakiler gereklidir:
+
+- Desteklenen bir masaüstü veya mobil tarayıcı.
+- Tampermonkey tarayıcı eklentisi.
+- İnternet bağlantısı.
+
+#### 1. Tampermonkey kurulumu
+
+Öncelikle tarayıcınıza Tampermonkey eklentisini yükleyin.
+
+https://www.tampermonkey.net/
+
+#### 2. Kullanıcı betiğini yükleme
+
+Aşağıdaki bağlantıyı açarak kurulum ekranına ulaşabilirsiniz:
+
+**[efem360 Google ControlPanel – Betiği Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
+
+Tampermonkey kurulum ekranında **Yükle** seçeneğine tıklayın.
+
+#### 3. Kullanıma başlama
+
+Kurulum tamamlandıktan sonra Google arama sayfasını açın veya yenileyin.
+
+Panel, sayfanın sağ alt bölümünde bulunan kontrol düğmesi üzerinden açılabilir.
+
+<a id="chapter-installation-2"></a>
+
+### 🔄 Güncelleme Sistemi
+
+Proje, sabit bir kullanıcı betiği dosyası üzerinden güncellenmektedir.
+
+Güncelleme adresi:
+
+```text
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
+```
+
+**Önemli:** Her yeni sürümde farklı bir JavaScript dosyası oluşturulmaz. Aynı dosyanın içeriği güncellenir ve betik başlığındaki `@version` değeri değiştirilir.
+
+Örneğin:
+
+```javascript
+// @version      4.1.9
+```
+
+Bir sonraki sürümde bu değer yeni sürüm numarasıyla değiştirilir.
+
+Tampermonkey, güncelleme adresi üzerinden yeni sürümü kontrol edebilir.
+
+Sürüm geçmişi ve yayımlanan sürümler:
+
+https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel
+
+
+---
+
+<a id="guide-usage"></a>
+
+## 🎛️ 5. Kullanım ve ayarlar
+
+1. Panelde bir arama operatörü dene ve panel dilini değiştir.
+2. **Beklenen sonuç.** Sorgu beklenen operatörü kullanır ve panel etiketlerinin dili değişir.
+
+<a id="chapter-usage-1"></a>
+
+### 13. Çok Dilli Arayüz
 
 Panel, Türkçe varsayılan dil olacak şekilde tasarlanmıştır.
 
-### Dil sistemi özellikleri
+#### Dil sistemi özellikleri
 
 - İlk açılışta Türkçe arayüz.
 - 130'dan fazla dil için dil paketi desteği.
@@ -755,7 +846,7 @@ Panel, Türkçe varsayılan dil olacak şekilde tasarlanmıştır.
 - Yüklenen dil paketlerini önbelleğe alma.
 - Dil paketi bulunamadığında Türkçe geri dönüş.
 
-### Dil paketlerinin çalışma mantığı
+#### Dil paketlerinin çalışma mantığı
 
 Arayüz dil paketleri ihtiyaç duyulduğunda harici kaynaktan alınabilir ve kullanıcı tarafında saklanabilir.
 
@@ -763,11 +854,9 @@ Bu sistem, bütün dil paketlerinin her açılışta yeniden indirilmesini önle
 
 Arayüz dili ile çeviri bölümündeki kaynak ve hedef diller birbirinden bağımsızdır.
 
----
+<a id="chapter-usage-2"></a>
 
-# ⌨️ Klavye Kısayolları
-
-## 14. Panel Kontrolleri
+### 14. Panel Kontrolleri
 
 | Kısayol | İşlev |
 |---|---|
@@ -778,15 +867,20 @@ Panelin sağ alt bölümündeki kontrol düğmesi kullanılarak da panel açıl�
 
 Panel başlığındaki küçültme ve kapatma kontrolleri arayüzü yönetmek için kullanılabilir.
 
+
 ---
 
-# ⚙️ Teknik Mimari
+<a id="guide-implementation"></a>
 
-## 15. Çalışma Ortamı
+## 🏗️ 6. Mimari ve kaynak kod başvurusu
+
+<a id="chapter-implementation-1"></a>
+
+### 15. Çalışma Ortamı
 
 Proje, tarayıcı üzerinde çalışan JavaScript tabanlı bir Tampermonkey kullanıcı betiğidir.
 
-### Kullanılan teknolojiler
+#### Kullanılan teknolojiler
 
 - JavaScript.
 - HTML.
@@ -796,7 +890,7 @@ Proje, tarayıcı üzerinde çalışan JavaScript tabanlı bir Tampermonkey kull
 - Harici HTTP istekleri.
 - Tarayıcı depolama API'leri.
 
-### Çalışma adresleri
+#### Çalışma adresleri
 
 Betik aşağıdaki Google alan adlarında çalışacak şekilde yapılandırılmıştır:
 
@@ -806,12 +900,12 @@ Betik aşağıdaki Google alan adlarında çalışacak şekilde yapılandırılm
 *://www.google.*/*
 ```
 
-### Hariç tutulan sayfalar
+#### Hariç tutulan sayfalar
 
 - Google reCAPTCHA sayfaları.
 - Google erişim ve doğrulama uyarısı sayfaları.
 
-### Çift panel kontrolü
+#### Çift panel kontrolü
 
 Betik, iframe içerisinde çalışmayı ve aynı sayfada ikinci bir panel oluşturulmasını engelleyen kontroller içerir.
 
@@ -823,9 +917,91 @@ Panelin kök elemanı:
 
 Bu kontrol, aynı sayfada birden fazla panel oluşmasını önlemeye yardımcı olur.
 
+<a id="chapter-implementation-2"></a>
+
+### Kaynak Kod Düzeyinde Teknik Başvuru
+
+#### Userscript Meta Verileri
+
+Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
+
+| Alan | Kaynak değeri |
+|---|---|
+| Script adı | `efem360 Google Control Panel` |
+| Sürüm | `4.1.9` |
+| Eşleşen adresler | `*://www.google.com/*`<br>`*://www.google.com.tr/*`<br>`*://www.google.*/*` |
+| Hariç tutulan adresler | `*://*.google.com/recaptcha/*`<br>`*://*.google.com/sorry/*` |
+| Çalıştırma aşaması | `document-idle` |
+| İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM.xmlHttpRequest` |
+| Harici bağlantı izinleri | `www.piyasadoviz.com`<br>`piyasadoviz.com`<br>`translate.googleapis.com` |
+| Harici bağımlılıklar | Belirtilmemiş |
+| Çerçeve kapsamı | Belirtilmemiş |
+| Enjeksiyon bağlamı | Belirtilmemiş |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
+
+#### Kaynakta Kullanılan Tarayıcı API'leri
+
+- `MutationObserver`
+- `fetch`
+- `setInterval`
+- `setTimeout`
+- `GM storage APIs`
+- `localStorage / sessionStorage`
+- `clipboard API`
+
+Bu liste kaynak dosyada bulunan API kullanımlarını gösterir; her API'nin her sayfa durumunda çalıştığını garanti etmez.
+
+#### DOM Entegrasyon Noktaları
+
+- `#goai-dynamic-slogan`
+- `.goai-choice,.goai-history,.goai-day-drawer`
+- `.goai-grid`
+- `.goai-choice`
+- `.goai-title`
+- `details.goai-drawer`
+- `:scope > summary`
+- `.goai-history-more`
+
+Seçiciler web sitesinin mevcut arayüz yapısına bağlıdır. Site DOM'u veya erişilebilirlik niteliklerini değiştirdiğinde ilgili entegrasyon noktaları yeniden kontrol edilmelidir.
+
+#### Depolama ve Veri Akışı
+
+Kaynak taramasında sabit anahtarla çağrılan bir userscript/localStorage depolama işlemi bulunmadı.
+
+Meta veride ayrıca `@connect` izni tanımlanmamıştır. Bu durum, sayfanın kendi kaynaklarına yaptığı normal istekler hakkında tek başına hüküm vermez.
+Meta veride `@require` bağımlılığı tanımlanmamıştır.
+
+#### Manuel Doğrulama ve Bakım
+
+1. Userscript'i eşleşen bir sayfada etkinleştirin ve başlangıç davranışını kontrol edin.
+2. Scriptin temel özelliğini gerçek hedef öğe üzerinde doğrulayın.
+3. Kaynakta `MutationObserver` varsa dinamik içerik veya SPA gezinmesi sonrasında yeniden çalıştığını kontrol edin.
+4. Kaynakta depolama API'si varsa ayarların yeniden yükleme sonrasında korunup korunmadığını kontrol edin.
+5. `@connect` veya `@require` tanımlıysa ilgili harici kaynağın erişilebilirliğini ayrıca kontrol edin.
+6. Hariç tutulan URL'lerde scriptin çalışmaması gerektiğini doğrulayın.
+7. Site arayüzü değiştiğinde yukarıdaki seçicileri ve meta verileri yeniden inceleyin.
+
+Bu bölüm kaynak kodundan çıkarılan teknik başvuru bilgisidir; canlı tarayıcı testi yapıldığı anlamına gelmez.
+
+
 ---
 
-## 16. Tampermonkey İzinleri
+<a id="guide-privacy"></a>
+
+## 🔐 7. İzinler, veri ve gizlilik
+
+| Başlık bildirimi | Değer |
+|---|---|
+| Harici bağlantı izni, `@connect` | `www.piyasadoviz.com`, `piyasadoviz.com`, `translate.googleapis.com` |
+| Yüklenen bağımlılık, `@require` | belirtilmemiş |
+
+Bu satırlar userscript yöneticisinin okuduğu başlığı özetler. Sitenin normal istekleri ve betiğin sayfa bağlamında yaptığı işlemler ayrıca değerlendirilir.
+
+<a id="chapter-privacy-1"></a>
+
+### 16. Tampermonkey İzinleri
 
 Betiğin başlığında aşağıdaki izinler tanımlanmıştır:
 
@@ -839,7 +1015,7 @@ Betiğin başlığında aşağıdaki izinler tanımlanmıştır:
 | `GM_xmlhttpRequest` | Harici HTTP isteği desteği |
 | `GM.xmlHttpRequest` | Harici HTTP isteği desteği |
 
-### Harici bağlantı izinleri
+#### Harici bağlantı izinleri
 
 ```text
 www.piyasadoviz.com
@@ -849,13 +1025,13 @@ translate.googleapis.com
 
 Bu alan adları, betiğin ihtiyaç duyduğu harici servis erişimleri için tanımlanmıştır.
 
----
+<a id="chapter-privacy-2"></a>
 
-## 17. Veri Saklama ve Depolama
+### 17. Veri Saklama ve Depolama
 
 Proje, farklı veri türleri için tarayıcı ve Tampermonkey depolama mekanizmalarını kullanır.
 
-### Tampermonkey depolama
+#### Tampermonkey depolama
 
 Öncelikli olarak aşağıdaki mekanizmalar kullanılır:
 
@@ -866,11 +1042,11 @@ GM_setValue()
 
 Bu mekanizma kullanıcı ayarlarının saklanmasını sağlar.
 
-### localStorage
+#### localStorage
 
 Tampermonkey depolama mekanizmasının kullanılamadığı durumlar için yerel depolama yedeği bulunur.
 
-### sessionStorage
+#### sessionStorage
 
 Oturum durumu ve geçmiş kayıtları için kullanılır.
 
@@ -880,7 +1056,7 @@ Oturum durumu ve geçmiş kayıtları için kullanılır.
 goai_mini_v3
 ```
 
-### Dil paketi önbelleği
+#### Dil paketi önbelleği
 
 Dil paketleri aşağıdaki isimlendirme yapısıyla saklanabilir:
 
@@ -896,9 +1072,9 @@ goai_ui_language
 
 **Önemli:** Farklı depolama mekanizmalarının saklama süreleri ve yaşam döngüleri birbirinden farklıdır. Özellikle `sessionStorage` kalıcı depolama olarak değerlendirilmemelidir.
 
----
+<a id="chapter-privacy-3"></a>
 
-## 18. Harici Veri Kaynakları
+### 18. Harici Veri Kaynakları
 
 Projenin bazı işlevleri harici servislerle çalışır.
 
@@ -916,13 +1092,9 @@ Harici servislerin erişilebilirliği, kullanım koşulları ve veri güncelleme
 
 Servis tarafında yapılan değişiklikler bazı özelliklerin geçici olarak çalışmamasına neden olabilir.
 
----
+<a id="chapter-privacy-4"></a>
 
-<a id="gizlilik"></a>
-
-# 🔐 Gizlilik ve Güvenlik
-
-## 19. Kullanıcı Verileri
+### 19. Kullanıcı Verileri
 
 efem360 Google Kontrol Paneli, tarayıcı içerisinde çalışan bir kullanıcı betiğidir.
 
@@ -930,7 +1102,7 @@ Kullanıcı ayarları ve geçmiş kayıtları, belirtilen tarayıcı ve Tampermo
 
 Proje açıklamasında bağımsız bir kullanıcı hesabı, merkezi kullanıcı veritabanı veya proje sunucusunda çalışan bir hesap sistemi bulunmamaktadır.
 
-### Harici servislere gönderilen veriler
+#### Harici servislere gönderilen veriler
 
 Bazı özelliklerin çalışması için kullanıcı tarafından girilen bilgiler ilgili harici servislere gönderilir.
 
@@ -942,7 +1114,7 @@ Bazı özelliklerin çalışması için kullanıcı tarafından girilen bilgiler
 - IP bilgisi harici IP sorgulama servislerinden alınabilir.
 - Uçuş ve otel aramaları Google servislerine yönlendirilir.
 
-### Kullanıcının dikkat etmesi gerekenler
+#### Kullanıcının dikkat etmesi gerekenler
 
 - Hassas bilgileri arama sorgularına eklemeyin.
 - Gizli metinleri çeviri alanına göndermeyin.
@@ -950,23 +1122,28 @@ Bazı özelliklerin çalışması için kullanıcı tarafından girilen bilgiler
 - Güvenmediğiniz kaynaklardan kullanıcı betiği yüklemeyin.
 - Betiği yüklemeden önce kaynak kodunu inceleyin.
 
-### Güvenlik sınırları
+#### Güvenlik sınırları
 
 Bu proje bir güvenlik tarayıcısı, antivirüs veya ağ izleme aracı değildir.
 
 IP bilgisi görüntüleme özelliği, kullanıcının bütün ağ trafiğini analiz ettiği anlamına gelmez.
 
+
 ---
 
-# ⚖️ Sorumlu OSINT Kullanımı
+<a id="guide-limits"></a>
 
-## 20. OSINT ve Açık Kaynak Araştırması
+## ⚠️ 8. Uyumluluk ve sınırlamalar
+
+<a id="chapter-limits-1"></a>
+
+### 20. OSINT ve Açık Kaynak Araştırması
 
 OSINT, açık kaynaklardan elde edilebilen bilgilerin araştırılması ve analiz edilmesi yaklaşımıdır.
 
 efem360 Google Kontrol Paneli, Google arama operatörleri ve filtreleri aracılığıyla açık kaynak araştırmalarını kolaylaştırabilecek araçlar sunar.
 
-### Kullanım alanları
+#### Kullanım alanları
 
 - Açık kaynak araştırması.
 - Akademik araştırma.
@@ -977,7 +1154,7 @@ efem360 Google Kontrol Paneli, Google arama operatörleri ve filtreleri aracıl�
 - Araştırma sorgularını düzenleme.
 - Arama işlemlerini geçmişte takip etme.
 
-### Sorumlu kullanım
+#### Sorumlu kullanım
 
 Bu araçların kullanımı sırasında:
 
@@ -990,11 +1167,9 @@ Bu araçların kullanımı sırasında:
 
 **Önemli:** Bu proje, izinsiz erişim, hesap ele geçirme, veri hırsızlığı veya başka herhangi bir hukuka aykırı işlem gerçekleştirmek için tasarlanmamıştır.
 
----
+<a id="chapter-limits-2"></a>
 
-# ⚠️ Bilinen Sınırlar ve Dikkat Edilmesi Gerekenler
-
-## 21. Projenin Sınırları
+### 21. Projenin Sınırları
 
 - Google arama sonuçları Google'ın kendi algoritmalarına bağlıdır.
 - Bazı arama operatörleri Google tarafından desteklenmeyebilir veya zaman içerisinde değişebilir.
@@ -1010,11 +1185,18 @@ Bu araçların kullanımı sırasında:
 
 Proje, harici servislerin kesintisiz veya değişmez şekilde çalışacağını garanti etmez.
 
+
 ---
 
-# 🛠️ Sorun Giderme
+<a id="guide-troubleshooting"></a>
 
-## 22. Panel Açılmıyor
+## 🧰 9. Sorun giderme
+
+Özellik görünmüyorsa önce adresin [sayfa eşleşmesine](#guide-requirements) uyduğunu ve betiğin yöneticide etkin olduğunu doğrula. Ardından aynı sayfayı benzer işlevli betikler geçici olarak devre dışıyken yeniden yükle.
+
+<a id="chapter-troubleshooting-1"></a>
+
+### 22. Panel Açılmıyor
 
 Aşağıdaki adımları kontrol edin:
 
@@ -1024,38 +1206,66 @@ Aşağıdaki adımları kontrol edin:
 4. Betiğin doğru sürümünün yüklü olduğunu kontrol edin.
 5. Tarayıcı konsolunda JavaScript hatası olup olmadığını inceleyin.
 
-## 23. Dil Değişikliği Çalışmıyor
+<a id="chapter-troubleshooting-2"></a>
+
+### 23. Dil Değişikliği Çalışmıyor
 
 1. İnternet bağlantısını kontrol edin.
 2. Dil paketinin yüklenebildiğinden emin olun.
 3. Sayfayı yenileyin.
 4. Seçili dilin desteklendiğini kontrol edin.
 
-## 24. Çeviri Yapılamıyor
+<a id="chapter-troubleshooting-3"></a>
+
+### 24. Çeviri Yapılamıyor
 
 1. Google Translate servisine erişimi kontrol edin.
 2. Kaynak ve hedef dili kontrol edin.
 3. Metni yeniden deneyin.
 4. Tarayıcı konsolunda hata olup olmadığını inceleyin.
 
-## 25. Döviz Verileri Görüntülenmiyor
+<a id="chapter-troubleshooting-4"></a>
+
+### 25. Döviz Verileri Görüntülenmiyor
 
 1. İnternet bağlantısını kontrol edin.
 2. Seçili veri kaynağını değiştirin.
 3. Veri servisinin erişilebilir olduğunu kontrol edin.
 4. Bir süre sonra tekrar deneyin.
 
-## 26. Geçmiş Kayıtları Görünmüyor
+<a id="chapter-troubleshooting-5"></a>
+
+### 26. Geçmiş Kayıtları Görünmüyor
 
 Geçmiş kayıtlarının `sessionStorage` üzerinde tutulduğunu unutmayın.
 
 Tarayıcı oturumunun kapanması veya oturum verilerinin temizlenmesi kayıtların kaybolmasına neden olabilir.
 
+
 ---
 
-# 📦 Sürüm Geçmişi
+<a id="guide-verification"></a>
 
-## v4.1.9
+## ✅ 10. Doğrulama senaryoları
+
+| Senaryo | Elle kontrol |
+|---|---|
+| İlk kullanım | Panelde bir arama operatörü dene ve panel dilini değiştir. Sorgu beklenen operatörü kullanır ve panel etiketlerinin dili değişir. |
+| Yenileme ve gezinme | Aynı senaryoyu sayfayı yeniledikten ve site içinde başka bir sayfadan döndükten sonra tekrarla. |
+| Betik etkisini ayırt etme | Yöneticiden betiği devre dışı bırak, sayfayı yenile ve aynı senaryoyu tekrar dene. |
+
+Bu tablo manuel kontrol adımlarını gösterir. Bu belgenin yeniden düzenlenmesi sırasında canlı site veya farklı yöneticilerde işlev testi yapılmadı.
+
+
+---
+
+<a id="guide-maintenance"></a>
+
+## 🛠️ 11. Bakım ve sürüm geçmişi
+
+<a id="chapter-maintenance-1"></a>
+
+### v4.1.9
 
 - Gelişmiş arama paneli.
 - Çoklu arama operatörü desteği.
@@ -1079,7 +1289,9 @@ Tarayıcı oturumunun kapanması veya oturum verilerinin temizlenmesi kayıtlar�
 - CSV ve TXT dışa aktarma.
 - Depolama ve kullanıcı arayüzü iyileştirmeleri.
 
-## v4.1.7
+<a id="chapter-maintenance-2"></a>
+
+### v4.1.7
 
 - Gelişmiş Google arama paneli.
 - Arama operatörleri.
@@ -1093,7 +1305,9 @@ Tarayıcı oturumunun kapanması veya oturum verilerinin temizlenmesi kayıtlar�
 - Uçak ve otel arama bağlantıları.
 - Geçmiş ve dışa aktarma özellikleri.
 
-## v4.1.2
+<a id="chapter-maintenance-3"></a>
+
+### v4.1.2
 
 - Uçuş arama sistemi.
 - Tek yön ve gidiş-dönüş seçenekleri.
@@ -1103,12 +1317,16 @@ Tarayıcı oturumunun kapanması veya oturum verilerinin temizlenmesi kayıtlar�
 - Google Travel bağlantıları.
 - Hesap ve geçmiş araçları.
 
-## v4.1.0
+<a id="chapter-maintenance-4"></a>
+
+### v4.1.0
 
 - Kullanıcı arayüzü geliştirmeleri.
 - Panel araçları ve işlevlerinde iyileştirmeler.
 
-## v4.0.0
+<a id="chapter-maintenance-5"></a>
+
+### v4.0.0
 
 - Yenilenen panel tasarımı.
 - Klavye kısayolları.
@@ -1121,7 +1339,9 @@ Tarayıcı oturumunun kapanması veya oturum verilerinin temizlenmesi kayıtlar�
 - Sistem bilgileri.
 - Geçmiş yönetimi.
 
-## v3.0.0
+<a id="chapter-maintenance-6"></a>
+
+### v3.0.0
 
 - Temel OSINT arama paneli.
 - Dinamik arama sorgusu oluşturma.
@@ -1130,20 +1350,20 @@ Tarayıcı oturumunun kapanması veya oturum verilerinin temizlenmesi kayıtlar�
 - Klavye kısayolları.
 - Temel panel mimarisi.
 
----
+<a id="chapter-maintenance-7"></a>
 
-# 🤝 Katkıda Bulunma
+### 🤝 Katkıda Bulunma
 
 Projeyi geliştirmek, hata bildirmek veya yeni özellik önermek isteyen herkes GitHub deposu üzerinden katkıda bulunabilir.
 
-### Katkı sağlama
+#### Katkı sağlama
 
 1. Proje deposunu inceleyin.
 2. Geliştirme önerinizi veya hata bildiriminizi hazırlayın.
 3. GitHub üzerinden Issue oluşturun.
 4. Kod katkısı yapmak istiyorsanız Fork ve Pull Request yöntemini kullanın.
 
-### Geliştirme ilkeleri
+#### Geliştirme ilkeleri
 
 - Mevcut özelliklerin çalışmasını koruyun.
 - Kullanıcı arayüzünün bütünlüğünü gözetin.
@@ -1151,9 +1371,18 @@ Projeyi geliştirmek, hata bildirmek veya yeni özellik önermek isteyen herkes 
 - Harici servislerin kullanımını açıkça belirtin.
 - Yeni özelliklerin mevcut yapıyla uyumlu olmasına dikkat edin.
 
+
 ---
 
-# 📄 Lisans
+<a id="guide-license"></a>
+
+## 📄 12. Lisans ve proje bağlantıları
+
+[Lisans belgesi](LICENSE) · [Kaynak kod](./efem360-Google-ControlPanel.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+
+<a id="chapter-license-1"></a>
+
+### 📄 Lisans
 
 **Telif:** Copyright © 2026 Kemal Kalender (efem360). Özgün proje kodu [GPL-3.0-only](./LICENSE) kapsamındadır. Dağıtılan türevler GPL koşullarına tabidir; özel değişikliklerin yayımlanması zorunlu değildir. Üçüncü taraf bileşenleri kendi lisanslarını korur.
 
@@ -1163,9 +1392,9 @@ GNU GPL-3.0 lisansı; kaynak kodunun açık tutulması, yapılan değişiklikler
 
 Detaylı bilgi için proje deposundaki `LICENSE` dosyasına göz atabilirsiniz.
 
----
+<a id="chapter-license-2"></a>
 
-# 🔗 Proje Bağlantıları
+### 🔗 Proje Bağlantıları
 
 | Kaynak | Bağlantı |
 |---|---|
@@ -1185,69 +1414,3 @@ Geliştirici: **Kemal Kalender**
 Google arama deneyimini tek panelde birleştirin.
 
 </div>
-
-## Kaynak Kod Düzeyinde Teknik Başvuru
-
-### Userscript Meta Verileri
-
-Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
-
-| Alan | Kaynak değeri |
-|---|---|
-| Script adı | `efem360 Google Control Panel` |
-| Sürüm | `4.1.9` |
-| Eşleşen adresler | `*://www.google.com/*`<br>`*://www.google.com.tr/*`<br>`*://www.google.*/*` |
-| Hariç tutulan adresler | `*://*.google.com/recaptcha/*`<br>`*://*.google.com/sorry/*` |
-| Çalıştırma aşaması | `document-idle` |
-| İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM.xmlHttpRequest` |
-| Harici bağlantı izinleri | `www.piyasadoviz.com`<br>`piyasadoviz.com`<br>`translate.googleapis.com` |
-| Harici bağımlılıklar | Belirtilmemiş |
-| Çerçeve kapsamı | Belirtilmemiş |
-| Enjeksiyon bağlamı | Belirtilmemiş |
-| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel` |
-| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
-| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
-
-### Kaynakta Kullanılan Tarayıcı API'leri
-
-- `MutationObserver`
-- `fetch`
-- `setInterval`
-- `setTimeout`
-- `GM storage APIs`
-- `localStorage / sessionStorage`
-- `clipboard API`
-
-Bu liste kaynak dosyada bulunan API kullanımlarını gösterir; her API'nin her sayfa durumunda çalıştığını garanti etmez.
-
-### DOM Entegrasyon Noktaları
-
-- `#goai-dynamic-slogan`
-- `.goai-choice,.goai-history,.goai-day-drawer`
-- `.goai-grid`
-- `.goai-choice`
-- `.goai-title`
-- `details.goai-drawer`
-- `:scope > summary`
-- `.goai-history-more`
-
-Seçiciler web sitesinin mevcut arayüz yapısına bağlıdır. Site DOM'u veya erişilebilirlik niteliklerini değiştirdiğinde ilgili entegrasyon noktaları yeniden kontrol edilmelidir.
-
-### Depolama ve Veri Akışı
-
-Kaynak taramasında sabit anahtarla çağrılan bir userscript/localStorage depolama işlemi bulunmadı.
-
-Meta veride ayrıca `@connect` izni tanımlanmamıştır. Bu durum, sayfanın kendi kaynaklarına yaptığı normal istekler hakkında tek başına hüküm vermez.
-Meta veride `@require` bağımlılığı tanımlanmamıştır.
-
-### Manuel Doğrulama ve Bakım
-
-1. Userscript'i eşleşen bir sayfada etkinleştirin ve başlangıç davranışını kontrol edin.
-2. Scriptin temel özelliğini gerçek hedef öğe üzerinde doğrulayın.
-3. Kaynakta `MutationObserver` varsa dinamik içerik veya SPA gezinmesi sonrasında yeniden çalıştığını kontrol edin.
-4. Kaynakta depolama API'si varsa ayarların yeniden yükleme sonrasında korunup korunmadığını kontrol edin.
-5. `@connect` veya `@require` tanımlıysa ilgili harici kaynağın erişilebilirliğini ayrıca kontrol edin.
-6. Hariç tutulan URL'lerde scriptin çalışmaması gerektiğini doğrulayın.
-7. Site arayüzü değiştiğinde yukarıdaki seçicileri ve meta verileri yeniden inceleyin.
-
-Bu bölüm kaynak kodundan çıkarılan teknik başvuru bilgisidir; canlı tarayıcı testi yapıldığı anlamına gelmez.

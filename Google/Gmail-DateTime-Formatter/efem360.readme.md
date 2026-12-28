@@ -2,36 +2,45 @@
 
 # ✦ efem360 Gmail DateTime Formatter
 
-### Automatic Date & Time Formatting for Gmail
-
 **A lightweight, multilingual Tampermonkey userscript that standardizes Gmail date and time displays.**
 
-Transform Gmail's localized date formats into a consistent, clean, and readable format — automatically, without changing Gmail's interface or disrupting its normal functionality.
+[![Platform: Google](https://img.shields.io/badge/Platform-Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](#guide-requirements)
+[![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
+[![Version 2.5.0](https://img.shields.io/badge/Version-2.5.0-2563EB?style=for-the-badge)](./Gmail-DateTime-Formatter.js)
+[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-Whether Gmail is displayed in Turkish, English, German, French, or another supported language, the script aims to provide a unified date and time presentation.
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
 
-<br>
-
-[![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/Version-2.5.0-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Gmail-DateTime-Formatter)
-[![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/Gmail-DateTime-Formatter/LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](https://mail.google.com/)
-
-<br>
-
-[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Gmail-DateTime-Formatter) · [Release History](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Gmail-DateTime-Formatter)
-
-<br>
-
-**One Format. Every Inbox. Less Clutter.**
-
-[Türkçe](./efem360.readme.tr.md)
+**Kemal Kalender · efem360**
 
 </div>
 
 ---
 
-## Overview
+## 📖 Table of contents
+
+- [1. About the project](#guide-project)
+- [2. Features](#guide-features)
+- [3. Supported pages and requirements](#guide-requirements)
+- [4. Installation and updates](#guide-installation)
+- [5. Usage and configuration](#guide-usage)
+- [6. Architecture and source reference](#guide-implementation)
+- [7. Permissions, data and privacy](#guide-privacy)
+- [8. Compatibility and limitations](#guide-limits)
+- [9. Troubleshooting](#guide-troubleshooting)
+- [10. Verification scenarios](#guide-verification)
+- [11. Maintenance and version history](#guide-maintenance)
+- [12. License and project links](#guide-license)
+
+---
+
+<a id="guide-project"></a>
+
+## 🔎 1. About the project
+
+<a id="chapter-project-1"></a>
+
+### Overview
 
 **efem360 Gmail DateTime Formatter** is a lightweight browser userscript designed to improve how dates and times are displayed in Gmail.
 
@@ -55,7 +64,7 @@ Instead of displaying different localized date formats, the script provides a un
 
 It works automatically in the background and requires no additional configuration.
 
-### Key Highlights
+#### Key Highlights
 
 - **Universal Date Presentation:** Standardizes supported localized date formats.
 - **Multilingual Month Recognition:** Recognizes month abbreviations from multiple languages.
@@ -66,9 +75,9 @@ It works automatically in the background and requires no additional configuratio
 - **Native Gmail Integration:** Modifies existing date displays without introducing additional interface elements.
 - **No Configuration Required:** Works automatically after installation.
 
----
+<a id="chapter-project-2"></a>
 
-## 📌 About the Project
+### 📌 About the Project
 
 The primary purpose of this project is to make Gmail's date and time information more consistent and easier to read.
 
@@ -85,7 +94,7 @@ For example:
 
 The resulting format remains consistent regardless of the recognized source language.
 
-### Main Objectives
+#### Main Objectives
 
 - Provide a consistent date and time format.
 - Reduce visual inconsistencies between different Gmail language settings.
@@ -94,52 +103,18 @@ The resulting format remains consistent regardless of the recognized source lang
 - Maintain Gmail's original interface and layout.
 - Keep resource consumption as low as reasonably possible.
 
----
-
-## 🚀 Installation
-
-### Requirements
-
-The following are required:
-
-- A supported desktop browser.
-- The Tampermonkey browser extension.
-- An active Gmail account.
-
-### 1. Install Tampermonkey
-
-Install the Tampermonkey extension for your browser.
-
-**Official Website:**
-
-https://www.tampermonkey.net/
-
-### 2. Install the Userscript
-
-Open the following installation link:
-
-**[Install efem360 Gmail DateTime Formatter](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)**
-
-Tampermonkey will open the userscript installation screen.
-
-Click **Install** to complete the installation.
-
-### 3. Getting Started
-
-After installation:
-
-1. Open Gmail.
-2. Refresh the page.
-3. Navigate through your inbox or open an email conversation.
-4. The script automatically formats recognized dates.
-
-No additional settings or manual activation are necessary.
 
 ---
 
-## ✨ Features
+<a id="guide-features"></a>
 
-### 1. Standardized Date & Time Format
+## ✨ 2. Features
+
+<a id="chapter-features-1"></a>
+
+### ✨ Features
+
+#### 1. Standardized Date & Time Format
 
 The script converts recognized Gmail date information into a consistent format.
 
@@ -164,7 +139,7 @@ The format uses:
 - Two-digit year.
 - 24-hour time representation.
 
-### 2. Multilingual Month Recognition
+#### 2. Multilingual Month Recognition
 
 Gmail's displayed date information may contain month abbreviations from different languages.
 
@@ -186,7 +161,7 @@ Additional month abbreviations are included in the source code.
 
 **Important:** Language support depends on the date structure and month abbreviations returned by Gmail. Not every regional variation is guaranteed to be recognized.
 
-### 3. Automatic Dynamic Content Detection
+#### 3. Automatic Dynamic Content Detection
 
 Gmail uses a dynamic interface that loads and updates content without necessarily refreshing the entire page.
 
@@ -201,7 +176,7 @@ This allows it to detect:
 
 There is no continuous two-second polling loop.
 
-### 4. Lightweight DOM Processing
+#### 4. Lightweight DOM Processing
 
 The script processes existing date elements and monitors newly added content.
 
@@ -215,7 +190,7 @@ Key characteristics:
 - No additional user configuration.
 - No separate background service.
 
-### 5. Native Gmail Appearance
+#### 5. Native Gmail Appearance
 
 The script modifies existing Gmail date elements rather than creating a separate date display.
 
@@ -228,74 +203,80 @@ The formatted date is displayed:
 - With a compact font size.
 - Without introducing additional interface components.
 
+
 ---
 
-## ⚙️ Technical Architecture
+<a id="guide-requirements"></a>
 
-### Runtime Environment
+## 🖥️ 3. Supported pages and requirements
 
-The project is written in JavaScript and runs directly inside Gmail through Tampermonkey.
-
-### Technologies Used
-
-| Technology | Purpose |
+| Requirement | Value in the source header |
 |---|---|
-| JavaScript | Date processing and DOM manipulation |
-| MutationObserver | Dynamic content detection |
-| DOM API | Accessing and updating Gmail elements |
-| Regular Expressions | Parsing localized date strings |
-| Tampermonkey | Userscript execution and management |
+| Page matches | `https://mail.google.com/mail/*` |
+| Excluded pages | `https://mail.google.com/mail/*/blank`, `https://mail.google.com/mail/*/help` |
+| Startup phase | `document-idle` |
+| Requested grants | `none` |
 
-### Execution Strategy
+This script requests no privileged GM APIs. The manager still needs to honor its matching and startup rules.
 
-The userscript runs using:
-
-```javascript
-// @run-at document-idle
-```
-
-This allows the initial page structure to become available before the script begins processing.
-
-### DOM Monitoring
-
-The script monitors the following changes:
-
-```javascript
-observer.observe(document.body, {
-    childList: true,
-    subtree: true,
-    attributes: true,
-    attributeFilter: ['title', 'aria-label']
-});
-```
-
-This configuration allows the script to detect relevant changes within Gmail's document structure.
-
-### Date Processing
-
-The date conversion process consists of the following steps:
-
-1. Locate Gmail date elements.
-2. Read the full date from the `title` attribute.
-3. Extract the day, month, year, weekday, and time.
-4. Identify the month abbreviation.
-5. Convert the month into its numerical representation.
-6. Generate the standardized date string.
-7. Update the existing date element.
-
-### Target Elements
-
-The script identifies Gmail date elements using:
-
-```css
-span[title][aria-label]
-```
-
-The formatted result is applied to the first direct child span.
 
 ---
 
-## 🔄 Update System
+<a id="guide-installation"></a>
+
+## 📥 4. Installation and updates
+
+1. Enable a userscript manager that supports the grants in the script header.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `2.5.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+4. Reload a matching page and try the [usage scenario](#guide-usage).
+
+To browse the code on GitHub first, open the [source file](./Gmail-DateTime-Formatter.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+
+<a id="chapter-installation-1"></a>
+
+### 🚀 Installation
+
+#### Requirements
+
+The following are required:
+
+- A supported desktop browser.
+- The Tampermonkey browser extension.
+- An active Gmail account.
+
+#### 1. Install Tampermonkey
+
+Install the Tampermonkey extension for your browser.
+
+**Official Website:**
+
+https://www.tampermonkey.net/
+
+#### 2. Install the Userscript
+
+Open the following installation link:
+
+**[Install efem360 Gmail DateTime Formatter](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)**
+
+Tampermonkey will open the userscript installation screen.
+
+Click **Install** to complete the installation.
+
+#### 3. Getting Started
+
+After installation:
+
+1. Open Gmail.
+2. Refresh the page.
+3. Navigate through your inbox or open an email conversation.
+4. The script automatically formats recognized dates.
+
+No additional settings or manual activation are necessary.
+
+<a id="chapter-installation-2"></a>
+
+### 🔄 Update System
 
 The project uses a single userscript file for installation and updates.
 
@@ -321,111 +302,97 @@ For release information:
 
 [GitHub Releases](https://github.com/efem360/Gmail-DateTime-Formatter/releases)
 
+
 ---
 
-## 🔐 Privacy and Security
+<a id="guide-usage"></a>
 
-Privacy is an important consideration in this project.
+## 🎛️ 5. Usage and configuration
 
-**efem360 Gmail DateTime Formatter** operates locally within the user's browser.
+1. Open Gmail, compare recent and older dates, then switch labels.
+2. **Expected result.** Recognized timestamps use the configured format after the list updates.
 
-### Privacy Principles
 
-- No user account system.
-- No registration required.
-- No analytics or tracking system.
-- No external API requests.
-- No remote database.
-- No collection of email content.
-- No transmission of email information to third-party servers.
+---
 
-### Data Processing
+<a id="guide-implementation"></a>
 
-The script reads date information from existing Gmail DOM elements and modifies their displayed text.
+## 🏗️ 6. Architecture and source reference
 
-It does not need to access email bodies, attachments, contacts, or message contents to perform its intended function.
+<a id="chapter-implementation-1"></a>
 
-All date formatting operations are performed locally in the browser.
+### ⚙️ Technical Architecture
 
-### Permissions
+#### Runtime Environment
 
-The userscript does not require additional Tampermonkey API permissions.
+The project is written in JavaScript and runs directly inside Gmail through Tampermonkey.
+
+#### Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| JavaScript | Date processing and DOM manipulation |
+| MutationObserver | Dynamic content detection |
+| DOM API | Accessing and updating Gmail elements |
+| Regular Expressions | Parsing localized date strings |
+| Tampermonkey | Userscript execution and management |
+
+#### Execution Strategy
+
+The userscript runs using:
 
 ```javascript
-// @grant        none
+// @run-at document-idle
 ```
 
----
+This allows the initial page structure to become available before the script begins processing.
 
-## ⚠️ Compatibility and Limitations
+#### DOM Monitoring
 
-The script is designed specifically for Gmail's web interface.
+The script monitors the following changes:
 
-### Supported Environment
+```javascript
+observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['title', 'aria-label']
+});
+```
 
-- Gmail Web.
-- Tampermonkey-compatible browsers.
-- Gmail interfaces using recognized date structures.
-- Supported localized month abbreviations.
+This configuration allows the script to detect relevant changes within Gmail's document structure.
 
-### Limitations
+#### Date Processing
 
-- Gmail interface updates may change the DOM structure.
-- Unrecognized month abbreviations will not be converted.
-- Date formats with a different element structure may require additional handling.
-- Some localized date formats may require further compatibility improvements.
+The date conversion process consists of the following steps:
 
-The script does not modify Gmail's stored message dates or timestamps. It only changes how recognized dates are displayed in the browser.
+1. Locate Gmail date elements.
+2. Read the full date from the `title` attribute.
+3. Extract the day, month, year, weekday, and time.
+4. Identify the month abbreviation.
+5. Convert the month into its numerical representation.
+6. Generate the standardized date string.
+7. Update the existing date element.
 
----
+#### Target Elements
 
-## 📋 Version History
+The script identifies Gmail date elements using:
 
-| Version | Changes |
-|---|---|
-| 2.4.0 | Multilingual month recognition and standardized date formatting |
-| 2.3.0 | MutationObserver integration and removal of continuous polling |
-| 2.2.0 | Initial date and time formatting implementation |
+```css
+span[title][aria-label]
+```
 
----
+The formatted result is applied to the first direct child span.
 
-## 🤝 Contributing
+<a id="chapter-implementation-2"></a>
 
-Suggestions, bug reports, and improvements are welcome.
+### Source-Level Implementation Reference
 
-If you encounter an issue:
-
-1. Check whether the problem is reproducible.
-2. Include your Gmail interface language.
-3. Provide an example of the original date format.
-4. Describe the expected output.
-5. Open a GitHub Issue.
-
-Contributions that improve language compatibility, performance, and reliability are welcome.
-
----
-
-# 📄 License
-
-**Copyright:** © 2026 Kemal Kalender (efem360). Original project code is licensed under [GPL-3.0-only](./LICENSE). Distributed derivatives must comply with GPL terms; private modifications need not be published. Third-party components retain their respective licenses.
-
-This project is released under the **GNU General Public License v3.0 (GPL-3.0)**.
-
-The GNU GPL-3.0 permits the use, study, modification, and distribution of the software, provided that the source code remains open, changes are documented, and any derivative works are distributed under the same license terms.
-
-See the `LICENSE` file in the project repository for details.
-
----
-
-<div align="center">
-
-## Source-Level Implementation Reference
-
-### Supported Gmail Pages
+#### Supported Gmail Pages
 
 The metadata targets `https://mail.google.com/mail/*` and excludes the `blank` and `help` routes. The userscript runs at `document-idle`, after Gmail has started constructing its page interface.
 
-### Date-Formatting Pipeline
+#### Date-Formatting Pipeline
 
 The implementation separates locale recognition from display formatting:
 
@@ -437,13 +404,13 @@ The implementation separates locale recognition from display formatting:
 6. It formats recognized values into the configured compact display form: `DD.MM.YY HH:MM`.
 7. It updates only the matching display element; it does not change the message's stored timestamp.
 
-### Dynamic Gmail Interface
+#### Dynamic Gmail Interface
 
 Gmail is a single-page application. Message rows and conversation details can be inserted or updated after the first page load. The script therefore performs an initial scan and uses a `MutationObserver` to process relevant content that appears later.
 
 The current source targets elements matching `span[title][aria-label]` and inspects the associated visible span. This is an implementation dependency on Gmail's current DOM and accessibility attributes, not a public Gmail API.
 
-### Runtime Metadata and Permissions
+#### Runtime Metadata and Permissions
 
 | Metadata | Current source value |
 |---|---|
@@ -457,15 +424,15 @@ The current source targets elements matching `span[title][aria-label]` and inspe
 
 Because the script declares `@grant none`, it does not request a userscript-manager storage or network permission for its date-formatting operation.
 
-### Data Handling and Privacy
+#### Data Handling and Privacy
 
 Date text is interpreted in the browser and updated in the page DOM. The script does not need to send message contents or timestamps to a project-owned server, and it declares no external translation or date-conversion endpoint. Gmail itself remains responsible for retrieving and storing the underlying messages.
 
-### Compatibility Boundaries
+#### Compatibility Boundaries
 
 The output depends on the text Gmail exposes for each date element. A change to Gmail's localized wording, accessibility labels, title attributes, or message-row structure can prevent a date from being recognized. Unrecognized text should remain untouched rather than being forced into an incorrect date.
 
-### Manual Regression Checklist
+#### Manual Regression Checklist
 
 1. Open Gmail in Turkish and English.
 2. Check a message from today and a message from an earlier date.
@@ -479,40 +446,165 @@ The output depends on the text Gmail exposes for each date element. A change to 
 
 These are recommended regression checks; they are not a claim that every locale or Gmail layout has been tested live.
 
-### Maintenance Notes
+#### Maintenance Notes
 
 When changing the locale catalogue or parser, update the supported-language description and test month names, digit normalization, and AM/PM markers together. When Gmail changes its DOM, verify the target selector and the relationship between the title, accessibility label, and visible text before changing the parser.
 
-## ✦ efem360
 
-**Small Improvements. Better Experiences.**
+---
 
-Developed by **Kemal Kalender**
+<a id="guide-privacy"></a>
 
-[GitHub](https://github.com/efem360) · [Gmail DateTime Formatter](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Gmail-DateTime-Formatter)
+## 🔐 7. Permissions, data and privacy
 
-<br>
-
-*Making everyday browser experiences simpler, cleaner, and more efficient.*
-
-</div>
-
-### Userscript Metadata
-
-This table describes the outer header read by the userscript manager during installation.
-
-| Field | Source value |
+| Header declaration | Value |
 |---|---|
-| Script name | `efem360 Gmail DateTime Formatter` |
-| Version | `2.5.0` |
-| Matched URLs | `https://mail.google.com/mail/*` |
-| Excluded URLs | `https://mail.google.com/mail/*/blank`<br>`https://mail.google.com/mail/*/help` |
-| Execution stage | `document-idle` |
-| Grants | `none` |
-| External connection permissions | Not declared |
-| External dependencies | Not declared |
-| Frame scope | Not declared |
-| Injection context | Not declared |
-| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Gmail-DateTime-Formatter` |
-| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js` |
-| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js` |
+| Cross-origin permission, `@connect` | not declared |
+| Loaded dependency, `@require` | not declared |
+
+These rows describe declarations read by the userscript manager. Review ordinary site requests and the script’s page-context behavior separately.
+
+<a id="chapter-privacy-1"></a>
+
+### 🔐 Privacy and Security
+
+Privacy is an important consideration in this project.
+
+**efem360 Gmail DateTime Formatter** operates locally within the user's browser.
+
+#### Privacy Principles
+
+- No user account system.
+- No registration required.
+- No analytics or tracking system.
+- No external API requests.
+- No remote database.
+- No collection of email content.
+- No transmission of email information to third-party servers.
+
+#### Data Processing
+
+The script reads date information from existing Gmail DOM elements and modifies their displayed text.
+
+It does not need to access email bodies, attachments, contacts, or message contents to perform its intended function.
+
+All date formatting operations are performed locally in the browser.
+
+#### Permissions
+
+The userscript does not require additional Tampermonkey API permissions.
+
+```javascript
+// @grant        none
+```
+
+
+---
+
+<a id="guide-limits"></a>
+
+## ⚠️ 8. Compatibility and limitations
+
+<a id="chapter-limits-1"></a>
+
+### ⚠️ Compatibility and Limitations
+
+The script is designed specifically for Gmail's web interface.
+
+#### Supported Environment
+
+- Gmail Web.
+- Tampermonkey-compatible browsers.
+- Gmail interfaces using recognized date structures.
+- Supported localized month abbreviations.
+
+#### Limitations
+
+- Gmail interface updates may change the DOM structure.
+- Unrecognized month abbreviations will not be converted.
+- Date formats with a different element structure may require additional handling.
+- Some localized date formats may require further compatibility improvements.
+
+The script does not modify Gmail's stored message dates or timestamps. It only changes how recognized dates are displayed in the browser.
+
+
+---
+
+<a id="guide-troubleshooting"></a>
+
+## 🧰 9. Troubleshooting
+
+If the feature is missing, check the [page match](#guide-requirements) and confirm the script is enabled. Reload the same page with overlapping scripts temporarily disabled.
+
+
+---
+
+<a id="guide-verification"></a>
+
+## ✅ 10. Verification scenarios
+
+| Scenario | Manual check |
+|---|---|
+| First use | Open Gmail, compare recent and older dates, then switch labels. Recognized timestamps use the configured format after the list updates. |
+| Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
+| Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
+
+This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+
+
+---
+
+<a id="guide-maintenance"></a>
+
+## 🛠️ 11. Maintenance and version history
+
+<a id="chapter-maintenance-1"></a>
+
+### 📋 Version History
+
+| Version | Changes |
+|---|---|
+| 2.4.0 | Multilingual month recognition and standardized date formatting |
+| 2.3.0 | MutationObserver integration and removal of continuous polling |
+| 2.2.0 | Initial date and time formatting implementation |
+
+<a id="chapter-maintenance-2"></a>
+
+### 🤝 Contributing
+
+Suggestions, bug reports, and improvements are welcome.
+
+If you encounter an issue:
+
+1. Check whether the problem is reproducible.
+2. Include your Gmail interface language.
+3. Provide an example of the original date format.
+4. Describe the expected output.
+5. Open a GitHub Issue.
+
+Contributions that improve language compatibility, performance, and reliability are welcome.
+
+
+---
+
+<a id="guide-license"></a>
+
+## 📄 12. License and project links
+
+[License file](LICENSE) · [Source code](./Gmail-DateTime-Formatter.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+
+<a id="chapter-license-1"></a>
+
+### 📄 License
+
+**Copyright:** © 2026 Kemal Kalender (efem360). Original project code is licensed under [GPL-3.0-only](./LICENSE). Distributed derivatives must comply with GPL terms; private modifications need not be published. Third-party components retain their respective licenses.
+
+This project is released under the **GNU General Public License v3.0 (GPL-3.0)**.
+
+The GNU GPL-3.0 permits the use, study, modification, and distribution of the software, provided that the source code remains open, changes are documented, and any derivative works are distributed under the same license terms.
+
+See the `LICENSE` file in the project repository for details.
+
+---
+
+<div align="center">
