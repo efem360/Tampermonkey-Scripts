@@ -1,6 +1,36 @@
-# efem360 Tampermonkey Scripts
+<div align="center">
 
-This repository is the central collection of **Tampermonkey userscripts developed by efem360**. It is not a single application or a showcase for Google Control Panel alone. It organizes independent scripts and projects for platforms such as YouTube, Google, LinkedIn, Instagram, and WhatsApp.
+# ✦ efem360 Userscripts
+
+**A collection of independent userscripts for the websites and tools you use.**
+
+[![Userscripts](https://img.shields.io/badge/Userscripts-Independent%20Projects-0F766E?style=for-the-badge)](#platform-directories)
+[![Platforms](https://img.shields.io/badge/Platforms-Multiple-2563EB?style=for-the-badge)](#platform-directories)
+[![License](https://img.shields.io/badge/License-GPL--3.0-7C3AED?style=for-the-badge)](./LICENSE)
+[![Türkçe](https://img.shields.io/badge/Language-Türkçe-E30A17?style=for-the-badge)](./README.TR.md)
+
+[![Browse YouTube](https://img.shields.io/badge/YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](./YouTube/README.md)
+[![Browse Google](https://img.shields.io/badge/Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](./Google/README.md)
+[![Browse LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](./LinkedIn/README.md)
+[![Browse Instagram](https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](./Instagram/README.md)
+[![Browse WhatsApp](https://img.shields.io/badge/WhatsApp-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white)](./WhatsApp/README.md)
+
+[![Installation](https://img.shields.io/badge/Installation-0F766E?style=for-the-badge)](#finding-and-installing-a-script)
+[![Compatible Managers](https://img.shields.io/badge/Compatible%20Managers-Multiple-2563EB?style=for-the-badge)](#which-userscript-managers-are-supported)
+[![Repository Structure](https://img.shields.io/badge/Structure-2563EB?style=for-the-badge)](#repository-structure)
+[![Contributing](https://img.shields.io/badge/Contributing-6D28D9?style=for-the-badge)](./CONTRIBUTING.md)
+[![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-6D28D9?style=for-the-badge)](./CODE_OF_CONDUCT.md)
+[![Security](https://img.shields.io/badge/Security-DC2626?style=for-the-badge)](./SECURITY.md)
+
+[![Report a Bug](https://img.shields.io/badge/Report%20a%20Bug-475569?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-bug-report.md)
+[![Request a Feature](https://img.shields.io/badge/Feature%20Request-475569?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-feature-request.md)
+
+</div>
+
+---
+
+This repository is a collection of **independent userscripts developed by efem360**. The scripts target different websites and online services, and can be used with compatible userscript managers. It is not a single application: each project is maintained independently and targets its own website or online service, including YouTube, Google, LinkedIn, Instagram, and WhatsApp.
+
 
 ## Repository structure
 
@@ -34,31 +64,31 @@ The directory tree will grow as new scripts and projects are added. A platform f
 
 | Platform | Contents |
 |---|---|
-| [YouTube](./YouTube/) | Independent YouTube userscripts and the YouTube Control Panel project |
-| [Google](./Google/) | Scripts for Google Search, Gmail, and other Google services |
-| [LinkedIn](./LinkedIn/) | Independent userscripts that operate on LinkedIn |
-| [Instagram](./Instagram/) | Independent Instagram userscripts |
-| [WhatsApp](./WhatsApp/) | Independent userscripts for WhatsApp Web |
+| [YouTube](./YouTube/README.md) | Independent YouTube userscripts and the YouTube Control Panel project |
+| [Google](./Google/README.md) | Scripts for Google Search, Gmail, and other Google services |
+| [LinkedIn](./LinkedIn/README.md) | Independent userscripts that operate on LinkedIn |
+| [Instagram](./Instagram/README.md) | Independent Instagram userscripts |
+| [WhatsApp](./WhatsApp/README.md) | Independent userscripts for WhatsApp Web |
 
 ## Finding and installing a script
 
 1. Open the relevant platform directory using one of the links above.
 2. Open the folder for the script or project you want to use.
-3. If available, read its `README.md` or `README.TR.md` for features, requirements, and installation notes.
-4. Open the `.js` or `.user.js` file you want to install. On GitHub, select **Raw** to open the raw script.
-5. If Tampermonkey is installed, the browser should open its userscript installation screen. Review the script details and select **Install**.
+3. Read `efem360.readme.md` (English) or `efem360.readme.tr.md` (Turkish) for features, requirements, and installation notes.
+4. Open the `.js` or `.user.js` file you want to install and select **Raw** on GitHub.
+5. Your installed, compatible userscript manager should offer to install it. Review the script details and requested permissions before selecting **Install**.
 
-**General requirement:** A compatible browser and a supported userscript manager. Supported websites, permissions, and additional requirements vary by script. Before installing, review the project documentation and metadata such as `@match` and `@grant` in the userscript header.
+**General requirement:** A compatible browser and a userscript manager that supports the APIs used by the selected script. Target websites, permissions, browser support, and manager compatibility vary by project. Before installing, review the project's documentation and metadata such as `@match`, `@grant`, and `@connect` in the userscript header.
 
 ## Which userscript managers are supported?
 
-The files in this repository are **userscripts**. They may also work in managers such as **Greasemonkey** and **Violentmonkey**, not only Tampermonkey. However, this does not mean that every script has been tested in all three managers or that every feature is guaranteed to behave identically.
+The files in this repository are **userscripts**, not extensions tied to one manager. Depending on the APIs and metadata they use, scripts may run in **Tampermonkey**, **Greasemonkey**, **Violentmonkey**, and other compatible userscript managers. Compatibility is script-specific; no manager should be assumed to support every script without testing.
 
 | Manager | Overview | Compatibility notes |
 |---|---|---|
-| [Tampermonkey](https://www.tampermonkey.net/) | A widely used userscript manager for Chrome, Firefox, Edge, and other supported browsers. | The baseline/reference installation option for this repository. |
+| [Tampermonkey](https://www.tampermonkey.net/) | A userscript manager available for several major browsers. | Compatibility depends on the APIs used by each script. |
 | [Greasemonkey](https://www.greasespot.net/) | A userscript manager developed for Firefox. | Greasemonkey 4 changed API names and execution behavior. It uses APIs such as `GM.getValue()`, `GM.setValue()`, and `GM.xmlHttpRequest()` instead of legacy calls such as `GM_getValue`, `GM_setValue`, and `GM_xmlhttpRequest`. Scripts relying on older APIs may need adaptation. |
-| [Violentmonkey](https://violentmonkey.github.io/) | An open-source manager for Firefox, Chrome, and various browsers supporting WebExtensions. | Supports most Greasemonkey and Tampermonkey scripts. It provides legacy `GM_*` APIs and, in supported versions, Greasemonkey 4-compatible `GM.*` APIs. Not every API or injection behavior is identical. |
+| [Violentmonkey](https://violentmonkey.github.io/) | An open-source manager for Firefox, Chrome, and other browsers supporting WebExtensions. | Provides compatibility with commonly used userscript APIs. Exact API availability and execution behavior depend on the manager version and the individual script. |
 
 ### Installation
 
@@ -68,7 +98,7 @@ Install the manager compatible with your browser only from its official store or
 - **Greasemonkey:** [Official website](https://www.greasespot.net/)
 - **Violentmonkey:** [Official website and installation links](https://violentmonkey.github.io/)
 
-After installing a manager, follow the GitHub Raw steps in [Finding and installing a script](#finding-and-installing-a-script). The raw script link should open the installation screen of the compatible userscript manager you have installed.
+After installing a manager, follow the GitHub Raw steps in [Finding and installing a script](#finding-and-installing-a-script). The raw script link should be handled by the compatible userscript manager configured in your browser.
 
 ### Technical differences that affect compatibility
 
@@ -81,13 +111,13 @@ Although these managers serve the same basic purpose, their APIs and script-inje
 
 ### Compatibility status of this repository
 
-The scripts in this repository have not been individually verified in Greasemonkey and Violentmonkey. Tampermonkey is therefore the safest starting point. You can try the other managers, but successful installation alone does not prove that every feature works correctly. If a problem occurs, check the project's README, the script's `@grant` and other metadata fields, and errors in the browser console.
+There is no repository-wide compatibility guarantee. Each userscript has its own APIs, permissions, execution requirements, and maintenance status. A script may work in more than one manager, but successful installation alone does not prove that every feature works correctly. Unless a project's own documentation explicitly lists tested managers and versions, treat compatibility as unverified. If a problem occurs, check the project's README, the script's `@grant` and other metadata fields, and errors in the browser console.
 
 Do not enable the same script in multiple userscript managers at the same time. Otherwise, it may run twice on the same page and cause duplicate interface elements, event listeners, or automation conflicts.
 
 ## Updates
 
-Tampermonkey can check for updates using the update URL declared in a script's metadata. The update mechanism and URL may differ between projects. Follow the project's README and inspect its `@updateURL` and `@downloadURL` metadata fields.
+Compatible userscript managers can check for updates using the update URL declared in a script's metadata. Update behavior and metadata support may differ between managers and projects. Follow the project's README and inspect its `@updateURL` and `@downloadURL` fields.
 
 ## Adding a new project
 

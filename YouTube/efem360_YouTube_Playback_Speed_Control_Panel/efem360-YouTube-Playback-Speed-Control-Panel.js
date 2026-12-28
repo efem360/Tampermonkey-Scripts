@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  YouTube oynatıcı kontrol çubuğuna 0.5x adımlarla 5.0x hıza kadar video oynatma hızı ayarlama düğmeleri ekler.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Hiz_Kontrol_Paneli
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js

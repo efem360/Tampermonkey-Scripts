@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  YouTube bölgesini gl tercihi üzerinden değiştirir.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Ulke_Secimi
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Country_Selector
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js

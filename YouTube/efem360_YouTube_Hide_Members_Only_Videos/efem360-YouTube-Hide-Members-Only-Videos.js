@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         efem360 YouTube Katıla Özel Videoları Gizle
 // @namespace    https://github.com/efem360
-// @version      1.0.0
+// @version      1.0.1
 // @description  YouTube masaüstü ve mobil arayüzünde "Katıla özel" (Members only) rozeti taşıyan video kartlarını gizler.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Katila_Ozel_Videolari_Gizle
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js
@@ -33,11 +33,19 @@
         '.yt-badge-shape', '.yt-badge-shape__text'
     ].join(',');
     const membersOnly = /^(?:members?[- ]only|mitglied(?:er)?|nur für mitglieder|exklusiv für mitglieder)$/i;
+    const turkishMembersOnly = /^(?:katıl['’]?a özel|(?:sadece |yalnızca )?üyelere özel|(?:sadece |yalnızca )?üyeler için)$/;
     const hiddenClass = 'tm-members-only-hidden';
     const style = document.createElement('style');
     style.textContent = `:is(${contentSelector}) .${hiddenClass} { display: none !important; }`;
 
     let content;
+    const listeners = new AbortController();
+
+    function clearHiddenCards() {
+        for (const card of content?.querySelectorAll('.' + hiddenClass) ?? []) {
+            card.classList.remove(hiddenClass);
+        }
+    }
 
     function cardFor(element) {
         const card = element.closest(cardSelector);
@@ -57,8 +65,10 @@
             if (!card || !content.contains(card)) continue;
             const hide = [...card.querySelectorAll(badgeSelector)].some((badge) => {
                 if (cardFor(badge) !== card || badge.closest('[hidden]')) return false;
-                return [badge.getAttribute('aria-label'), badge.textContent].some((label) =>
-                    label && membersOnly.test(label.trim().replace(/\s+/g, ' ')));
+                return [badge.getAttribute('aria-label'), badge.textContent].some((label) => {
+                    const text = label?.trim().replace(/\s+/g, ' ') ?? '';
+                    return membersOnly.test(text) || turkishMembersOnly.test(text.toLocaleLowerCase('tr-TR'));
+                });
             });
             card.classList.toggle(hiddenClass, hide);
         }
@@ -85,6 +95,7 @@
         const nextContent = document.querySelector(contentSelector);
         if (nextContent === content) return;
         observer.disconnect();
+        clearHiddenCards();
         content = nextContent;
         if (!content) return;
         if (!style.isConnected) document.documentElement.append(style);
@@ -97,19 +108,31 @@
         updateCards(cards);
     }
 
+    const contentObserver = new MutationObserver(() => {
+        if (!content?.isConnected) connect();
+    });
+
     function watchContent() {
-        new MutationObserver(() => {
-            if (!content?.isConnected) connect();
-        }).observe(document.body, { childList: true, subtree: true });
+        contentObserver.observe(document.body, { childList: true, subtree: true });
         connect();
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', watchContent, { once: true });
+        document.addEventListener('DOMContentLoaded', watchContent, { once: true, signal: listeners.signal });
         connect();
     } else {
         watchContent();
     }
-    addEventListener('yt-navigate-finish', connect, true);
-    addEventListener('yt-page-data-updated', connect, true);
+    const navigationOptions = { capture: true, signal: listeners.signal };
+    addEventListener('yt-navigate-finish', connect, navigationOptions);
+    addEventListener('yt-page-data-updated', connect, navigationOptions);
+
+    return () => {
+        listeners.abort();
+        contentObserver.disconnect();
+        observer.disconnect();
+        clearHiddenCards();
+        style.remove();
+        content = null;
+    };
 })();

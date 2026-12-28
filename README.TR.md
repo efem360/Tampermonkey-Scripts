@@ -1,6 +1,35 @@
-# efem360 Tampermonkey Scripts
+<div align="center">
 
-Bu depo, **efem360 tarafından geliştirilen Tampermonkey kullanıcı betiklerinin (userscript)** merkezi arşividir. Depo tek bir uygulamayı veya yalnızca Google Control Panel projesini tanıtmaz; YouTube, Google, LinkedIn, Instagram ve WhatsApp gibi platformlara yönelik birbirinden bağımsız betikleri ve projeleri bir arada düzenler.
+# ✦ efem360 Userscripts
+
+**Farklı web siteleri ve çevrim içi hizmetler için bağımsız kullanıcı betikleri.**
+
+[![Userscripts](https://img.shields.io/badge/Userscripts-Bağımsız%20Projeler-0F766E?style=for-the-badge)](#platform-klasörleri)
+[![Platformlar](https://img.shields.io/badge/Platformlar-Çoklu-2563EB?style=for-the-badge)](#platform-klasörleri)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0-7C3AED?style=for-the-badge)](./LICENSE)
+[![English](https://img.shields.io/badge/Language-English-1D4ED8?style=for-the-badge)](./README.md)
+
+[![YouTube](https://img.shields.io/badge/YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](./YouTube/README.TR.md)
+[![Google](https://img.shields.io/badge/Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](./Google/README.TR.md)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](./LinkedIn/README.TR.md)
+[![Instagram](https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](./Instagram/README.TR.md)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white)](./WhatsApp/README.TR.md)
+
+[![Depo Yapısı](https://img.shields.io/badge/Depo%20Yapısı-2563EB?style=for-the-badge)](#depo-yapısı)
+[![Kurulum](https://img.shields.io/badge/Kurulum-0F766E?style=for-the-badge)](#betikler-nasıl-bulunur-ve-kurulur)
+[![Betik Yöneticileri](https://img.shields.io/badge/Betik%20Yöneticileri-Çoklu-2563EB?style=for-the-badge)](#hangi-kullanıcı-betiği-yöneticileriyle-kullanılabilir)
+[![Katkı Rehberi](https://img.shields.io/badge/Katkı-6D28D9?style=for-the-badge)](./CONTRIBUTING.md)
+[![Davranış Kuralları](https://img.shields.io/badge/Davranış%20Kuralları-6D28D9?style=for-the-badge)](./CODE_OF_CONDUCT.md)
+[![Güvenlik](https://img.shields.io/badge/Güvenlik-DC2626?style=for-the-badge)](./SECURITY.md)
+
+[![Hata Bildir](https://img.shields.io/badge/Hata%20Bildir-475569?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-bug-report.md)
+[![Özellik Öner](https://img.shields.io/badge/Özellik%20Öner-475569?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-feature-request.md)
+
+</div>
+
+---
+
+Bu depo, **efem360 tarafından geliştirilen bağımsız userscript'lerin** koleksiyonudur. Betikler farklı web sitelerini ve çevrim içi hizmetleri hedefler; uyumlu kullanıcı betiği yöneticileriyle çalışabilir. Tek bir uygulama değildir: her proje kendi hedef sitesi ve işlevi kapsamında bağımsız olarak geliştirilir. YouTube, Google, LinkedIn, Instagram ve WhatsApp gibi platformlara yönelik betikler içerir.
 
 ## Depo yapısı
 
@@ -34,31 +63,31 @@ Klasörler ve içlerindeki projeler zamanla yeni betikler eklendikçe genişleti
 
 | Platform | İçerik |
 |---|---|
-| [YouTube](./YouTube/) | YouTube için bağımsız kullanıcı betikleri ve YouTube Control Panel projesi |
-| [Google](./Google/) | Google arama, Gmail ve diğer Google servisleri için betikler |
-| [LinkedIn](./LinkedIn/) | LinkedIn üzerinde çalışan bağımsız betikler |
-| [Instagram](./Instagram/) | Instagram için bağımsız kullanıcı betikleri |
-| [WhatsApp](./WhatsApp/) | WhatsApp Web için bağımsız kullanıcı betikleri |
+| [YouTube](./YouTube/README.TR.md) | YouTube için bağımsız kullanıcı betikleri ve YouTube Control Panel projesi |
+| [Google](./Google/README.TR.md) | Google arama, Gmail ve diğer Google servisleri için betikler |
+| [LinkedIn](./LinkedIn/README.TR.md) | LinkedIn üzerinde çalışan bağımsız betikler |
+| [Instagram](./Instagram/README.TR.md) | Instagram için bağımsız kullanıcı betikleri |
+| [WhatsApp](./WhatsApp/README.TR.md) | WhatsApp Web için bağımsız kullanıcı betikleri |
 
 ## Betikler nasıl bulunur ve kurulur?
 
 1. Yukarıdaki platform bağlantılarından ilgili platformun klasörüne girin.
 2. Kullanmak istediğiniz betiğin/projenin klasörünü açın.
-3. Projenin `README.TR.md` veya `README.md` dosyası varsa açıklamayı, gereksinimleri ve kurulum notlarını okuyun.
+3. Projenin `efem360.readme.tr.md` (Türkçe) veya `efem360.readme.md` (İngilizce) dosyasından açıklamayı, gereksinimleri ve kurulum notlarını okuyun.
 4. Kurulacak `.js` veya `.user.js` dosyasını açın. GitHub dosya görünümündeki **Raw** seçeneğiyle ham dosyayı açın.
-5. Tampermonkey kuruluysa tarayıcı betiği yükleme ekranını açar. Betik bilgilerini kontrol edip **Yükle** seçeneğini kullanın.
+5. Kurulu ve uyumlu userscript yöneticisi yükleme ekranını açmalıdır. Betik bilgilerini ve istenen izinleri kontrol edip **Yükle** seçeneğini kullanın.
 
-**Genel gereksinim:** Uyumlu bir tarayıcı ve desteklenen bir userscript yöneticisi. Her betiğin desteklediği siteler, izinleri ve ek gereksinimleri farklı olabilir; kurulumdan önce ilgili proje açıklamasını ve betik başlığındaki `@match`, `@grant` ve benzeri metadata alanlarını kontrol edin.
+**Genel gereksinim:** Seçilen betiğin kullandığı API'leri destekleyen uyumlu bir tarayıcı ve userscript yöneticisi. Hedef siteler, izinler, tarayıcı desteği ve yönetici uyumluluğu projeye göre değişir. Kurulumdan önce proje açıklamasını ve `@match`, `@grant`, `@connect` gibi metadata alanlarını inceleyin.
 
 ## Hangi kullanıcı betiği yöneticileriyle kullanılabilir?
 
-Bu depodaki dosyalar **userscript** biçimindedir. Tampermonkey dışında, userscript desteği sunan **Greasemonkey** ve **Violentmonkey** gibi yöneticilerde de çalışabilirler. Ancak bu, her betiğin üç yöneticide de test edildiği veya tüm özelliklerinin aynı şekilde çalışacağının garanti edildiği anlamına gelmez.
+Bu depodaki dosyalar tek bir yöneticiye bağlı olmayan **userscript**'lerdir. Kullandıkları API ve metadata'ya bağlı olarak **Tampermonkey**, **Greasemonkey**, **Violentmonkey** ve diğer uyumlu yöneticilerde çalışabilirler. Uyumluluk her betik için ayrıdır; test edilmemiş bir yönetici için destek garantisi verilmez.
 
 | Yönetici | Genel bilgi | Uyumluluk notu |
 |---|---|---|
-| [Tampermonkey](https://www.tampermonkey.net/) | Chrome, Firefox, Edge ve desteklenen diğer tarayıcılar için yaygın userscript yöneticisi. | Bu depodaki betikler için temel/referans kurulum seçeneğidir. |
+| [Tampermonkey](https://www.tampermonkey.net/) | Chrome, Firefox, Edge ve desteklenen diğer tarayıcılar için yaygın userscript yöneticisi. | Uyumluluk, her betiğin kullandığı API'lere bağlıdır. |
 | [Greasemonkey](https://www.greasespot.net/) | Firefox için geliştirilen userscript yöneticisi. | Greasemonkey 4 ile API adları ve çalışma modeli değişmiştir. Eski `GM_getValue`, `GM_setValue`, `GM_xmlhttpRequest` gibi çağrılar yerine yeni `GM.getValue()`, `GM.setValue()`, `GM.xmlHttpRequest()` biçimi kullanılır. Eski API'lere dayanan betiklerde uyarlama gerekebilir. |
-| [Violentmonkey](https://violentmonkey.github.io/) | Firefox, Chrome ve WebExtensions destekleyen çeşitli tarayıcılarda kullanılabilen açık kaynaklı yönetici. | Greasemonkey ve Tampermonkey betiklerinin çoğunu destekler; hem eski `GM_*` biçimini hem de belirli sürümlerden itibaren `GM.*` uyumlu API'lerini sunar. Yine de her API ve enjeksiyon davranışı birebir aynı değildir. |
+| [Violentmonkey](https://violentmonkey.github.io/) | Firefox, Chrome ve WebExtensions destekleyen çeşitli tarayıcılarda kullanılabilen açık kaynaklı yönetici. | Yaygın userscript API'leri için uyumluluk sunar. API kullanılabilirliği ve sayfaya enjeksiyon davranışı yönetici sürümüne ve betiğe göre değişir. |
 
 ### Kurulum
 
@@ -81,13 +110,13 @@ Userscript yöneticileri aynı temel amacı taşısa da API ve betiğin sayfaya 
 
 ### Bu depodaki betikler için uyumluluk durumu
 
-Depodaki betikler tek tek Greasemonkey ve Violentmonkey üzerinde doğrulanmış değildir. Bu nedenle en güvenli başlangıç seçeneği Tampermonkey'dir. Diğer yöneticilerde kurulum yapabilirsiniz; ancak bir betiğin yüklenmesi, tüm özelliklerinin sorunsuz çalıştığını tek başına kanıtlamaz. Sorun yaşanırsa ilgili proje klasöründeki README dosyasını, betiğin `@grant` ve diğer metadata alanlarını ve tarayıcı konsolundaki hataları kontrol edin.
+Depo genelinde tek bir uyumluluk garantisi yoktur. Her userscript'in API'leri, izinleri, çalışma gereksinimleri ve bakım durumu farklıdır. Proje belgelerinde test edilen yönetici ve sürümler açıkça belirtilmiyorsa uyumluluğu doğrulanmamış kabul edin. Bir betiğin yüklenmesi, tüm özelliklerinin doğru çalıştığını kanıtlamaz.
 
 Aynı betiği birden fazla userscript yöneticisinde aynı anda etkinleştirmeyin. Aksi hâlde betik aynı sayfada iki kez çalışabilir; arayüz öğeleri, olay dinleyicileri veya otomasyonlar çakışabilir.
 
 ## Güncelleme
 
-Tampermonkey, betiğin metadata bölümünde tanımlı güncelleme adresini kullanarak güncellemeleri denetleyebilir. Güncelleme yöntemi ve adresi her projede farklı olabilir. Betiğin `@updateURL` ve `@downloadURL` alanlarını veya proje README dosyasındaki talimatları esas alın.
+Uyumlu userscript yöneticileri, betiğin metadata bölümünde tanımlı güncelleme adresini kullanabilir. Güncelleme yöntemi ve metadata desteği yöneticiye ve projeye göre değişebilir. Betiğin `@updateURL` ve `@downloadURL` alanlarını veya proje README dosyasındaki talimatları esas alın.
 
 ## Katkı ve yeni proje düzeni
 

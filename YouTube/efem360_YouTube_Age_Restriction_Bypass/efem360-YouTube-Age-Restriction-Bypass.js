@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  Yaş kısıtlamalı ve içerik uyarılı YouTube, YouTube Music ve gömülü oynatıcı videolarını oturum açmaya veya yaş doğrulamaya gerek kalmadan oynatır.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Yas_Siniri_Atlama
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Age_Restriction_Bypass
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Age_Restriction_Bypass/efem360-YouTube-Age-Restriction-Bypass.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Age_Restriction_Bypass/efem360-YouTube-Age-Restriction-Bypass.js

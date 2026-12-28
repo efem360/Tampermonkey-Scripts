@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  Instagram hikâyelerinin görüldü bilgisini gönderen belirli fetch ve XHR isteklerini engeller.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Hikaye_Goruldu_Bilgisini_Engelle
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Block_Story_Seen_Status
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Block_Story_Seen_Status/efem360-Instagram-Block-Story-Seen-Status.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Block_Story_Seen_Status/efem360-Instagram-Block-Story-Seen-Status.js

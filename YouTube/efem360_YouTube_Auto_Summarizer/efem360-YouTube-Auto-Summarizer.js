@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  YouTube izleme sayfasında Soru/Ask panelini otomatik açar, seçilen dilde özet istemi gönderir ve kısayollarla panel/sohbet kontrolü sunar.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Otomatik_Ozetleyici
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Auto_Summarizer
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Auto_Summarizer/efem360-YouTube-Auto-Summarizer.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Auto_Summarizer/efem360-YouTube-Auto-Summarizer.js

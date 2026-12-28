@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         efem360 WhatsApp Çeviri Merkezi
 // @namespace    efem360.whatsapp.translator
-// @version      3.0.5
+// @version      3.0.6
 // @description  WhatsApp Web için gelişmiş, kişi bazlı otomatik mesaj çevirisi.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/WhatsApp/efem360_Ceviri_Merkezi
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/WhatsApp/efem360_Translation_Center
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Translation_Center/efem360-WhatsApp-Translation-Center.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Translation_Center/efem360-WhatsApp-Translation-Center.js
@@ -619,6 +619,8 @@
         }
 
         if (!root) {
+            closeMenu();
+            document.getElementById(IDS.menu)?.remove();
             root = document.createElement('div');
             root.id = IDS.root;
 
@@ -723,7 +725,9 @@
             document.body.appendChild(menu);
         }
 
-        placeTranslatorButton(root, header);
+        if (!placeTranslatorButton(root, header) && !header.contains(root)) {
+            header.appendChild(root);
+        }
         updateInterface();
     }
 
@@ -764,10 +768,11 @@
         const target = document.getElementById('ef360-target');
         const enabled = document.getElementById('ef360-enabled');
 
-        if (source) source.value = state.source;
+        if (source && source.value !== state.source) source.value = state.source;
 
-        if (target) {
-            target.value = state.enabled ? state.target : 'off';
+        const targetValue = state.enabled ? state.target : 'off';
+        if (target && target.value !== targetValue) {
+            target.value = targetValue;
         }
 
         if (enabled) enabled.checked = state.enabled;

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Kontrol Merkezi • Master Hub
 // @namespace    https://github.com/efem360
-// @version      2.4.0
+// @version      2.4.0.1
 // @description  YouTube ve YouTube Music özelliklerini minimal, aranabilir merkezi panelden yönetin.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/releases/Master-Hub-2.4.0-preview
@@ -49,7 +49,7 @@
     const moduleStates = {};
     const moduleInstances = {};
     const styleElements = {};
-    const VERSION = '2.4.0';
+    const VERSION = '2.4.0.1';
     let mainPanelDragCleanup = null;
 
     // ==================== MODÜL TANIMLARI ====================
@@ -166,7 +166,7 @@
     // ==================== MODÜL YÖNETİMİ ====================
     function toggleModule(key, enabled) {
         saveModuleState(key, enabled);
-        if (MODULES[key].external) {
+        if (MODULES[key].external && key !== 'membersOnlyHide') {
             showNotification(MODULES[key].name + (enabled ? ' etkinleştirildi' : ' devre dışı bırakıldı') + '. Değişiklik için sayfa yenileniyor.', 'info');
             setTimeout(() => location.reload(), 350);
             return;
@@ -5994,22 +5994,22 @@ function startBlacklist() {
 // ==UserScript==
 // @name         efem360 YouTube Katıla Özel Videoları Gizle
 // @namespace    https://github.com/efem360
-// @version      1.0.0
+// @version      1.0.1
 // @description  YouTube masaüstü ve mobil arayüzünde "Katıla özel" (Members only) rozeti taşıyan video kartlarını gizler.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Kat%C4%B1la%20%C3%96zel%20Videolar%C4%B1%20Gizle.js
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js
 // @match        https://www.youtube.com/*
 // @match        https://m.youtube.com/*
 // @icon         https://www.youtube.com/img/favicon_32.png
 // @license      GPL 3.0
 // @grant        none
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Kat%C4%B1la%20%C3%96zel%20Videolar%C4%B1%20Gizle.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Kat%C4%B1la%20%C3%96zel%20Videolar%C4%B1%20Gizle.js
 // @run-at       document-start
 // ==/UserScript==
 
-(() => {
+return (() => {
     'use strict';
 
     const contentSelector = 'ytd-page-manager, #page-manager.ytd-app, ytm-app';
@@ -6026,11 +6026,19 @@ function startBlacklist() {
         '.yt-badge-shape', '.yt-badge-shape__text'
     ].join(',');
     const membersOnly = /^(?:members?[- ]only|mitglied(?:er)?|nur für mitglieder|exklusiv für mitglieder)$/i;
+    const turkishMembersOnly = /^(?:katıl['’]?a özel|(?:sadece |yalnızca )?üyelere özel|(?:sadece |yalnızca )?üyeler için)$/;
     const hiddenClass = 'tm-members-only-hidden';
     const style = document.createElement('style');
     style.textContent = `:is(${contentSelector}) .${hiddenClass} { display: none !important; }`;
 
     let content;
+    const listeners = new AbortController();
+
+    function clearHiddenCards() {
+        for (const card of content?.querySelectorAll('.' + hiddenClass) ?? []) {
+            card.classList.remove(hiddenClass);
+        }
+    }
 
     function cardFor(element) {
         const card = element.closest(cardSelector);
@@ -6050,8 +6058,10 @@ function startBlacklist() {
             if (!card || !content.contains(card)) continue;
             const hide = [...card.querySelectorAll(badgeSelector)].some((badge) => {
                 if (cardFor(badge) !== card || badge.closest('[hidden]')) return false;
-                return [badge.getAttribute('aria-label'), badge.textContent].some((label) =>
-                    label && membersOnly.test(label.trim().replace(/\s+/g, ' ')));
+                return [badge.getAttribute('aria-label'), badge.textContent].some((label) => {
+                    const text = label?.trim().replace(/\s+/g, ' ') ?? '';
+                    return membersOnly.test(text) || turkishMembersOnly.test(text.toLocaleLowerCase('tr-TR'));
+                });
             });
             card.classList.toggle(hiddenClass, hide);
         }
@@ -6078,6 +6088,7 @@ function startBlacklist() {
         const nextContent = document.querySelector(contentSelector);
         if (nextContent === content) return;
         observer.disconnect();
+        clearHiddenCards();
         content = nextContent;
         if (!content) return;
         if (!style.isConnected) document.documentElement.append(style);
@@ -6090,21 +6101,33 @@ function startBlacklist() {
         updateCards(cards);
     }
 
+    const contentObserver = new MutationObserver(() => {
+        if (!content?.isConnected) connect();
+    });
+
     function watchContent() {
-        new MutationObserver(() => {
-            if (!content?.isConnected) connect();
-        }).observe(document.body, { childList: true, subtree: true });
+        contentObserver.observe(document.body, { childList: true, subtree: true });
         connect();
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', watchContent, { once: true });
+        document.addEventListener('DOMContentLoaded', watchContent, { once: true, signal: listeners.signal });
         connect();
     } else {
         watchContent();
     }
-    addEventListener('yt-navigate-finish', connect, true);
-    addEventListener('yt-page-data-updated', connect, true);
+    const navigationOptions = { capture: true, signal: listeners.signal };
+    addEventListener('yt-navigate-finish', connect, navigationOptions);
+    addEventListener('yt-page-data-updated', connect, navigationOptions);
+
+    return () => {
+        listeners.abort();
+        contentObserver.disconnect();
+        observer.disconnect();
+        clearHiddenCards();
+        style.remove();
+        content = null;
+    };
 })();
 
     }
@@ -14210,8 +14233,8 @@ switch (true) {
         mainPanel.setAttribute('role', 'dialog');
         mainPanel.setAttribute('aria-label', 'YouTube Kontrol Merkezi');
         mainPanel.style.cssText = [
-            'position:fixed','top:72px','right:16px','width:320px',
-            'max-width:calc(100vw - 24px)','max-height:min(72vh,620px)',
+            'position:fixed','top:72px','right:12px','width:480px',
+            'max-width:calc(100vw - 24px)','max-height:min(64dvh,480px)',
             'background:var(--yt-spec-base-background,#0f0f0f)',
             'color:var(--yt-spec-text-primary,#f1f1f1)',
             'border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,.12))',
@@ -14228,7 +14251,7 @@ switch (true) {
         };
 
         const header = make('header',
-            'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#202020;border-bottom:1px solid #333;cursor:move;user-select:none;');
+            'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:#202020;border-bottom:1px solid #333;cursor:move;user-select:none;');
         const brand = make('div','min-width:0;display:flex;flex-direction:column;gap:1px;');
         brand.appendChild(make('strong','font-size:13px;font-weight:700;letter-spacing:.1px;','YouTube Kontrol Merkezi'));
         brand.appendChild(make('span','font-size:10px;color:#aaa;','v' + VERSION + ' · ' + (isMusicHost ? 'Music' : isStudioHost ? 'Studio' : 'YouTube')));
@@ -14241,8 +14264,8 @@ switch (true) {
         mainPanel.appendChild(header);
 
         const availableKeys = Object.keys(MODULES).filter(availableOnHost);
-        const toolbar = make('div','padding:10px 11px 8px;border-bottom:1px solid #292929;display:grid;gap:8px;');
-        const stats = make('div','display:flex;align-items:center;justify-content:space-between;color:#aaa;font-size:10px;');
+        const toolbar = make('div','padding:6px 8px;border-bottom:1px solid #292929;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;');
+        const stats = make('div','display:flex;align-items:center;justify-content:space-between;color:#aaa;font-size:10px;grid-column:1/-1;');
         const statModules = make('span','',availableKeys.length + ' özellik');
         const statActive = make('strong','color:#f1f1f1;font-size:10px;','');
         const updateStats = () => {
@@ -14266,12 +14289,13 @@ switch (true) {
         const activeOnly = make('button',
             'border:1px solid #444;border-radius:6px;padding:5px 9px;background:transparent;color:#aaa;font-size:10px;cursor:pointer;','Yalnızca aktif');
         activeOnly.type = 'button';
+        activeOnly.setAttribute('aria-pressed','false');
         let showActiveOnly = false;
         filterRow.append(filterButton, activeOnly);
         toolbar.appendChild(filterRow);
         mainPanel.appendChild(toolbar);
 
-        const list = make('div','flex:1;min-height:90px;overflow-y:auto;padding:5px 8px;overscroll-behavior:contain;');
+        const list = make('div','flex:1;min-height:0;overflow-y:auto;padding:6px 8px;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-content:start;gap:4px;');
         const empty = make('div','display:none;padding:22px 8px;text-align:center;color:#888;font-size:11px;','Eşleşen özellik bulunamadı.');
         const renderList = () => {
             list.replaceChildren();
@@ -14286,7 +14310,7 @@ switch (true) {
                 visibleCount++;
 
                 const row = make('div',
-                    'display:flex;align-items:center;gap:8px;min-height:38px;padding:4px 5px;border-bottom:1px solid rgba(255,255,255,.055);');
+                    'display:flex;align-items:center;gap:4px;min-width:0;min-height:32px;padding:2px 5px;border:1px solid rgba(255,255,255,.12);border-radius:6px;');
                 const checkbox = make('input','width:16px;height:16px;flex:0 0 auto;margin:0;accent-color:#3ea6ff;cursor:pointer;');
                 checkbox.type = 'checkbox';
                 checkbox.checked = enabled;
@@ -14294,7 +14318,10 @@ switch (true) {
                 checkbox.addEventListener('change',() => {
                     toggleModule(key,checkbox.checked);
                     updateStats();
-                    renderList();
+                    if (showActiveOnly) {
+                        renderList();
+                        activeOnly.focus();
+                    }
                 });
 
                 const name = make('span','flex:1;min-width:0;font-size:11px;line-height:1.3;overflow-wrap:anywhere;',mod.icon + '  ' + mod.name);
@@ -14317,8 +14344,6 @@ switch (true) {
                     settings.style.color = '#7abaff';
                     settings.addEventListener('click',() => openModuleSettings(key));
                     row.appendChild(settings);
-                } else {
-                    row.appendChild(make('span','flex:0 0 27px;width:27px;',''));
                 }
                 list.appendChild(row);
             }
@@ -14327,12 +14352,14 @@ switch (true) {
         search.addEventListener('input',renderList);
         activeOnly.addEventListener('click',() => {
             showActiveOnly = !showActiveOnly;
+            activeOnly.setAttribute('aria-pressed',String(showActiveOnly));
             activeOnly.style.background = showActiveOnly ? '#303b46' : 'transparent';
             activeOnly.style.color = showActiveOnly ? '#fff' : '#aaa';
             renderList();
         });
         filterButton.addEventListener('click',() => {
             showActiveOnly = false;
+            activeOnly.setAttribute('aria-pressed','false');
             activeOnly.style.background = 'transparent';
             activeOnly.style.color = '#aaa';
             search.value = '';
@@ -14340,10 +14367,6 @@ switch (true) {
             search.focus();
         });
         mainPanel.append(list,empty);
-        const footer = make('footer',
-            'padding:7px 10px;border-top:1px solid #292929;color:#777;text-align:center;font-size:9px;',
-            'Ctrl + Alt + Y · Hızlı aç/kapat');
-        mainPanel.appendChild(footer);
         (document.body || document.documentElement).appendChild(mainPanel);
 
         close.addEventListener('click',() => {
@@ -14390,7 +14413,7 @@ switch (true) {
         overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:100001;display:flex;align-items:center;justify-content:center;';
 
         let dialog = document.createElement('div');
-        dialog.style.cssText = 'background:#0f0f0f;color:#fff;border-radius:16px;min-width:380px;max-width:450px;box-shadow:0 8px 30px rgba(0,0,0,0.5);border:1px solid #272727;overflow:hidden;';
+        dialog.style.cssText = 'background:#0f0f0f;color:#fff;border-radius:16px;box-sizing:border-box;width:min(450px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 8px 30px rgba(0,0,0,0.5);border:1px solid #272727;overflow:auto;';
 
         let header = document.createElement('div');
         header.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#1a1a1a;border-bottom:1px solid #272727;';

@@ -16,9 +16,13 @@ A Tampermonkey userscript that combines selected YouTube enhancements in one con
 Open the panel with **Ctrl + Alt + Y**, or use the command registered in the Tampermonkey menu.
 
 
+## Earlier installations
+
+The two former top-level Master Hub directories contained the same 2.2.0 code. That version is preserved in the [2.2.0 archive](./Backup/Master-Hub-2.2.0-backup.user/efem360.readme.md). Update URLs pointing to either former directory require a new installation from the stable release link above. Keep one installed Master Hub copy enabled.
+
 ## 2.4.0 preview (in development)
 
-A separate preview file is available; the stable `Master-Hub.user.js` remains at 2.3.3 and has not been replaced. The preview is based on the 2.3.3 source and introduces a compact 320 px panel with module search, an active-module-only filter, active/total counts, and per-module information/settings controls. Existing module keys and stored settings were retained in this preview edit.
+A separate preview file is available; the stable `Master-Hub.user.js` remains at 2.3.3 and has not been replaced. The preview is based on the 2.3.3 source and introduces a responsive module grid with two columns where space permits with module search, an active-module-only filter, active/total counts, and per-module information/settings controls. Existing module keys and stored settings were retained in this preview edit.
 
 - [Open the 2.4.0 preview userscript](./releases/Master-Hub-2.4.0-preview/Master-Hub-2.4.0-preview.user.js)
 - [Preview syntax workflow run #24](https://github.com/efem360/Tampermonkey-Scripts/actions/runs/47111486436) — passed `node --check`.
@@ -71,11 +75,11 @@ Rainbow Theme is enabled on www.youtube.com. YouTube Music Control Center is int
 
 The userscript requests Tampermonkey APIs for storage, styles, menu commands, notifications, XMLHttpRequest, unsafeWindow, value-change listeners and script metadata. Network permissions in the active header include Return YouTube Dislike, YouTube and GitHub Gist endpoints. Review the permissions shown by Tampermonkey before installation.
 
-The Rainbow Theme module itself adds CSS and does not introduce a new network endpoint. The active source currently creates a pass-through default Trusted Types policy for compatibility. Depending on the Tampermonkey execution world, this may weaken Trusted Types enforcement; a scoped replacement is tracked as an open issue and has not been browser-verified. Some standalone sources in Kaynaklar have additional requirements. The User Blocker source loads an external GM4 polyfill; the Age Restriction Bypass source sends requests through third-party proxy hosts. Neither source is integrated into Master Hub 2.3.1.
+The Rainbow Theme module itself adds CSS and does not introduce a new network endpoint. The active source currently creates a pass-through default Trusted Types policy for compatibility. Depending on the Tampermonkey execution world, this may weaken Trusted Types enforcement; a scoped replacement is tracked as an open issue and has not been browser-verified. Some standalone sources in the repository have additional requirements. The User Blocker source loads an external GM4 polyfill; the Age Restriction Bypass source sends requests through third-party proxy hosts. Neither source is integrated into Master Hub 2.3.1.
 
 ## Source scripts and integration decisions
 
-The Kaynaklar directory contains the 2.2.0 source snapshot and 18 standalone feature scripts.
+Standalone source copies are available in the [incoming directory](./incoming/). The 2.2.0 snapshot is in [Backup](./Backup/).
 
 - Rainbow Theme and Animations is integrated in 2.3.1.
 - Smart Automatic Like overlaps with the built-in Automatic Like module; a second like engine is not started.
@@ -84,7 +88,7 @@ The Kaynaklar directory contains the 2.2.0 source snapshot and 18 standalone fea
 - Tabbed View and Age Restriction Bypass have byte-for-byte identical JavaScript bodies after their metadata headers. The Tabbed View source therefore does not implement its advertised tabbed interface and is not integrated.
 - Age Restriction Bypass depends on third-party proxy hosts and is not integrated.
 
-See [Kaynaklar/README.md](./Kaynaklar/README.md) for the complete inventory and source-level notes.
+See the [incoming directory](./incoming/) for the available source folders and their individual guides.
 
 ## Verification status
 
@@ -106,10 +110,10 @@ Before publishing each future release, copy the exact currently released userscr
 
 - [Changelog](./CHANGELOG.md) — released changes by version.
 - [Roadmap](./ROADMAP.md) — planned work and priorities.
-- [Source inventory](./Kaynaklar/README.md) — standalone scripts, metadata and integration status.
+- [Incoming sources](./incoming/) — standalone scripts, metadata and integration status.
 - [Backup policy](./Backup/README.md) — immutable release snapshots and restore procedure.
 - [GPL-3.0 license](./LICENSE).
-- [GitHub Actions JavaScript syntax workflow](../.github/workflows/youtube-controlpanel-js-check.yml) — syntax parsing only; not a browser test.
+- [GitHub Actions JavaScript syntax workflow](../../.github/workflows/youtube-controlpanel-js-check.yml) — syntax parsing only; not a browser test.
 
 ## Support
 

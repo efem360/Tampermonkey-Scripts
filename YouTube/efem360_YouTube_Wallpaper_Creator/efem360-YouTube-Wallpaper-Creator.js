@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  Bilgisayarından seçtiğin görseli YouTube arka planı olarak kullanır; görseli uzaktaki bir sunucuya yüklemez.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Duvarkagidi_Olustur
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Wallpaper_Creator
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Wallpaper_Creator/efem360-YouTube-Wallpaper-Creator.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Wallpaper_Creator/efem360-YouTube-Wallpaper-Creator.js

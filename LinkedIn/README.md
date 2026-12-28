@@ -1,7 +1,7 @@
 # LinkedIn Userscripts
 
-This directory contains independent Tampermonkey projects for LinkedIn.
+[Main catalog](../README.md) · [Türkçe](./README.TR.md)
 
-Each project has its own folder containing its JavaScript file and relevant documentation or license files.
-
-Add future LinkedIn projects as separate directories under this platform folder.
+| Script | Guide | Source |
+|---|---|---|
+| LinkedIN Dışarıdan Görüntüleme | [English](./LinkedIn-External-Viewer/efem360.readme.md) | [JavaScript](./LinkedIn-External-Viewer/LinkedIn-External-Viewer.js) |

@@ -7,12 +7,12 @@ This directory stores immutable, versioned snapshots of released Master Hub user
 
 | Version | File | Git blob SHA |
 |---|---|---|
-| 2.2.0 | [Master-Hub-2.2.0-backup.user.js](./Master-Hub-2.2.0-backup.user.js) | 4a6d8e45a93331bba2c4017a9979885bac876910 |
-| 2.3.2 | [Master-Hub-2.3.2-backup.user.js](./Master-Hub-2.3.2-backup.user.js) | ffc31d1c03b8be62ec99e2f5486085493b3278e1 |
-| 2.3.1 | [Master-Hub-2.3.1-backup.user.js](./Master-Hub-2.3.1-backup.user.js) | da8b238da9add49059750ae5cf057e4a29d1db9e |
-| 2.3.0 | [Master-Hub-2.3.0-backup.user.js](./Master-Hub-2.3.0-backup.user.js) | b86626519af7e0f12d80a5f62be02c06b3aca781 |
+| 2.2.0 | [Master-Hub-2.2.0-backup.user.js](./Master-Hub-2.2.0-backup.user/Master-Hub-2.2.0-backup.user.js) | 6e287c75acaac2904272ea3c4b4e535102a5f624 |
+| 2.3.2 | [Master-Hub-2.3.2-backup.user.js](./Master-Hub-2.3.2-backup.user/Master-Hub-2.3.2-backup.user.js) | 2e7d7df2156b69da0a8eae7ed3e53281e52a0a6e |
+| 2.3.1 | [Master-Hub-2.3.1-backup.user.js](./Master-Hub-2.3.1-backup.user/Master-Hub-2.3.1-backup.user.js) | 6fcbb44b83c5a09c75d9d3f81dbef5aa2117ed59 |
+| 2.3.0 | [Master-Hub-2.3.0-backup.user.js](./Master-Hub-2.3.0-backup.user/Master-Hub-2.3.0-backup.user.js) | 886ace75aea4138a19769c23bb89ff76417f86df |
 
-The active release is 2.3.3 in the project root as Master-Hub.user.js. The 2.2.0 snapshot was moved from the project root into this directory without changing its Git blob SHA. The 2.3.0, 2.3.1 and 2.3.2 snapshots were each copied here before the next release replaced the active file. Every copy was fetched again and its Git blob SHA matched the former active file.
+The active release is [2.3.3](../releases/Master-Hub-2.3.3/efem360.readme.md). The table records the current Git blob IDs of the archived files. Their path metadata reflects the current repository layout.
 
 ## Mandatory procedure for every future release
 
@@ -26,10 +26,6 @@ The active release is 2.3.3 in the project root as Master-Hub.user.js. The 2.2.0
 ## Restore procedure
 
 Select the required version, verify its hash, inspect its metadata and install it manually through Tampermonkey. Do not replace the active script until the selected snapshot has been verified.
-
-## Language pair
-
-This is the English backup guide. Its Turkish counterpart is README.TR.MD. Both files must be updated together whenever the backup inventory or procedure changes.
 
 
 ## License scope and source rights
