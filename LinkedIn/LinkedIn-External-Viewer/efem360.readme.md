@@ -361,8 +361,7 @@ Tampermonkey-Scripts/
         │
         ├── LinkedIn-External-Viewer.js
         ├── efem360.readme.md
-        ├── efem360.readme.tr.md
-        └── LICENSE
+        └── efem360.readme.tr.md
 ```
 
 The directory above represents the intended project organization. Additional repository-level files may exist outside this project directory.
@@ -390,7 +389,7 @@ The [English guide](./efem360.readme.md) and [Turkish guide](./efem360.readme.tr
 
 ## 8.3. `LICENSE`
 
-The project license is GNU General Public License version 3.0.
+The repository-wide [LICENSE](../../LICENSE) contains the GNU General Public License version 3.0.
 
 ---
 
@@ -1189,7 +1188,7 @@ The project is provided as-is. Compatibility may vary by browser, LinkedIn page 
 
 # 📄 26. License and Third-Party Components
 
-**Copyright:** © 2026 Kemal Kalender (efem360). Original project code is licensed under [GPL-3.0-only](./LICENSE). Distributed derivatives must comply with GPL terms; private modifications need not be published. Third-party components retain their respective licenses.
+**Copyright:** © 2026 Kemal Kalender (efem360). Original project code is licensed under [GPL-3.0-only](../../LICENSE). Distributed derivatives must comply with GPL terms; private modifications need not be published. Third-party components retain their respective licenses.
 
 This project is released under the **GNU General Public License v3.0 (GPL-3.0)**.
 
@@ -1199,9 +1198,7 @@ If you distribute modified versions, comply with the applicable GPL-3.0 requirem
 
 ## License File
 
-The project license is available in the repository:
-
-https://github.com/efem360/Tampermonkey-Scripts/tree/main/LinkedIn/LinkedIn-External-Viewer
+The full license text is in the [repository root](../../LICENSE).
 
 ## Third-Party Services and Platforms
 

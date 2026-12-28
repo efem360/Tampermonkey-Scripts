@@ -316,8 +316,7 @@ Betiğin ayrı bir donanım gereksinimi belgelenmemiştir. Sayfa yükü, LinkedI
 LinkedIn/LinkedIn-External-Viewer/
 ├── LinkedIn-External-Viewer.js
 ├── efem360.readme.md
-├── efem360.readme.tr.md
-└── LICENSE
+└── efem360.readme.tr.md
 ```
 
 ## 8.1. `LinkedIn-External-Viewer.js`
@@ -330,7 +329,7 @@ Kurulum başlığını, URL eşleşmelerini, gezinme ve ağ sarmalayıcıların�
 
 ## 8.3. `LICENSE`
 
-Projedeki lisans koşulları [LICENSE](./LICENSE) dosyasında bulunur.
+Bu proje, deponun kökündeki [LICENSE](../../LICENSE) kapsamında dağıtılır.
 
 
 ---
@@ -938,7 +937,7 @@ Betiğin oluşturduğu yanıt, özgün sunucu yanıtını temsil etmez. Sayfa bi
 
 ## Lisans dosyası
 
-Tam lisans metni [LICENSE](./LICENSE) dosyasında yer alır.
+Tam lisans metni [LICENSE](../../LICENSE) dosyasında yer alır.
 
 ## Üçüncü taraf servisler ve platformlar
 
