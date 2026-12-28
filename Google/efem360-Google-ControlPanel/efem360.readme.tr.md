@@ -20,7 +20,7 @@ efem360 Google Control Panel, karmaşık arama işlemlerini kolaylaştırmak ve 
 
 <br>
 
-[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Sürüm Geçmişi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Modül Rehberi](#modules)
+[⚡ Tek Tıkla Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [GitHub Deposu](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Sürüm Geçmişi](https://github.com/efem360/Tampermonkey-Scripts/tree/main/efem360-Google-ControlPanel) · [Modül Rehberi](#moduller)
 
 <br>
 
@@ -179,6 +179,8 @@ Proje yalnızca bir Google arama kısayolu değildir. Arama, keşif, çeviri, d�
 - Yardımcı araçları aynı panelde birleştirmek.
 - Çok dilli bir kullanıcı arayüzü sunmak.
 - Kullanıcı deneyimini mümkün olduğunca sade ve işlevsel tutmak.
+
+<a id="kurulum"></a>
 
 ## 🚀 Kurulum
 
