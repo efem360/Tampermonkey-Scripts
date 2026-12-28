@@ -415,6 +415,70 @@ Detaylı bilgi için proje deposundaki `LICENSE` dosyasına göz atabilirsiniz.
 
 <div align="center">
 
+## Kaynak Kod Düzeyinde Uygulama Başvurusu
+
+### Desteklenen Gmail Sayfaları
+
+Meta veri `https://mail.google.com/mail/*` adresini hedefler; `blank` ve `help` yollarını hariç tutar. Userscript, Gmail arayüzü oluşturulmaya başladıktan sonra `document-idle` aşamasında çalışır.
+
+### Tarih Biçimlendirme Akışı
+
+Uygulama, yerel dil tanımayı görüntü biçimlendirmesinden ayrı ele alır:
+
+1. Hedeflenen Gmail öğelerinden görünen tarih/saat metnini ve ilişkili başlık veya erişilebilirlik etiketini okur.
+2. Tarih bileşenlerinin tutarlı biçimde karşılaştırılabilmesi için yerelleştirilmiş rakamları ve metni normalleştirir.
+3. Dil kataloğu ve tarayıcının `Intl.DateTimeFormat` uygulamasını kullanarak ay adı eşleştirme veritabanı oluşturur.
+4. Desteklenen ay adlarını ve yaygın sayısal tarih düzenlerini tanır.
+5. Varsa saat değerlerini ve yerelleştirilmiş AM/PM işaretlerini belirler.
+6. Tanınan değerleri `DD.MM.YY HH:MM` biçimindeki kısa gösterime dönüştürür.
+7. Yalnızca eşleşen görüntü öğesini günceller; mesajın saklanan zaman damgasını değiştirmez.
+
+### Gmail'in Dinamik Arayüzü
+
+Gmail tek sayfa uygulamasıdır. Mesaj satırları ve konuşma ayrıntıları ilk sayfa yüklemesinden sonra eklenebilir veya güncellenebilir. Bu nedenle script ilk taramayı yapar ve sonradan gelen ilgili içeriği işlemek için `MutationObserver` kullanır.
+
+Mevcut kaynak `span[title][aria-label]` seçicisiyle eşleşen öğeleri hedefler ve ilişkili görünür span öğesini inceler. Bu, Gmail'in mevcut DOM ve erişilebilirlik niteliklerine bağlı bir uygulama ayrıntısıdır; herkese açık Gmail API'si değildir.
+
+### Çalışma Meta Verileri ve İzinler
+
+| Meta veri | Kaynaktaki güncel değer |
+|---|---|
+| Sürüm | `2.5.0` |
+| Eşleşme | `https://mail.google.com/mail/*` |
+| Hariç tutulan yollar | `*/blank`, `*/help` |
+| Çalıştırma aşaması | `document-idle` |
+| Userscript izinleri | `none` |
+| Tanımlı harici `@connect` adresleri | Yok |
+| Tarih biçimlendirici kalıcı userscript depolaması | Kullanılmıyor |
+
+Script `@grant none` tanımladığı için tarih biçimlendirme işlemi adına userscript yöneticisinin depolama veya ağ iznini talep etmez.
+
+### Veri İşleme ve Gizlilik
+
+Tarih metni tarayıcıda yorumlanır ve sayfanın DOM yapısında güncellenir. Scriptin mesaj içeriğini veya zaman damgalarını projeye ait bir sunucuya göndermesi gerekmez; harici çeviri veya tarih dönüştürme uç noktası tanımlanmamıştır. Mesajların alınması ve saklanması yine Gmail'in sorumluluğundadır.
+
+### Uyumluluk Sınırları
+
+Çıktı, Gmail'in her tarih öğesi için sunduğu metne bağlıdır. Gmail'in yerelleştirilmiş ifadeleri, erişilebilirlik etiketleri, title nitelikleri veya mesaj satırı yapısı değişirse tarih tanınamayabilir. Tanınmayan metin yanlış bir tarihe zorlanmak yerine olduğu gibi bırakılmalıdır.
+
+### Manuel Regresyon Kontrol Listesi
+
+1. Gmail'i Türkçe ve İngilizce arayüzle açın.
+2. Bugüne ait ve daha eski bir mesajı kontrol edin.
+3. Yerelleştirilmiş ay adları içeren tarihleri kontrol edin.
+4. Sayısal ay/gün düzenlerini kontrol edin.
+5. Gmail'in sunduğu 12 saatlik ve 24 saatlik saat gösterimlerini kontrol edin.
+6. Gelen kutusu, arama sonuçları ve açık konuşma arasında geçiş yapın.
+7. Gezinme sonrasında yeni oluşturulan mesajların biçimlendirildiğini doğrulayın.
+8. Tanınmayan veya eksik tarih metninin uydurma bir değerle değiştirilmediğini doğrulayın.
+9. Gmail mesaj içeriğinin ve saklanan zaman damgalarının değişmediğini doğrulayın.
+
+Bunlar önerilen regresyon kontrolleridir; her dilin veya Gmail düzeninin canlı ortamda test edildiği iddiası değildir.
+
+### Bakım Notları
+
+Dil kataloğu veya ayrıştırıcı değiştirilirken desteklenen dil açıklamasını da güncelleyin; ay adlarını, rakam normalleştirmeyi ve AM/PM işaretlerini birlikte test edin. Gmail DOM yapısını değiştirdiğinde ayrıştırıcıyı değiştirmeden önce hedef seçiciyi ve title, erişilebilirlik etiketi ve görünür metin arasındaki ilişkiyi doğrulayın.
+
 ## ✦ efem360
 
 **Küçük İyileştirmeler. Daha İyi Deneyimler.**
