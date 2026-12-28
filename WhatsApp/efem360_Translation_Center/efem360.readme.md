@@ -253,6 +253,107 @@ This document reflects the source metadata and documented behavior. It does not 
 
 Developed by **Kemal Kalender (efem360)**. Refer to the repository license and userscript metadata for distribution terms.
 
+## Detailed Runtime and Integration Reference
+
+### Runtime Scope
+
+The userscript is matched to `https://web.whatsapp.com/*` and starts at `document-idle`. It is configured with `@noframes`, so its page-level integration is intended for the top-level WhatsApp Web document rather than embedded frames.
+
+The current source metadata declares version `3.0.5`, the storage APIs `GM_getValue` and `GM_setValue`, and the network permission `GM_xmlhttpRequest` for `translate.googleapis.com`.
+
+### Default Configuration
+
+| Setting | Source default | Effect |
+|---|---:|---|
+| Source language | `tr` | Initial source-language selection |
+| Target language | `en` | Initial translation target |
+| Minimum text length | `2` | Ignores shorter input |
+| Input debounce | `800 ms` | Waits for typing to pause before requesting a translation |
+| Request timeout | `15,000 ms` | Bounds a translation request |
+| Debug mode | `false` | Keeps diagnostic logging disabled by default |
+
+These are source defaults, not guarantees that every conversation uses the same language pair. The interface and saved conversation settings determine the active values.
+
+### Supported Language Selection
+
+The source contains a language-code catalogue used by the interface. The catalogue includes regional variants where the translation service distinguishes them. The selected source and target language codes are sent with each translation request; the userscript does not perform its own machine-translation model inference.
+
+### Incoming-Message Processing
+
+The incoming-message path is tied to the currently open WhatsApp conversation. The script identifies the active conversation, reads eligible message text from the page, and uses the selected per-conversation language settings to request a translation. Translation output is displayed in the conversation UI as an additional presentation layer; it does not replace the original WhatsApp message stored by the service.
+
+Dynamic conversation rendering means message elements may appear after the initial page load. The implementation therefore observes WhatsApp's changing DOM and attaches its behavior when the relevant conversation elements become available.
+
+### Outgoing-Text Processing
+
+Outgoing translation uses a separate translation interface associated with the active conversation. Text entered there is translated using the selected language pair and then made available to the WhatsApp composition workflow. The user remains responsible for reviewing the translated text and deciding whether to send it. The translation feature does not establish that a recipient has received or read a message.
+
+### Translation Request and Network Boundary
+
+The configured endpoint is:
+
+`https://translate.googleapis.com/translate_a/single`
+
+The request is made through the userscript manager's cross-origin request capability, permitted by `@connect translate.googleapis.com`. This means text selected for translation is transmitted to Google's translation endpoint. Do not enter passwords, authentication codes, payment details, or other information that should not be disclosed to an external translation provider.
+
+The userscript does not operate a project-owned translation server. Availability, response format, rate limits, and service terms are controlled by the external provider and may change independently of this repository.
+
+### Per-Conversation Persistence
+
+The script uses the userscript manager's value store through `GM_getValue` and `GM_setValue`. Conversation-specific settings are kept separately so that a language preference selected in one chat does not automatically become the preference for every other chat. These settings are distinct from WhatsApp's own message history and contact database.
+
+Removing the userscript or clearing its manager storage can remove saved preferences. It does not delete WhatsApp messages from WhatsApp's service.
+
+### Page Integration Points
+
+The source contains selectors and integration points for the active conversation header, main chat region, message text, footer, and editable composer. These include `header[data-testid]`, `#main header`, `#main footer`, `[contenteditable]`, and the script's own `.ef360-` interface elements.
+
+WhatsApp Web is a frequently updated single-page application. These selectors are implementation details, not a stable public API. A WhatsApp interface update can require selector and event-flow adjustments.
+
+### Permission and Data-Flow Summary
+
+| Capability | Why it is used |
+|---|---|
+| `GM_getValue` | Read saved conversation settings |
+| `GM_setValue` | Persist conversation settings |
+| `GM_xmlhttpRequest` | Send translation requests to the declared provider |
+| `@connect translate.googleapis.com` | Authorize the translation host |
+| DOM observation | Detect newly rendered chats and messages |
+| Editable composer integration | Present translated outgoing text in the chat workflow |
+
+No browser address-book permission is declared. The script does not need access to the device's contacts to translate a conversation.
+
+### Failure Modes and Recovery
+
+- If translation requests fail, check that the userscript manager allows the declared host and that the translation endpoint is reachable.
+- If a translated message does not appear, confirm that the correct conversation is open and that the selected source and target languages are valid.
+- If the translation panel or button is missing, reload WhatsApp Web and check whether its header, footer, or editable composer structure has changed.
+- If the wrong conversation preference appears, switch to another chat and return, then verify that the active conversation identity is being detected correctly.
+- If a request times out, retry after the external service is available; repeated rapid retries are not a substitute for the service's rate limits.
+
+### Manual Regression Checklist
+
+After changing the source, verify the following in a test conversation:
+
+1. The interface is inserted once and is not duplicated after WhatsApp re-renders the page.
+2. The selected language pair remains associated with the intended conversation.
+3. Incoming messages are translated without replacing their original text.
+4. Short messages below the configured minimum are handled as expected.
+5. Typing pauses trigger debounced requests rather than a request for every keystroke.
+6. Outgoing translated text is placed in the intended composition workflow.
+7. The user can review the translated text before sending.
+8. A failed or timed-out request does not leave the interface permanently busy.
+9. Switching conversations does not leak one chat's language settings into another.
+10. The original WhatsApp send controls and normal keyboard behavior remain usable.
+
+This is a maintenance checklist, not a claim that these cases have all been executed in a live WhatsApp session.
+
+### Compatibility and Maintenance Notes
+
+Keep the userscript metadata, language catalogue, request timeout, debounce interval, and conversation identity strategy synchronized with the implementation. When WhatsApp changes its DOM, re-check the header, message container, footer, and composer selectors together; changing only one selector can leave the interface partially initialized.
+
+When the translation provider changes its response format or availability, update the response parser and this document together. Do not describe the translation endpoint as an official WhatsApp API: it is a separate external service.
+
 ## Project Links
 
 - [Userscript source](./efem360-WhatsApp-Translation-Center.js)
