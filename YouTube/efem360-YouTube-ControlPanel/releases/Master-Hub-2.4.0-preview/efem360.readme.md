@@ -7,7 +7,7 @@
 **A standalone userscript that manages integrated YouTube helper features through one panel, with stored module states, dynamic-page handling and Return YouTube Dislike integration.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-2.4.0?style=for-the-badge)](./Master-Hub-2.4.0-preview.user.js)
+[![Version](https://img.shields.io/badge/Version-2.4.0.1?style=for-the-badge)](./Master-Hub-2.4.0-preview.user.js)
 [![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../../../LICENSE)
 
 **Developed by Kemal Kalender · efem360**
@@ -64,6 +64,8 @@ A module can be enabled or disabled without installing a separate userscript for
 
 The panel's appearance and module availability depend on the current source configuration and the YouTube page context.
 
+Hide Members-Only Videos recognizes Turkish membership badges. Disabling the module disconnects its observers and restores the cards without a page reload.
+
 ## Module State and Storage
 
 The source uses userscript manager storage to retain module states and preferences.
@@ -111,7 +113,7 @@ The script also declares YouTube connectivity for its page-level operations. Rev
 |---|---|
 | Website matches | YouTube desktop/mobile, YouTube Music and YouTube Studio |
 | Exclusions | Embedded players and live-chat pages |
-| Version | `2.4.0-preview` |
+| Version | `2.4.0.1` |
 | Execution timing | `document-start` |
 | Grants | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_registerMenuCommand`, `GM_notification`, `GM_xmlhttpRequest`, `GM_addValueChangeListener`, `GM_info`, `unsafeWindow`, `GM.xmlHttpRequest` |
 | Connected hosts | `returnyoutubedislikeapi.com`, `youtube.com`, `gist.github.com`, `gist.githubusercontent.com` |
@@ -211,7 +213,7 @@ This table describes the outer header read by the userscript manager during inst
 | Field | Source value |
 |---|---|
 | Script name | `YouTube Kontrol Merkezi • Master Hub` |
-| Version | `2.4.0` |
+| Version | `2.4.0.1` |
 | Matched URLs | `https://www.youtube.com/*`<br>`https://m.youtube.com/*`<br>`https://music.youtube.com/*`<br>`https://studio.youtube.com/*` |
 | Excluded URLs | `*://*.youtube.com/embed/*`<br>`*://*.youtube.com/live_chat*` |
 | Execution stage | `document-start` |

@@ -7,7 +7,7 @@
 **Masaüstü ve mobil YouTube düzenlerinde tanınan "Katıla özel" rozetini taşıyan video kartlarını gizleyen bir userscript.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Hide-Members-Only-Videos.js)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.1-2563EB?style=for-the-badge)](./efem360-YouTube-Hide-Members-Only-Videos.js)
 [![Tür](https://img.shields.io/badge/Tür-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
 **Geliştiren Kemal Kalender · efem360**
@@ -77,7 +77,7 @@ Scriptin üyelik verisini harici bir servisten alması gerekmez. YouTube'un sayf
 | Meta veri | Değer |
 |---|---|
 | Site eşleşmeleri | `https://www.youtube.com/*`, `https://m.youtube.com/*` |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Çalıştırma zamanı | `document-start` |
 | İzinler | `none` |
 | Harici API | Yok |
@@ -150,6 +150,7 @@ Bu belge mevcut kaynak meta verilerini ve algılama yaklaşımını açıklar. H
 
 | Sürüm | Açıklama |
 |---|---|
+| 1.0.1 | Türkçe üyelik rozetleri tanınır ve önizleme modülü kapatılırken gözlemciler ile gizleme sınıfları temizlenir. |
 | 1.0.0 | Masaüstü/mobil kart algılama ve dinamik Katıla özel filtreleme içeren ilk belgelenmiş sürüm. |
 
 ## Lisans ve Atıf
@@ -165,7 +166,7 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Katıla Özel Videoları Gizle` |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Eşleşen adresler | `https://www.youtube.com/*`<br>`https://m.youtube.com/*` |
 | Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |

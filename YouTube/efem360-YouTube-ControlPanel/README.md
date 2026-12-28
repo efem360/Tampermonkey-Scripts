@@ -16,6 +16,10 @@ A Tampermonkey userscript that combines selected YouTube enhancements in one con
 Open the panel with **Ctrl + Alt + Y**, or use the command registered in the Tampermonkey menu.
 
 
+## Earlier installations
+
+The two former top-level Master Hub directories contained the same 2.2.0 code. That version is preserved in the [2.2.0 archive](./Backup/Master-Hub-2.2.0-backup.user/efem360.readme.md). Update URLs pointing to either former directory require a new installation from the stable release link above. Keep one installed Master Hub copy enabled.
+
 ## 2.4.0 preview (in development)
 
 A separate preview file is available; the stable `Master-Hub.user.js` remains at 2.3.3 and has not been replaced. The preview is based on the 2.3.3 source and introduces a responsive module grid with two columns where space permits with module search, an active-module-only filter, active/total counts, and per-module information/settings controls. Existing module keys and stored settings were retained in this preview edit.

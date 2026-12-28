@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Kontrol Merkezi • Master Hub
 // @namespace    https://github.com/efem360
-// @version      2.4.0
+// @version      2.4.0.1
 // @description  YouTube ve YouTube Music özelliklerini minimal, aranabilir merkezi panelden yönetin.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360-YouTube-ControlPanel/releases/Master-Hub-2.4.0-preview
@@ -49,7 +49,7 @@
     const moduleStates = {};
     const moduleInstances = {};
     const styleElements = {};
-    const VERSION = '2.4.0';
+    const VERSION = '2.4.0.1';
     let mainPanelDragCleanup = null;
 
     // ==================== MODÜL TANIMLARI ====================
@@ -166,7 +166,7 @@
     // ==================== MODÜL YÖNETİMİ ====================
     function toggleModule(key, enabled) {
         saveModuleState(key, enabled);
-        if (MODULES[key].external) {
+        if (MODULES[key].external && key !== 'membersOnlyHide') {
             showNotification(MODULES[key].name + (enabled ? ' etkinleştirildi' : ' devre dışı bırakıldı') + '. Değişiklik için sayfa yenileniyor.', 'info');
             setTimeout(() => location.reload(), 350);
             return;
@@ -5994,22 +5994,22 @@ function startBlacklist() {
 // ==UserScript==
 // @name         efem360 YouTube Katıla Özel Videoları Gizle
 // @namespace    https://github.com/efem360
-// @version      1.0.0
+// @version      1.0.1
 // @description  YouTube masaüstü ve mobil arayüzünde "Katıla özel" (Members only) rozeti taşıyan video kartlarını gizler.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/blob/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Kat%C4%B1la%20%C3%96zel%20Videolar%C4%B1%20Gizle.js
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js
 // @match        https://www.youtube.com/*
 // @match        https://m.youtube.com/*
 // @icon         https://www.youtube.com/img/favicon_32.png
 // @license      GPL 3.0
 // @grant        none
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Kat%C4%B1la%20%C3%96zel%20Videolar%C4%B1%20Gizle.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/efem360-YouTube-ControlPanel/Kaynaklar/efem360%20YouTube%20Kat%C4%B1la%20%C3%96zel%20Videolar%C4%B1%20Gizle.js
 // @run-at       document-start
 // ==/UserScript==
 
-(() => {
+return (() => {
     'use strict';
 
     const contentSelector = 'ytd-page-manager, #page-manager.ytd-app, ytm-app';
@@ -6026,11 +6026,19 @@ function startBlacklist() {
         '.yt-badge-shape', '.yt-badge-shape__text'
     ].join(',');
     const membersOnly = /^(?:members?[- ]only|mitglied(?:er)?|nur für mitglieder|exklusiv für mitglieder)$/i;
+    const turkishMembersOnly = /^(?:katıl['’]?a özel|(?:sadece |yalnızca )?üyelere özel|(?:sadece |yalnızca )?üyeler için)$/;
     const hiddenClass = 'tm-members-only-hidden';
     const style = document.createElement('style');
     style.textContent = `:is(${contentSelector}) .${hiddenClass} { display: none !important; }`;
 
     let content;
+    const listeners = new AbortController();
+
+    function clearHiddenCards() {
+        for (const card of content?.querySelectorAll('.' + hiddenClass) ?? []) {
+            card.classList.remove(hiddenClass);
+        }
+    }
 
     function cardFor(element) {
         const card = element.closest(cardSelector);
@@ -6050,8 +6058,10 @@ function startBlacklist() {
             if (!card || !content.contains(card)) continue;
             const hide = [...card.querySelectorAll(badgeSelector)].some((badge) => {
                 if (cardFor(badge) !== card || badge.closest('[hidden]')) return false;
-                return [badge.getAttribute('aria-label'), badge.textContent].some((label) =>
-                    label && membersOnly.test(label.trim().replace(/\s+/g, ' ')));
+                return [badge.getAttribute('aria-label'), badge.textContent].some((label) => {
+                    const text = label?.trim().replace(/\s+/g, ' ') ?? '';
+                    return membersOnly.test(text) || turkishMembersOnly.test(text.toLocaleLowerCase('tr-TR'));
+                });
             });
             card.classList.toggle(hiddenClass, hide);
         }
@@ -6078,6 +6088,7 @@ function startBlacklist() {
         const nextContent = document.querySelector(contentSelector);
         if (nextContent === content) return;
         observer.disconnect();
+        clearHiddenCards();
         content = nextContent;
         if (!content) return;
         if (!style.isConnected) document.documentElement.append(style);
@@ -6090,21 +6101,33 @@ function startBlacklist() {
         updateCards(cards);
     }
 
+    const contentObserver = new MutationObserver(() => {
+        if (!content?.isConnected) connect();
+    });
+
     function watchContent() {
-        new MutationObserver(() => {
-            if (!content?.isConnected) connect();
-        }).observe(document.body, { childList: true, subtree: true });
+        contentObserver.observe(document.body, { childList: true, subtree: true });
         connect();
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', watchContent, { once: true });
+        document.addEventListener('DOMContentLoaded', watchContent, { once: true, signal: listeners.signal });
         connect();
     } else {
         watchContent();
     }
-    addEventListener('yt-navigate-finish', connect, true);
-    addEventListener('yt-page-data-updated', connect, true);
+    const navigationOptions = { capture: true, signal: listeners.signal };
+    addEventListener('yt-navigate-finish', connect, navigationOptions);
+    addEventListener('yt-page-data-updated', connect, navigationOptions);
+
+    return () => {
+        listeners.abort();
+        contentObserver.disconnect();
+        observer.disconnect();
+        clearHiddenCards();
+        style.remove();
+        content = null;
+    };
 })();
 
     }

@@ -4,12 +4,10 @@
 
 | Betik | Kılavuz | Kaynak |
 |---|---|---|
-| YouTube Kontrol Merkezi • Master Hub | [Türkçe](./Master-Hub/efem360.readme.tr.md) | [JavaScript](./Master-Hub/Master-Hub.js) |
 | efem360 YouTube Otomatik Özetleyici | [Türkçe](./YouTube_Auto_Summary_Prompt/efem360.readme.tr.md) | [JavaScript](./YouTube_Auto_Summary_Prompt/YouTube-Auto-Summary-Prompt.js) |
 | efem360 YouTube Music Kontrol Merkezi | [Türkçe](./YouTube_Music_Control_Panel/efem360.readme.tr.md) | [JavaScript](./YouTube_Music_Control_Panel/YouTube-Music-Control-Panel.js) |
 | efem360 YouTube Abone Olunan Kanal Denetleyicisi | [Türkçe](./YouTube_Subscribed_Channel_Tracker/efem360.readme.tr.md) | [JavaScript](./YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js) |
 | efem360 YouTube Önerilerini Yalnızca Abone Olunan Kanallarla Sınırla | [Türkçe](./YouTube_Subscription_Only_Recommendations/efem360.readme.tr.md) | [JavaScript](./YouTube_Subscription_Only_Recommendations/YouTube-Subscription-Only-Recommendations.js) |
-| YouTube Kontrol Merkezi • Master Hub | [Türkçe](./efem360_Master-Hub/efem360.readme.tr.md) | [JavaScript](./efem360_Master-Hub/efem360-Master-Hub.js) |
 | efem360 YouTube Yapay Zeka İçerik Filtresi | [Türkçe](./efem360_YouTube_AI_Content_Filter/efem360.readme.tr.md) | [JavaScript](./efem360_YouTube_AI_Content_Filter/efem360-YouTube-AI-Content-Filter.js) |
 | efem360 YouTube Yaş Sınırı Atlama | [Türkçe](./efem360_YouTube_Age_Restriction_Bypass/efem360.readme.tr.md) | [JavaScript](./efem360_YouTube_Age_Restriction_Bypass/efem360-YouTube-Age-Restriction-Bypass.js) |
 | efem360 YouTube Otomatik Özetleyici | [Türkçe](./efem360_YouTube_Auto_Summarizer/efem360.readme.tr.md) | [JavaScript](./efem360_YouTube_Auto_Summarizer/efem360-YouTube-Auto-Summarizer.js) |
@@ -36,3 +34,9 @@
 | efem360 YouTube Duvarkağıdı Oluştur | [Türkçe](./efem360_YouTube_Wallpaper_Creator/efem360.readme.tr.md) | [JavaScript](./efem360_YouTube_Wallpaper_Creator/efem360-YouTube-Wallpaper-Creator.js) |
 
 [Master Hub sürümleri ve proje belgeleri](./efem360-YouTube-ControlPanel/README.md)
+
+## Master Hub sürümleri
+
+- [Kararlı · 2.3.3](./efem360-YouTube-ControlPanel/releases/Master-Hub-2.3.3/efem360.readme.tr.md)
+- [Önizleme · 2.4.0](./efem360-YouTube-ControlPanel/releases/Master-Hub-2.4.0-preview/efem360.readme.tr.md)
+- [Arşiv · 2.2.0](./efem360-YouTube-ControlPanel/Backup/Master-Hub-2.2.0-backup.user/efem360.readme.tr.md)

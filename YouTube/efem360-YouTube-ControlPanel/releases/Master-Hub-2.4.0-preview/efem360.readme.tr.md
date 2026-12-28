@@ -64,6 +64,8 @@ Bir modül, o modül için ayrı bir userscript kurmadan etkinleştirilebilir ve
 
 Panelin görünümü ve modül kullanılabilirliği geçerli kaynak yapılandırmasına ve YouTube sayfa bağlamına bağlıdır.
 
+Katıl’a Özel Videoları Gizle modülü Türkçe üyelik rozetlerini tanır. Modül kapatıldığında gözlemciler kaldırılır ve kartlar sayfa yenilemesi olmadan tekrar görünür.
+
 ## Modül Durumu ve Depolama
 
 Kaynak kodu modül durumlarını ve tercihleri saklamak için userscript yöneticisi depolamasını kullanır.
@@ -111,7 +113,7 @@ Script sayfa işlemleri için YouTube bağlantısı da tanımlar. Kurulumdan ön
 |---|---|
 | Site eşleşmeleri | YouTube masaüstü/mobil, YouTube Music ve YouTube Studio |
 | Hariç tutulanlar | Gömülü oynatıcılar ve canlı sohbet sayfaları |
-| Sürüm | `2.4.0-preview` |
+| Sürüm | `2.4.0.1` |
 | Çalıştırma zamanı | `document-start` |
 | İzinler | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_registerMenuCommand`, `GM_notification`, `GM_xmlhttpRequest`, `GM_addValueChangeListener`, `GM_info`, `unsafeWindow`, `GM.xmlHttpRequest` |
 | Bağlanılan alanlar | `returnyoutubedislikeapi.com`, `youtube.com`, `gist.github.com`, `gist.githubusercontent.com` |
@@ -211,7 +213,7 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `YouTube Kontrol Merkezi • Master Hub` |
-| Sürüm | `2.4.0` |
+| Sürüm | `2.4.0.1` |
 | Eşleşen adresler | `https://www.youtube.com/*`<br>`https://m.youtube.com/*`<br>`https://music.youtube.com/*`<br>`https://studio.youtube.com/*` |
 | Hariç tutulan adresler | `*://*.youtube.com/embed/*`<br>`*://*.youtube.com/live_chat*` |
 | Çalıştırma aşaması | `document-start` |

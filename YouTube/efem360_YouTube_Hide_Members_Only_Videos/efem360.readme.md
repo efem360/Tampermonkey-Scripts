@@ -7,7 +7,7 @@
 **A userscript that hides YouTube video cards carrying a recognized "Members only" badge across supported desktop and mobile layouts.**
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
-[![Version](https://img.shields.io/badge/Version-1.0.0?style=for-the-badge)](./efem360-YouTube-Hide-Members-Only-Videos.js)
+[![Version](https://img.shields.io/badge/Version-1.0.1?style=for-the-badge)](./efem360-YouTube-Hide-Members-Only-Videos.js)
 [![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
 **Developed by Kemal Kalender · efem360**
@@ -79,7 +79,7 @@ The script does not need to retrieve membership data from an external service. I
 | Metadata | Value |
 |---|---|
 | Website matches | `https://www.youtube.com/*`, `https://m.youtube.com/*` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Execution timing | `document-start` |
 | Grants | `none` |
 | External API | None |
@@ -152,6 +152,7 @@ This document describes the current source metadata and detection approach. It d
 
 | Version | Notes |
 |---|---|
+| 1.0.1 | Recognizes Turkish membership badges and cleans up observers and hidden-card classes when the preview module stops. |
 | 1.0.0 | Initial documented version with desktop/mobile card detection and dynamic Members-only filtering. |
 
 ## License and Attribution
@@ -167,7 +168,7 @@ This table describes the outer header read by the userscript manager during inst
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Katıla Özel Videoları Gizle` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Matched URLs | `https://www.youtube.com/*`<br>`https://m.youtube.com/*` |
 | Excluded URLs | Not declared |
 | Execution stage | `document-start` |
