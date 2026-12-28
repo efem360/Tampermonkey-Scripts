@@ -188,6 +188,78 @@ This document describes the current source behavior and metadata. It does not cl
 
 Developed by **Kemal Kalender (efem360)**. See the repository license and userscript metadata for distribution terms.
 
+## Detailed Runtime and Integration Reference
+
+### Supported Page and Execution
+
+The userscript matches `https://web.whatsapp.com/*`, runs at `document-idle`, and uses `@noframes`. It declares `@grant none`, has no `@connect` host, and does not use a separate phone-number lookup service.
+
+### Interface Placement
+
+The script identifies the chat-list header using `header[data-testid="chatlist-header"]` and the navigation footer using `[data-testid="navbar-footer-section"]`. It places its phone control in the chat-list navigation area near the existing Media control.
+
+The button, input wrapper, and stylesheet use dedicated IDs:
+
+- `efem360-unsaved-contact-button`
+- `efem360-unsaved-contact-input`
+- `efem360-unsaved-contact-wrapper`
+- `efem360-unsaved-contact-style`
+
+These IDs allow the script to detect its own interface and avoid inserting duplicate controls when WhatsApp rebuilds the navigation.
+
+### Number Validation and Normalization
+
+The input is normalized by removing every character that is not a digit. The resulting value must contain between 7 and 15 digits. The script does not infer a country calling code; the user must enter it explicitly.
+
+This check is intentionally limited to length and digit normalization. It does not validate a country's numbering plan, confirm that the number is assigned, or determine whether the number is registered with WhatsApp.
+
+### Chat-Start Navigation
+
+After the local validation succeeds, the script constructs WhatsApp Web's chat-start URL using the normalized number in the `phone` parameter:
+
+`https://web.whatsapp.com/send/?phone=NUMBER&text&type=phone_number&app_absent=0`
+
+WhatsApp Web receives and processes that navigation. The userscript does not query a third-party phone-number database and does not add the number to the device address book.
+
+### Interaction and Positioning
+
+The input can be opened from the phone button, submitted with Enter, and dismissed with Escape or an outside click. Its position is calculated relative to the button and the available viewport so that the input remains visible instead of being hidden behind adjacent WhatsApp panels.
+
+A `MutationObserver` watches for WhatsApp navigation changes and allows the control to be restored if the relevant header or footer is rebuilt.
+
+### Privacy and Data Flow
+
+| Data or operation | Behavior |
+|---|---|
+| Phone number entry | Supplied manually by the user |
+| Normalization | Performed locally in the page |
+| Number storage | No persistent number history is maintained |
+| Address-book access | Not requested |
+| Third-party lookup | None |
+| Navigation | Number is included in the WhatsApp Web chat-start URL |
+| Message sending | Not performed by the userscript |
+
+The number is sent to WhatsApp as part of the requested chat navigation. WhatsApp then applies its own account, number, and availability checks.
+
+### Manual Regression Checklist
+
+1. Confirm the button appears in the chat-list navigation area.
+2. Open and close the input using the phone button.
+3. Verify that spaces, plus signs, parentheses, and hyphens are removed from the input.
+4. Verify that values shorter than 7 digits or longer than 15 digits are rejected.
+5. Confirm that a country code is not guessed or added automatically.
+6. Press Enter and verify that the intended number is placed in the chat-start URL.
+7. Press Escape and click outside the input to verify dismissal.
+8. Resize the viewport and confirm that the input remains visible.
+9. Navigate between chats and verify that the button is restored without duplicates.
+10. Confirm that no message is composed or sent automatically.
+
+These are recommended regression checks, not a claim that all WhatsApp layouts or phone-number states have been tested live.
+
+### Maintenance Notes
+
+When WhatsApp changes its chat-list navigation, re-check the header and footer selectors and the Media-control insertion point. Keep the number-length rule, international calling-code requirement, and chat-start URL documented together. Do not describe the script as a message sender: its responsibility is to open the chat flow only.
+
 ## Project Links
 
 - [Userscript source](./efem360-WhatsApp-Message-Unsaved-Contacts.js)
