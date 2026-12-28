@@ -1,11 +1,19 @@
+<div align="center">
+
 # WhatsApp Betikleri
 
-[Ana katalog](../README.TR.md) · [English](./README.md)
+[![WhatsApp](https://img.shields.io/badge/Platform-WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](#project-tree)
 
-Bu klasör, WhatsApp Web için geliştirilen bağımsız userscript projelerini içerir. Her betik kendi proje klasöründe ve kendi tanıtım belgeleriyle tutulur.
+[Ana katalog](../README.TR.md) · [English](./README.md) · [Kök lisans](../LICENSE)
 
-## Projeler
+</div>
 
-- [Kayıtsız Kişilere Mesaj Gönder](./efem360_Message_Unsaved_Contacts/efem360.readme.tr.md) — Rehberde kayıtlı olmayan bir telefon numarası için WhatsApp Web sohbet ekranını açar.
+<a id="project-tree"></a>
 
-- [WhatsApp Çeviri Merkezi](./efem360_Translation_Center/efem360.readme.tr.md) — Sohbet bazlı dil ayarlarıyla gelen ve yazılan mesajları çevirmeye yardımcı olur.
+## Proje ağacı
+
+- `WhatsApp/`
+  - [Kayıtsız Kişilere Mesaj Gönder](./efem360_Message_Unsaved_Contacts/efem360.readme.tr.md) — Numarayı rehbere eklemeden sohbet açar.
+    - [`efem360-WhatsApp-Message-Unsaved-Contacts.js`](./efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js) · [`efem360.readme.tr.md`](./efem360_Message_Unsaved_Contacts/efem360.readme.tr.md)
+  - [WhatsApp Çeviri Merkezi](./efem360_Translation_Center/efem360.readme.tr.md) — Sohbet bazında gelen ve yazılan mesajları çevirmeye yardımcı olur.
+    - [`efem360-WhatsApp-Translation-Center.js`](./efem360_Translation_Center/efem360-WhatsApp-Translation-Center.js) · [`efem360.readme.tr.md`](./efem360_Translation_Center/efem360.readme.tr.md)

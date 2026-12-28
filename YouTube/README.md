@@ -1,42 +1,59 @@
+<div align="center">
+
 # YouTube Userscripts
 
-[Main catalog](../README.md) · [Türkçe](./README.TR.md)
+[![YouTube](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](#project-tree)
 
-| Script | Guide | Source |
-|---|---|---|
-| efem360 YouTube Otomatik Özetleyici | [English](./YouTube_Auto_Summary_Prompt/efem360.readme.md) | [JavaScript](./YouTube_Auto_Summary_Prompt/YouTube-Auto-Summary-Prompt.js) |
-| efem360 YouTube Music Kontrol Merkezi | [English](./YouTube_Music_Control_Panel/efem360.readme.md) | [JavaScript](./YouTube_Music_Control_Panel/YouTube-Music-Control-Panel.js) |
-| efem360 YouTube Abone Olunan Kanal Denetleyicisi | [English](./YouTube_Subscribed_Channel_Tracker/efem360.readme.md) | [JavaScript](./YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js) |
-| efem360 YouTube Önerilerini Yalnızca Abone Olunan Kanallarla Sınırla | [English](./YouTube_Subscription_Only_Recommendations/efem360.readme.md) | [JavaScript](./YouTube_Subscription_Only_Recommendations/YouTube-Subscription-Only-Recommendations.js) |
-| efem360 YouTube Yapay Zeka İçerik Filtresi | [English](./efem360_YouTube_AI_Content_Filter/efem360.readme.md) | [JavaScript](./efem360_YouTube_AI_Content_Filter/efem360-YouTube-AI-Content-Filter.js) |
-| efem360 YouTube Yaş Sınırı Atlama | [English](./efem360_YouTube_Age_Restriction_Bypass/efem360.readme.md) | [JavaScript](./efem360_YouTube_Age_Restriction_Bypass/efem360-YouTube-Age-Restriction-Bypass.js) |
-| efem360 YouTube Otomatik Özetleyici | [English](./efem360_YouTube_Auto_Summarizer/efem360.readme.md) | [JavaScript](./efem360_YouTube_Auto_Summarizer/efem360-YouTube-Auto-Summarizer.js) |
-| efem360 YouTube Yorum Sütunu ve Temizlik Düzeni | [English](./efem360_YouTube_Comment_Column_and_Layout_Cleanup/efem360.readme.md) | [JavaScript](./efem360_YouTube_Comment_Column_and_Layout_Cleanup/efem360-YouTube-Comment-Column-and-Layout-Cleanup.js) |
-| efem360 YouTube Kompakt İzleme Görünümü | [English](./efem360_YouTube_Compact_Watch_Layout/efem360.readme.md) | [JavaScript](./efem360_YouTube_Compact_Watch_Layout/efem360-YouTube-Compact-Watch-Layout.js) |
-| efem360 YouTube Ülke Seçimi | [English](./efem360_YouTube_Country_Selector/efem360.readme.md) | [JavaScript](./efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js) |
-| efem360 YouTube Otomatik Oynatmayı Kapat | [English](./efem360_YouTube_Disable_Autoplay/efem360.readme.md) | [JavaScript](./efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js) |
-| efem360 YouTube Canlı Sohbeti Varsayılan Olarak Gizle | [English](./efem360_YouTube_Hide_Live_Chat_by_Default/efem360.readme.md) | [JavaScript](./efem360_YouTube_Hide_Live_Chat_by_Default/efem360-YouTube-Hide-Live-Chat-by-Default.js) |
-| efem360 YouTube Katıla Özel Videoları Gizle | [English](./efem360_YouTube_Hide_Members_Only_Videos/efem360.readme.md) | [JavaScript](./efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js) |
-| efem360 YouTube Dil Seçimi | [English](./efem360_YouTube_Language_Selector/efem360.readme.md) | [JavaScript](./efem360_YouTube_Language_Selector/efem360-YouTube-Language-Selector.js) |
-| efem360 YouTube Music Kontrol Merkezi | [English](./efem360_YouTube_Music_Control_Center/efem360.readme.md) | [JavaScript](./efem360_YouTube_Music_Control_Center/efem360-YouTube-Music-Control-Center.js) |
-| efem360 YouTube Resim İçinde Resim Kontrolü | [English](./efem360_YouTube_Picture_in_Picture_Control/efem360.readme.md) | [JavaScript](./efem360_YouTube_Picture_in_Picture_Control/efem360-YouTube-Picture-in-Picture-Control.js) |
-| efem360 YouTube Hız Kontrol Paneli | [English](./efem360_YouTube_Playback_Speed_Control_Panel/efem360.readme.md) | [JavaScript](./efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js) |
-| efem360 YouTube Premium Logo | [English](./efem360_YouTube_Premium_Logo/efem360.readme.md) | [JavaScript](./efem360_YouTube_Premium_Logo/efem360-YouTube-Premium-Logo.js) |
-| efem360 YouTube Gökkuşağı Teması ve Animasyonlar | [English](./efem360_YouTube_Rainbow_Theme_and_Animations/efem360.readme.md) | [JavaScript](./efem360_YouTube_Rainbow_Theme_and_Animations/efem360-YouTube-Rainbow-Theme-and-Animations.js) |
-| efem360 YouTube Yorumcu İsimlerini Göster | [English](./efem360_YouTube_Show_Commenter_Names/efem360.readme.md) | [JavaScript](./efem360_YouTube_Show_Commenter_Names/efem360-YouTube-Show-Commenter-Names.js) |
-| efem360 YouTube Beğenmeme Sayılarını Göster | [English](./efem360_YouTube_Show_Dislike_Counts/efem360.readme.md) | [JavaScript](./efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js) |
-| efem360 YouTube Akıllı Otomatik Beğeni | [English](./efem360_YouTube_Smart_Auto_Like/efem360.readme.md) | [JavaScript](./efem360_YouTube_Smart_Auto_Like/efem360-YouTube-Smart-Auto-Like.js) |
-| efem360 YouTube Abone Kanal Vurgulayıcı | [English](./efem360_YouTube_Subscribed_Channel_Highlighter/efem360.readme.md) | [JavaScript](./efem360_YouTube_Subscribed_Channel_Highlighter/efem360-YouTube-Subscribed-Channel-Highlighter.js) |
-| efem360 YouTube Abonelik Filtresi | [English](./efem360_YouTube_Subscription_Feed_Filter/efem360.readme.md) | [JavaScript](./efem360_YouTube_Subscription_Feed_Filter/efem360-YouTube-Subscription-Feed-Filter.js) |
-| efem360 YouTube Sekmeli Görünüm (Bağımsız) | [English](./efem360_YouTube_Tabbed_Layout/efem360.readme.md) | [JavaScript](./efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js) |
-| efem360 YouTube Kullanıcı Engelleyici | [English](./efem360_YouTube_User_Blocker/efem360.readme.md) | [JavaScript](./efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js) |
-| efem360 YouTube İzleyici Modu | [English](./efem360_YouTube_Viewer_Mode/efem360.readme.md) | [JavaScript](./efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js) |
-| efem360 YouTube Duvarkağıdı Oluştur | [English](./efem360_YouTube_Wallpaper_Creator/efem360.readme.md) | [JavaScript](./efem360_YouTube_Wallpaper_Creator/efem360-YouTube-Wallpaper-Creator.js) |
+[Main catalog](../README.md) · [Türkçe](./README.TR.md) · [Repository license](../LICENSE)
 
-[Master Hub releases and project documentation](./efem360-YouTube-ControlPanel/README.md)
+</div>
 
-## Master Hub releases
+<a id="project-tree"></a>
 
-- [Stable · 2.3.3](./efem360-YouTube-ControlPanel/releases/Master-Hub-2.3.3/efem360.readme.md)
-- [Preview · 2.4.0](./efem360-YouTube-ControlPanel/releases/Master-Hub-2.4.0-preview/efem360.readme.md)
-- [Archive · 2.2.0](./efem360-YouTube-ControlPanel/Backup/Master-Hub-2.2.0-backup.user/efem360.readme.md)
+## Project tree
+
+- `YouTube/`
+  - **Playback and watching**
+    - [Automatic Summary Prompt](./YouTube_Auto_Summary_Prompt/efem360.readme.md) · [JS](./YouTube_Auto_Summary_Prompt/YouTube-Auto-Summary-Prompt.js)
+    - [Automatic Summarizer](./efem360_YouTube_Auto_Summarizer/efem360.readme.md) · [JS](./efem360_YouTube_Auto_Summarizer/efem360-YouTube-Auto-Summarizer.js)
+    - [Compact Watch Layout](./efem360_YouTube_Compact_Watch_Layout/efem360.readme.md) · [JS](./efem360_YouTube_Compact_Watch_Layout/efem360-YouTube-Compact-Watch-Layout.js)
+    - [Disable Autoplay](./efem360_YouTube_Disable_Autoplay/efem360.readme.md) · [JS](./efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js)
+    - [Hide Live Chat by Default](./efem360_YouTube_Hide_Live_Chat_by_Default/efem360.readme.md) · [JS](./efem360_YouTube_Hide_Live_Chat_by_Default/efem360-YouTube-Hide-Live-Chat-by-Default.js)
+    - [Picture-in-Picture Control](./efem360_YouTube_Picture_in_Picture_Control/efem360.readme.md) · [JS](./efem360_YouTube_Picture_in_Picture_Control/efem360-YouTube-Picture-in-Picture-Control.js)
+    - [Playback Speed Control Panel](./efem360_YouTube_Playback_Speed_Control_Panel/efem360.readme.md) · [JS](./efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js)
+    - [Tabbed Layout](./efem360_YouTube_Tabbed_Layout/efem360.readme.md) · [JS](./efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js)
+  - **Feeds, subscriptions and filters**
+    - [AI Content Filter](./efem360_YouTube_AI_Content_Filter/efem360.readme.md) · [JS](./efem360_YouTube_AI_Content_Filter/efem360-YouTube-AI-Content-Filter.js)
+    - [Age Restriction Bypass](./efem360_YouTube_Age_Restriction_Bypass/efem360.readme.md) · [JS](./efem360_YouTube_Age_Restriction_Bypass/efem360-YouTube-Age-Restriction-Bypass.js)
+    - [Hide Members-Only Videos](./efem360_YouTube_Hide_Members_Only_Videos/efem360.readme.md) · [JS](./efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js)
+    - [Subscribed Channel Tracker](./YouTube_Subscribed_Channel_Tracker/efem360.readme.md) · [JS](./YouTube_Subscribed_Channel_Tracker/YouTube-Subscribed-Channel-Tracker.js)
+    - [Subscribed Channel Highlighter](./efem360_YouTube_Subscribed_Channel_Highlighter/efem360.readme.md) · [JS](./efem360_YouTube_Subscribed_Channel_Highlighter/efem360-YouTube-Subscribed-Channel-Highlighter.js)
+    - [Subscription-Only Recommendations](./YouTube_Subscription_Only_Recommendations/efem360.readme.md) · [JS](./YouTube_Subscription_Only_Recommendations/YouTube-Subscription-Only-Recommendations.js)
+    - [Subscription Feed Filter](./efem360_YouTube_Subscription_Feed_Filter/efem360.readme.md) · [JS](./efem360_YouTube_Subscription_Feed_Filter/efem360-YouTube-Subscription-Feed-Filter.js)
+    - [User Blocker](./efem360_YouTube_User_Blocker/efem360.readme.md) · [JS](./efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js)
+  - **Comments and engagement**
+    - [Comment Column and Layout Cleanup](./efem360_YouTube_Comment_Column_and_Layout_Cleanup/efem360.readme.md) · [JS](./efem360_YouTube_Comment_Column_and_Layout_Cleanup/efem360-YouTube-Comment-Column-and-Layout-Cleanup.js)
+    - [Show Commenter Names](./efem360_YouTube_Show_Commenter_Names/efem360.readme.md) · [JS](./efem360_YouTube_Show_Commenter_Names/efem360-YouTube-Show-Commenter-Names.js)
+    - [Show Dislike Counts](./efem360_YouTube_Show_Dislike_Counts/efem360.readme.md) · [JS](./efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js)
+    - [Smart Auto Like](./efem360_YouTube_Smart_Auto_Like/efem360.readme.md) · [JS](./efem360_YouTube_Smart_Auto_Like/efem360-YouTube-Smart-Auto-Like.js)
+  - **Appearance, language and region**
+    - [Country Selector](./efem360_YouTube_Country_Selector/efem360.readme.md) · [JS](./efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js)
+    - [Language Selector](./efem360_YouTube_Language_Selector/efem360.readme.md) · [JS](./efem360_YouTube_Language_Selector/efem360-YouTube-Language-Selector.js)
+    - [Premium Logo](./efem360_YouTube_Premium_Logo/efem360.readme.md) · [JS](./efem360_YouTube_Premium_Logo/efem360-YouTube-Premium-Logo.js)
+    - [Rainbow Theme and Animations](./efem360_YouTube_Rainbow_Theme_and_Animations/efem360.readme.md) · [JS](./efem360_YouTube_Rainbow_Theme_and_Animations/efem360-YouTube-Rainbow-Theme-and-Animations.js)
+    - [Viewer Mode](./efem360_YouTube_Viewer_Mode/efem360.readme.md) · [JS](./efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js)
+    - [Wallpaper Creator](./efem360_YouTube_Wallpaper_Creator/efem360.readme.md) · [JS](./efem360_YouTube_Wallpaper_Creator/efem360-YouTube-Wallpaper-Creator.js)
+  - **YouTube Music**
+    - [Music Control Panel](./YouTube_Music_Control_Panel/efem360.readme.md) · [JS](./YouTube_Music_Control_Panel/YouTube-Music-Control-Panel.js)
+    - [Music Control Center](./efem360_YouTube_Music_Control_Center/efem360.readme.md) · [JS](./efem360_YouTube_Music_Control_Center/efem360-YouTube-Music-Control-Center.js)
+  - [Master Hub userscript releases](./efem360-YouTube-ControlPanel/README.md)
+    - `releases/`
+      - [Stable · 2.3.3](./efem360-YouTube-ControlPanel/releases/Master-Hub-2.3.3/efem360.readme.md) · [JS](./efem360-YouTube-ControlPanel/releases/Master-Hub-2.3.3/Master-Hub.user.js)
+      - [Preview · 2.4.0.1](./efem360-YouTube-ControlPanel/releases/Master-Hub-2.4.0-preview/efem360.readme.md) · [JS](./efem360-YouTube-ControlPanel/releases/Master-Hub-2.4.0-preview/Master-Hub-2.4.0-preview.user.js)
+    - [`Backup/`](./efem360-YouTube-ControlPanel/Backup/) · 4 archived versions
+    - [`incoming/`](./efem360-YouTube-ControlPanel/incoming/) · 8 source snapshots
+
+## Two Master Hub distributions
+
+- **Userscript.** The directory above hosts the update endpoints for userscript-manager builds 2.3.3 and 2.4.0.1, as well as the release archive.
+- **Browser extension.** The separate repository contains Chrome and Firefox manifests, extension source and tests. [YouTube Master Hub extension repository](https://github.com/efem360/YouTube-Master-Hub)
