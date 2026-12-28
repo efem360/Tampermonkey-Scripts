@@ -28,7 +28,7 @@ This is the standalone 2.3.1 release. It is an older version and should not be r
 
 ## Release status and version-specific notes
 
-<badge>archived snapshot</badge>
+**Status:** archived snapshot
 
 This archived 2.3.1 build expanded the panel to 19 modules by adding Rainbow Theme and Animations. It is retained for version comparison and rollback.
 
