@@ -798,3 +798,76 @@ Geliştiren: **Kemal Kalender**
 *Günlük tarayıcı deneyimlerini daha basit, daha temiz ve daha verimli hâle getiriyoruz.*
 
 </div>
+
+## Kaynak Kod Düzeyinde Uygulama Başvurusu
+
+### Desteklenen Yollar ve Çalışma Zamanı
+
+Kaynak meta verileri Gmail'i, Gmail ana alan adını ve Google Kişiler'i eşleştirir:
+
+- `mail.google.com`
+- `gmail.com`
+- `contacts.google.com`
+
+Gmail'in `blank` ve `help` yolları hariç tutulur. Userscript `document-idle` aşamasında çalışır ve userscript yöneticisinden yalnızca `GM_addStyle` iznini ister.
+
+### E-posta Adresi Tanıma
+
+Uygulama Gmail gönderen/alıcı öğelerinde ve e-posta bağlantılarında adres arar. Mevcut kaynakta `.gD`, `a[href^="mailto:"]` ve düzenlenebilir mesaj alanları gibi seçiciler bulunur. Düzenlenebilir mesaj içeriğine arama kontrolü eklenmesini önler.
+
+Algılanan adres normalleştirilir ve eklenen arama kontrolüyle ilişkilendirilir. Yinelenen öğe kontrolleri, sonraki taramalarda aynı adres öğesine tekrar tekrar düğme eklenmesini engeller.
+
+### Arama Oluşturma
+
+Kontrol, tanınan e-posta adresinden ve seçilen arama yönünden Gmail arama isteği oluşturur. Aramayı Gmail'in kendisi gerçekleştirir; userscript posta kutusu arşivini indirmez veya ayrı bir e-posta arama sunucusu çalıştırmaz.
+
+Kullanılabilir akış gelen, giden ve daha geniş konuşma geçmişi aramalarını kapsar. Yeni sekme seçeneği Gmail'in sonuçları nerede açacağını değiştirir; arama sağlayıcısını veya Gmail'in kullandığı hesabı değiştirmez.
+
+### Dinamik DOM ve Gezinme
+
+Gmail, kullanıcı mesajlar, arama sonuçları ve konuşma görünümleri arasında geçiş yaparken belge yapısını değiştirir. Script her DOM değişikliğinde tüm belgeyi tekrar taramak yerine taramaları zamanlar. Mutation kayıtlarını ilgili değişiklikler için filtreler, gözlemci yaşam döngüsünü yönetir ve gezinme değişikliklerine yanıt verir.
+
+Uygulama ayrıca tarayıcı sekmesinin görünürlüğünü dikkate alarak sekme etkin değilken gereksiz taramayı azaltabilir. Gmail'in DOM seçicileri ve gezinme davranışı uygulama bağımlılıklarıdır; önceden haber verilmeksizin değişebilir.
+
+### Bağlam Menüsü, Klavye ve Pano
+
+E-posta kontrolü belgelenen bağlam menüsü ve klavye etkileşimlerini destekler. Adres kopyalama işlemi mümkün olduğunda tarayıcının pano API'sini kullanır; API kullanılamadığında veya istek reddedildiğinde alternatif bir yol uygular. Pano izni tarayıcıya ve site bağlamına bağlıdır.
+
+### Çalışma Meta Verileri ve İzinler
+
+| Meta veri | Kaynaktaki güncel değer |
+|---|---|
+| Sürüm | `4.2.1` |
+| Eşleşme | Gmail, `gmail.com`, Google Kişiler |
+| Hariç tutulan Gmail yolları | `*/blank`, `*/help` |
+| Çalıştırma aşaması | `document-idle` |
+| Userscript izni | `GM_addStyle` |
+| Tanımlı harici `@connect` adresleri | Yok |
+| Kalıcı userscript depolaması | Tanımlanmamış |
+
+Stil izni, script arayüzünün görsel düzenini uygulamak için kullanılır. Userscript meta verilerinde ayrı bir çeviri, analiz veya projeye ait ağ uç noktası tanımlanmamıştır.
+
+### Veri İşleme ve Gizlilik
+
+Aramada kullanılan adres, kullanıcının görüntülediği Gmail veya Kişiler sayfasında zaten bulunmaktadır. Userscript bu adresten Gmail arama gezinmesi oluşturur; aramayı Google, o anda oturum açılmış hesap kapsamında işler. Scriptin adresi projeye ait bir sunucuya yüklemesi gerekmez.
+
+Kullanıcı adresi kopyalamayı seçtiğinde, mevcut pano mekanizması aracılığıyla tarayıcı panosuna yazılır. Script bağımsız bir adres defteri veya kopyalanan adreslerin kalıcı geçmişini tutmaz.
+
+### Manuel Regresyon Kontrol Listesi
+
+1. Gönderen ve alıcı adreslerinin göründüğü bir Gmail konuşması açın.
+2. Arama kontrolünün desteklenen adreslerin yanında göründüğünü doğrulayın.
+3. DOM tekrar oluşturulduğunda yinelenen kontroller eklenmediğini doğrulayın.
+4. Gelen, giden ve tüm geçmiş arama yönlerini deneyin.
+5. Oluşturulan Gmail sorgusunun doğru adresi ve arama yönünü içerdiğini doğrulayın.
+6. Sonuçları aynı sekmede ve yeni sekmede açmayı deneyin.
+7. Bağlam menüsü ve klavye etkileşimlerini kontrol edin.
+8. Tarayıcı panosu kullanılabilir ve kullanılamaz durumdayken adres kopyalamayı deneyin.
+9. Gelen kutusu, arama sonuçları ve açık konuşma arasında geçiş yapın.
+10. Scriptin düzenlenebilir mesaj metnine kontrol eklemediğini doğrulayın.
+
+Bunlar önerilen regresyon kontrolleridir; her Gmail hesap düzeninin veya tarayıcı pano izin durumunun canlı ortamda test edildiği iddiası değildir.
+
+### Bakım Notları
+
+Gmail gönderen işaretlemesini değiştirdiğinde tanıma mantığını değiştirmeden önce `.gD`, mailto bağlantıları ve çevre adres kapsayıcısını yeniden kontrol edin. Her DOM değişikliğinin tam belge taramasına dönüşmemesi için mutation filtrelemesini ve tarama zamanlamasını koruyun. Yeni bir userscript izni veya harici ana makine eklenirse meta veri tablosunu ve gizlilik açıklamasını da güncelleyin.
