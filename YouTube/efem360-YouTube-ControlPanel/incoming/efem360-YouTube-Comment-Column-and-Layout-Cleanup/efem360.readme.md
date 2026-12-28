@@ -1,30 +1,184 @@
-# YouTube Comment Column and Cleanup Layout
+<div align="center">
 
-**Script:** `efem360-YouTube-Comment-Column-and-Layout-Cleanup.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Comment Column and Layout Cleanup
 
-## Problem addressed
+### Place Comments Beside the Video and Clean Up the Watch Page
 
-Comments separated from the video and recommendation column are harder to follow while watching.
+**A desktop watch-page userscript that repositions the comments area between the video column and recommendations while hiding selected promotional and auxiliary interface elements.**
 
-## What it changes on the platform
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Comment-Column-and-Layout-Cleanup.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../../../LICENSE)
 
-Moves comments between the video and recommendation column and hides promotional, card-tip and community-post elements.
+**Developed by Kemal Kalender · efem360**
 
-## How it works
+</div>
 
-Changes the watch-page DOM/CSS layout, repositions the comments container and hides targeted interface elements.
+---
 
-## How to use
+## Overview
 
-Open a YouTube video page. The layout and cleanup are applied automatically; no panel or shortcut is provided.
+On YouTube's desktop watch page, comments are normally placed below the primary video content. This can require substantial scrolling when the viewer wants to read comments while keeping the video and recommendations in view.
 
-## Scope and limitations
+efem360 YouTube Comment Column and Layout Cleanup changes the desktop watch-page layout so the comments area can appear in the space between the main video column and the recommendation column.
 
-Depends on the desktop watch-page DOM. The same layout may not appear on mobile or after YouTube changes its interface.
+The stylesheet also hides selected promotional, card-tip, community-post and recommendation-filter elements to reduce visual clutter.
 
-## Installation and updates
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Comment-Column-and-Layout-Cleanup.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
 
-[Source file](./efem360-YouTube-Comment-Column-and-Layout-Cleanup.js)
+## Archived Source Copy
+
+This directory preserves a copy of the Comment Column and Layout Cleanup userscript inside the YouTube ControlPanel source collection. The standalone project folder remains the primary location for the independently maintained script. This copy is retained for source comparison and ControlPanel integration work.
+
+## Main Features
+
+- Repositions the comments area into a dedicated column beside the video.
+- Keeps the main video and recommendation column as separate layout areas.
+- Defines a 380px comment-column width.
+- Defines a 350px right-column width.
+- Uses 24px column spacing.
+- Applies the multi-column layout at viewport widths of at least 830px.
+- Hides selected promotions and auxiliary card elements.
+- Hides selected community-post and recommendation-filter elements.
+- Uses CSS layout rules rather than modifying video or comment data.
+
+## Layout Dimensions
+
+The source defines these CSS custom properties:
+
+| Property | Value |
+|---|---|
+| `--comment-column-width` | `380px` |
+| `--right-column-width` | `350px` |
+| `--column-spacing` | `24px` |
+| Layout breakpoint | `830px` |
+
+Below the configured breakpoint, the desktop multi-column rules are not applied in the same way. The result depends on YouTube's responsive layout.
+
+## Page Areas
+
+### Primary Video Column
+
+The primary column retains the video player and its related metadata. The stylesheet adjusts the width constraints so the main content can fit beside the comment and recommendation areas.
+
+### Comment Column
+
+The comments container is repositioned into the additional column. This is intended to let the viewer read comments without moving the comments section below the entire video area.
+
+### Recommendation Column
+
+The right-side recommendation area retains a separate width constraint. Its width and spacing are coordinated with the comment column.
+
+### Interface Cleanup
+
+The stylesheet hides selected promotional and auxiliary elements, including targeted card tips and community-post areas. The exact set is defined by the current CSS selectors.
+
+## How It Works
+
+1. The userscript starts at `document-start`.
+2. It defines CSS custom properties for the column widths and spacing.
+3. It adjusts the watch-page primary and below-player layout containers.
+4. It applies multi-column rules at the configured viewport breakpoint.
+5. It repositions the comments area and hides selected interface elements through CSS.
+
+The script does not fetch comments, rewrite comment text, or change recommendation data.
+
+## Installation
+
+1. Install and enable a userscript manager.
+2. Open the source file below.
+3. Add the userscript to the manager.
+4. Enable it on YouTube.
+5. Open a desktop video watch page.
+
+[Install / open the userscript source](./efem360-YouTube-Comment-Column-and-Layout-Cleanup.js)
+
+## Metadata and Runtime
+
+| Metadata | Value |
+|---|---|
+| Website matches | `www.youtube.com` and matching subdomain pattern |
+| Version | `1.0.0` |
+| Execution timing | `document-start` |
+| Grants | `none` |
+| External API | None |
+| Persistent storage | None |
+| License | GPL-3.0 |
+
+## Privacy and Data Handling
+
+- No account information is collected.
+- No comment or recommendation data is transmitted.
+- No external service is contacted.
+- No network request is initiated by the stylesheet.
+- The script changes the presentation and placement of existing page elements.
+
+## Compatibility
+
+The userscript is designed for YouTube's desktop watch page. Its multi-column layout is intended for viewport widths of at least 830px.
+
+It depends on YouTube's current `#columns`, `#primary`, `#below`, comments and recommendation structures. Mobile layouts and embedded players are not the target of this stylesheet.
+
+## Limitations
+
+1. **Desktop layout:** The intended multi-column experience is for desktop watch pages.
+2. **Breakpoint:** The main column rules apply from 830px.
+3. **DOM dependency:** YouTube may change the watch-page containers.
+4. **CSS interaction:** Other extensions or custom styles may override the same layout properties.
+5. **Responsive behavior:** Narrow windows may not have enough width for all columns.
+6. **Visual-only:** The script does not change comment or recommendation data.
+7. **Hidden content:** Some promotional or community elements are hidden rather than removed from YouTube.
+
+## Troubleshooting
+
+**Comments remain below the video**
+
+- Confirm that the userscript is enabled.
+- Reload the watch page.
+- Check whether the viewport is at least 830px wide.
+- Inspect whether YouTube changed the comments container or watch-page column IDs.
+
+**Columns overlap**
+
+The layout depends on the available viewport width and the configured 380px/350px column dimensions. Other custom styles may also affect the result.
+
+**Promotional elements remain visible**
+
+The cleanup applies only to elements matched by the current CSS selectors. A new YouTube renderer may require an additional selector.
+
+## Development and Maintenance
+
+When updating this stylesheet:
+
+- Keep the three width/spacing variables synchronized with the layout rules.
+- Preserve the minimum viewport breakpoint unless the layout is redesigned.
+- Avoid hiding essential player controls or accessibility elements.
+- Recheck the comments container placement after YouTube watch-page changes.
+- Update the list of hidden interface elements when selectors change.
+
+## Verification Status
+
+This document reflects the current CSS source and metadata. It does not claim live testing across every viewport size, browser or YouTube watch-page variant.
+
+## Version History
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | Initial documented desktop comment-column layout and selected interface cleanup. |
+
+## License and Attribution
+
+Developed by **Kemal Kalender (efem360)** under GPL-3.0. See the repository license for distribution terms.
+
+## Project Links
+
+- [Userscript source](./efem360-YouTube-Comment-Column-and-Layout-Cleanup.js)
+- [efem360 GitHub profile](https://github.com/efem360)
+- [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
+- [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Small Improvements. Better Experiences.**
+
+</div>
