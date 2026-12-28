@@ -1,49 +1,202 @@
-# WhatsApp Message Unsaved Contacts
+<div align="center">
 
-A Tampermonkey userscript that opens a WhatsApp Web chat for a phone number that is not saved in the user's address book.
+# ✦ efem360 WhatsApp Message Unsaved Contacts
 
-## Features
+### Start a WhatsApp Chat Without Saving the Number
 
-- Adds a phone-shaped button to the navigation area below the WhatsApp Web chat-list header.
-- Opens a phone-number input when the button is clicked.
-- Removes non-digit characters from the entered value.
-- Performs a basic length check for numbers containing 7–15 digits.
-- Pressing Enter navigates to WhatsApp's phone-number chat-start URL.
-- Escape or clicking outside the input closes it.
-- Uses a MutationObserver to reinsert the button when WhatsApp rebuilds the relevant interface.
+**A small WhatsApp Web userscript that opens a chat for a manually entered phone number without adding that number to the address book.**
 
-## Usage
+[![Platform](https://img.shields.io/badge/Platform-WhatsApp%20Web-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://web.whatsapp.com/)
+[![Version](https://img.shields.io/badge/Version-2.2.0-2563EB?style=for-the-badge)](./efem360-WhatsApp-Message-Unsaved-Contacts.js)
+[![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
-1. Open WhatsApp Web and make sure you are signed in.
-2. Click the phone icon in the chat-list navigation area.
-3. Enter the phone number with its country calling code, for example `905551234567`.
-4. Press Enter. WhatsApp will attempt to open the chat for that number.
+**Developed by Kemal Kalender · efem360**
 
-## Technical implementation
+</div>
 
-The script looks for `header[data-testid="chatlist-header"]` and `[data-testid="navbar-footer-section"]`. It inserts the button near the element containing the `aria-label="Medya"` button. The input is fixed-positioned and placed to the left or right of the button based on available viewport space.
+---
 
-Chat navigation uses this WhatsApp Web URL pattern:
+## Overview
+
+WhatsApp Web normally starts a conversation through the contact list or by using a direct phone-number chat URL. This userscript adds a small control to the chat-list navigation area so a user can enter a phone number and open the corresponding chat without first saving the number as a contact.
+
+The script starts a chat only. It does not automatically compose or send a message.
+
+## Main Features
+
+- Adds a phone-shaped button to the WhatsApp Web chat-list navigation area.
+- Opens a compact phone-number input when the button is clicked.
+- Removes non-digit characters from the entered number.
+- Performs a basic length check requiring 7–15 digits.
+- Opens the chat when the user presses Enter.
+- Closes the input with Escape or an outside click.
+- Uses a MutationObserver to restore the button if WhatsApp rebuilds the navigation UI.
+- Positions the input relative to the button and available viewport space.
+
+## User Interface Placement
+
+The script looks for the chat-list header and navigation footer area:
+
+- `header[data-testid="chatlist-header"]`
+- `[data-testid="navbar-footer-section"]`
+
+It inserts its control near the navigation area containing the existing Media control.
+
+The input is positioned as an overlay near the button. Its horizontal placement is adjusted according to available viewport space so that it remains visible.
+
+The script uses dedicated element IDs to avoid creating duplicate controls when the page is re-rendered.
+
+## Number Processing
+
+The input is normalized by removing characters that are not digits.
+
+The script then performs a basic length check. Numbers containing fewer than 7 or more than 15 digits are rejected by this check.
+
+The user must include the international calling code. For example:
+
+`905551234567`
+
+The script does not infer a country code from the browser locale, SIM card, or WhatsApp account.
+
+This is only a basic format check. It does not verify that the number is assigned, active, or registered with WhatsApp.
+
+## Chat Navigation
+
+After validation, the script navigates to WhatsApp Web's phone-number chat-start URL pattern:
 
 `https://web.whatsapp.com/send/?phone=NUMBER&text&type=phone_number&app_absent=0`
 
-## Scope and limitations
+The number is inserted into the `phone` query parameter.
 
-- The phone number must include its country calling code; the script does not add one automatically.
-- The script only attempts to open the chat. It does not compose or send a message automatically.
-- It does not check in advance whether the number is registered with WhatsApp.
-- Changes to WhatsApp Web's DOM selectors or interface layout may affect button insertion.
-- The number-length check is only basic format validation; it does not prove that a number is valid or registered on WhatsApp.
+The navigation asks WhatsApp Web to open the chat flow for the supplied number. WhatsApp determines whether a conversation can be opened.
 
-## Technical details
+### Important: No Automatic Message Sending
 
-- Match: `https://web.whatsapp.com/*`
-- Version: 2.2.0
-- Run at: `document-idle`
-- Grant: `@grant none`
-- Excludes frames: `@noframes`
-- No external libraries or network requests.
+The userscript does not send a message automatically. It does not click the Send button, enter a message body, or bypass WhatsApp's normal conversation interface.
 
-## Source file
+The user remains responsible for composing and sending any message.
 
-[Open the JavaScript file](./efem360-WhatsApp-Message-Unsaved-Contacts.js)
+## How to Use
+
+1. Open WhatsApp Web and sign in.
+2. Find the phone icon in the chat-list navigation area.
+3. Click the icon to open the number input.
+4. Enter the phone number with its country calling code.
+5. Press Enter to open the chat.
+6. Continue in WhatsApp's normal conversation interface.
+
+Use Escape or click outside the input to close it without navigating.
+
+## Installation
+
+1. Install and enable a userscript manager.
+2. Open the source file linked below.
+3. Add the userscript to your manager.
+4. Open or reload WhatsApp Web.
+
+[Install / open the userscript source](./efem360-WhatsApp-Message-Unsaved-Contacts.js)
+
+## Metadata and Runtime
+
+| Metadata | Value |
+|---|---|
+| Website match | `https://web.whatsapp.com/*` |
+| Version | `2.2.0` |
+| Execution timing | `document-idle` |
+| Grants | `none` |
+| Frame behavior | `@noframes` |
+| External libraries | None |
+| External network API | None |
+| Persistent storage | None |
+
+## Technical Implementation
+
+The script creates its button, input wrapper, and stylesheet using native DOM APIs.
+
+It observes the WhatsApp Web document for interface changes. If WhatsApp removes or rebuilds the relevant navigation area, the observer allows the script to detect the new structure and restore its button.
+
+The script does not call a separate phone-number lookup service. The chat-start URL is handled by WhatsApp Web itself.
+
+## Privacy and Data Handling
+
+- The phone number is entered by the user.
+- The script does not upload the number to a project-owned server.
+- It does not store a contact list or phone-number history.
+- It does not access the device address book.
+- It does not send messages automatically.
+- The entered number is included in the WhatsApp Web navigation URL.
+
+WhatsApp processes the chat request according to its own service behavior and privacy policy.
+
+## Compatibility
+
+The script targets WhatsApp Web at `web.whatsapp.com`. It depends on the current chat-list header and navigation footer selectors.
+
+WhatsApp Web is a dynamic single-page application. Changes to its test IDs, accessibility labels, or navigation layout may affect button placement.
+
+## Limitations
+
+1. **Country code required:** The user must enter the international calling code.
+2. **Basic validation only:** A 7–15 digit length check does not establish that the number is valid or registered.
+3. **No contact lookup:** The script does not query the address book or determine whether the number is saved.
+4. **No automatic message:** It only opens the chat flow; sending remains a manual action.
+5. **WhatsApp dependency:** WhatsApp decides whether the supplied number can be opened.
+6. **DOM dependency:** Changes to the navigation selectors may prevent button insertion.
+7. **No persistent settings:** The script does not save phone numbers or user preferences.
+
+## Troubleshooting
+
+**The phone button is missing**
+
+- Confirm that the userscript is enabled.
+- Reload WhatsApp Web.
+- Check whether the chat-list header and navigation footer are present.
+- Inspect whether WhatsApp changed the relevant `data-testid` attributes.
+
+**The chat does not open**
+
+- Include the country calling code.
+- Remove extensions or extra digits that do not belong to the destination number.
+- Confirm that the number passes the basic length check.
+- Allow WhatsApp Web to finish loading and process the navigation.
+
+**The number is not registered**
+
+The userscript cannot register a number with WhatsApp. It only opens the chat-start flow; WhatsApp determines whether the number is available.
+
+## Development and Maintenance
+
+When updating this script:
+
+- Preserve the distinction between opening a chat and sending a message.
+- Keep number normalization and validation behavior documented.
+- Recheck the chat-list header and navigation insertion point after WhatsApp UI changes.
+- Ensure the input remains above the surrounding interface and is not obscured.
+- Avoid adding phone-number storage unless explicitly required and documented.
+
+## Verification Status
+
+This document describes the current source behavior and metadata. It does not claim that every phone number, WhatsApp account state, or browser layout has been tested live.
+
+## Version History
+
+| Version | Notes |
+|---|---|
+| 2.2.0 | Current documented version with navigation button, phone input, basic number validation, chat URL navigation, and dynamic UI restoration. |
+
+## License and Attribution
+
+Developed by **Kemal Kalender (efem360)**. See the repository license and userscript metadata for distribution terms.
+
+## Project Links
+
+- [Userscript source](./efem360-WhatsApp-Message-Unsaved-Contacts.js)
+- [efem360 GitHub profile](https://github.com/efem360)
+- [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
+- [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Small Improvements. Better Experiences.**
+
+</div>
