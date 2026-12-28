@@ -336,11 +336,14 @@ The GitHub project is distributed as a small, single-script package.
 ```text
 Tampermonkey-Scripts/
 │
-└── Linkedin-Externa-Viewer/
+└── LinkedIn/
     │
-    ├── LinkedIn-External-Viewer.js
-    ├── README.md
-    └── LICENSE
+    └── LinkedIn-External-Viewer/
+        │
+        ├── LinkedIn-External-Viewer.js
+        ├── efem360.readme.md
+        ├── efem360.readme.tr.md
+        └── LICENSE
 ```
 
 The directory above represents the intended project organization. Additional repository-level files may exist outside this project directory.
