@@ -143,6 +143,8 @@ The project is more than just a Google search shortcut. It is a comprehensive br
 - Offer a multilingual user interface.
 - Keep the user experience as simple and functional as possible.
 
+<a id="installation"></a>
+
 ## 🚀 Installation
 
 ### Requirements
