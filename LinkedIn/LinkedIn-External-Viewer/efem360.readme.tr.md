@@ -266,3 +266,74 @@ Bu proje **GNU General Public License v3.0 only (GPL-3.0-only)** lisansı altın
 **efem360 · LinkedIn External Viewer**
 
 </div>
+
+## Ayrıntılı Teknik Uygulama Başvurusu
+
+### Çalıştırma Kapsamı ve Meta Veriler
+
+Kaynak sürümü `6.6.0` olarak tanımlıdır. Userscript HTTP ve HTTPS üzerindeki `linkedin.com` ile `www.linkedin.com` adreslerini eşleştirir ve `document-idle` aşamasında çalışır. `@grant none` kullanır; userscript yöneticisinden özel bir GM izni talep etmez.
+
+### Kimlik Doğrulama Duvarı ve Hedef Adres
+
+Kaynakta `/authwall` yolunu tanıyan bir desen ve `/login`, `/uas/login`, `/checkpoint` yollarını tanıyan ikinci bir desen bulunur. İlgili yönlendirme URL'sinde `sessionRedirect` parametresi varsa hedef adresi çıkarmayı dener. Parametre yoksa veya kullanılabilir bir URL içermiyorsa hedef kurtarma işlemi yapılamaz.
+
+Bu mekanizma LinkedIn erişim politikasını ortadan kaldırmaz. LinkedIn'in herkese açık profil erişimini kısıtlaması, oturum istemesi veya erişim süresini sınırlandırması durumunda userscript erişim garantisi vermez.
+
+### Gezinme API'leri
+
+Script seçili gezinme yollarını izlemek için `history.pushState()`, `history.replaceState()`, `location.assign()`, `location.replace()` ve desteklenebildiği tarayıcılarda `location.href` setter'ını sarmalar. Tarayıcıların Location nesnesi üzerindeki özellikleri değiştirmeye izin vermemesi mümkündür; bu nedenle bazı kancalar hata yakalama korumasıyla uygulanır.
+
+### Google Identity Services ve DOM Ekleme
+
+Script, belirli Google Identity Services script ve iframe adreslerini kontrol eder. Seçili DOM ekleme yöntemlerini izleyerek bu adreslere ait öğelerin eklenmesini önlemeye çalışır; sayfada önceden bulunan eşleşen öğeleri de temizler.
+
+Bu işlem Google Identity Services'in tamamını veya LinkedIn'in tüm kimlik doğrulama akışını engellediği anlamına gelmez. Yalnızca kaynakta belirtilen URL desenleri ve DOM öğeleri hedeflenir.
+
+### Ağ İstekleri
+
+Kaynak kodu Fetch, XMLHttpRequest ve `navigator.sendBeacon` davranışlarını seçili URL desenleri için sarmalar. Bazı eşleşen istekler için sentetik yanıt döndürülür; diğer Fetch ve XHR yanıtlarında kimlik doğrulama duvarına yönlendirme olup olmadığı kontrol edilir. Eşleşmeyen istekler normal tarayıcı akışına bırakılır.
+
+Sentetik yanıtlar, engellenen isteğin gerçek sunucu işlemini gerçekleştirdiği anlamına gelmez. LinkedIn'in arka plan davranışında beklenmeyen yan etkilere neden olabilir ve site güncellemelerinde yeniden doğrulanmalıdır.
+
+### Görsel Katman ve Profil Bilgisi
+
+Script seçili oturum açma pencerelerini, bulanıklaştırma sınıflarını, çağrı öğelerini ve Google oturum açma kontrollerini hedefler. Ayrıca belirli profil kartlarındaki arka plan görseli URL'sinden şirket veya okul tanımlayıcısı çıkarmayı ve tanınan değerleri okunabilir adlarla göstermeyi dener.
+
+Bu işlem LinkedIn'in sağladığı profil verisini genişletmez. Yalnızca sayfada zaten bulunan belirli görsel URL'lerinden ve DOM öğelerinden bilgi çıkarmaya çalışır. Tanınmayan bir tanımlayıcı için anlamlı ad üretilemeyebilir.
+
+### DOM Yaşam Döngüsü
+
+Başlangıç temizliği, sayfa yükleme olayları ve `MutationObserver` birlikte kullanılır. Gözlemci, dinamik olarak eklenen öğeler için ana temizleme rutinini zamanlar. Ek kontroller, SPA gezinmesi sırasında sayfanın URL'sini ve seçili öğelerin varlığını yeniden değerlendirir.
+
+LinkedIn'in DOM yapısı değişirse gözlemci çalışmaya devam etse bile seçiciler hedef öğeleri bulamayabilir. Bu nedenle gözlemci varlığı tek başına özelliklerin çalıştığını kanıtlamaz.
+
+### İzinler ve Veri İşleme
+
+| Kaynak özelliği | Durum |
+|---|---|
+| Userscript yöneticisi izni | `@grant none` |
+| Bildirilen `@connect` ana makineleri | Yok |
+| Fetch/XHR/sendBeacon sarmalama | Seçili URL desenleri için var |
+| Kalıcı userscript ayarı | Kaynak meta verisinde tanımlanmamış |
+| Profil verisi çıkarımı | Sayfada bulunan seçili DOM ve görsel URL'leriyle sınırlı |
+
+Scriptin özel bir proje sunucusuna profil bilgisi gönderdiği bir `@connect` izni tanımlı değildir. Bununla birlikte sayfanın kendi ağ isteklerini seçili durumlarda değiştirdiğinden, ağ davranışının tamamını etkisiz veya risksiz olarak nitelendirmek doğru değildir.
+
+### Manuel Regresyon Kontrol Listesi
+
+1. HTTP ve HTTPS LinkedIn adreslerinde eşleşme davranışını kontrol edin.
+2. Normal profil URL'sinin değiştirilmediğini doğrulayın.
+3. `/authwall` ve `sessionRedirect` içeren bir URL için hedef çıkarma davranışını kontrol edin.
+4. `pushState` ve `replaceState` üzerinden yapılan SPA gezinmesini test edin.
+5. Google Identity Services script ve iframe seçicilerini kontrol edin.
+6. Eşleşen Fetch, XHR ve beacon isteklerinin beklenen şekilde ele alındığını doğrulayın.
+7. Mevcut ve sonradan eklenen oturum açma/blur öğelerini kontrol edin.
+8. Profil kartlarındaki şirket ve okul adı çıkarımını test edin.
+9. Sayfa yenilemesi ve SPA gezinmesi sonrasında yinelenen öğe veya gözlemci oluşmadığını kontrol edin.
+10. LinkedIn erişim kısıtlamalarının userscript tarafından aşıldığı varsayımında bulunmayın.
+
+Bu liste bakım sırasında kullanılacak kontrol senaryolarıdır; LinkedIn'in her hesap, bölge veya erişim durumunda canlı test edildiği iddiası değildir.
+
+### Bakım İlkeleri
+
+LinkedIn DOM seçicileri, kimlik doğrulama URL'leri ve ağ uç noktaları değişebileceğinden, her güncellemede ilgili kaynak bölümlerini birlikte inceleyin. Bir ağ kancasını değiştirirken eşleşmeyen isteklerin özgün işleyicilere aktarılmasını koruyun. Sentetik yanıtların kapsamını genişletmeyin ve erişim kısıtlamalarının kaldırıldığı yönünde garanti vermeyin.
