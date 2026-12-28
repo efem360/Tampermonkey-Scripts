@@ -7,6 +7,7 @@
 [![Userscripts](https://img.shields.io/badge/Userscripts-Independent%20Projects-0F766E?style=for-the-badge)](#platform-directories)
 [![Platforms](https://img.shields.io/badge/Platforms-Multiple-2563EB?style=for-the-badge)](#platform-directories)
 [![License](https://img.shields.io/badge/License-GPL--3.0-7C3AED?style=for-the-badge)](./LICENSE)
+[![Türkçe](https://img.shields.io/badge/Language-Türkçe-E30A17?style=for-the-badge)](./README.TR.md)
 
 [![Browse YouTube](https://img.shields.io/badge/YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](./YouTube/)
 [![Browse Google](https://img.shields.io/badge/Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](./Google/)
