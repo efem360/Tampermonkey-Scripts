@@ -1,30 +1,158 @@
-# Hide YouTube Members-Only Videos
+<div align="center">
 
-**Script:** `efem360-YouTube-Hide-Members-Only-Videos.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube Hide Members-Only Videos
 
-## Problem addressed
+### Remove Members-Only Video Cards from Supported Feeds
 
-Members-only videos may continue to appear in home and recommendation cards even when the viewer cannot access them.
+**A userscript that hides YouTube video cards carrying a recognized "Members only" badge across supported desktop and mobile layouts.**
 
-## What it changes on the platform
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Version](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Hide-Members-Only-Videos.js)
+[![Type](https://img.shields.io/badge/Type-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
-Hides video cards carrying a Members only badge in desktop and mobile YouTube interfaces.
+**Developed by Kemal Kalender · efem360**
 
-## How it works
+</div>
 
-Checks badge text and aria-label values on video cards, hides matching cards and rescans new cards when the DOM changes.
+---
 
-## How to use
+## Overview
 
-Open the YouTube home page or recommendations. Recognized Members-only cards are hidden automatically.
+Members-only videos can appear in YouTube feeds, search results, playlists and recommendation areas even when the current viewer cannot access them.
 
-## Scope and limitations
+efem360 YouTube Hide Members-Only Videos scans supported video-card structures for a recognizable Members-only badge and hides the matching card.
 
-Detection depends on the badge text/label provided by YouTube. Content without a recognizable badge is not filtered.
+The script changes the visible page layout only. It does not grant channel membership, unlock restricted playback, or change the viewer's account permissions.
 
-## Installation and updates
+## Main Features
 
-Make sure a userscript manager such as Tampermonkey is installed and enabled. Open the adjacent `efem360-YouTube-Hide-Members-Only-Videos.js` file and add it to your userscript manager. Updates are retrieved from the update URL in the script metadata.
+- Detects recognized Members-only labels on supported video cards.
+- Hides matching cards in desktop YouTube layouts.
+- Hides matching cards in mobile YouTube layouts.
+- Supports multiple YouTube renderer structures.
+- Checks badge text and accessibility label values.
+- Processes content added after initial page load.
+- Uses a MutationObserver to follow dynamic page updates.
+- Runs early to reduce the time restricted cards remain visible.
 
-[Source file](./efem360-YouTube-Hide-Members-Only-Videos.js)
+## Detection Scope
+
+The source targets several video-card renderer types, including rich-item, video, grid, compact, playlist, reel and newer lockup-style structures, as well as mobile renderer variants.
+
+For each candidate card, the script checks the relevant badge area for recognized Members-only text or accessible label values.
+
+The exact renderer coverage depends on the current source selectors and the markup YouTube provides.
+
+## How It Works
+
+1. The userscript starts at `document-start`.
+2. It observes the YouTube page content container.
+3. It identifies supported video-card elements.
+4. It checks badge text and accessibility labels.
+5. When a Members-only badge is recognized, it hides the corresponding card.
+6. A MutationObserver processes cards inserted during scrolling, navigation and feed updates.
+
+The script does not need to retrieve membership data from an external service. It uses the badge information already rendered by YouTube.
+
+## Installation
+
+1. Install and enable a userscript manager.
+2. Open the source file below.
+3. Add it to the manager.
+4. Enable it on YouTube.
+5. Reload the home page or another supported video-card surface.
+
+[Install / open the userscript source](./efem360-YouTube-Hide-Members-Only-Videos.js)
+
+## Metadata and Runtime
+
+| Metadata | Value |
+|---|---|
+| Website matches | `https://www.youtube.com/*`, `https://m.youtube.com/*` |
+| Version | `1.0.0` |
+| Execution timing | `document-start` |
+| Grants | `none` |
+| External API | None |
+| Persistent storage | None |
+
+## Privacy and Data Handling
+
+- The script does not collect account information.
+- It does not contact a project-owned server.
+- It does not use an external membership lookup API.
+- It does not store a list of channels or videos.
+- It inspects labels already present in the YouTube page.
+- Its action is limited to hiding matching DOM elements.
+
+YouTube continues to control membership status, video access, and the information it sends to the browser.
+
+## Compatibility
+
+The script matches desktop and mobile YouTube web domains.
+
+It depends on YouTube's current renderer names, badge text, accessibility labels and page-container structure. A new card renderer or a changed badge label may not be recognized until the script is updated.
+
+## Limitations
+
+1. **Badge-dependent:** A card is hidden only when the script can recognize the Members-only label.
+2. **No membership bypass:** The script does not grant access to members-only videos.
+3. **No account changes:** It does not modify subscriptions, memberships or permissions.
+4. **Renderer coverage:** Newly introduced or unusual card types may not be covered.
+5. **Language variation:** Badge wording may differ by interface language or future YouTube changes.
+6. **Dynamic content:** Newly inserted cards must be observed and processed.
+7. **Visual filtering only:** Hiding a card does not remove the video from YouTube or change its availability.
+
+## Troubleshooting
+
+**Members-only cards remain visible**
+
+- Confirm that the userscript is enabled.
+- Reload the page.
+- Check whether the card visibly contains a Members-only badge.
+- Inspect whether YouTube changed the badge text or renderer structure.
+
+**A normal video is hidden**
+
+The script relies on recognized badge text and accessibility labels. Check the card's visible label and report the page type and relevant console details.
+
+**Filtering stops after scrolling**
+
+YouTube may have changed the dynamic renderer or page container. Verify that the MutationObserver still receives changes and that the new card type is covered.
+
+## Development and Maintenance
+
+When updating the script:
+
+- Keep the desktop and mobile renderer lists synchronized with the actual source.
+- Prefer explicit badge matching over broad text matching.
+- Verify that only the intended card is hidden.
+- Recheck localized badge text after YouTube interface changes.
+- Keep the distinction between hiding cards and bypassing membership access explicit.
+- Update this document when renderer coverage or matching rules change.
+
+## Verification Status
+
+This document describes the current source metadata and detection approach. It does not claim that every YouTube card renderer, language, or page type has been tested live.
+
+## Version History
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | Initial documented version with desktop/mobile card detection and dynamic Members-only filtering. |
+
+## License and Attribution
+
+Developed by **Kemal Kalender (efem360)**. Refer to the repository license and userscript metadata for distribution terms.
+
+## Project Links
+
+- [Userscript source](./efem360-YouTube-Hide-Members-Only-Videos.js)
+- [efem360 GitHub profile](https://github.com/efem360)
+- [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
+- [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Small Improvements. Better Experiences.**
+
+</div>
