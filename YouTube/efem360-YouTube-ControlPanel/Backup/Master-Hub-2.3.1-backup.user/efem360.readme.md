@@ -8,7 +8,7 @@
 
 [![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
 [![Version](https://img.shields.io/badge/Version-2.3.1-2563EB?style=for-the-badge)](./Master-Hub-2.3.1-backup.user.js)
-[![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../LICENSE)
+[![License](https://img.shields.io/badge/License-GPL--3.0-2563EB?style=for-the-badge)](../../../../LICENSE)
 
 **Developed by Kemal Kalender · efem360**
 
