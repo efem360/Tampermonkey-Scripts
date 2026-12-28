@@ -19,7 +19,7 @@ Whether Gmail is displayed in Turkish, English, German, French, or another suppo
 
 <br>
 
-[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Gmail-DateTime-Formatter) · [Release History](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Gmail-DateTime-Formatter)
+[⚡ Install with One Click](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [GitHub Repository](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Gmail-DateTime-Formatter) · [Release History](https://github.com/efem360/Tampermonkey-Scripts/tree/main/Gmail-DateTime-Formatter)
 
 <br>
 
@@ -116,7 +116,7 @@ https://www.tampermonkey.net/
 
 Open the following installation link:
 
-**[Install efem360 Gmail DateTime Formatter](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)**
+**[Install efem360 Gmail DateTime Formatter](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)**
 
 Tampermonkey will open the userscript installation screen.
 
@@ -300,7 +300,7 @@ The project uses a single userscript file for installation and updates.
 **Update URL:**
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
 ```
 
 When a new version is released, the existing userscript file is updated.
