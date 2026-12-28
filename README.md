@@ -87,7 +87,7 @@ The files in this repository are **userscripts**, not extensions tied to one man
 |---|---|---|
 | [Tampermonkey](https://www.tampermonkey.net/) | A userscript manager available for several major browsers. | Compatibility depends on the APIs used by each script. |
 | [Greasemonkey](https://www.greasespot.net/) | A userscript manager developed for Firefox. | Greasemonkey 4 changed API names and execution behavior. It uses APIs such as `GM.getValue()`, `GM.setValue()`, and `GM.xmlHttpRequest()` instead of legacy calls such as `GM_getValue`, `GM_setValue`, and `GM_xmlhttpRequest`. Scripts relying on older APIs may need adaptation. |
-| [Violentmonkey](https://violentmonkey.github.io/) | An open-source manager for Firefox, Chrome, and various browsers supporting WebExtensions. | Supports most Greasemonkey and Tampermonkey scripts. It provides legacy `GM_*` APIs and, in supported versions, Greasemonkey 4-compatible `GM.*` APIs. Not every API or injection behavior is identical. |
+| [Violentmonkey](https://violentmonkey.github.io/) | An open-source manager for Firefox, Chrome, and other browsers supporting WebExtensions. | Provides compatibility with commonly used userscript APIs. Exact API availability and execution behavior depend on the manager version and the individual script. |
 
 ### Installation
 
