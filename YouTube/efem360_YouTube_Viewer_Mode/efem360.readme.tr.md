@@ -1,30 +1,165 @@
-# YouTube İzleyici Modu
+<div align="center">
 
-**Betik:** `efem360-YouTube-Viewer-Mode.js`  
-**Platform:** YouTube
+# ✦ efem360 YouTube İzleyici Modu
 
-## Hangi sorunu çözer?
+### İzleyici Arayüzündeki İçerik Üretici Girişlerini Gizleme
 
-İzleyici arayüzünde Studio, yükleme ve içerik oluşturma bağlantıları görünmeye devam edebilir.
+**Seçili YouTube Studio, Yükle ve Oluştur girişlerini gizleyen ve bu üretici rotalarına doğrudan geçişleri YouTube ana sayfasına yönlendiren userscript.**
 
-## Platformda tam olarak neyi değiştirir?
+[![Platform](https://img.shields.io/badge/Platform-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Viewer-Mode.js)
+[![Tür](https://img.shields.io/badge/Tür-Userscript-00485B?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts)
 
-Studio, yükleme ve oluşturma bağlantılarını/arayüz öğelerini gizler. `/studio`, `/upload` veya `/create` yollarına gidilirse YouTube ana sayfasına yönlendirir.
+**Geliştiren Kemal Kalender · efem360**
 
-## Nasıl çalışır?
+</div>
 
-Bağlantı adreslerini, aria-label/title ve görünen metinleri tarar; eşleşen öğelere gizleme sınıfı ekler. MutationObserver sonradan eklenen öğeleri de tarar.
+---
 
-## Nasıl kullanılır?
+## Genel Bakış
 
-YouTube'u açın; üretici araçları girişleri otomatik gizlenir. Doğrudan Studio/yükleme/oluşturma yoluna gidildiğinde ana sayfaya dönülür.
+YouTube arayüzünde Studio, Yükle ve Oluştur gibi içerik üreticisine yönelik girişler bulunabilir. Yalnızca içerik izlemek ve gezinmek isteyen kullanıcılar bu kontrolleri gizlemeyi tercih edebilir.
 
-## Kapsam ve sınırlamalar
+efem360 YouTube İzleyici Modu, seçili içerik üretici bağlantılarını gizler ve `/studio`, `/upload` ve `/create` rotalarına doğrudan geçişleri YouTube ana sayfasına yönlendirir.
 
-Metin eşleştirmesi `create`, `oluştur`, `upload` ve `video yükle` ifadelerine dayanır; benzer metinli başka öğeler de gizlenebilir. Yalnızca www.youtube.com kapsamındadır.
+Bu işlem tarayıcıda uygulanan bir arayüz kısıtlamasıdır. Hesabın içerik üretici izinlerini kaldırmaz veya YouTube'daki kullanıcı rolünü değiştirmez.
 
-## Kurulum ve güncelleme
+## Temel Özellikler
 
-Tampermonkey gibi bir userscript yöneticisinin kurulu ve etkin olduğundan emin olun. Yanındaki `efem360-YouTube-Viewer-Mode.js` dosyasını userscript yöneticisine ekleyin. Güncellemeler betiğin metadata başlığındaki güncelleme adresinden alınır.
+- Hedefi `/studio`, `/upload` veya `/create` ile başlayan bağlantıları gizler.
+- İçerik üretici etiketleri için seçili aria-label, title ve görünür metin değerlerini kontrol eder.
+- Eşleşen öğeleri gizlemek için CSS sınıfı kullanır.
+- İlk sayfayı tarar.
+- MutationObserver ile sonradan eklenen öğeleri izler.
+- Desteklenen içerik üretici rotalarına doğrudan girişleri `/` adresine yönlendirir.
+- Harici API veya kalıcı depolama gerektirmez.
 
-[Kaynak dosyası](./efem360-YouTube-Viewer-Mode.js)
+## Gizlenen Arayüz Öğeleri
+
+Kaynak kodu bağlantıları ve seçili öğeleri şu ifadeler açısından kontrol eder:
+
+- Studio rotaları.
+- Yükleme rotaları.
+- Oluşturma rotaları.
+- `create`, `oluştur`, `upload` veya `video yükle` ifadelerini içeren etiketler.
+
+Metin eşleştirmesi geniş kapsamlıdır; bu ifadeleri içeren ilgisiz öğeler de gizlenebilir.
+
+## Doğrudan Rota İşleme
+
+Geçerli pathname şu rota bölümlerinden biriyle başlıyorsa:
+
+- `/studio`
+- `/upload`
+- `/create`
+
+script mevcut konumu YouTube ana sayfasıyla değiştirir.
+
+Bu yönlendirme tarayıcıda gerçekleşir. YouTube'un Studio veya yükleme işlevlerini silmez.
+
+## Çalışma Şekli
+
+1. Userscript document-idle aşamasından sonra başlar.
+2. Script tarafından işaretlenen öğeleri gizleyen CSS sınıfını ekler.
+3. Geçerli sayfayı eşleşen bağlantı ve etiketler için tarar.
+4. Eşleşen öğelere gizleme sınıfı uygular.
+5. MutationObserver sonradan eklenen öğeleri tarar.
+6. Geçerli yol desteklenen içerik üretici rotalarından biriyse ana sayfaya yönlendirir.
+
+## Kurulum
+
+1. Bir userscript yöneticisi kurup etkinleştirin.
+2. Aşağıdaki kaynak dosyasını açın.
+3. Userscript'i yöneticinize ekleyin.
+4. YouTube üzerinde etkinleştirin.
+5. YouTube'u yenileyin.
+
+[Userscript kaynak kodunu aç / kur](./efem360-YouTube-Viewer-Mode.js)
+
+## Meta Veriler ve Çalışma Ortamı
+
+| Meta veri | Değer |
+|---|---|
+| Site eşleşmesi | `https://www.youtube.com/*` |
+| Sürüm | `1.0.0` |
+| Çalıştırma zamanı | `document-idle` |
+| İzinler | `none` |
+| Harici API | Yok |
+| Kalıcı depolama | Yok |
+
+## Gizlilik ve Veri İşleme
+
+- Hesap bilgisi toplanmaz.
+- Harici servisle iletişim kurulmaz.
+- Ağ isteği başlatılmaz.
+- Kullanıcı tercihi saklanmaz.
+- Script bağlantı hedeflerini ve seçili sayfa etiketlerini okuyarak eşleşen öğeleri gizler.
+
+## Uyumluluk
+
+Userscript `www.youtube.com` alan adını hedefler.
+
+YouTube'un mevcut bağlantı rotalarına, aria-label/title niteliklerine ve görünür metinlerine bağlıdır. İçerik üretici arayüzü ifadeleri veya gezinme yapısını değiştirebilir.
+
+## Sınırlamalar
+
+1. **Metin eşleştirmesi:** Geniş anahtar kelime eşleştirmesi, yapılandırılmış ifadeleri içeren ilgisiz öğeleri de gizleyebilir.
+2. **Rota kapsamı:** Yalnızca listelenen içerik üretici rotaları yönlendirilir.
+3. **DOM bağımlılığı:** YouTube bağlantı yapılarını veya etiketleri değiştirebilir.
+4. **Yalnızca tarayıcı tarafı:** Script hesap izinlerini veya sunucu tarafı erişimi değiştirmez.
+5. **Ayar paneli yoktur:** Mevcut sürüm izin listesi veya kontrol bazlı yapılandırma sunmaz.
+6. **Kalıcı tercih yoktur:** Kullanıcı ayarı saklanmaz.
+
+## Sorun Giderme
+
+**İçerik üretici bağlantıları görünmeye devam ediyor**
+
+- Userscript'in etkin olduğunu doğrulayın.
+- YouTube'u yenileyin.
+- Bağlantı hedefini, aria-label, title ve görünür metni kontrol edin.
+- YouTube'un içerik üretici gezinme öğelerini değiştirip değiştirmediğini inceleyin.
+
+**İlgisiz bir öğe gizleniyor**
+
+Script seçili içerik üretici ifadeleri için geniş metin eşleştirmesi kullanır. Öğenin etiketini ve kaynak eşleştirme kuralını inceleyin.
+
+**Studio rotasına doğrudan geçiş yönlendirilmiyor**
+
+Geçerli pathname'in desteklenen rota bölümlerinden biriyle başladığını ve sayfanın `www.youtube.com` üzerinde olduğunu doğrulayın.
+
+## Geliştirme ve Bakım
+
+Scripti güncellerken:
+
+- Rota izin/engelleme mantığını açık tutun.
+- İlgisiz arayüz öğelerini gizlememek için geniş metin eşleştirmesini gözden geçirin.
+- YouTube arayüz güncellemelerinden sonra içerik üretici bağlantı seçicilerini yeniden kontrol edin.
+- Yönlendirmeyi amaçlanan rota önekleriyle sınırlı tutun.
+- Rota kapsamı veya eşleştirme anahtar kelimeleri değişirse bu belgeyi güncelleyin.
+
+## Doğrulama Durumu
+
+Bu belge mevcut kaynak meta verilerini ve davranışı açıklar. Her YouTube hesabında, dilinde veya gezinme durumunda canlı test yapıldığı iddiasında bulunmaz.
+
+## Sürüm Geçmişi
+
+| Sürüm | Açıklama |
+|---|---|
+| 1.0.0 | İlk belgelenmiş izleyici modu filtreleme ve içerik üretici rotası yönlendirmesi. |
+
+## Lisans ve Atıf
+
+**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
+
+## Proje Bağlantıları
+
+- [Userscript kaynak kodu](./efem360-YouTube-Viewer-Mode.js)
+- [efem360 GitHub profili](https://github.com/efem360)
+- [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
+- [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
+
+<div align="center">
+
+**efem360 · Küçük İyileştirmeler. Daha İyi Deneyimler.**
+
+</div>
