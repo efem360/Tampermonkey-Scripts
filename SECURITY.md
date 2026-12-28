@@ -2,7 +2,7 @@
 
 ## Scope
 
-This repository contains multiple independent userscripts. A security report should identify the affected script or project, its version, and the relevant file path whenever possible.
+This repository contains multiple independent userscripts intended for different websites and online services. They may be used with different userscript managers, depending on each script's API and compatibility requirements. A security report should identify the affected script or project, its version, and the relevant file path whenever possible.
 
 Security issues may include, but are not limited to:
 
