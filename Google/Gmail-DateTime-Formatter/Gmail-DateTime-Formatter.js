@@ -1,8 +1,9 @@
 // ==UserScript==
 // @name         efem360 Gmail DateTime Formatter
 // @namespace    https://github.com/efem360
-// @version      2.5.0
+// @version      2.5.1
 // @description  Gmail tarih ve saatlerini otomatik olarak DD.MM.YY HH:MM formatında görüntüler. Çok dilli ay tanıma ve dinamik içerik desteği sunar.
+// @description:en  Formats recognized Gmail timestamps locally as DD.MM.YY HH:MM without changing stored message dates.
 // @author       Kemal Kalender
 // @copyright    2026, Kemal Kalender (efem360)
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Gmail-DateTime-Formatter
@@ -142,10 +143,13 @@
         const original = fullDate.trim();
         const value = normalizeDigits(original);
 
-        // Saat bilgisini bul.
-        const timeMatch = value.match(
-            /(\d{1,2})[:.](\d{2})(?::\d{2})?\s*(a\.?m\.?|p\.?m\.?|上午|下午|午前|午後|오전|오후|م|ص|مساءً|صباحاً)?/i
-        );
+        // Nokta ayraçlı tarihte gün/ay bölümünü saat sanma.
+        const numericDates = [...value.matchAll(/(?:^|\D)(\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}日?|\d{1,2}[-/.]\d{1,2}[-/.]\d{4})(?=\D|$)/g)];
+        const timeMatch = [...value.matchAll(/(\d{1,2})[:.](\d{2})(?::\d{2})?\s*(a\.?m\.?|p\.?m\.?|上午|下午|午前|午後|오전|오후|م|ص|مساءً|صباحاً)?/gi)]
+            .find(match => !numericDates.some(date =>
+                match.index < date.index + date[0].length &&
+                match.index + match[0].length > date.index + date[0].length - date[1].length
+            ));
 
         if (!timeMatch) return null;
 
@@ -261,7 +265,12 @@
             }
         }
 
+        // Geçersiz takvim tarihlerini dönüştürme.
         if (!day || day < 1 || day > 31) return null;
+        const check = new Date(Date.UTC(year, Number(month) - 1, day));
+        if (check.getUTCFullYear() !== year ||
+            check.getUTCMonth() !== Number(month) - 1 ||
+            check.getUTCDate() !== day) return null;
 
         return (
             String(day).padStart(2, '0') + '.' +
@@ -312,7 +321,18 @@
     const observer = new MutationObserver(mutations => {
         for (const mutation of mutations) {
             if (mutation.type === 'childList') {
+                // Native rendering can replace only the timestamp text or inner span.
+                const parent = mutation.target instanceof Element
+                    ? mutation.target
+                    : mutation.target.parentElement;
+                const owner = parent?.closest('span[title][aria-label]');
+                if (owner) fixDate(owner);
                 mutation.addedNodes.forEach(scanElement);
+            }
+
+            if (mutation.type === 'characterData') {
+                const owner = mutation.target.parentElement?.closest('span[title][aria-label]');
+                if (owner) fixDate(owner);
             }
 
             if (
@@ -326,6 +346,7 @@
 
     observer.observe(document.body, {
         childList: true,
+        characterData: true,
         subtree: true,
         attributes: true,
         attributeFilter: ['title', 'aria-label']

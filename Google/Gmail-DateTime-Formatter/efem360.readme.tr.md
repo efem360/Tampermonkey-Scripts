@@ -6,7 +6,7 @@
 
 [![Platform: Google](https://img.shields.io/badge/Platform-Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 2.5.0](https://img.shields.io/badge/Version-2.5.0-2563EB?style=for-the-badge)](./Gmail-DateTime-Formatter.js)
+[![Sürüm 2.5.1](https://img.shields.io/badge/Version-2.5.1-2563EB?style=for-the-badge)](./Gmail-DateTime-Formatter.js)
 [![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
 [Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
@@ -226,7 +226,7 @@ Bu betik ayrı GM izni istemiyor. Yöneticinin URL eşleşmelerini ve başlatma 
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
 2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js). Bu bağlantı doğrudan ham dosyayı açar.
-3. Yönetici kurulum ekranını gösterirse adı, `2.5.0` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+3. Yönetici kurulum ekranını gösterirse adı, `2.5.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
 GitHub’da önce incelemek için [kaynak dosyasına](./Gmail-DateTime-Formatter.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
@@ -291,7 +291,7 @@ Kullanıcı betiğinin başlığındaki sürüm numarası da buna uygun şekilde
 Örnek:
 
 ```javascript
-// @version      2.4.0
+// @version      2.5.1
 ```
 
 Tampermonkey, kullanıcı betiği güncelleme bilgilerini kullanarak daha yeni sürümleri kontrol edebilir.
@@ -352,6 +352,7 @@ Betik aşağıdaki değişiklikleri izler:
 ```javascript
 observer.observe(document.body, {
     childList: true,
+    characterData: true,
     subtree: true,
     attributes: true,
     attributeFilter: ['title', 'aria-label']
@@ -412,7 +413,7 @@ Mevcut kaynak `span[title][aria-label]` seçicisiyle eşleşen öğeleri hedefle
 
 | Meta veri | Kaynaktaki güncel değer |
 |---|---|
-| Sürüm | `2.5.0` |
+| Sürüm | `2.5.1` |
 | Eşleşme | `https://mail.google.com/mail/*` |
 | Hariç tutulan yollar | `*/blank`, `*/help` |
 | Çalıştırma aşaması | `document-idle` |
@@ -541,6 +542,8 @@ Betik, Gmail'de kayıtlı mesaj tarihlerini veya zaman damgalarını değiştirm
 
 ## ✅ 10. Doğrulama senaryoları
 
+2.5.1 adayında 30 kontrollü Node testi geçti; 2.5.0 tabanında yedi başarısızlık üretildi; bağımsız incelemede görülen beş saat-önce tarih biçimi için de geri dönüş testi eklendi. Testler asıl scripti sentetik elemanlar ve mutasyon kayıtlarıyla yürütür; Gmail hesabına veya gerçek userscript yöneticisine erişmez. Gerçek yönetici doğrulaması ve Greasy Fork yayını onayı bekliyor. [Greasy Fork doğrulama notları](./GREASY-FORK.md).
+
 | Senaryo | Elle kontrol |
 |---|---|
 | İlk kullanım | Gmail’de yeni ve eski tarihleri karşılaştır, sonra etiket değiştir. Tanınan zaman bilgileri liste yenilendikten sonra da ayarlanan biçimde görünür. |
@@ -562,6 +565,8 @@ Bu tablo manuel kontrol adımlarını gösterir. Bu belgenin yeniden düzenlenme
 
 | Sürüm | Değişiklikler |
 |---|---|
+| 2.5.1 | Noktalı tarih/saat ayrımı, geçersiz Gregoryen tarihlerin reddi, yerel yalnız metin yeniden çiziminde biçimin korunması |
+| 2.5.0 | Önceki yayımlanmış kaynak sürümü |
 | 2.4.0 | Çok dilli ay tanıma ve standart tarih biçimlendirme |
 | 2.3.0 | MutationObserver entegrasyonu ve sürekli taramanın kaldırılması |
 | 2.2.0 | İlk tarih ve saat biçimlendirme uygulaması |
