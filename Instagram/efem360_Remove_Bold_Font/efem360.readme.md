@@ -6,7 +6,7 @@
 
 [![Platform: Instagram](https://img.shields.io/badge/Platform-Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-Instagram-Remove-Bold-Font.js)
+[![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](./efem360-Instagram-Remove-Bold-Font.js)
 [![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
 [Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
@@ -84,7 +84,7 @@ With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager suppor
 
 1. Enable a userscript manager that supports the grants in the script header.
 2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js). This link opens the raw file directly.
-3. If your manager opens an installer, review the script name, version `1.0.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+3. If your manager opens an installer, review the script name, version `1.0.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
 To browse the code on GitHub first, open the [source file](./efem360-Instagram-Remove-Bold-Font.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
@@ -159,7 +159,7 @@ The script does not need a MutationObserver because the CSS selectors apply auto
 | Metadata | Value |
 |---|---|
 | Website matches | `https://www.instagram.com/*`, `https://instagram.com/*` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Execution timing | `document-start` |
 | Declared grant | `GM_addStyle` |
 | Frame behavior | `@noframes` |
@@ -190,7 +190,9 @@ This table describes the outer header read by the userscript manager during inst
 | Field | Source value |
 |---|---|
 | Script name | `efem360 Instagram Kalın Yazı Kaldırma` |
-| Version | `1.0.0` |
+| English name | `efem360 Instagram Remove Bold Font` |
+| License | `GPL-3.0` |
+| Version | `1.0.1` |
 | Matched URLs | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
 | Excluded URLs | Not declared |
 | Execution stage | `document-start` |
@@ -345,10 +347,15 @@ This document reflects the current CSS and metadata. It does not claim a live te
 
 <a id="chapter-maintenance-1"></a>
 
+### Greasy Fork preparation
+
+[Stable release and verification plan](GREASY-FORK.md). Four offline automated regression tests passed for this source candidate; the first 1.0.1 pilot is approved on controlled evidence only; actual userscript-manager verification and store publication are not yet complete.
+
 ### Version History
 
 | Version | Notes |
 |---|---|
+| 1.0.1 | Greasy Fork candidate: GPL-3.0 and English metadata; CSS behaviour unchanged. Controlled tests passed; limited pilot approved, real user-script manager installation and Greasy Fork publication pending. |
 | 1.0.0 | Initial documented version that normalizes targeted text to font weight 400. |
 
 

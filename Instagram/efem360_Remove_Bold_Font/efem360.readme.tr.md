@@ -6,7 +6,7 @@
 
 [![Platform: Instagram](https://img.shields.io/badge/Platform-Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-Instagram-Remove-Bold-Font.js)
+[![Sürüm 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](./efem360-Instagram-Remove-Bold-Font.js)
 [![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
 [Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
@@ -83,7 +83,7 @@ Tampermonkey, Violentmonkey veya Greasemonkey kullanıyorsan yöneticinin başl�
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
 2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js). Bu bağlantı doğrudan ham dosyayı açar.
-3. Yönetici kurulum ekranını gösterirse adı, `1.0.0` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+3. Yönetici kurulum ekranını gösterirse adı, `1.0.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
 GitHub’da önce incelemek için [kaynak dosyasına](./efem360-Instagram-Remove-Bold-Font.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
@@ -156,7 +156,7 @@ CSS seçicileri yeni eklenen eşleşen öğelere de otomatik uygulandığından 
 | Meta veri | Değer |
 |---|---|
 | Site eşleşmeleri | `https://www.instagram.com/*`, `https://instagram.com/*` |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Çalıştırma zamanı | `document-start` |
 | Tanımlı izin | `GM_addStyle` |
 | Çerçeve davranışı | `@noframes` |
@@ -175,7 +175,9 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 Instagram Kalın Yazı Kaldırma` |
-| Sürüm | `1.0.0` |
+| İngilizce adı | `efem360 Instagram Remove Bold Font` |
+| Lisans | `GPL-3.0` |
+| Sürüm | `1.0.1` |
 | Eşleşen adresler | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
 | Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
@@ -342,10 +344,15 @@ Scripti güncellerken:
 
 <a id="chapter-maintenance-2"></a>
 
+### Greasy Fork hazırlığı
+
+[Kararlı yayın ve sınama planı](GREASY-FORK.md). Bu kaynak adayı için dört ağsız otomatik regresyon geçti; ilk 1.0.1 pilotu kontrollü kanıtla onaylandı; gerçek bir userscript yöneticisiyle işlev doğrulaması ve mağaza yayını henüz tamamlanmadı.
+
 ### Sürüm Geçmişi
 
 | Sürüm | Açıklama |
 |---|---|
+| 1.0.1 | Greasy Fork adayı: GPL-3.0 ve İngilizce meta veriler; CSS davranışı değişmedi. Kontrollü testler geçti; sınırlı pilot onaylandı, gerçek userscript yöneticisi kurulumu ve Greasy Fork yayını bekliyor. |
 | 1.0.0 | Hedeflenen metinleri 400 yazı kalınlığına getiren ilk belgelenmiş sürüm. |
 
 
