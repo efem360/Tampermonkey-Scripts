@@ -1,8 +1,10 @@
 // ==UserScript==
 // @name         efem360 Instagram Kalın Yazı Kaldırma
+// @name:en      efem360 Instagram Remove Bold Font
 // @namespace    https://github.com/efem360
-// @version      1.0.0
+// @version      1.0.1
 // @description  Instagram arayüzündeki kalın yazı ağırlıklarını normal yazı ağırlığına dönüştürür.
+// @description:en Sets targeted bold text in the Instagram interface to normal font weight.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Remove_Bold_Font
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
@@ -11,6 +13,7 @@
 // @match        https://www.instagram.com/*
 // @match        https://instagram.com/*
 // @icon         https://www.instagram.com/favicon.ico
+// @license      GPL-3.0
 // @grant        GM_addStyle
 // @run-at       document-start
 // @noframes
