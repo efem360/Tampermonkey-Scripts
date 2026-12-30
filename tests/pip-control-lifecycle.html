@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PiP local synthetic test</title></head><body>
+<video id="video"></video><button class="ytp-pip-button">PiP</button><button id="unrelated">Unrelated</button><pre id="result">RUNNING</pre>
+<script src="../YouTube/efem360_YouTube_Picture_in_Picture_Control/efem360-YouTube-Picture-in-Picture-Control.js"></script><script>
+(async()=>{
+const results=[];
+const check=(name,fn)=>{ try { let ok=!!fn(); results.push({name,ok}); } catch(e){results.push({name,ok:false,error:String(e)})} };
+const settle=()=>new Promise(r=>setTimeout(r,30));
+const video=document.querySelector("video"),button=document.querySelector(".ytp-pip-button");
+const isDisabled=v=>v.hasAttribute("disablepictureinpicture")&&v.disablePictureInPicture===true;
+const styles=()=>[...document.querySelectorAll("style")].filter(s=>s.textContent.includes(".ytp-pip-button{display:none!important}"));
+const hidden=()=>getComputedStyle(button).display==="none";
+await settle();
+check("initial video + PiP button",()=>isDisabled(video)&&hidden()&&styles().length===1);
+const direct=document.createElement("video"),nested=document.createElement("div");nested.append(document.createElement("video"));document.body.append(direct,nested);await settle();
+check("new direct and nested videos",()=>isDisabled(direct)&&isDisabled(nested.querySelector("video")));
+video.removeAttribute("disablepictureinpicture");video.disablePictureInPicture=false;await settle();
+check("native attribute hydration removal",()=>isDisabled(video));
+let old=document.head, fresh=document.createElement("head");fresh.append(document.createElement("title"));document.documentElement.replaceChild(fresh,old);await settle();
+check("same document replacement head, native button remains hidden",()=>hidden()&&styles().length===1);
+let current=styles()[0];if(current)current.remove();await settle();
+check("styles removed by hydration restored, single owned",()=>hidden()&&styles().length===1);
+let clone=document.head.cloneNode(true);document.documentElement.replaceChild(clone,document.head);await settle();
+check("copied head style restored once, no duplicates",()=>hidden()&&styles().length===1);
+document.body.append(document.createElement("div"));await settle();
+check("unrelated native DOM remains visible, no style duplicates",()=>getComputedStyle(document.getElementById("unrelated")).display!=="none"&&styles().length===1);
+document.querySelector("#result").textContent=JSON.stringify({results,pass:results.filter(x=>x.ok).length,total:results.length,userAgent:navigator.userAgent,actualNativePiPProperty:"disablePictureInPicture" in HTMLVideoElement.prototype});
+document.documentElement.dataset.done="true";
+})().catch(e=>{document.querySelector("#result").textContent=JSON.stringify({fatal:String(e)});document.documentElement.dataset.done="true";});
+</script></body></html>
