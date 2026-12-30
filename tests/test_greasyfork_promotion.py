@@ -69,11 +69,25 @@ class PromotionTests(unittest.TestCase):
         source = self.commit("release candidate");self.git("tag", TAG)
         return source
 
-    def run_plan(self, source=None, apply=False, tag=TAG):
+    def run_plan(self, source=None, apply=False, tag=TAG, context=None):
         source = source or self.release()
         cmd = ["python3", str(SCRIPT), "--source", source, "--stable", self.stable, "--tag", tag]
         if apply: cmd += ["--apply"]
-        return subprocess.run(cmd, cwd=self.root, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        env = None
+        if context is not None:
+            cmd += ["--verify-release-context"]
+            env = os.environ.copy();env.update(context)
+        return subprocess.run(cmd, cwd=self.root, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+
+    def context(self, source):
+        event = self.root / "release-event.json"
+        event.write_text(json.dumps({"action": "published", "release": {
+            "tag_name": TAG, "draft": False, "prerelease": False}}))
+        return {"GITHUB_EVENT_PATH": str(event), "GITHUB_REPOSITORY": "efem360/Tampermonkey-Scripts",
+                "GITHUB_EVENT_NAME": "release", "GITHUB_RUN_ATTEMPT": "1",
+                "GITHUB_REF_TYPE": "tag", "GITHUB_REF_PROTECTED": "true", "GITHUB_REF": "refs/tags/" + TAG,
+                "PROMOTION_ENABLED": "true", "APPROVED_RELEASE_TAG": TAG, "APPROVED_RELEASE_SHA": source}
+
 
     def rejected(self, message):
         result = self.run_plan()
@@ -186,6 +200,78 @@ class PromotionTests(unittest.TestCase):
         data=self.new.replace(b"// ==/UserScript==",b"// @updateURL https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/pilot/pilot.js\n// ==/UserScript==")
         self.write(PILOT,data);self.entry["sha256"]=sha(data)
         self.rejected("Explicit update/download URL must target")
+
+    def test_literal_incoming_directory_case_insensitive(self):
+        for path in ("YouTube/ControlPanel/incoming/file.js", "YouTube/Incoming/file.js"):
+            with self.subTest(path=path):
+                # This is deliberately listed in the registry, not merely unknown.
+                self.registry["scripts"] = [{"path": path, "greasyForkId": None,
+                                             "initialVersion": None, "initialSha256": None}]
+                self.entry["path"] = path
+                self.write(path, self.new)
+                source = self.release()
+                result = self.run_plan(source)
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                self.assertIn("Invalid or duplicate allowlist path", result.stderr)
+                self.git("tag", "-d", TAG)
+
+    def test_outside_script_category_rejected_even_if_allowlisted(self):
+        self.registry["scripts"][0]["path"] = "tests/fixture.js"
+        self.entry["path"] = "tests/fixture.js"
+        self.rejected("Invalid or duplicate allowlist path")
+
+    def test_duplicate_non_null_listing_id_rejected_even_if_unused(self):
+        self.registry["scripts"].append({"path": OTHER, "greasyForkId": 613713,
+                                         "initialVersion": "1.0.0",
+                                         "initialSha256": sha(userjs("1.0.0"))})
+        self.rejected("Duplicate Greasy Fork listing ID")
+
+    def test_first_attempt_exact_approved_release_context(self):
+        source = self.release()
+        result = self.run_plan(source, context=self.context(source))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIsNone(json.loads(result.stdout)["commit"])
+
+    def test_rerun_never_eligible_despite_enabled_and_exact_approval(self):
+        source = self.release()
+        context = self.context(source);context["GITHUB_RUN_ATTEMPT"] = "2"
+        result = self.run_plan(source, apply=True, context=context)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("Only the original published release attempt", result.stderr)
+
+    def test_wrong_or_missing_approval_and_scope(self):
+        source = self.release()
+        context = self.context(source)
+        for key, val, reason in (
+            ("APPROVED_RELEASE_TAG", "greasyfork-v9.0.0", "Exact release tag and commit not approved"),
+            ("APPROVED_RELEASE_SHA", "0" * 40, "Exact release tag and commit not approved"),
+            ("APPROVED_RELEASE_TAG", "", "Exact release tag and commit not approved"),
+            ("PROMOTION_ENABLED", "false", "Exact release tag and commit not approved"),
+            ("GITHUB_REPOSITORY", "other/Tampermonkey-Scripts", "Unexpected repository"),
+            ("GITHUB_REF_PROTECTED", "false", "Expected exact protected tag ref"),
+            ("GITHUB_REF_TYPE", "branch", "Expected exact protected tag ref"),
+            ("GITHUB_REF", "refs/tags/greasyfork-v9.0.0", "Expected exact protected tag ref"),
+            ("GITHUB_EVENT_NAME", "workflow_dispatch", "Only the original published release attempt"),
+        ):
+            with self.subTest(key=key, val=val):
+                result = self.run_plan(source, context=dict(context, **{key: val}))
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                self.assertIn(reason, result.stderr)
+
+    def test_release_event_must_be_published_non_prerelease_and_match_tag(self):
+        source = self.release()
+        context = self.context(source)
+        event_path = Path(context["GITHUB_EVENT_PATH"])
+        for action, draft, pre, tag in (
+            ("edited", False, False, TAG), ("published", True, False, TAG),
+            ("published", False, True, TAG), ("published", False, False, "greasyfork-v9.0.0")
+        ):
+            with self.subTest(action=action, draft=draft, pre=pre, tag=tag):
+                event_path.write_text(json.dumps({"action": action, "release": {
+                    "tag_name": tag, "draft": draft, "prerelease": pre}}))
+                result = self.run_plan(source, context=context)
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                self.assertIn("Not the approved published stable release", result.stderr)
 
     def test_no_empty_plan(self):
         self.plan["scripts"]=[]

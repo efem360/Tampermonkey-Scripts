@@ -12,7 +12,7 @@ import os
 import re
 import subprocess
 import tempfile
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
 REGISTRY = ".github/greasyfork/registry.json"
 PLAN = ".github/greasyfork/promotion.json"
@@ -101,9 +101,32 @@ def script_metadata(raw):
     return values
 
 def safe_path(path):
-    return isinstance(path, str) and SAFE_PATH.fullmatch(path) and all(
-        x not in (".", "..", "") for x in PurePosixPath(path).parts
-    ) and not any(x.lower() in ("archive", "archives", "backup", "backups", "dist", "vendor") for x in PurePosixPath(path).parts)
+    if not isinstance(path, str) or not SAFE_PATH.fullmatch(path):
+        return False
+    parts = PurePosixPath(path).parts
+    return parts[0] in ("Google", "Instagram", "LinkedIn", "WhatsApp", "YouTube") and all(
+        x not in (".", "..", "") for x in parts
+    ) and not any(x.lower() in ("archive", "archives", "backup", "backups", "dist", "vendor", "incoming") for x in parts[:-1])
+
+def verify_release_context(source, tag, env):
+    """Independently fail closed for the real workflow, including a manual rerun."""
+    need(env.get("GITHUB_REPOSITORY") == "efem360/Tampermonkey-Scripts", "Unexpected repository")
+    need(env.get("GITHUB_EVENT_NAME") == "release" and env.get("GITHUB_RUN_ATTEMPT") == "1",
+         "Only the original published release attempt is eligible")
+    need(env.get("GITHUB_REF_TYPE") == "tag" and env.get("GITHUB_REF_PROTECTED") == "true"
+         and env.get("GITHUB_REF") == "refs/tags/" + tag, "Expected exact protected tag ref")
+    need(env.get("PROMOTION_ENABLED") == "true" and env.get("APPROVED_RELEASE_TAG") == tag
+         and env.get("APPROVED_RELEASE_SHA") == source, "Exact release tag and commit not approved")
+    try:
+        event = json.loads(Path(env["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"),
+                           object_pairs_hook=unique_pairs)
+        release = event["release"]
+    except (KeyError, OSError, UnicodeError, json.JSONDecodeError, TypeError) as exc:
+        raise Rejected("Missing or invalid release event") from exc
+    need(isinstance(release, dict) and event.get("action") == "published"
+         and release.get("draft") is False and release.get("prerelease") is False
+         and release.get("tag_name") == tag, "Not the approved published stable release")
+
 
 def verify_proof(source, path, entry, version, sha):
     proof_path, proof_hash = entry.get("evidencePath"), entry.get("evidenceSha256")
@@ -133,12 +156,16 @@ def prepare(source, stable, tag):
     scripts, entries = registry.get("scripts"), plan.get("scripts")
     need(isinstance(scripts, list) and isinstance(entries, list) and entries, "Empty or invalid promotion plan")
     allowed = {}
+    listing_ids = set()
     for row in scripts:
         need(isinstance(row, dict), "Invalid registry entry")
         path = row.get("path")
         need(safe_path(path) and path not in allowed, "Invalid or duplicate allowlist path")
         gid = row.get("greasyForkId")
         need(gid is None or (type(gid) is int and gid > 0), "Invalid Greasy Fork listing ID")
+        if gid is not None:
+            need(gid not in listing_ids, "Duplicate Greasy Fork listing ID")
+            listing_ids.add(gid)
         baseline = row.get("initialVersion")
         basehash = row.get("initialSha256")
         if baseline is not None:
@@ -211,9 +238,12 @@ def main():
     parser.add_argument("--source", required=True)
     parser.add_argument("--stable", required=True)
     parser.add_argument("--tag", required=True)
+    parser.add_argument("--verify-release-context", action="store_true", help="Require the exact approved first-attempt GitHub release event")
     parser.add_argument("--apply", action="store_true", help="Create local Git objects only; never push")
     args = parser.parse_args()
     try:
+        if args.verify_release_context:
+            verify_release_context(args.source, args.tag, os.environ)
         promotions = prepare(args.source, args.stable, args.tag)
         commit = create_atomic_commit(args.stable, args.tag, promotions) if args.apply else None
         print(json.dumps({"mode": "prepare-local-commit" if args.apply else "dry-run",

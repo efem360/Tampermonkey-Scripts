@@ -27,12 +27,17 @@ jobs:
   promote:
     needs: verify
     if: >-
+      github.repository == 'efem360/Tampermonkey-Scripts' &&
       github.event_name == 'release' &&
+      github.run_attempt == '1' &&
+      github.ref_type == 'tag' &&
       github.event.release.draft == false &&
       github.event.release.prerelease == false &&
       startsWith(github.ref, 'refs/tags/greasyfork-v') &&
       github.ref_protected == true &&
-      vars.GREASYFORK_STABLE_PROMOTION_ENABLED == 'true'
+      vars.GREASYFORK_STABLE_PROMOTION_ENABLED == 'true' &&
+      github.event.release.tag_name == vars.GREASYFORK_APPROVED_RELEASE_TAG &&
+      github.sha == vars.GREASYFORK_APPROVED_RELEASE_SHA
     permissions:
       contents: write
     concurrency:
@@ -42,6 +47,9 @@ jobs:
     env:
       RELEASE_TAG: ${{ github.event.release.tag_name }}
       RELEASE_COMMIT: ${{ github.sha }}
+      PROMOTION_ENABLED: ${{ vars.GREASYFORK_STABLE_PROMOTION_ENABLED }}
+      APPROVED_RELEASE_TAG: ${{ vars.GREASYFORK_APPROVED_RELEASE_TAG }}
+      APPROVED_RELEASE_SHA: ${{ vars.GREASYFORK_APPROVED_RELEASE_SHA }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -59,8 +67,8 @@ jobs:
           # Git identity only. No external Greasy Fork token or secret.
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 scripts/promote_greasyfork.py --source "$source" --stable "$stable" --tag "$RELEASE_TAG"
-          result="$(python3 scripts/promote_greasyfork.py --source "$source" --stable "$stable" --tag "$RELEASE_TAG" --apply)"
+          python3 scripts/promote_greasyfork.py --source "$source" --stable "$stable" --tag "$RELEASE_TAG" --verify-release-context
+          result="$(python3 scripts/promote_greasyfork.py --source "$source" --stable "$stable" --tag "$RELEASE_TAG" --verify-release-context --apply)"
           printf '%s\n' "$result"
           commit="$(jq -er .commit <<<"$result")"
           test "$(git rev-parse "$commit^")" = "$stable"
