@@ -349,13 +349,13 @@ This document reflects the current CSS and metadata. It does not claim a live te
 
 ### Greasy Fork preparation
 
-[Stable release and verification plan](GREASY-FORK.md). Four offline automated regression tests passed for this source candidate; actual userscript-manager verification and store publication are not yet complete.
+[Stable release and verification plan](GREASY-FORK.md). Four offline automated regression tests passed for this source candidate; the first 1.0.1 pilot is approved on controlled evidence only; actual userscript-manager verification and store publication are not yet complete.
 
 ### Version History
 
 | Version | Notes |
 |---|---|
-| 1.0.1 | Greasy Fork candidate: GPL-3.0 and English metadata; CSS behaviour unchanged. Controlled tests passed, real user-script manager installation and Greasy Fork publication pending. |
+| 1.0.1 | Greasy Fork candidate: GPL-3.0 and English metadata; CSS behaviour unchanged. Controlled tests passed; limited pilot approved, real user-script manager installation and Greasy Fork publication pending. |
 | 1.0.0 | Initial documented version that normalizes targeted text to font weight 400. |
 
 

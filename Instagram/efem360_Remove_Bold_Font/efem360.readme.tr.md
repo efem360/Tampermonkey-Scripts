@@ -346,13 +346,13 @@ Scripti güncellerken:
 
 ### Greasy Fork hazırlığı
 
-[Kararlı yayın ve sınama planı](GREASY-FORK.md). Bu kaynak adayı için dört ağsız otomatik regresyon geçti; gerçek bir userscript yöneticisiyle işlev doğrulaması ve mağaza yayını henüz tamamlanmadı.
+[Kararlı yayın ve sınama planı](GREASY-FORK.md). Bu kaynak adayı için dört ağsız otomatik regresyon geçti; ilk 1.0.1 pilotu kontrollü kanıtla onaylandı; gerçek bir userscript yöneticisiyle işlev doğrulaması ve mağaza yayını henüz tamamlanmadı.
 
 ### Sürüm Geçmişi
 
 | Sürüm | Açıklama |
 |---|---|
-| 1.0.1 | Greasy Fork adayı: GPL-3.0 ve İngilizce meta veriler; CSS davranışı değişmedi. Kontrollü testler geçti, gerçek userscript yöneticisi kurulumu ve Greasy Fork yayını bekliyor. |
+| 1.0.1 | Greasy Fork adayı: GPL-3.0 ve İngilizce meta veriler; CSS davranışı değişmedi. Kontrollü testler geçti; sınırlı pilot onaylandı, gerçek userscript yöneticisi kurulumu ve Greasy Fork yayını bekliyor. |
 | 1.0.0 | Hedeflenen metinleri 400 yazı kalınlığına getiren ilk belgelenmiş sürüm. |
 
 
