@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "scripts": [
+    {
+      "path": "Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js",
+      "greasyForkId": 613713,
+      "initialVersion": "1.0.1",
+      "initialSha256": "da076b449ba617be9ad3925bf2cc9211f968289fd6cd336d8804953900bdd96e",
+      "note": "Existing pilot only: limited controlled-test release; manager acceptance was not verified. Never a reusable approval."
+    }
+  ]
+}
