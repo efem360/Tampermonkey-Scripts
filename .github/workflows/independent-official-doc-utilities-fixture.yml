@@ -1,0 +1,30 @@
+name: Independent official documentation utilities fixture
+on:
+  pull_request:
+    paths:
+      - 'Rust/Independent-Method-Signature-Copy/**'
+      - 'Go/Independent-Exported-Symbol-Jump/**'
+      - 'Python/Independent-Glossary-Term-Finder/**'
+      - 'WHATWG/Independent-HTML-Table-Filter/**'
+      - '.github/tests/independent-official-doc-utilities.cjs'
+      - '.github/workflows/independent-official-doc-utilities-fixture.yml'
+  push:
+    branches:
+      - 'development/independent-official-doc-utilities'
+permissions:
+  contents: read
+jobs:
+  native-chrome-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+      - name: Verify browser and run local synthetic fixture
+        run: |
+          google-chrome --version
+          node .github/tests/independent-official-doc-utilities.cjs
