@@ -1,116 +1,115 @@
 // ==UserScript==
 // @name         efem360 YouTube Canlı Sohbeti Varsayılan Olarak Gizle
+// @name:en      efem360 YouTube Hide Live Chat by Default
 // @namespace    https://github.com/efem360
-// @version      1.0.0
-// @description  YouTube canlı yayınlarında sohbet kutusunu varsayılan olarak kapalı başlatır ve sayfa geçişlerinde mevcut durumu korur.
-// @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Hide_Live_Chat_by_Default
-// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Live_Chat_by_Default/efem360-YouTube-Hide-Live-Chat-by-Default.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Live_Chat_by_Default/efem360-YouTube-Hide-Live-Chat-by-Default.js
+// @version      1.1.0
+// @description  YouTube masaüstü izleme sayfasındaki canlı sohbeti varsayılan olarak görsel olarak gizler ve oturum içi tercihinizi sayfa geçişlerinde korur.
+// @description:en Hides the desktop YouTube live chat visually by default and remembers your preference across navigation in the current tab.
+// @author       Kemal Kalender (efem360)
 // @match        https://www.youtube.com/*
 // @exclude      https://www.youtube.com/embed/*
-// @icon         https://www.youtube.com/favicon.ico
-// @license      GPL 3.0
+// @noframes
 // @grant        none
-// @run-at       document-start
+// @run-at       document-end
+// @license      GPL-3.0-only
+// @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // ==/UserScript==
 
-(function() {
+/* SPDX-License-Identifier: GPL-3.0-only
+ * Independent local UI implementation, 2026; no prior script code reused.
+ */
+(() => {
     'use strict';
+    const prefKey = 'efem360.chatVisibility.v1';
+    const hiddenAttr = 'data-efem360-chat-hidden';
+    const styleId = 'efem360-chat-visibility-style';
+    const buttonClass = 'efem360-chat-visibility-button';
+    let expanded = false;
+    try { expanded = sessionStorage.getItem(prefKey) === 'shown'; } catch { /* optional session preference */ }
+    let current = null;
+    let queued = false;
 
-    const DEBUG = false;
-
-    const logContext = '[YouTube - Hide Live Chat]';
-
-    var debug;
-    if (DEBUG) {
-        debug = function(...args) {
-            console.debug(logContext, ...args);
-        }
-    } else {
-        debug = function(...args) {}
-    }
-
-    function log(...args) {
-        console.log(logContext, ...args);
-    }
-
-    function warn(...args) {
-        console.warn(logContext, ...args);
-    }
-
-    function error(...args) {
-        console.error(logContext, ...args);
-    }
-
-    // Note: Following all relies on YT internals.
-
-    function updateChatData(data, collapsed) {
-        if (DEBUG) {
-            debug('data (before)', window.structuredClone(data));
-        }
-        const liveChatRenderer = data.liveChatRenderer;
-        if (liveChatRenderer) { // if no live chat despite #chat existing, e.g. "Live chat replay is not available for this video."
-            const expandedByDefault = liveChatRenderer.initialDisplayState === 'LIVE_CHAT_DISPLAY_STATE_EXPANDED';
-            if (expandedByDefault && collapsed) {
-                if (collapsed) {
-                    log('hiding live chat');
-                }
-                debug('data.liveChatRenderer.initialDisplayState:', liveChatRenderer.initialDisplayState,
-                      '=>', 'LIVE_CHAT_DISPLAY_STATE_COLLAPSED');
-                liveChatRenderer.initialDisplayState = 'LIVE_CHAT_DISPLAY_STATE_COLLAPSED';
+    function installStyle() {
+        if (document.getElementById(styleId)) return;
+        const style = document.createElement('style');
+        style.id = styleId;
+        style.textContent = `
+            ytd-live-chat-frame[${hiddenAttr}="1"] { display: none !important; }
+            .${buttonClass} {
+                display: block; width: 100%; box-sizing: border-box; margin: 6px 0;
+                padding: 8px 12px; border: 1px solid var(--yt-spec-10-percent-layer, #888);
+                border-radius: 12px; background: var(--yt-spec-badge-chip-background, transparent);
+                color: var(--yt-spec-text-primary, inherit); font: inherit; cursor: pointer;
             }
-            const toggleButtonRenderer = liveChatRenderer.showHideButton?.toggleButtonRenderer;
-            if (toggleButtonRenderer) {
-                if (expandedByDefault) {
-                    debug('data.liveChatRenderer.showHideButton.toggleButtonRenderer.defaultText/toggledText swapped');
-                    [toggleButtonRenderer.defaultText, toggleButtonRenderer.toggledText] =
-                        [toggleButtonRenderer.toggledText, toggleButtonRenderer.defaultText];
-                }
-                const isToggled = !collapsed;
-                if (DEBUG && toggleButtonRenderer.isToggled !== isToggled) {
-                    debug('data.liveChatRenderer.showHideButton.toggleButtonRenderer.isToggled', toggleButtonRenderer.isToggled,
-                          '=>', isToggled);
-                }
-                toggleButtonRenderer.isToggled = isToggled;
-            }
-            if (DEBUG) {
-                debug('data (updated)', window.structuredClone(data));
-            }
-            return expandedByDefault;
-        } else {
-            return false;
-        }
+            .${buttonClass}:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+        `;
+        (document.head || document.documentElement).append(style);
     }
 
-    // Navigating to YouTube watch page can happen via AJAX rather than new page load.
-    // We can monitor this with YT's custom yt-page-data-fetched event,
-    // which conveniently also fires even for new/refreshed pages.
-    // yt-navigate-finish would also work (evt.detail.detail) but yt-page-data-fetched fires earlier.
-    document.addEventListener('yt-page-data-fetched', evt => {
-        debug('Navigated to', evt.detail.pageData.url);
-        debug(evt);
-        const conversationBar = evt.detail.pageData.response?.contents?.twoColumnWatchNextResults?.conversationBar;
-        debug('yt-page-data-fetched pageData.response contents.twoColumnWatchNextResults.conversationBar (corresponds to #chat.data)',
-              conversationBar);
-        // If response doesn't include conversationBar, there won't be a #chat element at all.
-        if (conversationBar) {
-            // If #chat element isn't created yet, default collapsed to true.
-            // Else keep current collapsed status between pages.
-            // TODO: sometimes for new pages when chat doesn't exist yet, this apparently happens too late?
-            // (chat already initialized with old data) and chat thus remains open?
-            // Detect & fix this - use chat.parentComponent (ytd-watch-flexy)'s updatePageData_ or ytd-app's onYtPageDataFetched?
-            const chat = document.getElementById('chat');
-            let collapsed;
-            if (chat) {
-                collapsed = chat.collapsed;
-                log('existing #chat', chat, 'collapsed:', collapsed);
-            } else {
-                log('no existing #chat, defaulting collapsed: true');
-                collapsed = true;
+    function label() {
+        const tr = document.documentElement.lang.toLowerCase().startsWith('tr');
+        return expanded ? (tr ? 'Canlı sohbeti gizle' : 'Hide live chat')
+            : (tr ? 'Canlı sohbeti göster' : 'Show live chat');
+    }
+
+    function paint() {
+        if (!current) return;
+        if (expanded) current.frame.removeAttribute(hiddenAttr);
+        else current.frame.setAttribute(hiddenAttr, '1');
+        current.button.setAttribute('aria-expanded', String(expanded));
+        current.button.textContent = label();
+    }
+
+    function clear() {
+        if (!current) return;
+        current.frame.removeAttribute(hiddenAttr);
+        current.button.remove();
+        current = null;
+    }
+
+    function eligible(frame) {
+        // Ignore cached/hidden watch layouts; do not force a hidden native container open.
+        const parent = frame.parentElement;
+        return frame.isConnected && parent && !parent.closest('[hidden], [aria-hidden="true"]')
+            && parent.getClientRects().length > 0;
+    }
+
+    function reconcile() {
+        queued = false;
+        if (location.pathname !== '/watch') { clear(); return; }
+        const frame = Array.from(document.querySelectorAll('ytd-live-chat-frame')).find(eligible);
+        if (!frame) { clear(); return; }
+        if (current?.frame === frame) {
+            if (!current.button.isConnected || current.button.parentElement !== frame.parentElement) {
+                frame.before(current.button);
             }
-            updateChatData(conversationBar, collapsed);
+            return;
         }
-    });
+        clear();
+        installStyle();
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = buttonClass;
+        button.addEventListener('click', () => {
+            if (current?.button !== button) return;
+            expanded = !expanded;
+            try { sessionStorage.setItem(prefKey, expanded ? 'shown' : 'hidden'); } catch { /* optional */ }
+            paint();
+        });
+        current = {frame, button};
+        frame.before(button);
+        paint();
+    }
+
+    function schedule() {
+        if (queued) return;
+        queued = true;
+        setTimeout(reconcile, 25);
+    }
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.documentElement, {childList: true, subtree: true, attributes: true,
+        attributeFilter: ['hidden', 'aria-hidden']});
+    document.addEventListener('yt-navigate-finish', schedule);
+    window.addEventListener('popstate', schedule);
+    schedule();
 })();
