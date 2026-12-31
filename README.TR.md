@@ -111,3 +111,5 @@ Yöneticin güncelleme denetimini destekliyorsa kurulu kopyadaki <code>@updateUR
 ### Lisans
 
 Depo lisansını ve varsa betiğe ait özel lisans ile üçüncü taraf atıflarını birlikte incele. [Depo lisansı](./LICENSE)
+
+**Geliştirici:** [Kemal Kalender · efem360](https://github.com/efem360) · [Resmî portföy](https://efem360.github.io/tr/)
