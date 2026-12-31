@@ -277,5 +277,109 @@ class PromotionTests(unittest.TestCase):
         self.plan["scripts"]=[]
         self.rejected("Empty or invalid promotion plan")
 
+    def additional_info_fixture(self, *, previous=None):
+        path=PILOT.rsplit("/", 1)[0]+"/efem360.readme.tr.md"
+        if previous is not None:
+            # Make a new stable fixture parent with exact existing Markdown.
+            self.write(PILOT, self.old)
+            self.git("checkout", "-q", "greasyfork-stable")
+            self.write(path, previous)
+            self.stable=self.commit("stable additional-info baseline")
+            self.git("checkout", "-q", "-")
+            self.write(PILOT, self.new)
+        data=b"# Reviewed Turkish description\n"
+        self.write(path,data)
+        self.registry["scripts"][0]["additionalInfo"]=[{"path":path,"locale":"tr"}]
+        self.entry["additionalInfo"]=[{"path":path,"sha256":sha(data),"previousSha256":sha(previous) if previous is not None else None}]
+        return path,data
+
+    def test_additional_info_new_and_code_one_atomic_commit(self):
+        path,data=self.additional_info_fixture()
+        self.write("Instagram/pilot/README-private.md",b"not approved")
+        source=self.release()
+        result=self.run_plan(source,apply=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        output=json.loads(result.stdout);commit=output["commit"]
+        self.assertEqual([x["path"] for x in output["scripts"]],[PILOT])
+        self.assertEqual([x["path"] for x in output["additionalInfo"]],[path])
+        self.assertEqual(output["additionalInfo"][0]["locale"],"tr")
+        self.assertEqual(self.git("show",commit+":"+path),data.decode().strip())
+        self.assertEqual(sorted(self.git("diff-tree","--no-commit-id","--name-only","-r",commit).splitlines()),sorted([PILOT,path]))
+        self.assertEqual(self.git("rev-parse", "greasyfork-stable"),self.stable)
+
+    def test_registered_markdown_must_have_plan_digest(self):
+        self.additional_info_fixture()
+        del self.entry["additionalInfo"]
+        self.rejected("All registered additional-info paths")
+
+    def test_unregistered_additional_info_rejected(self):
+        self.additional_info_fixture()
+        del self.registry["scripts"][0]["additionalInfo"]
+        self.rejected("Unregistered or duplicate")
+
+    def test_additional_info_digest_mismatch(self):
+        self.additional_info_fixture()
+        self.entry["additionalInfo"][0]["sha256"]="0"*64
+        self.rejected("Additional-info candidate hash mismatch")
+
+    def test_unexpected_existing_doc_baseline_rejected(self):
+        self.additional_info_fixture(previous=b"# Stable old description\n")
+        self.entry["additionalInfo"][0]["previousSha256"]="0"*64
+        self.rejected("Additional-info stable baseline hash mismatch")
+
+    def test_unchanged_registered_doc_verified_without_extra_commit_path(self):
+        path,data=self.additional_info_fixture(previous=b"# Reviewed Turkish description\n")
+        result=self.run_plan(apply=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        output=json.loads(result.stdout)
+        self.assertEqual(output["additionalInfo"],[])
+        self.assertEqual(self.git("diff-tree","--no-commit-id","--name-only","-r",output["commit"]),PILOT)
+        self.assertEqual(self.git("show",output["commit"]+":"+path),data.decode().strip())
+
+    def test_existing_markdown_changed_with_matching_old_digest(self):
+        path,data=self.additional_info_fixture(previous=b"# Stable old description\n")
+        result=self.run_plan(apply=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        output=json.loads(result.stdout);commit=output["commit"]
+        self.assertEqual(self.git("show",commit+":"+path),data.decode().strip())
+        self.assertEqual(output["additionalInfo"][0]["previousSha256"],sha(b"# Stable old description\n"))
+
+    def test_markdown_symlink_or_executable_rejected(self):
+        path,_=self.additional_info_fixture()
+        p=self.root/path;p.unlink();p.symlink_to("../../unrelated.txt")
+        self.rejected("Not a regular non-executable Git blob")
+
+    def test_additional_info_invalid_text_rejected(self):
+        path,_=self.additional_info_fixture()
+        bad=b"\x00bad";self.write(path,bad)
+        self.entry["additionalInfo"][0]["sha256"]=sha(bad)
+        self.rejected("Additional info must be nonempty text")
+
+    def test_additional_info_other_script_or_traversal_rejected(self):
+        self.additional_info_fixture()
+        self.registry["scripts"][0]["additionalInfo"][0]["path"]="YouTube/second/README.md"
+        self.rejected("Unexpected or duplicate additional-info path")
+
+    def test_additional_info_duplicate_locale_rejected(self):
+        self.additional_info_fixture()
+        self.registry["scripts"][0]["additionalInfo"].append({"path":"Instagram/pilot/README.md","locale":"tr"})
+        self.rejected("Invalid or duplicate additional-info locale")
+
+    def test_additional_info_duplicate_path_rejected(self):
+        self.additional_info_fixture()
+        self.registry["scripts"][0]["additionalInfo"].append(dict(self.registry["scripts"][0]["additionalInfo"][0],locale="en"))
+        self.rejected("Unexpected or duplicate additional-info path")
+
+    def test_additional_info_does_not_bypass_manager_evidence(self):
+        self.additional_info_fixture()
+        self.proof["result"]="BLOCKED";self.entry["evidenceSha256"]=sha(encode(self.proof))
+        self.rejected("Manager evidence is not PASS")
+
+    def test_additional_info_does_not_bypass_version_increase(self):
+        self.additional_info_fixture()
+        self.write(PILOT,self.old)
+        self.entry.update(version="1.0.1",sha256=sha(self.old))
+        self.rejected("Version must strictly increase")
+
 if __name__ == "__main__":
     unittest.main()
