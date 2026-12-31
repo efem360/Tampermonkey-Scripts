@@ -9,7 +9,7 @@
 [![Version 2.5.1](https://img.shields.io/badge/Version-2.5.1-2563EB?style=for-the-badge)](./Gmail-DateTime-Formatter.js)
 [![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
 
@@ -227,7 +227,7 @@ This script requests no privileged GM APIs. The manager still needs to honor its
 ## 📥 4. Installation and updates
 
 1. Enable a userscript manager that supports the grants in the script header.
-2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js). This link opens the raw file directly.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js). This link opens the raw file directly.
 3. If your manager opens an installer, review the script name, version `2.5.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
@@ -257,7 +257,7 @@ https://www.tampermonkey.net/
 
 Open the following installation link:
 
-**[Install efem360 Gmail DateTime Formatter](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)**
+**[Install efem360 Gmail DateTime Formatter](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)**
 
 Tampermonkey will open the userscript installation screen.
 
@@ -283,7 +283,7 @@ The project uses a single userscript file for installation and updates.
 **Update URL:**
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
 ```
 
 When a new version is released, the existing userscript file is updated.

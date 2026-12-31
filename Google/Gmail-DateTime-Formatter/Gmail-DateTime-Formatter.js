@@ -8,8 +8,6 @@
 // @copyright    2026, Kemal Kalender (efem360)
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Gmail-DateTime-Formatter
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
 // @match        https://mail.google.com/mail/*
 // @exclude      https://mail.google.com/mail/*/blank
 // @exclude      https://mail.google.com/mail/*/help

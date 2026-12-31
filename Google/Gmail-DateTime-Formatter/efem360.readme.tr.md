@@ -9,7 +9,7 @@
 [![Sürüm 2.5.1](https://img.shields.io/badge/Version-2.5.1-2563EB?style=for-the-badge)](./Gmail-DateTime-Formatter.js)
 [![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
 
 **Kemal Kalender · efem360**
 
@@ -225,7 +225,7 @@ Bu betik ayrı GM izni istemiyor. Yöneticinin URL eşleşmelerini ve başlatma 
 ## 📥 4. Kurulum ve güncelleme
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
-2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js). Bu bağlantı doğrudan ham dosyayı açar.
+2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js). Bu bağlantı doğrudan ham dosyayı açar.
 3. Yönetici kurulum ekranını gösterirse adı, `2.5.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
@@ -255,7 +255,7 @@ https://www.tampermonkey.net/
 
 Aşağıdaki yükleme bağlantısını açın:
 
-**[efem360 Gmail DateTime Formatter'ı Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)**
+**[efem360 Gmail DateTime Formatter'ı Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)**
 
 Tampermonkey, kullanıcı betiğinin kurulum ekranını açacaktır.
 
@@ -281,7 +281,7 @@ Proje, kurulum ve güncellemeler için tek bir kullanıcı betiği dosyası kull
 **Güncelleme URL'si:**
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
 ```
 
 Yeni bir sürüm yayımlandığında mevcut kullanıcı betiği dosyası güncellenir.
