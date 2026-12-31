@@ -1,253 +1,187 @@
 // ==UserScript==
-// @name         efem360 YouTube Yorumcu İsimlerini Göster
+// @name         efem360 YouTube Yorumcu İsimlerini Göster | Public Commenter Names
 // @namespace    https://github.com/efem360
-// @version      1.0.0
-// @description  YouTube, YouTube Music, YouTube Studio ve canlı sohbetlerde kullanıcı adları (@handle) yerine kanal isimlerini gösterir.
-// @author       Kemal Kalender
+// @version      1.0.1
+// @description  Açık izleme sayfasında görünen yorumcuların kanal adlarını isteğinizle çözümler. Kendi YouTube Data API anahtarınızı kullanır; otomatik sorgu, Studio veya canlı sohbet erişimi yoktur.
+// @description:en Resolve visible public YouTube comment handles to channel display names on explicit request, using your own YouTube Data API key. No background requests or Studio/live chat access.
+// @author       Lumynous (original concept/code); Kemal Kalender / efem360 (maintainer and adaptation)
+// @license      MIT
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Show_Commenter_Names
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Commenter_Names/efem360-YouTube-Show-Commenter-Names.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Commenter_Names/efem360-YouTube-Show-Commenter-Names.js
-// @match        https://www.youtube.com/*
-// @match        https://music.youtube.com/*
-// @match        https://studio.youtube.com/*
-// @exclude      https://www.youtube.com/persist_identity
-// @exclude      https://studio.youtube.com/persist_identity
-// @exclude      https://studio.youtube.com/ytscframe
-// @exclude      https://www.youtube.com/embed/*
-// @icon         https://www.youtube.com/favicon.ico
-// @license      GPL 3.0
-// @grant        none
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Show_Commenter_Names/efem360-YouTube-Show-Commenter-Names.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Show_Commenter_Names/efem360-YouTube-Show-Commenter-Names.js
+// @match        https://www.youtube.com/watch*
+// @grant        GM_registerMenuCommand
+// @grant        GM_xmlhttpRequest
+// @connect      youtube.googleapis.com
 // @run-at       document-idle
+// @noframes
 // ==/UserScript==
-
-"use strict";
-
-const watchElm = (function () {
-	const elmObserver = new MutationObserver(elmObserverCallback);
-	elmObserver.observe(document, {childList: true, subtree: true});
-	const callbacks = []; // Array is faster since we don't remove.
-
-	function elmObserverCallback(mutations) {
-		for (const mutation of mutations) {
-			for (const node of mutation.addedNodes) {
-				if (node.nodeType !== Node.ELEMENT_NODE)
-					continue;
-				for (const {selector, callback} of callbacks) {
-					if (node.matches(selector))
-						callback(node);
-					for (const elm of node.querySelectorAll(selector))
-						callback(elm);
-				}
-			}
-		}
-	}
-
-	function elmCallback(observer, action, elm) {
-		observer.observe(elm, {attributeFilter: ["id", "href", "whole-message-clickable"]});
-		action(elm);
-	}
-
-	return (selector, action) => {
-		const observer = new MutationObserver((mutations) => {
-			for (const mutation of mutations)
-				action(mutation.target);
-		});
-		const callback = elmCallback.bind(null, observer, action);
-		for (const elm of document.querySelectorAll(selector))
-			callback(elm);
-		callbacks.push({selector, callback});
-	};
-})();
-
-async function fetchInternalApi(endpoint, body) {
-	const response = await fetch(
-		`https://www.youtube.com/youtubei/v1/${endpoint}?key="LUTFEN API GIRINIZ"&prettyPrint=false`,
-		{
-			method: "POST",
-			body: JSON.stringify({
-				context: {client: {clientName: "WEB", clientVersion: "2.20240411.01.00"}},
-				...body,
-			}),
-		},
-	);
-	return await response.json();
-}
-
-function cacheFunctionDecorator(fn) {
-	const cache = new Map();
-	const decoratedFn = (arg) => {
-		let res = cache.get(arg);
-		if (res === void 0) {
-			res = fn(arg);
-			cache.set(arg, res);
-		}
-		return res;
-	};
-	decoratedFn.cache = cache;
-	return decoratedFn;
-}
-
-const getChannelId = cacheFunctionDecorator(async (handle) => {
-	let json = await fetchInternalApi("navigation/resolve_url", {
-		url: `https://www.youtube.com/${handle}`,
-	});
-	if (!json.endpoint.browseEndpoint) {
-		// Workaround: Some channels such as @rayduenglish behave strange.  Normally GETing
-		// channel pages result 303 and redirect to `/rayduenglish` for example; the internal
-		// API responses similarly, the workaround is to resolve twice.  However, some are
-		// impossible to resolve correctly; for example, requesting `/@Konata` redirected to
-		// `/user/Konata`, and `/user/Konata` leads 404.  This is probably a bug of YouTube.
-		json = await fetchInternalApi("navigation/resolve_url", json.endpoint.urlEndpoint);
-	}
-	return json.endpoint.browseEndpoint.browseId;
+/*
+Original: "YouTube Commenter Names", @author Lumynous, @license MIT.
+Source: https://gist.github.com/lumynou5/74bcbab54cd9d8fcd3c873fffbac5d3d
+This adaptation replaces the undocumented API, automatic watchers, and
+private surfaces with an explicitly invoked, bounded public-data operation.
+MIT License
+Copyright (c) Lumynous (original work)
+Copyright (c) 2026 Kemal Kalender (adaptation)
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+(function createPublicCommentNames(env) {
+  'use strict';
+  const HOST = 'www.youtube.com';
+  const SELECTOR = 'ytd-comment-view-model a#author-text[href], ytd-comment-renderer a#author-text[href]';
+  const ENDPOINT = 'https://youtube.googleapis.com/youtube/v3/channels';
+  const MAX_REQUESTS = 10;
+  const HANDLE = /^@[\p{L}\p{N}\p{M}_.-]{1,30}$/u;
+  const CHANNEL = /^UC[A-Za-z0-9_-]{22}$/;
+  let running = false;
+  function onWatch() {
+    return env.location.protocol === 'https:' && env.location.hostname === HOST &&
+      env.location.pathname === '/watch';
+  }
+  function candidate(anchor) {
+    if (!anchor || !anchor.isConnected || !env.visible(anchor)) return null;
+    const href = anchor.getAttribute('href');
+    if (typeof href !== 'string' || !href.startsWith('/') || href.startsWith('//')) return null;
+    let value;
+    try { value = decodeURIComponent(href.split(/[?#]/, 1)[0]); } catch { return null; }
+    const shown = anchor.textContent?.trim();
+    if (!HANDLE.test(shown || '')) return null;
+    if (value === '/' + shown) return {name: 'forHandle', value: shown};
+    if (value.startsWith('/channel/') && CHANNEL.test(value.slice(9))) {
+      return {name: 'id', value: value.slice(9)};
+    }
+    return null;
+  }
+  function collect() {
+    const groups = new Map();
+    for (const node of env.document.querySelectorAll(SELECTOR)) {
+      const data = candidate(node);
+      if (!data) continue;
+      const token = data.name + ':' + data.value;
+      if (!groups.has(token)) {
+        if (groups.size >= MAX_REQUESTS) continue;
+        groups.set(token, {data, nodes: []});
+      }
+      groups.get(token).nodes.push({node, before: node.textContent});
+    }
+    return [...groups.values()];
+  }
+  function makeRequest(data, apiKey) {
+    const valid = data.name === 'id' ? CHANNEL.test(data.value) :
+      data.name === 'forHandle' && HANDLE.test(data.value);
+    if (!valid || !apiKey) return null;
+    return {
+      method: 'GET',
+      url: ENDPOINT + '?part=snippet&fields=' + encodeURIComponent('items(id,snippet/title)') +
+        '&' + data.name + '=' + encodeURIComponent(data.value),
+      headers: {'x-goog-api-key': apiKey},
+      anonymous: true,
+      redirect: 'error',
+      timeout: 7000
+    };
+  }
+  function parseTitle(reply, data) {
+    if (reply?.status !== 200) return null;
+    try {
+      const items = JSON.parse(reply.responseText).items;
+      if (!Array.isArray(items) || items.length !== 1) return null;
+      const item = items[0];
+      if (!CHANNEL.test(item.id || '') || (data.name === 'id' && item.id !== data.value)) return null;
+      const name = item.snippet?.title;
+      return typeof name === 'string' && name.trim() && name.length <= 200 ? name : null;
+    } catch { return null; }
+  }
+  async function run() {
+    if (running || !onWatch()) return {requested:0, updated:0};
+    running = true;
+    let apiKey = '';
+    let requested = 0, updated = 0;
+    try {
+      const page = env.location.href;
+      const groups = collect();
+      if (!groups.length) {env.notify('No visible public comment handles found.'); return {requested, updated};}
+      if (!env.confirm('Resolve up to ' + groups.length + ' visible public channel identifiers using the official YouTube Data API? Only public handles or channel IDs go to Google. You need your own restricted API key; it is not stored.')) return {requested, updated};
+      apiKey = (env.prompt('Enter your own YouTube Data API v3 key for this action only (not saved):') || '').trim();
+      if (!apiKey || !onWatch() || env.location.href !== page) return {requested, updated};
+      for (const group of groups) {
+        if (!onWatch() || env.location.href !== page) break;
+        const targets = group.nodes.filter(({node,before}) => node.textContent === before &&
+          candidate(node)?.name === group.data.name && candidate(node)?.value === group.data.value);
+        if (!targets.length) continue;
+        const request = makeRequest(group.data, apiKey);
+        if (!request) continue;
+        requested++;
+        let reply;
+        try { reply = await env.request(request); } catch { continue; }
+        if (!onWatch() || env.location.href !== page) break;
+        if (reply?.status === 401 || reply?.status === 403 || reply?.status === 429) break;
+        const name = parseTitle(reply, group.data);
+        if (!name) continue;
+        for (const {node,before} of targets) {
+          const current = candidate(node);
+          if (node.textContent !== before || current?.name !== group.data.name || current?.value !== group.data.value) continue;
+          node.textContent = name;
+          updated++;
+        }
+      }
+      env.notify('Public commenter names: ' + updated + ' updated, ' + requested + ' API requests. Reload to restore original handles.');
+      return {requested, updated};
+    } finally {apiKey = ''; running = false;}
+  }
+  env.register('Resolve visible public commenter names (on request)', run);
+  return {run, candidate, collect, makeRequest, parseTitle};
+})({
+  document, location,
+  visible: (node) => {
+    const rect = node.getBoundingClientRect();
+    const style = getComputedStyle(node);
+    return rect.width > 0 && rect.height > 0 && rect.bottom > 0 &&
+      rect.right > 0 && rect.top < innerHeight && rect.left < innerWidth &&
+      style.visibility !== 'hidden' && style.display !== 'none';
+  },
+  confirm: (message) => window.confirm(message),
+  prompt: (message) => window.prompt(message),
+  notify: (message) => window.alert(message),
+  register: (label, callback) => GM_registerMenuCommand(label, callback),
+  request: (options) => new Promise((resolve,reject) => {
+    let handle, timer, settled = false;
+    const finish = (callback, value) => {
+      if (settled) return;
+      settled = true;
+      if (timer) clearTimeout(timer);
+      callback(value);
+    };
+    timer = setTimeout(() => {
+      if (settled) return;
+      finish(reject, new Error('Request timed out'));
+      handle?.abort?.();
+    }, 7500);
+    try {
+      handle = GM_xmlhttpRequest({
+        ...options,
+        onload: (value) => finish(resolve, value),
+        onerror: () => finish(reject, new Error('Request failed')),
+        ontimeout: () => finish(reject, new Error('Request timed out')),
+        onabort: () => finish(reject, new Error('Request cancelled'))
+      });
+    } catch {
+      finish(reject, new Error('Request not started'));
+    }
+  })
 });
-
-const getChannelName = cacheFunctionDecorator(async (id) => {
-	const json = await fetchInternalApi("browse", {browseId: id});
-	return json.metadata.channelMetadataRenderer.title;
-});
-
-function replaceText(elm, text) {
-	elm.firstChild.textContent = text;
-}
-
-switch (true) {
-	case location.pathname === "/live_chat":
-		watchElm("yt-live-chat-participant-renderer", async (elm) => {
-			let name;
-			if (elm.data.authorBadges?.at(-1).liveChatAuthorBadgeRenderer.icon?.iconType === "OWNER")
-				name = top.__lmn?.ownerName;
-			else
-				name = await getChannelName(elm.data.authorExternalChannelId);
-			name && replaceText(elm.querySelector("#author-name"), name);
-		});
-		watchElm("yt-live-chat-banner-redirect-renderer", async (elm) => {
-			const handle = elm.data.bannerMessage.runs.find((x) => x.bold).text;
-			const name = await getChannelName(await getChannelId(handle));
-			replaceText(elm.querySelector("#banner-text .bold"), name);
-		});
-		// fallthrough
-
-	case location.pathname === "/live_chat_replay":
-		watchElm("ytd-sponsorships-live-chat-gift-redemption-banner-renderer", async (elm) => {
-			let idx = elm.data.headerText.runs.findIndex((x) => x.text[0] === "@");
-			let name = await getChannelName(await getChannelId(elm.data.headerText.runs[idx].text));
-			replaceText(elm.querySelector(`#header-text span:nth-child(${idx + 1})`), name);
-			idx = elm.data.messageText.runs.findIndex((x) => x.text[0] === "@");
-			if ((name = top.__lmn?.ownerName))
-				replaceText(elm.querySelector(`#message-text span:nth-child(${idx + 1})`), name);
-		});
-		watchElm("yt-live-chat-ticker-paid-message-item-renderer", async (elm) => {
-			const name = await getChannelName(elm.data.authorExternalChannelId);
-			replaceText(elm.querySelector("span"), name);
-		});
-		watchElm(`yt-live-chat-text-message-renderer,
-		          yt-live-chat-paid-message-renderer,
-		          yt-live-chat-paid-sticker-renderer,
-		          yt-live-chat-membership-item-renderer,
-		          ytd-sponsorships-live-chat-gift-purchase-announcement-renderer,
-		          ytd-sponsorships-live-chat-gift-redemption-announcement-renderer`, async (elm) => {
-			let name = await getChannelName(elm.data.authorExternalChannelId);
-			replaceText(elm.querySelector("#author-name"), name);
-			// If the message is a reply.
-			if (elm.data.beforeContentButtons?.at(-1).buttonViewModel.iconName !== "MESSAGE")
-				return;
-			name = await getChannelName(await getChannelId(elm.data.beforeContentButtons.at(-1).buttonViewModel.title));
-			replaceText(elm.querySelector("#before-content-buttons > :last-child .ytSpecButtonShapeNextButtonTextContent"), name);
-		});
-		watchElm("yt-gift-message-view-model", async (elm) => {
-			const name = await getChannelName(await getChannelId(elm.data.authorName.content));
-			replaceText(elm.querySelector("#author-name-v2").firstElementChild.firstElementChild, name);
-		});
-		// Get handle only.
-		watchElm("yt-live-chat-paid-message-renderer", (elm) => {
-			const handle = elm.data.authorName.simpleText;
-			if (!getChannelId.cache.has(handle))
-				getChannelId.cache.set(handle, Promise.resolve(elm.data.authorExternalChannelId));
-		});
-		watchElm("ytd-sponsorships-live-chat-gift-purchase-announcement-renderer", (elm) => {
-			const handle = elm.data.header.liveChatSponsorshipsHeaderRenderer.authorName.simpleText;
-			if (!getChannelId.cache.has(handle))
-				getChannelId.cache.set(handle, Promise.resolve(elm.data.authorExternalChannelId));
-		});
-		// Replace gifter name only.
-		watchElm("ytd-sponsorships-live-chat-gift-redemption-announcement-renderer", async (elm) => {
-			const gifter = elm.data.message.runs.find((x) => x.bold).text;
-			const name = await getChannelName(await getChannelId(gifter));
-			replaceText(elm.querySelector("#message .bold"), name);
-		});
-		break;
-
-	case location.hostname === "www.youtube.com":
-		window.__lmn = {};
-		// Get video owner names without requesting.  Video owners likely have comments on their videos.
-		document.addEventListener("yt-page-data-updated", (ev) => {
-			if (ev.detail.pageType !== "watch")
-				return;
-			const videoOwner = ev.target.get("data").response.contents.twoColumnWatchNextResults
-				.results.results.contents.find((x) => x.videoSecondaryInfoRenderer)
-				.videoSecondaryInfoRenderer.owner.videoOwnerRenderer;
-			if (videoOwner.title) {
-				const id = videoOwner.title.runs[0].navigationEndpoint.browseEndpoint.browseId;
-				const name = videoOwner.title.runs[0].text;
-				if (!getChannelName.cache.has(id))
-					getChannelName.cache.set(id, Promise.resolve(name));
-				window.__lmn.ownerName = name;
-			} else {
-				// Collaborated videos.
-				videoOwner.navigationEndpoint.showDialogCommand.panelLoadingStrategy.inlineContent
-					.dialogViewModel.customContent.listViewModel.listItems
-					.forEach(({listItemViewModel: {title}}) => {
-						const id = title.commandRuns[0].onTap.innertubeCommand.browseEndpoint.browseId;
-						if (!getChannelName.cache.has(id))
-							getChannelName.cache.set(id, Promise.resolve(title.content));
-					});
-			}
-		});
-		// Mentions in titles.
-		watchElm("#title.ytd-watch-metadata a.yt-simple-endpoint", async (elm) => {
-			if (elm.pathname[1] !== "@")
-				return;
-			const name = await getChannelName(elm.data.browseEndpoint.browseId);
-			replaceText(elm, name);
-		});
-		// fallthrough
-
-	case location.hostname === "music.youtube.com":
-		// Commenters.
-		watchElm("#author-text.ytd-comment-view-model", async (elm) => {
-			const name = await getChannelName(elm.data.browseEndpoint.browseId);
-			replaceText(elm.firstElementChild, name);
-		});
-		watchElm("#name.ytd-author-comment-badge-renderer", async (elm) => {
-			const name = await getChannelName(elm.data.browseEndpoint.browseId);
-			replaceText(elm.querySelector("#text"), name);
-		});
-		// Mentions in comments.
-		watchElm("#content-text.ytd-comment-view-model a", async (elm) => {
-			// Skip non-mentions.  URLs with protocol begin with `http` only.
-			// Channels begin with `/channel/`.
-			if (elm.attributes.href.value[1] !== "c")
-				return;
-			const name = await getChannelName(elm.href.slice(elm.href.lastIndexOf("/") + 1));
-			replaceText(elm, `\xA0${name}\xA0`);
-		});
-		break;
-
-	default: {
-		const observer = new IntersectionObserver(async (entries) => {
-			for (const {isIntersecting, target} of entries) {
-				if (!isIntersecting)
-					continue;
-				const name = await getChannelName(await getChannelId(target.data.authorText.simpleText));
-				replaceText(target.querySelector(".author-text"), name);
-			}
-		});
-		watchElm("ytcp-comment", (elm) => observer.observe(elm));
-		watchElm("ytcp-author-comment-badge", async (elm) => {
-			const name = await getChannelName(await getChannelId(elm.data.authorText.simpleText));
-			replaceText(elm.firstElementChild.firstElementChild, name);
-		});
-	}
-}
