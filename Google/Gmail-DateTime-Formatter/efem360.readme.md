@@ -6,10 +6,10 @@
 
 [![Platform: Google](https://img.shields.io/badge/Platform-Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 2.5.0](https://img.shields.io/badge/Version-2.5.0-2563EB?style=for-the-badge)](./Gmail-DateTime-Formatter.js)
+[![Version 2.5.1](https://img.shields.io/badge/Version-2.5.1-2563EB?style=for-the-badge)](./Gmail-DateTime-Formatter.js)
 [![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
 
@@ -227,8 +227,8 @@ This script requests no privileged GM APIs. The manager still needs to honor its
 ## 📥 4. Installation and updates
 
 1. Enable a userscript manager that supports the grants in the script header.
-2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js). This link opens the raw file directly.
-3. If your manager opens an installer, review the script name, version `2.5.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `2.5.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
 To browse the code on GitHub first, open the [source file](./Gmail-DateTime-Formatter.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
@@ -257,7 +257,7 @@ https://www.tampermonkey.net/
 
 Open the following installation link:
 
-**[Install efem360 Gmail DateTime Formatter](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)**
+**[Install efem360 Gmail DateTime Formatter](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)**
 
 Tampermonkey will open the userscript installation screen.
 
@@ -283,7 +283,7 @@ The project uses a single userscript file for installation and updates.
 **Update URL:**
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js
 ```
 
 When a new version is released, the existing userscript file is updated.
@@ -293,7 +293,7 @@ The version number in the userscript header is also updated accordingly.
 Example:
 
 ```javascript
-// @version      2.5.0
+// @version      2.5.1
 ```
 
 Tampermonkey can use the userscript update information to check for newer versions.
@@ -354,6 +354,7 @@ The script monitors the following changes:
 ```javascript
 observer.observe(document.body, {
     childList: true,
+    characterData: true,
     subtree: true,
     attributes: true,
     attributeFilter: ['title', 'aria-label']
@@ -414,7 +415,7 @@ The current source targets elements matching `span[title][aria-label]` and inspe
 
 | Metadata | Current source value |
 |---|---|
-| Version | `2.5.0` |
+| Version | `2.5.1` |
 | Match | `https://mail.google.com/mail/*` |
 | Excluded routes | `*/blank`, `*/help` |
 | Execution point | `document-idle` |
@@ -430,7 +431,7 @@ Date text is interpreted in the browser and updated in the page DOM. The script 
 
 #### Compatibility Boundaries
 
-The output depends on the text Gmail exposes for each date element. A change to Gmail's localized wording, accessibility labels, title attributes, or message-row structure can prevent a date from being recognized. Unrecognized text should remain untouched rather than being forced into an incorrect date.
+The output depends on the text Gmail exposes for each date element. A change to Gmail's localized wording, accessibility labels, title attributes, or message-row structure can prevent a date from being recognized. Unrecognized text, ambiguous numeric day/month layouts and impossible Gregorian dates remain untouched rather than being forced into an incorrect date. Dot-separated date components are distinguished from the actual time. Native text-only re-renders are reprocessed within the existing timestamp owner.
 
 #### Manual Regression Checklist
 
@@ -549,7 +550,7 @@ If the feature is missing, check the [page match](#guide-requirements) and confi
 | Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
 | Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
 
-This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+This is a manual checklist, not a claim of live site or cross-manager verification. The 2.5.1 candidate passed 30 controlled Node checks (seven baseline failures reproduced on 2.5.0, plus five time-first date cases protected after independent review). The tests execute the production script against synthetic elements and mutation records; they do not access Gmail or an actual userscript manager. Native-manager verification and Greasy Fork approval remain pending. See [Greasy Fork verification](./GREASY-FORK.md).
 
 
 ---
@@ -564,6 +565,8 @@ This is a manual checklist. The documentation revision did not include live site
 
 | Version | Changes |
 |---|---|
+| 2.5.1 | Fix dot-separated date/time confusion, reject impossible Gregorian dates, restore formatting after native text-only re-render |
+| 2.5.0 | Previous published source version |
 | 2.4.0 | Multilingual month recognition and standardized date formatting |
 | 2.3.0 | MutationObserver integration and removal of continuous polling |
 | 2.2.0 | Initial date and time formatting implementation |
