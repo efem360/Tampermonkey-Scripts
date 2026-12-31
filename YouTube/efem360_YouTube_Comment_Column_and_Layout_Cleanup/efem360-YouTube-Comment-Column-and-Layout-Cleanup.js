@@ -1,17 +1,17 @@
 // ==UserScript==
 // @name         efem360 YouTube Yorum Sütunu ve Temizlik Düzeni
 // @namespace    https://github.com/efem360
-// @version      1.0.0
-// @description  Yorum bölümünü video ile öneri sütunu arasına yerleştirerek eşzamanlı okuma sağlar; tanıtımları, kart ipuçlarını, topluluk gönderilerini ve öneri filtrelerini gizler.
+// @version      1.0.1
+// @description  Desteklenen masaüstü YouTube düzeninde yorumları video ve öneriler arasına yerleştirir; seçili tanıtım ve yardımcı arayüz öğelerini gizler.
+// @name:en      efem360 YouTube Comment Column and Layout Cleanup
+// @description:en Repositions comments between the video and recommendations in supported desktop layouts and hides selected promotional and auxiliary interface elements.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Comment_Column_and_Layout_Cleanup
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Comment_Column_and_Layout_Cleanup/efem360-YouTube-Comment-Column-and-Layout-Cleanup.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Comment_Column_and_Layout_Cleanup/efem360-YouTube-Comment-Column-and-Layout-Cleanup.js
 // @match        *://www.youtube.com/*
 // @match        *://*.www.youtube.com/*
 // @icon         https://www.youtube.com/favicon.ico
-// @license      GPL 3.0
+// @license      GPL-3.0-only
 // @grant        none
 // @run-at       document-start
 // ==/UserScript==

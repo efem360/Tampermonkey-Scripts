@@ -1,44 +1,50 @@
 // ==UserScript==
 // @name         efem360 YouTube Kompakt İzleme Görünümü
 // @namespace    https://github.com/efem360
-// @version      1.0.0
+// @version      1.0.1
 // @description  YouTube izleme sayfasındaki yan sütun küçük resimlerini küçültür ve video başlıklarını daha okunaklı bir boyuta ayarlar.
+// @name:en      efem360 YouTube Compact Watch Layout
+// @description:en Makes recommendation thumbnails and titles more compact in the watch-page sidebar.
 // @author       Kemal Kalender
+// @license      GPL-3.0-only
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Compact_Watch_Layout
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Compact_Watch_Layout/efem360-YouTube-Compact-Watch-Layout.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Compact_Watch_Layout/efem360-YouTube-Compact-Watch-Layout.js
 // @match        https://www.youtube.com/*
-// @icon         https://www.google.com/s2/favicons?sz=64&domain=youtube.com
-// @license      GPL 3.0
+// @icon         https://www.youtube.com/favicon.ico
 // @grant        none
 // @run-at       document-idle
+// @noframes
 // ==/UserScript==
-
-(function() {
+(() => {
     'use strict';
 
-    // now they decided to make the titles larger as well...
-    var style = document.createElement('style');
-    style.innerText = `
-    .ytLockupMetadataViewModelCompact.ytLockupMetadataViewModelResponsiveTypography .ytLockupMetadataViewModelTitle {
-       font-size: 1.3rem !important;
-       line-height: 1.4em !important;
-    }
-    `;
-    document.head.appendChild(style);
-
-    // I couldn't find another way to do this...
-    setInterval(() => {
-        const onWatchPage = document.location.href.includes("/watch")
-
-        const thumbs = document.getElementsByClassName("ytLockupViewModelContentImage")
-        for (let i = 0; i < thumbs.length; i++) {
-            if (onWatchPage) {
-                thumbs[i].style.width = "33%";
-            } else {
-                thumbs[i].style.width = undefined;
-            }
+    const styleId = 'efem360-compact-watch-layout';
+    const rules = `
+        ytd-watch-flexy:not([hidden]) #secondary #related .ytLockupViewModelContentImage {
+            width: 33% !important;
         }
-    }, 5000)
+        ytd-watch-flexy:not([hidden]) #secondary #related
+        .ytLockupMetadataViewModelCompact.ytLockupMetadataViewModelResponsiveTypography
+        .ytLockupMetadataViewModelTitle {
+            font-size: 1.3rem !important;
+            line-height: 1.4em !important;
+        }
+    `;
+
+    function syncLayout() {
+        const existing = document.getElementById(styleId);
+        if (location.pathname !== '/watch') {
+            if (existing) existing.remove();
+            return;
+        }
+        if (existing) return;
+        const style = document.createElement('style');
+        style.id = styleId;
+        style.textContent = rules;
+        (document.head || document.documentElement).appendChild(style);
+    }
+
+    document.addEventListener('yt-navigate-finish', syncLayout);
+    window.addEventListener('popstate', syncLayout);
+    syncLayout();
 })();

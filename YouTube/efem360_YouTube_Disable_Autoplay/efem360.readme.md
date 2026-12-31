@@ -6,10 +6,10 @@
 
 [![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Disable-Autoplay.js)
-[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Disable_Autoplay/efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
 
@@ -96,11 +96,11 @@ This script requests no privileged GM APIs. The manager still needs to honor its
 ## 📥 4. Installation and updates
 
 1. Enable a userscript manager that supports the grants in the script header.
-2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js). This link opens the raw file directly.
-3. If your manager opens an installer, review the script name, version `1.0.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `1.0.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
-To browse the code on GitHub first, open the [source file](./efem360-YouTube-Disable-Autoplay.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+To browse the code on GitHub first, open the [source file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js). The **Raw** button there opens the same installation file. The Greasy Fork installation uses the release channel. The GitHub `greasyfork-stable` branch contains publication sources; the development branch is not the update channel. The manager handles updates according to its installation source.
 
 
 ---
@@ -114,6 +114,8 @@ To browse the code on GitHub first, open the [source file](./efem360-YouTube-Dis
 
 
 ---
+
+The playlist control starts in the off state; click its toggle to allow auto-advance. The Shorts handler disables looping on the discovered video, not all Shorts autoplay or advancement. The home preview handler removes the discovered preview element, and the channel trailer handler pauses the first play event it catches. YouTube layout updates can affect coverage.
 
 <a id="guide-implementation"></a>
 
@@ -151,7 +153,7 @@ The script attempts to prevent supported autoplay paths. It does not remove the 
 | Metadata | Value |
 |---|---|
 | Website match | `https://www.youtube.com/*` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Execution timing | `document-idle` |
 | Grants | `none` |
 | External API | None |
@@ -168,7 +170,7 @@ This table describes the outer header read by the userscript manager during inst
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Otomatik Oynatmayı Kapat` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Matched URLs | `https://www.youtube.com/*` |
 | Excluded URLs | Not declared |
 | Execution stage | `document-idle` |
@@ -178,8 +180,8 @@ This table describes the outer header read by the userscript manager during inst
 | Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Disable_Autoplay` |
-| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js` |
-| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js` |
+| Update URL | Not declared; installation source manages updates |
+| Download URL | Not declared; installation source manages updates |
 
 #### Browser APIs and DOM Integration
 
@@ -296,7 +298,7 @@ YouTube may have changed the Shorts renderer or playback lifecycle. Recheck the 
 | Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
 | Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
 
-This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+This is a manual checklist. The current publication candidate passed a JavaScript syntax check; fresh live-site or manager acceptance was not performed.
 
 <a id="chapter-verification-1"></a>
 
@@ -329,6 +331,7 @@ When updating this script:
 
 | Version | Notes |
 |---|---|
+| 1.0.1 | Async classic-script bootstrap, independent delayed element discovery and non-destructive playlist control insertion; release metadata updated. |
 | 1.0.0 | Initial documented version for supported playlist, trailer, home-preview and Shorts autoplay paths. |
 
 
@@ -338,19 +341,19 @@ When updating this script:
 
 ## 📄 12. License and project links
 
-[License file](../../LICENSE) · [Source code](./efem360-YouTube-Disable-Autoplay.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+[License file](https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE) · [Source code](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Disable_Autoplay/efem360.readme.tr.md)
 
 <a id="chapter-license-1"></a>
 
 ### License and Attribution
 
-Developed by **Kemal Kalender (efem360)**. Refer to the repository license and userscript metadata for distribution terms.
+Developed by **Kemal Kalender (efem360)**. Licensed GPL-3.0-only; see the repository license and metadata.
 
 <a id="chapter-license-2"></a>
 
 ### Project Links
 
-- [Userscript source](./efem360-YouTube-Disable-Autoplay.js)
+- [Userscript source](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js)
 - [efem360 GitHub profile](https://github.com/efem360)
 - [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
 - [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
