@@ -82,3 +82,7 @@ Resmî kaynaklar: [Greasy Fork sync/API](https://greasyfork.org/en/help/api), [m
 ## 2026-12-31 21:12 TSİ — 30 public listings
 
 Two distinct original utility releases (#614053 Music sleep timer and #614054 local selected-text translator), both first imported from approved stable 600aa3dfc9bef8507092d03eef0bbb9525d47302, with automatic code and EN/TR Markdown synchronization. Chrome fixture 53014458719 passed 19 controlled checks (mock media and Translator model; real userscript-manager and live-site acceptance remain separate). No historical source file was overwritten. The guarded future promotion workflow and plan are unchanged.
+
+## 2026-12-31 21:17 TSİ — 34 public listings
+
+Four additional independent tools (#614055 public GitHub Markdown outline, #614056 public GitHub release asset links, #614057 MDN code wrap, #614058 Wikipedia citation navigator) imported from stable 4a351c464a9bb19d962f143cfcfa6e6677e8166a and synchronized with both languages. Exact PR31 b37005425d92e547594f1bb80d544c1c3078d256, native controlled Chrome 39/39 (53015300386 and 53015307711), no actual manager or live-site PASS. All prior30 entries and historical source files preserved; future guarded promotion remains unchanged.

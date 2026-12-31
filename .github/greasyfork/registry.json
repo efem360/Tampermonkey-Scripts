@@ -502,6 +502,74 @@
         }
       ],
       "note": "Independent newly authored utility; user directly requested six additional publications, first two signed imports 2026-12-31 21:12 TSİ. Exact native Chrome controlled fixture 53014458719 19/19 (media and Translator mocks, no live/manager PASS). Automatic source + bilingual Markdown sync confirmed."
+    },
+    {
+      "path": "GitHub/Independent-Public-Markdown-Outline/Independent-Public-Markdown-Outline.user.js",
+      "greasyForkId": 614055,
+      "initialVersion": "1.0.0",
+      "initialSha256": "2ef6c455ad149f12ca466cf0e3110d19cb2fdab3cd3aa7228ada89dd67bfda3d",
+      "additionalInfo": [
+        {
+          "path": "GitHub/Independent-Public-Markdown-Outline/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "GitHub/Independent-Public-Markdown-Outline/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independent newly authored utility; user directly authorized six additional publications; signed stable import 2026-12-31 21:17 TSİ. Exact native Chrome fixture 53015300386 and PR run53015307711, total39 controlled checks PASS after DOM lifecycle fix; no live/manager PASS. Automatic source and TR/EN Markdown synchronization verified."
+    },
+    {
+      "path": "GitHub/Independent-Public-Release-Asset-Links/Independent-Public-Release-Asset-Links.user.js",
+      "greasyForkId": 614056,
+      "initialVersion": "1.0.0",
+      "initialSha256": "34a37841a73229d82f9e1c41f211e2ef0a94a7db11f8fabdef0141d984d228af",
+      "additionalInfo": [
+        {
+          "path": "GitHub/Independent-Public-Release-Asset-Links/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "GitHub/Independent-Public-Release-Asset-Links/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independent newly authored utility; user directly authorized six additional publications; signed stable import 2026-12-31 21:17 TSİ. Exact native Chrome fixture 53015300386 and PR run53015307711, total39 controlled checks PASS after DOM lifecycle fix; no live/manager PASS. Automatic source and TR/EN Markdown synchronization verified."
+    },
+    {
+      "path": "MDN/Independent-Code-Wrap/Independent-Code-Wrap.user.js",
+      "greasyForkId": 614057,
+      "initialVersion": "1.0.0",
+      "initialSha256": "4838b42a308f21c97be7fa02587abd7d76dd15a9f3df447dd19a6488fae509bf",
+      "additionalInfo": [
+        {
+          "path": "MDN/Independent-Code-Wrap/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "MDN/Independent-Code-Wrap/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independent newly authored utility; user directly authorized six additional publications; signed stable import 2026-12-31 21:17 TSİ. Exact native Chrome fixture 53015300386 and PR run53015307711, total39 controlled checks PASS after DOM lifecycle fix; no live/manager PASS. Automatic source and TR/EN Markdown synchronization verified."
+    },
+    {
+      "path": "Wikipedia/Independent-Citation-Navigator/Independent-Citation-Navigator.user.js",
+      "greasyForkId": 614058,
+      "initialVersion": "1.0.0",
+      "initialSha256": "467d07ab3dd67b3a7f0855cabd2d6ab1c8b5d1d6ee131a4213b23d58887ee711",
+      "additionalInfo": [
+        {
+          "path": "Wikipedia/Independent-Citation-Navigator/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "Wikipedia/Independent-Citation-Navigator/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independent newly authored utility; user directly authorized six additional publications; signed stable import 2026-12-31 21:17 TSİ. Exact native Chrome fixture 53015300386 and PR run53015307711, total39 controlled checks PASS after DOM lifecycle fix; no live/manager PASS. Automatic source and TR/EN Markdown synchronization verified."
     }
   ]
 }
