@@ -29,12 +29,11 @@
   const guide = document.createElement('div'); guide.setAttribute('aria-hidden','true');
   Object.assign(guide.style,{position:'fixed',top:'45vh',left:'0',width:'100%',height:'3px',background:'#f5ad38',boxShadow:'0 0 0 1px #0005',opacity:'0.85',pointerEvents:'none',display:'none',zIndex:'2147483645'});
   root.append(meter,value,toggle); document.body.append(guide,root);
-  let active=false, frame=0;
+  let active=false;
   toggle.addEventListener('click',() => {active=!active;guide.style.display=active?'block':'none';toggle.setAttribute('aria-pressed',String(active));});
-  function draw(){frame=0; const rect=article.getBoundingClientRect(); const span=rect.height-window.innerHeight;
+  function draw(){const rect=article.getBoundingClientRect(); const span=rect.height-window.innerHeight;
     const pct=span<=0?100:Math.max(0,Math.min(100,Math.round(-rect.top/span*100)));meter.value=pct;value.textContent=pct+'%';}
-  function schedule(){if(!frame)frame=requestAnimationFrame(draw);}
-  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});
-  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(article);
-  schedule();
+  window.addEventListener('scroll',draw,{passive:true});window.addEventListener('resize',draw,{passive:true});
+  if ('ResizeObserver' in window) new ResizeObserver(draw).observe(article);
+  draw();
 })();
