@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         efem360 YouTube Kullanıcı Engelleyici
 // @namespace    https://github.com/efem360
-// @version      1.0.0
-// @description  Kara listedeki kanalların videolarını ve yorumlarını gizler, beyaz liste ve Shorts gizleme seçenekleri sunar.
-// @author       Kemal Kalender
+// @version      1.0.1
+// @description  Kara listedeki kanalların videolarını ve yorumlarını yerel olarak gizler; beyaz liste ve Shorts seçenekleri sunar. Schegge'nin açık kaynak betiğinden uyarlanmıştır.
+// @author       Schegge (original); Kemal Kalender (efem360 adaptation)
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_User_Blocker
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js
@@ -12,7 +12,8 @@
 // @exclude      *://*.youtube.com/embed/*
 // @exclude      *://*.youtube.com/live_chat*
 // @icon         https://www.youtube.com/favicon.ico
-// @license      GPL 3.0
+// @license      GPL-3.0-or-later
+// @copyright    Original work: Schegge; adaptations: Kemal Kalender (efem360)
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_notification
@@ -21,6 +22,14 @@
 // @grant        GM.notification
 // @run-at       document-end
 // ==/UserScript==
+
+// Derived from Block Youtube Users by Schegge (upstream v2.6.2.9).
+// Upstream: https://greasyfork.org/en/scripts/11057-block-youtube-users
+// Original namespace: https://codeberg.org/schegge
+// Adaptation and changes: Kemal Kalender (efem360); 1.0.1 removes permissive Trusted Types policy and HTML interpolation; local UI and storage retained.
+// Licensed under the GNU General Public License, version 3 or (at your option) any later version.
+// Full license: https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE
+// Distributed without warranty; see the GNU GPL for details.
 
 // Dahili GM4 uyumluluk saricisi
 (function initGMWrapper(globalScope) {
@@ -52,20 +61,6 @@
       }
    });
 })(this);
-
-// fix trusted-types
-if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy' in window.trustedTypes) &&
-   (typeof window.trustedTypes.createPolicy == "function") && !window.trustedTypes.defaultPolicy) {
-   try {
-      window.trustedTypes.createPolicy('default', {
-         createScriptURL: s => s,
-         createScript: s => s,
-         createHTML: s => s
-      });
-   } catch (_) {
-      // Politika zaten mevcutsa yoksay
-   }
-}
 
 (async function() {
 
@@ -164,7 +159,13 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
 
    /* CSS */
 
-   document.head.insertAdjacentHTML('beforeend', `<style>
+   function appendStyle(css, id) {
+      const style = document.createElement('style');
+      if (id) style.id = id;
+      style.textContent = css;
+      (document.head || document.documentElement).appendChild(style);
+   }
+   appendStyle(`
       [data-block="yes"] { display: none!important; }
       .byu-add { float: left; margin-right: .4em; cursor: pointer; color: var(--yt-sys-color-baseline--static-brand-red, red); background-color: var(--yt-sys-color-baseline--additive-background, grey); border-radius: 100%; font-size: 1em; width: 1.4em; height: 1.4em; line-height: 1.4em; text-align: center; font-weight: lighter; }
       #byu-icon { display: inline-block; position: relative; text-align: center; width: 40px; height: 24px; margin: 0 8px; font-weight: 400; color: var(--yt-sys-color-baseline--text-primary, black); }
@@ -182,7 +183,7 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
       #byu-sep { width: 1em; }
       #byu-timer { width: 4.5em; }
       #byu-video-page-black { font-size: 1.2em; padding: var(--yt-button-padding); background: var(--yt-sys-color-baseline--static-brand-red, red); color: #fff; border-radius: 2em; margin-right: .8em; font-weight: bold; }
-   </style>`);
+   `);
 
    /* VIDEO FIRST PAGE */
 
@@ -211,33 +212,64 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
 
    /* BLACKLIST MENU */
 
-   document.body.insertAdjacentHTML('beforeend', `<div id="byu-options" style="display: none;">
-      <div><span id="byu-save">SAVE</span></div>
-      <div><span id="byu-pause">pause</span></div>
-      <div class="byu-textarea"><span>blacklist</span>
-         <textarea spellcheck="false" id="byu-blacklist">${Values.storageBlacklist.join(`${Values.storageSep} `)}</textarea></div>
-      <div class="byu-textarea"><span>whitelist</span>
-         <textarea spellcheck="false" id="byu-whitelist">${Values.storageWhitelist.join(`${Values.storageSep} `)}</textarea></div>
-      <div title="separator between usernames">
-         <input id="byu-sep" type="text" maxlength="1" value="${Values.storageSep}"> separator</div>
-      <div title="interval between new checks in ms">
-         <input id="byu-timer" type="number" min="500" max="5000" step="500" title="milliseconds" value="${Values.storageTimer}"> timer</div>
-      <div title="always show x buttons">
-         <input id="byu-enableadd" type="checkbox" value="clickadd" ${Values.storageAdd ? 'checked' : ''}> show buttons</div>
-      <div title="target also video owner on view page">
-         <input id="byu-videoowner" type="checkbox" value="videoowner" ${Values.storageVideoOwner ? 'checked' : ''}> video owner</div>
-      <div title="from direct link if user is blacklisted">
-         <input id="byu-enablepause" type="checkbox" value="pausevideo" ${Values.storageVideo ? 'checked' : ''}> pause video</div>
-      <div title="hide comments from specific users">
-         <input id="byu-hidecomments" type="checkbox" value="comments" ${Values.storageComment ? 'checked' : ''}> comments</div>
-      <div title="hide all shorts">
-         <input id="byu-hideshorts" type="checkbox" value="hideshorts" ${Values.storageHideShorts ? 'checked' : ''}> hide all shorts</div>
-   </div>`);
+   const menu = document.createElement('div');
+   menu.id = 'byu-options';
+   menu.style.display = 'none';
+   function optionRow(title, className) {
+      const row = document.createElement('div');
+      if (title) row.title = title;
+      if (className) row.className = className;
+      menu.appendChild(row);
+      return row;
+   }
+   function action(id, text) {
+      const row = optionRow();
+      const span = document.createElement('span');
+      span.id = id;
+      span.textContent = text;
+      row.appendChild(span);
+   }
+   function listOption(id, label, value) {
+      const row = optionRow('', 'byu-textarea');
+      const span = document.createElement('span');
+      span.textContent = label;
+      const textarea = document.createElement('textarea');
+      textarea.spellcheck = false;
+      textarea.id = id;
+      textarea.value = value;
+      row.append(span, textarea);
+   }
+   function inputOption(id, detail, label, type, value, attrs = {}) {
+      const row = optionRow(detail);
+      const input = document.createElement('input');
+      input.id = id;
+      input.type = type;
+      input.value = String(value);
+      for (const [key, v] of Object.entries(attrs)) {
+         if (key === 'checked') input.checked = Boolean(v);
+         else input.setAttribute(key, String(v));
+      }
+      row.append(input, document.createTextNode(' ' + label));
+   }
+   action('byu-save', 'SAVE');
+   action('byu-pause', 'pause');
+   listOption('byu-blacklist', 'blacklist', Values.storageBlacklist.join(Values.storageSep + ' '));
+   listOption('byu-whitelist', 'whitelist', Values.storageWhitelist.join(Values.storageSep + ' '));
+   inputOption('byu-sep', 'separator between usernames', 'separator', 'text', Values.storageSep, { maxlength: 1 });
+   inputOption('byu-timer', 'interval between new checks in ms', 'timer', 'number', Values.storageTimer, { min: 500, max: 5000, step: 500, title: 'milliseconds' });
+   inputOption('byu-enableadd', 'always show x buttons', 'show buttons', 'checkbox', 'clickadd', { checked: Values.storageAdd });
+   inputOption('byu-videoowner', 'target also video owner on view page', 'video owner', 'checkbox', 'videoowner', { checked: Values.storageVideoOwner });
+   inputOption('byu-enablepause', 'from direct link if user is blacklisted', 'pause video', 'checkbox', 'pausevideo', { checked: Values.storageVideo });
+   inputOption('byu-hidecomments', 'hide comments from specific users', 'comments', 'checkbox', 'comments', { checked: Values.storageComment });
+   inputOption('byu-hideshorts', 'hide all shorts', 'hide all shorts', 'checkbox', 'hideshorts', { checked: Values.storageHideShorts });
+   document.body.appendChild(menu);
 
    // for the B wait till the masthead buttons are added
    const buttonB = document.createElement('div');
    buttonB.id = 'byu-icon';
-   buttonB.innerHTML = '<span>B</span>';
+   const labelB = document.createElement('span');
+   labelB.textContent = 'B';
+   buttonB.appendChild(labelB);
 
    let waitButton = setInterval(() => {
       if (document.getElementById(Where.masthead.buttonsId)) {
@@ -245,7 +277,7 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
          document.getElementById(Where.masthead.buttonsId).insertAdjacentElement('beforebegin', buttonB);
          const mastheadEl = document.querySelector(Where.masthead.parent);
          if (mastheadEl) {
-            document.head.insertAdjacentHTML('beforeend', `<style>#byu-options { top:${mastheadEl.offsetHeight}px; }</style>`);
+            appendStyle(`#byu-options { top:${mastheadEl.offsetHeight}px; }`);
          }
       }
    }, 1000);
@@ -408,7 +440,7 @@ if (typeof window != "undefined" && ('trustedTypes' in window) && ('createPolicy
          }` : '';
 
       if (!document.getElementById('byu-hideshorts-css')) {
-         document.head.insertAdjacentHTML('beforeend', `<style id="byu-hideshorts-css">${css}</style>`);
+         appendStyle(css, 'byu-hideshorts-css');
       } else {
          document.getElementById('byu-hideshorts-css').textContent = css;
       }
