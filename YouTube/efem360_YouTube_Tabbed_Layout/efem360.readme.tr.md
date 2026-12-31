@@ -6,10 +6,10 @@
 
 [![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Tabbed-Layout.js)
-[![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Sürüm 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js)
+[![Lisans](https://img.shields.io/badge/License-GPL--3.0-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360.readme.md)
 
 **Kemal Kalender · efem360**
 
@@ -73,7 +73,7 @@ Bu bağımsız bir sürümdür. Uzak düzen kütüphanesi veya ayrı bir uygulam
 - Yönetici depolama API'si kullanılamıyorsa localStorage yedek yöntemini kullanır.
 - Durum penceresi sunar.
 - Saklanan değer ve durum yönetimi için menü komutları içerir.
-- Seçili masaüstü, mobil ve gömülü YouTube bağlamlarını destekler.
+- Masaüstü YouTube izleme sayfasını destekler; mobil ve gömülü oynatıcıları hedeflemez.
 - Sayfa bağlamında ve erken başlatmayla çalışır.
 
 
@@ -85,10 +85,10 @@ Bu bağımsız bir sürümdür. Uzak düzen kütüphanesi veya ayrı bir uygulam
 
 | Gereksinim | Kaynak başlığındaki değer |
 |---|---|
-| Sayfa eşleşmeleri | `https://www.youtube.com/*`, `https://www.youtube.com/embed/*`, `https://www.youtube-nocookie.com/embed/*`, `https://m.youtube.com/*` |
+| Sayfa eşleşmeleri | `https://www.youtube.com/*` (masaüstü, üst çerçeve; yalnız izleme düzeni etkin) |
 | Hariç tutulan sayfalar | `https://www.youtube.com/live_chat*`, `https://www.youtube.com/live_chat_replay*`, `https://www.youtube.com/persist_identity*`, `/^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/` |
 | Başlatma aşaması | `document-start` |
-| İstenen izinler | `GM_registerMenuCommand`, `GM_unregisterMenuCommand`, `GM_getValue`, `GM_setValue`, `GM_deleteValue`, `GM_listValues`, `GM_addValueChangeListener` |
+| İstenen izinler | `GM_registerMenuCommand`, `GM_getValue`, `GM_setValue`, `GM_addValueChangeListener` |
 
 Tampermonkey, Violentmonkey veya Greasemonkey kullanıyorsan yöneticinin başlıkta istenen API adlarını desteklediğini kontrol et. Başlıkta eski biçimde GM API’leri bulunuyor. Yalnızca modern GM API’lerini sunan yöneticilerde uyarlama gerekebilir.
 
@@ -101,10 +101,10 @@ Tampermonkey, Violentmonkey veya Greasemonkey kullanıyorsan yöneticinin başl�
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
 2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js). Bu bağlantı doğrudan ham dosyayı açar.
-3. Yönetici kurulum ekranını gösterirse adı, `1.0.0` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+3. Yönetici kurulum ekranını gösterirse adı, `1.0.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
-GitHub’da önce incelemek için [kaynak dosyasına](./efem360-YouTube-Tabbed-Layout.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+GitHub’da önce incelemek için [kaynak dosyasına](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
 
 
 ---
@@ -179,13 +179,13 @@ Script mevcut sayfa bileşenlerini taşıdığı veya yeniden düzenlediği içi
 
 | Meta veri | Değer |
 |---|---|
-| Site eşleşmeleri | YouTube masaüstü, mobil ve seçili embed alan adları |
+| Site eşleşmeleri | Masaüstü YouTube |
 | Hariç tutulanlar | Canlı sohbet, canlı sohbet tekrarı, kimlik kalıcılığı ve seçili statik kaynaklar |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Çalıştırma zamanı | `document-start` |
-| İzinler | `GM_registerMenuCommand`, `GM_unregisterMenuCommand`, `GM_getValue`, `GM_setValue`, `GM_deleteValue`, `GM_listValues`, `GM_addValueChangeListener` |
-| Enjeksiyon bağlamı | Sayfa |
-| Çerçeve davranışı | Meta verilerde tüm çerçeveler etkin |
+| İzinler | `GM_registerMenuCommand`, `GM_getValue`, `GM_setValue`, `GM_addValueChangeListener` |
+| Enjeksiyon bağlamı | Yönetici varsayılanı |
+| Çerçeve davranışı | `@noframes` |
 | Harici API | Tanımlanmamıştır |
 | Kalıcı depolama | localStorage yedekli userscript yöneticisi depolaması |
 | Lisans | GPL-3.0 |
@@ -201,28 +201,28 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Sekmeli Görünüm (Bağımsız)` |
-| Sürüm | `1.0.0` |
-| Eşleşen adresler | `https://www.youtube.com/*`<br>`https://www.youtube.com/embed/*`<br>`https://www.youtube-nocookie.com/embed/*`<br>`https://m.youtube.com/*` |
+| Sürüm | `1.0.1` |
+| Eşleşen adresler | `https://www.youtube.com/*` |
 | Hariç tutulan adresler | `https://www.youtube.com/live_chat*`<br>`https://www.youtube.com/live_chat_replay*`<br>`https://www.youtube.com/persist_identity*`<br>`/^https?://\S+\.(txt&#124;png&#124;jpg&#124;jpeg&#124;gif&#124;xml&#124;svg&#124;manifest&#124;log&#124;ini)[^\/]*$/` |
 | Çalıştırma aşaması | `document-start` |
-| İzinler | `GM_registerMenuCommand`<br>`GM_unregisterMenuCommand`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_deleteValue`<br>`GM_listValues`<br>`GM_addValueChangeListener` |
+| İzinler | `GM_registerMenuCommand`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_addValueChangeListener` |
 | Harici bağlantı izinleri | Belirtilmemiş |
 | Harici bağımlılıklar | Belirtilmemiş |
-| Çerçeve kapsamı | Belirtilmemiş |
-| Enjeksiyon bağlamı | `page` |
+| Çerçeve kapsamı | `@noframes` |
+| Enjeksiyon bağlamı | Yönetici varsayılanı |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Tabbed_Layout` |
 | Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js` |
 | İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js` |
 
 #### Tarayıcı API'leri ve DOM Entegrasyonu
 
-Kaynakta görülen API'ler: `MutationObserver`, `requestAnimationFrame`, `setTimeout`, `GM_getValue/GM_setValue`, `localStorage/sessionStorage`, `trustedTypes`
+Kaynakta görülen API'ler: `MutationObserver`, `requestAnimationFrame`, `setTimeout`, `GM_getValue/GM_setValue`, `localStorage`; durum metni `textContent` ile gösterilir.
 
 Örnek DOM seçicileri: `.tyt-tab-btn`, `.tyt-panel`, `ytd-watch-flexy`, `#secondary-inner`, `#secondary`, `#tyt-panel-info`, `#tyt-panel-comments`, `#tyt-panel-related`
 
 #### Depolama, Ağ ve Bağımlılıklar
 
-Sabit anahtarlı depolama adları: Sabit anahtarlı depolama çağrısı bulunmadı.
+Yerel depolama anahtarı: `tabview_yt_active_tab` (izinli değerler: `info`, `comments`, `related`).
 
 Meta veride `@connect` izni tanımlanmamıştır.
 
@@ -274,7 +274,7 @@ Bu satırlar userscript yöneticisinin okuduğu başlığı özetler. Sitenin no
 
 ### Uyumluluk
 
-Meta veriler YouTube masaüstü, mobil ve seçili gömülü oynatıcı alanlarını içerir. Canlı sohbet sayfaları, canlı sohbet tekrarı ve kimlik kalıcılık rotaları hariç tutulur.
+Meta veriler masaüstü YouTube'u hedefler. Gömülü oynatıcı, mobil, canlı sohbet, canlı sohbet tekrarı ve kimlik kalıcılık rotaları kapsam dışıdır.
 
 Script mevcut YouTube açıklama, yorum ve öneri kapsayıcılarına bağlıdır. YouTube bunların yapısını veya yüklenme yaşam döngüsünü değiştirebilir.
 
@@ -284,7 +284,7 @@ Script mevcut YouTube açıklama, yorum ve öneri kapsayıcılarına bağlıdır
 
 1. **DOM bağımlılığı:** YouTube sekme paneline taşınan kapsayıcıları değiştirebilir.
 2. **İçerik yükleme:** Yorum ve önerilerin yüklenmesi YouTube'un kendi davranışına bağlıdır.
-3. **Gömülü bağlamlar:** Çerçeve desteği gerçek gömülü sayfa yapısına bağlıdır.
+3. **Gömülü bağlamlar:** Mobil ve gömülü oynatıcılar desteklenmez.
 4. **Depolama yedeği:** Seçili sekme yalnızca ilgili depolama verisi kullanılabilir kaldığı sürece geri yüklenir.
 5. **Düzen çakışmaları:** Aynı sayfa bileşenlerini taşıyan başka scriptler veya stiller çakışabilir.
 6. **Harici kaynak yoktur:** Bağımsız sürüm uzak düzen kütüphanesi indirmez.
@@ -335,7 +335,7 @@ Açıklama, yorum veya öneri kapsayıcılarını taşıyan scriptleri devre dı
 | Yenileme ve gezinme | Aynı senaryoyu sayfayı yeniledikten ve site içinde başka bir sayfadan döndükten sonra tekrarla. |
 | Betik etkisini ayırt etme | Yöneticiden betiği devre dışı bırak, sayfayı yenile ve aynı senaryoyu tekrar dene. |
 
-Bu tablo manuel kontrol adımlarını gösterir. Bu belgenin yeniden düzenlenmesi sırasında canlı site veya farklı yöneticilerde işlev testi yapılmadı.
+Bu tablo manuel kontrol adımlarını gösterir. 1.0.1 kaynak sözdizimi kontrol edildi; yeni canlı site veya farklı yönetici testi yapılmadı.
 
 <a id="chapter-verification-1"></a>
 
@@ -369,6 +369,7 @@ Scripti güncellerken:
 
 | Sürüm | Açıklama |
 |---|---|
+| 1.0.1 | Yalnız masaüstü kapsamı, gereksiz izinler ve Trusted Types politikası kaldırıldı; durum metni güvenli ve kayıtlı sekme değerleri doğrulanıyor. |
 | 1.0.0 | Açıklama, yorum ve öneriler için ilk bağımsız sekmeli düzen sürümü. |
 
 
@@ -378,7 +379,7 @@ Scripti güncellerken:
 
 ## 📄 12. Lisans ve proje bağlantıları
 
-[Lisans belgesi](../../LICENSE) · [Kaynak kod](./efem360-YouTube-Tabbed-Layout.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+[Lisans belgesi](https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE) · [Kaynak kod](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360.readme.md)
 
 <a id="chapter-license-1"></a>
 
@@ -390,7 +391,7 @@ Scripti güncellerken:
 
 ### Proje Bağlantıları
 
-- [Userscript kaynak kodu](./efem360-YouTube-Tabbed-Layout.js)
+- [Userscript kaynak kodu](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js)
 - [efem360 GitHub profili](https://github.com/efem360)
 - [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
 - [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)

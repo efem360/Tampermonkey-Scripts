@@ -2,14 +2,14 @@
 
 # ✦ efem360 YouTube Viewer Mode
 
-**A userscript that hides selected YouTube Studio, Upload and Create entry points and redirects direct visits to those creator routes to the YouTube home page.**
+**A userscript that locally hides selected YouTube Studio, Upload and Create shortcuts, without changing navigation or account permissions.**
 
 [![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Viewer-Mode.js)
-[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Viewer_Mode/efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
 
@@ -49,7 +49,7 @@
 
 YouTube's interface can display creator-oriented entry points such as Studio, Upload and Create. Users who only want to browse and watch content may prefer to hide those controls.
 
-efem360 YouTube Viewer Mode hides selected creator-entry links and redirects direct navigation to the `/studio`, `/upload` and `/create` routes to the YouTube home page.
+efem360 YouTube Viewer Mode locally hides selected creator-entry links and controls without redirecting direct navigation.
 
 This is an interface restriction applied in the browser. It does not remove creator permissions from the account or change the user's YouTube role.
 
@@ -69,7 +69,7 @@ This is an interface restriction applied in the browser. It does not remove crea
 - Uses a CSS class to hide matching elements.
 - Scans the initial page.
 - Observes dynamically inserted elements with a MutationObserver.
-- Redirects direct visits to supported creator routes to `/`.
+- Does not redirect or restrict direct visits to creator routes.
 - Requires no external API or persistent storage.
 
 
@@ -97,10 +97,10 @@ This script requests no privileged GM APIs. The manager still needs to honor its
 
 1. Enable a userscript manager that supports the grants in the script header.
 2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js). This link opens the raw file directly.
-3. If your manager opens an installer, review the script name, version `1.0.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+3. If your manager opens an installer, review the script name, version `1.0.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
-To browse the code on GitHub first, open the [source file](./efem360-YouTube-Viewer-Mode.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+To browse the code on GitHub first, open the [source file](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
 
 
 ---
@@ -128,23 +128,23 @@ The source checks links and selected elements for:
 - Studio routes.
 - Upload routes.
 - Create routes.
-- Labels containing `create`, `oluştur`, `upload` or `video yükle`.
+- Exact English and Turkish creator-control labels, rather than broad substring matches.
 
-The text matching is broad enough that unrelated elements containing those terms may also be hidden.
+Matching is limited to interactive controls; ordinary video links are not hidden by their title.
 
 <a id="chapter-implementation-2"></a>
 
 ### Direct Route Handling
 
-When the current pathname begins with one of these route segments:
+The script recognizes creator shortcuts to:
 
 - `/studio`
 - `/upload`
 - `/create`
 
-the script replaces the current location with the YouTube home route.
+These links are visually hidden. Opening these URLs manually is not redirected.
 
-This redirect is performed in the browser. It does not delete Studio or upload functionality from YouTube.
+The script does not change Studio or upload functionality, account permissions or server access.
 
 <a id="chapter-implementation-3"></a>
 
@@ -155,7 +155,7 @@ This redirect is performed in the browser. It does not delete Studio or upload f
 3. It scans the current page for matching links and labels.
 4. Matching elements receive the hiding class.
 5. A MutationObserver scans elements added later.
-6. If the current path is a supported creator route, the script redirects to the home page.
+6. It rechecks changed href, title or aria-label attributes and restores controls that no longer match.
 
 <a id="chapter-implementation-4"></a>
 
@@ -164,7 +164,7 @@ This redirect is performed in the browser. It does not delete Studio or upload f
 | Metadata | Value |
 |---|---|
 | Website match | `https://www.youtube.com/*` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Execution timing | `document-idle` |
 | Grants | `none` |
 | External API | None |
@@ -181,14 +181,14 @@ This table describes the outer header read by the userscript manager during inst
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube İzleyici Modu` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Matched URLs | `https://www.youtube.com/*` |
 | Excluded URLs | Not declared |
 | Execution stage | `document-idle` |
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | Not declared |
+| Frame scope | `@noframes` |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Viewer_Mode` |
 | Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js` |
@@ -198,7 +198,7 @@ This table describes the outer header read by the userscript manager during inst
 
 APIs found in source: `MutationObserver`
 
-Example DOM selectors: No fixed DOM selector was found.
+Example DOM selectors: `a[href]`, `button`, `[role="button"]`, `[role="menuitem"]`, `yt-icon-button`.
 
 #### Storage, Network, and Dependencies
 
@@ -262,8 +262,8 @@ It depends on YouTube's current link routes, aria-label/title attributes and vis
 
 ### Limitations
 
-1. **Text matching:** Broad keyword matching can hide unrelated elements containing the configured terms.
-2. **Route scope:** Only the listed creator routes are redirected.
+1. **Text matching:** Exact English/Turkish creator-control labels may miss other languages or changed YouTube labels.
+2. **Route scope:** Only creator shortcuts are hidden, with no redirection or access restriction.
 3. **DOM dependency:** YouTube may change link structures or labels.
 4. **Browser-side only:** The script does not change account permissions or server-side access.
 5. **No settings panel:** The current version does not expose an allowlist or per-control configuration.
@@ -291,11 +291,11 @@ If the feature is missing, check the [page match](#guide-requirements) and confi
 
 **An unrelated element is hidden**
 
-The script uses broad text matching for selected creator-related words. Review the element's label and the source matching rule.
+Check the matching link destination or exact control label; report unusual false positives.
 
-**Direct Studio navigation is not redirected**
+**Direct Studio navigation still works**
 
-Confirm that the current pathname begins with one of the supported route segments and that the page is on `www.youtube.com`.
+This is expected: Viewer Mode is a local display preference, not an access restriction.
 
 
 ---
@@ -310,7 +310,7 @@ Confirm that the current pathname begins with one of the supported route segment
 | Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
 | Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
 
-This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+This is a manual checklist. Version 1.0.1 passed source syntax and narrow mocked control-matching checks; no new live site or cross-manager runtime test was performed.
 
 <a id="chapter-verification-1"></a>
 
@@ -331,10 +331,10 @@ This document reflects the current source metadata and behavior. It does not cla
 
 When updating this script:
 
-- Keep the route allow/deny logic explicit.
-- Review broad text matching to avoid hiding unrelated interface elements.
+- Keep creator shortcut matching explicit.
+- Review exact text matching to avoid hiding unrelated controls.
 - Recheck the creator link selectors after YouTube UI updates.
-- Keep the redirect limited to the intended route prefixes.
+- Preserve manual navigation and account functions.
 - Update this document when route coverage or matching keywords change.
 
 <a id="chapter-maintenance-2"></a>
@@ -343,6 +343,7 @@ When updating this script:
 
 | Version | Notes |
 |---|---|
+| 1.0.1 | Narrowed creator matching; preserved manual navigation, restored reused controls and declared GPL-3.0-only. |
 | 1.0.0 | Initial documented viewer-mode filtering and creator-route redirect. |
 
 
@@ -352,19 +353,19 @@ When updating this script:
 
 ## 📄 12. License and project links
 
-[License file](../../LICENSE) · [Source code](./efem360-YouTube-Viewer-Mode.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+[License file](https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE) · [Source code](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Viewer_Mode/efem360.readme.tr.md)
 
 <a id="chapter-license-1"></a>
 
 ### License and Attribution
 
-Developed by **Kemal Kalender (efem360)**. Refer to the repository license and userscript metadata for distribution terms.
+Developed by **Kemal Kalender (efem360)** under GPL-3.0-only. Refer to the repository license for distribution terms.
 
 <a id="chapter-license-2"></a>
 
 ### Project Links
 
-- [Userscript source](./efem360-YouTube-Viewer-Mode.js)
+- [Userscript source](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js)
 - [efem360 GitHub profile](https://github.com/efem360)
 - [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
 - [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)

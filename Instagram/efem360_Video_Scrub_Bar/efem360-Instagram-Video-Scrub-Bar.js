@@ -1,16 +1,16 @@
 // ==UserScript==
 // @name         efem360 Instagram Sürükleme Çubuğu
+// @name:en      efem360 Instagram Video Scrub Bar
 // @namespace    https://github.com/efem360
-// @version      2.1.11
+// @version      2.1.12
 // @description  Instagram akış ve Reels videolarına sürüklenebilir zaman çubuğu, zaman göstergesi ve 0.5x–2x oynatma hızı seçenekleri ekler.
+// @description:en Adds a draggable timeline, time feedback, keyboard seeking and 0.5x–2x playback-rate controls to eligible Instagram videos.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Video_Scrub_Bar
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js
 // @match        https://www.instagram.com/*
 // @match        https://instagram.com/*
-// @icon         https://www.instagram.com/favicon.ico
+// @license      GPL-3.0-only
 // @grant        unsafeWindow
 // @grant        GM_addStyle
 // @run-at       document-start
@@ -21,7 +21,7 @@
   'use strict';
 
   const PAGE_WIN = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
-  const VERSION = '2.1.11';
+  const VERSION = '2.1.12';
   const STEP_SEC = 2;
   const RATES = [0.5, 0.75, 1, 1.25, 1.5, 2];
 

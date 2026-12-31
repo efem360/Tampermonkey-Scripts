@@ -6,10 +6,10 @@
 
 [![Platform: Instagram](https://img.shields.io/badge/Platform-Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 2.1.11](https://img.shields.io/badge/Version-2.1.11-2563EB?style=for-the-badge)](./efem360-Instagram-Video-Scrub-Bar.js)
-[![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Sürüm 2.1.12](https://img.shields.io/badge/Version-2.1.12-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360.readme.md)
 
 **Kemal Kalender · efem360**
 
@@ -101,11 +101,11 @@ Tampermonkey, Violentmonkey veya Greasemonkey kullanıyorsan yöneticinin başl�
 ## 📥 4. Kurulum ve güncelleme
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
-2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js). Bu bağlantı doğrudan ham dosyayı açar.
-3. Yönetici kurulum ekranını gösterirse adı, `2.1.11` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js). Bu bağlantı doğrudan ham dosyayı açar.
+3. Yönetici kurulum ekranını gösterirse adı, `2.1.12` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
-GitHub’da önce incelemek için [kaynak dosyasına](./efem360-Instagram-Video-Scrub-Bar.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+GitHub’da önce incelemek için [kaynak dosyasına](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Greasy Fork kurulumu yayın kanalını kullanır. GitHub `greasyfork-stable` dalında yayın kaynakları bulunur; geliştirme dalı güncelleme kanalı değildir. Yönetici güncellemeleri kurulum kaynağına göre yönetir.
 
 
 ---
@@ -119,6 +119,8 @@ GitHub’da önce incelemek için [kaynak dosyasına](./efem360-Instagram-Video-
 
 
 ---
+
+Hız menüsünde 0.5x, 0.75x, 1x, 1.25x, 1.5x ve 2x bulunur. Düzenlenebilir alanlar dışında ok tuşları etkin videoyu iki saniye sarar. Sürüklemeyi bırakmak duraklatılmış videoyu yeniden oynatabilir. Hız tercihi bellekte tutulur; betik video olaylarında yeniden uygulayabilir. Kontrolleri kaldırmak için betiği devre dışı bırakıp sayfayı yenile.
 
 <a id="guide-implementation"></a>
 
@@ -195,7 +197,7 @@ Klavye ile sarma için etkin video referansı kullanılır. Sayfa değiştiğind
 | Meta veri | Değer |
 |---|---|
 | Site eşleşmeleri | `https://www.instagram.com/*`, `https://instagram.com/*` |
-| Sürüm | `2.1.11` |
+| Sürüm | `2.1.12` |
 | Çalıştırma zamanı | `document-start` |
 | İzinler | `unsafeWindow`, `GM_addStyle` |
 | Çerçeve davranışı | `@noframes` |
@@ -223,7 +225,7 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 Instagram Sürükleme Çubuğu` |
-| Sürüm | `2.1.11` |
+| Sürüm | `2.1.12` |
 | Eşleşen adresler | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
 | Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
@@ -233,8 +235,8 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Çerçeve kapsamı | `@noframes` |
 | Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Video_Scrub_Bar` |
-| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js` |
-| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js` |
+| Güncelleme adresi | Belirtilmemiş; kurulum kaynağı yönetir |
+| İndirme adresi | Belirtilmemiş; kurulum kaynağı yönetir |
 
 #### Kaynakta Kullanılan Tarayıcı API'leri
 
@@ -378,7 +380,7 @@ Mevcut hızlar tarayıcının video öğesine uygulanır. Bazı medya veya taray
 | Yenileme ve gezinme | Aynı senaryoyu sayfayı yeniledikten ve site içinde başka bir sayfadan döndükten sonra tekrarla. |
 | Betik etkisini ayırt etme | Yöneticiden betiği devre dışı bırak, sayfayı yenile ve aynı senaryoyu tekrar dene. |
 
-Bu tablo manuel kontrol adımlarını gösterir. Bu belgenin yeniden düzenlenmesi sırasında canlı site veya farklı yöneticilerde işlev testi yapılmadı.
+Bu tablo manuel kontrol adımlarını gösterir. Yayın adayı JavaScript sözdizimi denetimini geçti; yeni canlı site veya yönetici kabul testi yapılmadı.
 
 <a id="chapter-verification-1"></a>
 
@@ -412,6 +414,7 @@ Scripti güncellerken:
 
 | Sürüm | Açıklama |
 |---|---|
+| 2.1.12 | Yayın meta verileri, yerelleştirilmiş ad ve açıklama, GPL-3.0-only lisans tanımı ve kararlı yayın kanalı; mevcut video kontrol davranışı korunur. |
 | 2.1.11 | Özel sarma, zaman/tampon göstergesi, altı oynatma hızı, klavye sarma adımları ve dinamik video keşfi içeren mevcut belgelenmiş sürüm. |
 
 
@@ -421,19 +424,19 @@ Scripti güncellerken:
 
 ## 📄 12. Lisans ve proje bağlantıları
 
-[Lisans belgesi](../../LICENSE) · [Kaynak kod](./efem360-Instagram-Video-Scrub-Bar.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+[Lisans belgesi](https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE) · [Kaynak kod](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360.readme.md)
 
 <a id="chapter-license-1"></a>
 
 ### Lisans ve Atıf
 
-**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
+**Kemal Kalender (efem360)** tarafından geliştirilmiştir. GPL-3.0-only ile lisanslanmıştır; depo lisansını ve meta verilerini inceleyin.
 
 <a id="chapter-license-2"></a>
 
 ### Proje Bağlantıları
 
-- [Userscript kaynak kodu](./efem360-Instagram-Video-Scrub-Bar.js)
+- [Userscript kaynak kodu](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js)
 - [efem360 GitHub profili](https://github.com/efem360)
 - [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
 - [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)

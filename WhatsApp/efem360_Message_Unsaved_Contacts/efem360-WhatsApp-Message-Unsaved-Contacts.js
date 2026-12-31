@@ -1,13 +1,14 @@
 // ==UserScript==
 // @name         efem360 WhatsApp Kayıtsız Kişilere Mesaj Gönder
+// @name:en      efem360 WhatsApp Message Unsaved Contacts
 // @namespace    https://github.com/efem360
-// @version      2.2.0
-// @description  WhatsApp Web üzerinden rehberde kayıtlı olmayan telefon numaralarına sohbet başlatır.
+// @version      2.2.1
+// @description  Elle girilen ülke kodlu numara için WhatsApp Web sohbetini açar; otomatik mesaj göndermez.
+// @description:en Open a WhatsApp Web chat for a manually entered international phone number without saving a contact. Does not send messages.
 // @author       Kemal Kalender
-// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/WhatsApp/efem360_Message_Unsaved_Contacts
+// @license      GPL-3.0-only
+// @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js
 // @match        https://web.whatsapp.com/*
 // @icon         https://web.whatsapp.com/favicon.ico
 // @grant        none
@@ -208,6 +209,7 @@
         const input = document.createElement('input');
         input.id = INPUT_ID;
         input.type = 'tel';
+        input.style.display = 'none';
         input.autocomplete = 'off';
         input.inputMode = 'tel';
         input.placeholder = 'Ülke koduyla telefon numarası';
@@ -215,7 +217,7 @@
         input.setAttribute('aria-label', 'Telefon numarası');
 
         input.addEventListener('keydown', event => {
-            if (event.key === 'Enter') {
+            if (event.key === 'Enter' && event.isTrusted && !event.repeat) {
                 event.preventDefault();
                 openChat();
             }
@@ -238,11 +240,13 @@
         const header = $(HEADER_SELECTOR);
         const footer = header?.querySelector(FOOTER_SELECTOR);
 
-        if (!header || !footer) return;
-
         if ($(`#${WRAPPER_ID}`)) return;
 
-        const mediaButton = footer.querySelector('button[aria-label="Medya"]');
+        // A rebuilt header can detach the button while the body input survives.
+        $(`#${INPUT_ID}`)?.remove();
+        if (!header || !footer) return;
+
+        const mediaButton = footer.querySelector('button[aria-label="Medya"], button[aria-label="Media"]');
 
         if (!mediaButton) return;
 

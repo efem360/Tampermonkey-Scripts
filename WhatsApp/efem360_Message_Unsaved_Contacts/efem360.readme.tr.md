@@ -6,10 +6,10 @@
 
 [![Platform: WhatsApp](https://img.shields.io/badge/Platform-WhatsApp-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 2.2.0](https://img.shields.io/badge/Version-2.2.0-2563EB?style=for-the-badge)](./efem360-WhatsApp-Message-Unsaved-Contacts.js)
-[![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Sürüm 2.2.1](https://img.shields.io/badge/Version-2.2.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360.readme.md)
 
 **Kemal Kalender · efem360**
 
@@ -67,7 +67,7 @@ Script yalnızca sohbeti açar. Otomatik olarak mesaj oluşturmaz veya gönderme
 - Düğmeye tıklandığında kompakt telefon numarası giriş alanı açar.
 - Girilen numaradaki rakam dışı karakterleri temizler.
 - 7–15 rakam aralığını gerektiren temel uzunluk kontrolü yapar.
-- Enter tuşuna basıldığında sohbeti açar.
+- Gerçek kullanıcı Enter tuşuna bastığında sohbeti açar; otomatik gönderim yoktur.
 - Escape veya giriş alanının dışına tıklama ile alanı kapatır.
 - WhatsApp arayüzü yeniden oluşturulursa düğmeyi geri eklemek için MutationObserver kullanır.
 - Giriş alanını düğmeye ve kullanılabilir ekran alanına göre konumlandırır.
@@ -96,11 +96,11 @@ Bu betik ayrı GM izni istemiyor. Yöneticinin URL eşleşmelerini ve başlatma 
 ## 📥 4. Kurulum ve güncelleme
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
-2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js). Bu bağlantı doğrudan ham dosyayı açar.
-3. Yönetici kurulum ekranını gösterirse adı, `2.2.0` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js). Bu bağlantı doğrudan ham dosyayı açar.
+3. Yönetici kurulum ekranını gösterirse adı, `2.2.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
-GitHub’da önce incelemek için [kaynak dosyasına](./efem360-WhatsApp-Message-Unsaved-Contacts.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+GitHub’da önce incelemek için [kaynak dosyasına](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Greasy Fork kurulumları dağıtım hizmetinin güncelleme mekanizmasını kullanır; geliştirme-main güncelleme adresleri betiğe gömülmez.
 
 
 ---
@@ -188,7 +188,7 @@ Mesaj oluşturma ve gönderme işlemi kullanıcının kontrolündedir.
 | Meta veri | Değer |
 |---|---|
 | Site eşleşmesi | `https://web.whatsapp.com/*` |
-| Sürüm | `2.2.0` |
+| Sürüm | `2.2.1` |
 | Çalıştırma zamanı | `document-idle` |
 | İzinler | `none` |
 | Çerçeve davranışı | `@noframes` |
@@ -372,6 +372,9 @@ Userscript bir numarayı WhatsApp'a kaydedemez. Yalnızca sohbet başlatma akı�
 
 ## ✅ 10. Doğrulama senaryoları
 
+**2.2.1 kontrollü doğrulama:** Sentetik DOM ve taklit gezinme ile 8/8 senaryo geçti: ilk tıklama, geçersiz numara, sentetik Enter engeli, açıkça girilmiş test numarası için boş sohbet URL’si, Escape, İngilizce/Türkçe gezinme yeniden kurulumu ve yeni giriş. Gerçek WhatsApp hesabı, gerçek numara, mesaj gönderimi veya userscript yöneticisi testi yapılmadı.
+
+
 | Senaryo | Elle kontrol |
 |---|---|
 | İlk kullanım | Ülke kodlu bir test numarasını onayla. Sohbet normalleştirilen numarayla açılır. Mesaj gönderimi ayrı bir işlemdir. |
@@ -411,6 +414,7 @@ Scripti güncellerken:
 
 | Sürüm | Açıklama |
 |---|---|
+| 2.2.1 | İlk tıklamada açılma, yeniden oluşturulan gezinme arayüzünde tek giriş, gerçek kullanıcı Enter olayını şart koşma; GPL-3.0-only ve kararlı dağıtım metadata. |
 | 2.2.0 | Gezinme düğmesi, telefon girişi, temel numara doğrulaması, sohbet URL yönlendirmesi ve dinamik arayüz yenileme desteğini içeren mevcut belgelenmiş sürüm. |
 
 
@@ -420,19 +424,19 @@ Scripti güncellerken:
 
 ## 📄 12. Lisans ve proje bağlantıları
 
-[Lisans belgesi](../../LICENSE) · [Kaynak kod](./efem360-WhatsApp-Message-Unsaved-Contacts.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+[Lisans belgesi](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE) · [Kaynak kod](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360.readme.md)
 
 <a id="chapter-license-1"></a>
 
 ### Lisans ve Atıf
 
-**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
+**Kemal Kalender (efem360)** tarafından geliştirilmiştir. GPL-3.0-only lisanslıdır; depo lisansına ve betik metadata bilgisine bakın.
 
 <a id="chapter-license-2"></a>
 
 ### Proje Bağlantıları
 
-- [Userscript kaynak kodu](./efem360-WhatsApp-Message-Unsaved-Contacts.js)
+- [Userscript kaynak kodu](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js)
 - [efem360 GitHub profili](https://github.com/efem360)
 - [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
 - [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
@@ -450,7 +454,7 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 WhatsApp Kayıtsız Kişilere Mesaj Gönder` |
-| Sürüm | `2.2.0` |
+| Sürüm | `2.2.1` |
 | Eşleşen adresler | `https://web.whatsapp.com/*` |
 | Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
@@ -459,6 +463,6 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Harici bağımlılıklar | Belirtilmemiş |
 | Çerçeve kapsamı | `@noframes` |
 | Enjeksiyon bağlamı | Belirtilmemiş |
-| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/WhatsApp/efem360_Message_Unsaved_Contacts` |
-| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js` |
-| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js` |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts` |
+| Güncelleme adresi | Distribution service / dağıtım hizmeti |
+| İndirme adresi | Distribution service / dağıtım hizmeti |

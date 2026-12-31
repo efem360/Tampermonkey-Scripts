@@ -6,10 +6,10 @@
 
 [![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Tabbed-Layout.js)
-[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
 
@@ -73,7 +73,7 @@ This is a standalone build. It does not require a remote layout library or a sep
 - Falls back to localStorage when the manager storage API is unavailable.
 - Provides a status window.
 - Includes menu commands for stored values and state management.
-- Supports selected desktop, mobile and embedded YouTube contexts.
+- Supports desktop YouTube watch pages, not mobile or embedded players.
 - Uses page-context execution and early startup.
 
 
@@ -85,10 +85,10 @@ This is a standalone build. It does not require a remote layout library or a sep
 
 | Requirement | Value in the source header |
 |---|---|
-| Page matches | `https://www.youtube.com/*`, `https://www.youtube.com/embed/*`, `https://www.youtube-nocookie.com/embed/*`, `https://m.youtube.com/*` |
+| Page matches | `https://www.youtube.com/*` (desktop top frame; layout active on watch pages only) |
 | Excluded pages | `https://www.youtube.com/live_chat*`, `https://www.youtube.com/live_chat_replay*`, `https://www.youtube.com/persist_identity*`, `/^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/` |
 | Startup phase | `document-start` |
-| Requested grants | `GM_registerMenuCommand`, `GM_unregisterMenuCommand`, `GM_getValue`, `GM_setValue`, `GM_deleteValue`, `GM_listValues`, `GM_addValueChangeListener` |
+| Requested grants | `GM_registerMenuCommand`, `GM_getValue`, `GM_setValue`, `GM_addValueChangeListener` |
 
 With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager supports the exact API names requested by the header. This header declares legacy GM APIs. Managers that only expose modern GM APIs may need an adaptation.
 
@@ -101,10 +101,10 @@ With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager suppor
 
 1. Enable a userscript manager that supports the grants in the script header.
 2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js). This link opens the raw file directly.
-3. If your manager opens an installer, review the script name, version `1.0.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+3. If your manager opens an installer, review the script name, version `1.0.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
-To browse the code on GitHub first, open the [source file](./efem360-YouTube-Tabbed-Layout.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+To browse the code on GitHub first, open the [source file](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
 
 
 ---
@@ -179,13 +179,13 @@ Because the script moves or reorganizes existing page components, the result dep
 
 | Metadata | Value |
 |---|---|
-| Website matches | YouTube desktop, mobile and selected embed hosts |
+| Website matches | Desktop YouTube |
 | Exclusions | Live chat, live-chat replay, identity-persistence and selected static resources |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Execution timing | `document-start` |
-| Grants | `GM_registerMenuCommand`, `GM_unregisterMenuCommand`, `GM_getValue`, `GM_setValue`, `GM_deleteValue`, `GM_listValues`, `GM_addValueChangeListener` |
-| Injection context | Page |
-| Frame behavior | All frames enabled by metadata |
+| Grants | `GM_registerMenuCommand`, `GM_getValue`, `GM_setValue`, `GM_addValueChangeListener` |
+| Injection context | Manager default |
+| Frame behavior | `@noframes` |
 | External API | None declared |
 | Persistent storage | Userscript manager storage with localStorage fallback |
 | License | GPL-3.0 |
@@ -201,28 +201,28 @@ This table describes the outer header read by the userscript manager during inst
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Sekmeli Görünüm (Bağımsız)` |
-| Version | `1.0.0` |
-| Matched URLs | `https://www.youtube.com/*`<br>`https://www.youtube.com/embed/*`<br>`https://www.youtube-nocookie.com/embed/*`<br>`https://m.youtube.com/*` |
+| Version | `1.0.1` |
+| Matched URLs | `https://www.youtube.com/*` |
 | Excluded URLs | `https://www.youtube.com/live_chat*`<br>`https://www.youtube.com/live_chat_replay*`<br>`https://www.youtube.com/persist_identity*`<br>`/^https?://\S+\.(txt&#124;png&#124;jpg&#124;jpeg&#124;gif&#124;xml&#124;svg&#124;manifest&#124;log&#124;ini)[^\/]*$/` |
 | Execution stage | `document-start` |
-| Grants | `GM_registerMenuCommand`<br>`GM_unregisterMenuCommand`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_deleteValue`<br>`GM_listValues`<br>`GM_addValueChangeListener` |
+| Grants | `GM_registerMenuCommand`<br>`GM_getValue`<br>`GM_setValue`<br>`GM_addValueChangeListener` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | Not declared |
-| Injection context | `page` |
+| Frame scope | `@noframes` |
+| Injection context | Manager default |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Tabbed_Layout` |
 | Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js` |
 | Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js` |
 
 #### Browser APIs and DOM Integration
 
-APIs found in source: `MutationObserver`, `requestAnimationFrame`, `setTimeout`, `GM_getValue/GM_setValue`, `localStorage/sessionStorage`, `trustedTypes`
+APIs found in source: `MutationObserver`, `requestAnimationFrame`, `setTimeout`, `GM_getValue/GM_setValue`, `localStorage`; the status uses `textContent`.
 
 Example DOM selectors: `.tyt-tab-btn`, `.tyt-panel`, `ytd-watch-flexy`, `#secondary-inner`, `#secondary`, `#tyt-panel-info`, `#tyt-panel-comments`, `#tyt-panel-related`
 
 #### Storage, Network, and Dependencies
 
-Literal storage keys: No literal-key storage call was found.
+Local storage key: `tabview_yt_active_tab` (allowed values `info`, `comments`, `related`).
 
 No additional `@connect` permission is declared.
 
@@ -274,7 +274,7 @@ These rows describe declarations read by the userscript manager. Review ordinary
 
 ### Compatibility
 
-The metadata includes YouTube desktop, mobile and selected embedded-player hosts. Live-chat pages, live-chat replay and identity-persistence routes are excluded.
+The metadata targets desktop YouTube. Mobile, embedded players, live chat, chat replay and identity-persistence routes are outside scope.
 
 The script depends on the current YouTube description, comments and recommendation containers. YouTube may change their structure or loading lifecycle.
 
@@ -284,7 +284,7 @@ The script depends on the current YouTube description, comments and recommendati
 
 1. **DOM dependency:** YouTube can change the containers that the script moves into the tab panel.
 2. **Content loading:** Comments and recommendations remain subject to YouTube's own loading and availability.
-3. **Embedded contexts:** Frame support depends on the actual embedded page structure.
+3. **Embedded contexts:** Mobile and embedded players are not supported.
 4. **Storage fallback:** The selected tab is restored only while the relevant storage data remains available.
 5. **Layout conflicts:** Other scripts or styles that move the same page components can conflict.
 6. **No external resources:** The standalone build does not fetch a remote layout library.
@@ -335,7 +335,7 @@ Disable scripts that also move description, comments or recommendation container
 | Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
 | Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
 
-This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+This is a manual checklist. Version 1.0.1 passed source syntax validation; no new live site or cross-manager runtime test was performed.
 
 <a id="chapter-verification-1"></a>
 
@@ -369,6 +369,7 @@ When updating this script:
 
 | Version | Notes |
 |---|---|
+| 1.0.1 | Desktop-only scope, removed unnecessary grants and Trusted Types policy; safe status text and validated saved tab values. |
 | 1.0.0 | Initial standalone tabbed layout for description, comments and recommendations. |
 
 
@@ -378,7 +379,7 @@ When updating this script:
 
 ## 📄 12. License and project links
 
-[License file](../../LICENSE) · [Source code](./efem360-YouTube-Tabbed-Layout.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+[License file](https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE) · [Source code](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360.readme.tr.md)
 
 <a id="chapter-license-1"></a>
 
@@ -390,7 +391,7 @@ Developed by **Kemal Kalender (efem360)** under GPL-3.0. Refer to the repository
 
 ### Project Links
 
-- [Userscript source](./efem360-YouTube-Tabbed-Layout.js)
+- [Userscript source](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js)
 - [efem360 GitHub profile](https://github.com/efem360)
 - [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
 - [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)

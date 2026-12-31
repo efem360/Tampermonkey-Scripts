@@ -6,10 +6,10 @@
 
 [![Platform: WhatsApp](https://img.shields.io/badge/Platform-WhatsApp-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 2.2.0](https://img.shields.io/badge/Version-2.2.0-2563EB?style=for-the-badge)](./efem360-WhatsApp-Message-Unsaved-Contacts.js)
-[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Version 2.2.1](https://img.shields.io/badge/Version-2.2.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
 
@@ -67,7 +67,7 @@ The script starts a chat only. It does not automatically compose or send a messa
 - Opens a compact phone-number input when the button is clicked.
 - Removes non-digit characters from the entered number.
 - Performs a basic length check requiring 7–15 digits.
-- Opens the chat when the user presses Enter.
+- Opens the chat on trusted user Enter only; never sends a message.
 - Closes the input with Escape or an outside click.
 - Uses a MutationObserver to restore the button if WhatsApp rebuilds the navigation UI.
 - Positions the input relative to the button and available viewport space.
@@ -96,11 +96,11 @@ This script requests no privileged GM APIs. The manager still needs to honor its
 ## 📥 4. Installation and updates
 
 1. Enable a userscript manager that supports the grants in the script header.
-2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js). This link opens the raw file directly.
-3. If your manager opens an installer, review the script name, version `2.2.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `2.2.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
-To browse the code on GitHub first, open the [source file](./efem360-WhatsApp-Message-Unsaved-Contacts.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+To browse the code on GitHub first, open the [source file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js). The **Raw** button there opens the same installation file. Greasy Fork installations use the distribution service’s update mechanism; development-main update URLs are not embedded.
 
 
 ---
@@ -188,7 +188,7 @@ The user remains responsible for composing and sending any message.
 | Metadata | Value |
 |---|---|
 | Website match | `https://web.whatsapp.com/*` |
-| Version | `2.2.0` |
+| Version | `2.2.1` |
 | Execution timing | `document-idle` |
 | Grants | `none` |
 | Frame behavior | `@noframes` |
@@ -372,6 +372,9 @@ The userscript cannot register a number with WhatsApp. It only opens the chat-st
 
 ## ✅ 10. Verification scenarios
 
+**2.2.1 controlled verification:** 8/8 synthetic DOM and mocked navigation checks passed, including first click, invalid number, rejecting synthetic Enter, explicit test-number empty-chat URL, Escape, navigation rehydration and first click afterwards. No live WhatsApp account, real recipient, sent messages or fresh manager test was used.
+
+
 | Scenario | Manual check |
 |---|---|
 | First use | Submit a test number with a country code. The chat opens for the normalized number. Sending a message remains a separate action. |
@@ -411,6 +414,7 @@ When updating this script:
 
 | Version | Notes |
 |---|---|
+| 2.2.1 | First-click opening, single input after navigation rebuild, trusted user Enter only; GPL-3.0-only and stable distribution metadata. |
 | 2.2.0 | Current documented version with navigation button, phone input, basic number validation, chat URL navigation, and dynamic UI restoration. |
 
 
@@ -420,19 +424,19 @@ When updating this script:
 
 ## 📄 12. License and project links
 
-[License file](../../LICENSE) · [Source code](./efem360-WhatsApp-Message-Unsaved-Contacts.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+[License file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE) · [Source code](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360.readme.tr.md)
 
 <a id="chapter-license-1"></a>
 
 ### License and Attribution
 
-Developed by **Kemal Kalender (efem360)**. See the repository license and userscript metadata for distribution terms.
+Developed by **Kemal Kalender (efem360)**. Licensed GPL-3.0-only; see the repository license and metadata.
 
 <a id="chapter-license-2"></a>
 
 ### Project Links
 
-- [Userscript source](./efem360-WhatsApp-Message-Unsaved-Contacts.js)
+- [Userscript source](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js)
 - [efem360 GitHub profile](https://github.com/efem360)
 - [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
 - [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
@@ -450,7 +454,7 @@ This table describes the outer header read by the userscript manager during inst
 | Field | Source value |
 |---|---|
 | Script name | `efem360 WhatsApp Kayıtsız Kişilere Mesaj Gönder` |
-| Version | `2.2.0` |
+| Version | `2.2.1` |
 | Matched URLs | `https://web.whatsapp.com/*` |
 | Excluded URLs | Not declared |
 | Execution stage | `document-idle` |
@@ -459,6 +463,6 @@ This table describes the outer header read by the userscript manager during inst
 | External dependencies | Not declared |
 | Frame scope | `@noframes` |
 | Injection context | Not declared |
-| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/WhatsApp/efem360_Message_Unsaved_Contacts` |
-| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js` |
-| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js` |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/greasyfork-stable/WhatsApp/efem360_Message_Unsaved_Contacts` |
+| Update URL | Distribution service / dağıtım hizmeti |
+| Download URL | Distribution service / dağıtım hizmeti |

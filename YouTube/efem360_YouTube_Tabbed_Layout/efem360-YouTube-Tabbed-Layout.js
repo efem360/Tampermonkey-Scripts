@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         efem360 YouTube Sekmeli Görünüm (Bağımsız)
 // @namespace    https://github.com/efem360
-// @version      1.0.0
+// @version      1.0.1
 // @description  Dış kaynak gerektirmeden YouTube videolarında açıklama, yorumlar ve önerilen videoları sağ panel sekmelerinde sunar ve durum penceresi sağlar.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Tabbed_Layout
@@ -9,26 +9,18 @@
 // @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js
 // @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js
 // @match        https://www.youtube.com/*
-// @match        https://www.youtube.com/embed/*
-// @match        https://www.youtube-nocookie.com/embed/*
-// @match        https://m.youtube.com/*
 // @exclude      https://www.youtube.com/live_chat*
 // @exclude      https://www.youtube.com/live_chat_replay*
 // @exclude      https://www.youtube.com/persist_identity*
 // @exclude      /^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/
 // @icon         https://www.youtube.com/favicon.ico
-// @license      GPL 3.0
+// @license      GPL-3.0-only
 // @grant        GM_registerMenuCommand
-// @grant        GM_unregisterMenuCommand
 // @grant        GM_getValue
 // @grant        GM_setValue
-// @grant        GM_deleteValue
-// @grant        GM_listValues
 // @grant        GM_addValueChangeListener
 // @run-at       document-start
-// @inject-into  page
-// @unwrap       
-// @allFrames    true
+// @noframes
 // ==/UserScript==
 
 (async function () {
@@ -161,31 +153,6 @@
     }
   `;
 
-  function createTrustedPolicy() {
-    try {
-      if (!win.trustedTypes || typeof win.trustedTypes.createPolicy !== 'function') return null;
-      if (win.trustedTypes.defaultPolicy) return win.trustedTypes.defaultPolicy;
-      return win.trustedTypes.createPolicy('tabview-yt-policy', {
-        createHTML: (s) => s,
-        createScript: (s) => s,
-        createScriptURL: (s) => s
-      });
-    } catch (_) {
-      return null;
-    }
-  }
-
-  const ttPolicy = createTrustedPolicy();
-
-  function setSafeHTML(el, html) {
-    if (!el) return;
-    try {
-      el.innerHTML = ttPolicy ? ttPolicy.createHTML(html) : html;
-    } catch (_) {
-      while (el.firstChild) el.removeChild(el.firstChild);
-    }
-  }
-
   const VanillaDialog = (function () {
     let backdrop = null;
     let titleEl = null;
@@ -228,10 +195,10 @@
       (document.body || document.documentElement).appendChild(backdrop);
     }
 
-    function show(title, htmlOrText) {
+    function show(title, statusText) {
       ensureDialog();
       titleEl.textContent = title || 'Tabview Youtube';
-      setSafeHTML(contentEl, String(htmlOrText || ''));
+      contentEl.textContent = String(statusText || '');
       backdrop.classList.add('open');
     }
 
@@ -242,7 +209,6 @@
     return { show, hide };
   })();
 
-  win.VanillaDialog = win.VanillaDialog || VanillaDialog;
 
   function injectStyles() {
     if (document.getElementById('tabview-yt-styles')) return;
@@ -253,10 +219,12 @@
   }
 
   const STORAGE_KEY = 'tabview_yt_active_tab';
+  const validTab = (tab) => ['info', 'comments', 'related'].includes(tab);
   let activeTab = 'comments';
   try {
     activeTab = (typeof GM_getValue === 'function' ? GM_getValue(STORAGE_KEY, 'comments') : localStorage.getItem(STORAGE_KEY)) || 'comments';
   } catch (_) {}
+  if (!validTab(activeTab)) activeTab = 'comments';
 
   function saveActiveTab(tabId) {
     activeTab = tabId;
@@ -269,7 +237,8 @@
   if (typeof GM_addValueChangeListener === 'function') {
     try {
       GM_addValueChangeListener(STORAGE_KEY, (_k, _o, nv, remote) => {
-        if (!remote || !nv) return;
+        if (!remote || !validTab(nv)) return;
+        activeTab = nv;
         const container = document.getElementById('right-tabs');
         switchTab(String(nv), container, false);
       });
@@ -296,6 +265,7 @@
   }
 
   function switchTab(tabId, container, persist = true) {
+    if (!validTab(tabId)) return;
     if (persist) saveActiveTab(tabId);
     if (!container) return;
     const buttons = container.querySelectorAll('.tyt-tab-btn');
@@ -427,7 +397,7 @@
         switchTab('related', c, true);
       });
       GM_registerMenuCommand('Tabview: Durum Bilgisi', () => {
-        VanillaDialog.show('Tabview Youtube Durumu', 'Aktif sekme: <b>' + activeTab + '</b><br>Mod: Tam Bağımsız (Dış kaynak gerektirmez).');
+        VanillaDialog.show('Tabview Youtube Durumu', 'Aktif sekme: ' + activeTab + ' — Mod: Tam Bağımsız (Dış kaynak gerektirmez).');
       });
     } catch (_) {}
   }
