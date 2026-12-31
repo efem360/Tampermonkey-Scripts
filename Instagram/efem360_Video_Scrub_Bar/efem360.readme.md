@@ -6,10 +6,10 @@
 
 [![Platform: Instagram](https://img.shields.io/badge/Platform-Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 2.1.11](https://img.shields.io/badge/Version-2.1.11-2563EB?style=for-the-badge)](./efem360-Instagram-Video-Scrub-Bar.js)
-[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Version 2.1.12](https://img.shields.io/badge/Version-2.1.12-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
 
@@ -100,11 +100,11 @@ With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager suppor
 ## 📥 4. Installation and updates
 
 1. Enable a userscript manager that supports the grants in the script header.
-2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js). This link opens the raw file directly.
-3. If your manager opens an installer, review the script name, version `2.1.11`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `2.1.12`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
-To browse the code on GitHub first, open the [source file](./efem360-Instagram-Video-Scrub-Bar.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+To browse the code on GitHub first, open the [source file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js). The **Raw** button there opens the same installation file. The Greasy Fork installation uses the release channel. The GitHub `greasyfork-stable` branch contains publication sources; the development branch is not the update channel. The manager handles updates according to its installation source.
 
 
 ---
@@ -118,6 +118,8 @@ To browse the code on GitHub first, open the [source file](./efem360-Instagram-V
 
 
 ---
+
+The rate menu offers 0.5x, 0.75x, 1x, 1.25x, 1.5x and 2x. Arrow keys seek the active video by two seconds outside editable fields. Releasing the seek bar can resume a paused video. Rate preference is in-memory; the script may reapply it during video events. Disable the userscript and reload to remove its controls.
 
 <a id="guide-implementation"></a>
 
@@ -194,7 +196,7 @@ The active-video reference is used for keyboard seeking. When the page changes o
 | Metadata | Value |
 |---|---|
 | Website matches | `https://www.instagram.com/*`, `https://instagram.com/*` |
-| Version | `2.1.11` |
+| Version | `2.1.12` |
 | Execution timing | `document-start` |
 | Grants | `unsafeWindow`, `GM_addStyle` |
 | Frame behavior | `@noframes` |
@@ -212,7 +214,7 @@ This table describes the outer header read by the userscript manager during inst
 | Field | Source value |
 |---|---|
 | Script name | `efem360 Instagram Sürükleme Çubuğu` |
-| Version | `2.1.11` |
+| Version | `2.1.12` |
 | Matched URLs | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
 | Excluded URLs | Not declared |
 | Execution stage | `document-start` |
@@ -222,8 +224,8 @@ This table describes the outer header read by the userscript manager during inst
 | Frame scope | `@noframes` |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Video_Scrub_Bar` |
-| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js` |
-| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js` |
+| Update URL | Not declared; installation source manages updates |
+| Download URL | Not declared; installation source manages updates |
 
 #### Browser APIs Used in the Source
 
@@ -377,7 +379,7 @@ The available rates are applied to the browser's video element. Some media or br
 | Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
 | Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
 
-This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+This is a manual checklist. The current publication candidate passed a JavaScript syntax check; fresh live-site or manager acceptance was not performed.
 
 <a id="chapter-verification-1"></a>
 
@@ -411,6 +413,7 @@ When updating the script:
 
 | Version | Notes |
 |---|---|
+| 2.1.12 | Release metadata, localized name and description, GPL-3.0-only identifier and stable publication channel; existing video-control behavior unchanged. |
 | 2.1.11 | Current documented version with custom seeking, time/buffer display, six playback rates, keyboard seek steps and dynamic video discovery. |
 
 
@@ -420,7 +423,7 @@ When updating the script:
 
 ## 📄 12. License and project links
 
-[License file](../../LICENSE) · [Source code](./efem360-Instagram-Video-Scrub-Bar.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+[License file](https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE) · [Source code](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360.readme.tr.md)
 
 <a id="chapter-license-1"></a>
 
@@ -432,7 +435,7 @@ Developed by **Kemal Kalender (efem360)**. See the repository license and usersc
 
 ### Project Links
 
-- [Userscript source](./efem360-Instagram-Video-Scrub-Bar.js)
+- [Userscript source](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js)
 - [efem360 GitHub profile](https://github.com/efem360)
 - [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
 - [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)

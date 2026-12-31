@@ -6,10 +6,10 @@
 
 [![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Country-Selector.js)
-[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
 
@@ -70,9 +70,9 @@ The script changes the country/region preference. It does not change the interfa
 | Page matches | `https://www.youtube.com/*` |
 | Excluded pages | none declared |
 | Startup phase | `document-idle` |
-| Requested grants | `none` |
+| Requested grants | `GM_registerMenuCommand` |
 
-This script requests no privileged GM APIs. The manager still needs to honor its matching and startup rules.
+This script requests only `GM_registerMenuCommand` to register the user-invoked manager menu.
 
 
 ---
@@ -82,11 +82,11 @@ This script requests no privileged GM APIs. The manager still needs to honor its
 ## 📥 4. Installation and updates
 
 1. Enable a userscript manager that supports the grants in the script header.
-2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js). This link opens the raw file directly.
-3. If your manager opens an installer, review the script name, version `1.0.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `1.0.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
-To browse the code on GitHub first, open the [source file](./efem360-YouTube-Country-Selector.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+To browse the code on GitHub first, open the [source file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js). The **Raw** button there opens the same installation file. Greasy Fork installations use the distribution service's update mechanism; development-main update URLs are not embedded.
 
 
 ---
@@ -95,7 +95,7 @@ To browse the code on GitHub first, open the [source file](./efem360-YouTube-Cou
 
 ## 🎛️ 5. Usage and configuration
 
-1. Choose another country and reopen the affected page.
+1. Open the country preference command in your userscript manager's menu, then enter a supported choice.
 2. **Expected result.** Check the gl preference and compare the regional output.
 
 
@@ -138,13 +138,13 @@ Only the codes in this list are accepted by the current prompt flow.
 ### How It Works
 
 1. The userscript runs on a YouTube page.
-2. It displays a prompt containing the supported country codes.
+2. The prompt appears only after the user invokes the country preference command in the manager menu; never on startup.
 3. The default selection is `TR`.
 4. If the input is cancelled, empty, or not in the supported list, the script stops without changing the preference.
 5. For a valid code, it sets the `gl` query parameter on the current URL.
 6. It reads the existing `PREF` cookie and preserves its other key/value entries.
 7. It updates the `gl` value in that cookie.
-8. It writes the cookie for `.youtube.com` with a one-year maximum age and navigates to the updated URL.
+8. It writes the preference cookie only when its value changes and navigates only when URL or preference differs. Re-selecting the current value is a no-op.
 
 The page is reloaded through normal navigation so YouTube can process the updated preference.
 
@@ -166,14 +166,14 @@ Changing `gl` does not guarantee that every recommendation, trend, advertisement
 | Metadata | Value |
 |---|---|
 | Website match | `https://www.youtube.com/*` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Execution timing | `document-idle` |
-| Grants | `none` |
+| Grants | `GM_registerMenuCommand` |
 | External API | None |
 | Persistent preference | YouTube `PREF` cookie |
 | URL preference | `gl` |
 
-The script uses standard browser URL and cookie APIs. It does not require a Tampermonkey GM API grant.
+The script uses standard browser URL/cookie APIs and the manager menu-command grant.
 
 <a id="chapter-implementation-5"></a>
 
@@ -186,18 +186,18 @@ This table describes the outer header read by the userscript manager during inst
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Ülke Seçimi` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Matched URLs | `https://www.youtube.com/*` |
 | Excluded URLs | Not declared |
 | Execution stage | `document-idle` |
-| Grants | `none` |
+| Grants | `GM_registerMenuCommand` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | Not declared |
+| Frame scope | `@noframes` |
 | Injection context | Not declared |
-| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Country_Selector` |
-| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js` |
-| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js` |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector` |
+| Update URL | Distribution service / dağıtım hizmeti |
+| Download URL | Distribution service / dağıtım hizmeti |
 
 #### Browser APIs and DOM Integration
 
@@ -293,7 +293,7 @@ If the feature is missing, check the [page match](#guide-requirements) and confi
 **The prompt does not appear**
 
 - Confirm that the userscript is enabled.
-- Reload a standard YouTube page.
+- On a standard YouTube page, open the country preference command in the manager menu.
 - Check whether another script or browser setting suppresses native prompts.
 
 **The country code is rejected**
@@ -316,6 +316,9 @@ The script sets a preference. YouTube may also use account location, network loc
 <a id="guide-verification"></a>
 
 ## ✅ 10. Verification scenarios
+
+**1.0.1 controlled verification:** 7/7 Node scenarios with mocked menu, URL and cookie passed. The earlier version prompted, wrote and navigated on page startup; the current version acts only on explicit choice. No live YouTube account, site or fresh manager test was used. It does not bypass geographical access restrictions, age restrictions or membership requirements.
+
 
 | Scenario | Manual check |
 |---|---|
@@ -356,6 +359,7 @@ When updating this script:
 
 | Version | Notes |
 |---|---|
+| 1.0.1 | User-invoked manager command only; no startup prompt/write/navigation, current choice no-op, GPL-3.0-only distribution metadata. |
 | 1.0.0 | Initial documented country selector using a prompt, the `gl` URL parameter and the YouTube `PREF` cookie. |
 
 
@@ -365,19 +369,19 @@ When updating this script:
 
 ## 📄 12. License and project links
 
-[License file](../../LICENSE) · [Source code](./efem360-YouTube-Country-Selector.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+[License file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE) · [Source code](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360.readme.tr.md)
 
 <a id="chapter-license-1"></a>
 
 ### License and Attribution
 
-Developed by **Kemal Kalender (efem360)**. See the repository license and userscript metadata for distribution terms.
+Developed by **Kemal Kalender (efem360)**. Licensed GPL-3.0-only; see the repository license and metadata.
 
 <a id="chapter-license-2"></a>
 
 ### Project Links
 
-- [Userscript source](./efem360-YouTube-Country-Selector.js)
+- [Userscript source](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js)
 - [efem360 GitHub profile](https://github.com/efem360)
 - [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
 - [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)

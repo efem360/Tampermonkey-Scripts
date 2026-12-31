@@ -6,10 +6,10 @@
 
 [![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Country-Selector.js)
-[![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Sürüm 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360.readme.md)
 
 **Kemal Kalender · efem360**
 
@@ -70,9 +70,9 @@ Script ülke/bölge tercihini değiştirir. Arayüz dilini değiştirmez; bu ter
 | Sayfa eşleşmeleri | `https://www.youtube.com/*` |
 | Hariç tutulan sayfalar | yok |
 | Başlatma aşaması | `document-idle` |
-| İstenen izinler | `none` |
+| İstenen izinler | `GM_registerMenuCommand` |
 
-Bu betik ayrı GM izni istemiyor. Yöneticinin URL eşleşmelerini ve başlatma seçeneklerini uygulaması gerekir.
+Bu betik yalnızca kullanıcı yöneticisinin menü komutunu kaydetmek için `GM_registerMenuCommand` iznini ister.
 
 
 ---
@@ -82,11 +82,11 @@ Bu betik ayrı GM izni istemiyor. Yöneticinin URL eşleşmelerini ve başlatma 
 ## 📥 4. Kurulum ve güncelleme
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
-2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js). Bu bağlantı doğrudan ham dosyayı açar.
-3. Yönetici kurulum ekranını gösterirse adı, `1.0.0` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js). Bu bağlantı doğrudan ham dosyayı açar.
+3. Yönetici kurulum ekranını gösterirse adı, `1.0.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
-GitHub’da önce incelemek için [kaynak dosyasına](./efem360-YouTube-Country-Selector.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+GitHub’da önce incelemek için [kaynak dosyasına](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Greasy Fork kurulumları dağıtım hizmetinin güncelleme mekanizmasını kullanır; geliştirme-main adresleri betiğe gömülmez.
 
 
 ---
@@ -95,7 +95,7 @@ GitHub’da önce incelemek için [kaynak dosyasına](./efem360-YouTube-Country-
 
 ## 🎛️ 5. Kullanım ve ayarlar
 
-1. Farklı bir ülke seç ve etkilenen sayfayı yeniden aç.
+1. Betik yöneticisi menüsünden ülke/bölge komutunu seç; ardından desteklenen normal tercih kodunu gir.
 2. **Beklenen sonuç.** gl tercihini kontrol et ve bölgesel sonucu karşılaştır.
 
 
@@ -138,13 +138,13 @@ Mevcut istem akışında yalnızca bu listedeki kodlar kabul edilir.
 ### Çalışma Şekli
 
 1. Userscript YouTube sayfasında çalışır.
-2. Desteklenen ülke kodlarını içeren bir istem gösterir.
+2. Kullanıcı betik yöneticisi menüsünden ülke seçimi komutunu çalıştırdığında istem gösterilir; başlangıçta gösterilmez.
 3. Varsayılan seçim `TR` değeridir.
 4. Giriş iptal edilir, boş bırakılır veya listede bulunmazsa script tercihi değiştirmeden durur.
 5. Geçerli kod için geçerli URL üzerindeki `gl` sorgu parametresini ayarlar.
 6. Mevcut `PREF` çerezini okur ve diğer anahtar/değer kayıtlarını korur.
 7. Çerez içindeki `gl` değerini günceller.
-8. Çerezi bir yıllık azami yaşla `.youtube.com` alan adı için yazar ve güncellenmiş URL'ye yönlendirir.
+8. Yalnızca tercih değiştiğinde çerezi yazar; URL veya tercih değiştiğinde normal gezinme yapar. Aynı seçim tekrarında işlem yapmaz.
 
 YouTube'un yeni tercihi işleyebilmesi için normal sayfa gezinmesiyle yeniden yükleme yapılır.
 
@@ -166,14 +166,14 @@ Script `gl` tercihini değiştirir:
 | Meta veri | Değer |
 |---|---|
 | Site eşleşmesi | `https://www.youtube.com/*` |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Çalıştırma zamanı | `document-idle` |
-| İzinler | `none` |
+| İzinler | `GM_registerMenuCommand` |
 | Harici API | Yok |
 | Kalıcı tercih | YouTube `PREF` çerezi |
 | URL tercihi | `gl` |
 
-Script standart tarayıcı URL ve çerez API'lerini kullanır. Tampermonkey GM API izni gerektirmez.
+Script standart tarayıcı URL ve çerez API'lerini ve kullanıcı tarafından açılan GM menü komutunu kullanır.
 
 <a id="chapter-implementation-5"></a>
 
@@ -186,18 +186,18 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Ülke Seçimi` |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Eşleşen adresler | `https://www.youtube.com/*` |
 | Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
-| İzinler | `none` |
+| İzinler | `GM_registerMenuCommand` |
 | Harici bağlantı izinleri | Belirtilmemiş |
 | Harici bağımlılıklar | Belirtilmemiş |
-| Çerçeve kapsamı | Belirtilmemiş |
+| Çerçeve kapsamı | `@noframes` |
 | Enjeksiyon bağlamı | Belirtilmemiş |
-| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Country_Selector` |
-| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js` |
-| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js` |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector` |
+| Güncelleme adresi | Distribution service / dağıtım hizmeti |
+| İndirme adresi | Distribution service / dağıtım hizmeti |
 
 #### Tarayıcı API'leri ve DOM Entegrasyonu
 
@@ -293,7 +293,7 @@ Script, YouTube'un `gl` URL parametresini ve `PREF` çerez biçimini tanımaya d
 **İstem görünmüyor**
 
 - Userscript'in etkin olduğunu doğrulayın.
-- Standart bir YouTube sayfasını yenileyin.
+- Standart bir YouTube sayfasında betik yöneticisinin ülke/bölge seçim komutunu açın.
 - Başka bir scriptin veya tarayıcı ayarının yerel istemleri engelleyip engellemediğini kontrol edin.
 
 **Ülke kodu reddediliyor**
@@ -316,6 +316,9 @@ Script bir tercih ayarlar. YouTube hesap konumu, ağ konumu, izleme geçmişi ve
 <a id="guide-verification"></a>
 
 ## ✅ 10. Doğrulama senaryoları
+
+**1.0.1 kontrollü doğrulama:** Node üzerinden yalıtılmış taklit menü, URL ve çerez senaryoları 7/7 geçti. Eski sürümde sayfa açılışında istem/yazma/yeniden gezinme oluşuyordu; artık yalnızca açık seçimle işlem yapılır. Gerçek YouTube hesabı, site veya userscript yöneticisi kullanılmadı. Bu özellik coğrafi erişim engellerini, yaş sınırlarını veya abonelik koşullarını değiştirmez.
+
 
 | Senaryo | Elle kontrol |
 |---|---|
@@ -356,6 +359,7 @@ Scripti güncellerken:
 
 | Sürüm | Açıklama |
 |---|---|
+| 1.0.1 | Yalnızca kullanıcı menü komutuyla seçim; başlangıçta istem/yazma/yönlendirme yok. Aynı seçim etkisiz; GPL-3.0-only dağıtım metadata. |
 | 1.0.0 | İstem, `gl` URL parametresi ve YouTube `PREF` çerezini kullanan ilk belgelenmiş ülke seçici. |
 
 
@@ -365,19 +369,19 @@ Scripti güncellerken:
 
 ## 📄 12. Lisans ve proje bağlantıları
 
-[Lisans belgesi](../../LICENSE) · [Kaynak kod](./efem360-YouTube-Country-Selector.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+[Lisans belgesi](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE) · [Kaynak kod](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360.readme.md)
 
 <a id="chapter-license-1"></a>
 
 ### Lisans ve Atıf
 
-**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
+**Kemal Kalender (efem360)** tarafından geliştirilmiştir. GPL-3.0-only lisanslıdır; depo lisansına ve betik metadata bilgisine bakın.
 
 <a id="chapter-license-2"></a>
 
 ### Proje Bağlantıları
 
-- [Userscript kaynak kodu](./efem360-YouTube-Country-Selector.js)
+- [Userscript kaynak kodu](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js)
 - [efem360 GitHub profili](https://github.com/efem360)
 - [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
 - [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)

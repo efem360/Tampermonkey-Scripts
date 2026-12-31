@@ -2,14 +2,14 @@
 
 # ✦ efem360 YouTube İzleyici Modu
 
-**Seçili YouTube Studio, Yükle ve Oluştur girişlerini gizleyen ve bu üretici rotalarına doğrudan geçişleri YouTube ana sayfasına yönlendiren userscript.**
+**Seçili YouTube Studio, Yükle ve Oluştur kısayollarını gezinme veya hesap izinlerine müdahale etmeden yerel olarak gizleyen userscript.**
 
 [![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Viewer-Mode.js)
-[![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Sürüm 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js)
+[![Lisans](https://img.shields.io/badge/License-GPL--3.0-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Viewer_Mode/efem360.readme.md)
 
 **Kemal Kalender · efem360**
 
@@ -49,7 +49,7 @@
 
 YouTube arayüzünde Studio, Yükle ve Oluştur gibi içerik üreticisine yönelik girişler bulunabilir. Yalnızca içerik izlemek ve gezinmek isteyen kullanıcılar bu kontrolleri gizlemeyi tercih edebilir.
 
-efem360 YouTube İzleyici Modu, seçili içerik üretici bağlantılarını gizler ve `/studio`, `/upload` ve `/create` rotalarına doğrudan geçişleri YouTube ana sayfasına yönlendirir.
+efem360 YouTube İzleyici Modu, seçili içerik üretici bağlantılarını ve kontrollerini yerel olarak gizler; doğrudan gezinmeyi yönlendirmez.
 
 Bu işlem tarayıcıda uygulanan bir arayüz kısıtlamasıdır. Hesabın içerik üretici izinlerini kaldırmaz veya YouTube'daki kullanıcı rolünü değiştirmez.
 
@@ -69,7 +69,7 @@ Bu işlem tarayıcıda uygulanan bir arayüz kısıtlamasıdır. Hesabın içeri
 - Eşleşen öğeleri gizlemek için CSS sınıfı kullanır.
 - İlk sayfayı tarar.
 - MutationObserver ile sonradan eklenen öğeleri izler.
-- Desteklenen içerik üretici rotalarına doğrudan girişleri `/` adresine yönlendirir.
+- İçerik üretici rotalarına doğrudan ziyaretleri yönlendirmez veya kısıtlamaz.
 - Harici API veya kalıcı depolama gerektirmez.
 
 
@@ -97,10 +97,10 @@ Bu betik ayrı GM izni istemiyor. Yöneticinin URL eşleşmelerini ve başlatma 
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
 2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js). Bu bağlantı doğrudan ham dosyayı açar.
-3. Yönetici kurulum ekranını gösterirse adı, `1.0.0` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+3. Yönetici kurulum ekranını gösterirse adı, `1.0.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
-GitHub’da önce incelemek için [kaynak dosyasına](./efem360-YouTube-Viewer-Mode.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+GitHub’da önce incelemek için [kaynak dosyasına](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
 
 
 ---
@@ -128,23 +128,23 @@ Kaynak kodu bağlantıları ve seçili öğeleri şu ifadeler açısından kontr
 - Studio rotaları.
 - Yükleme rotaları.
 - Oluşturma rotaları.
-- `create`, `oluştur`, `upload` veya `video yükle` ifadelerini içeren etiketler.
+- Geniş kelime eşleşmesi yerine İngilizce ve Türkçe üretici kontrol etiketlerini tam eşleştirir.
 
-Metin eşleştirmesi geniş kapsamlıdır; bu ifadeleri içeren ilgisiz öğeler de gizlenebilir.
+Eşleşme etkileşimli kontrollerle sınırlıdır; normal video bağlantıları başlıkları nedeniyle gizlenmez.
 
 <a id="chapter-implementation-2"></a>
 
 ### Doğrudan Rota İşleme
 
-Geçerli pathname şu rota bölümlerinden biriyle başlıyorsa:
+Script şu adresleri hedefleyen üretici kısayollarını tanır:
 
 - `/studio`
 - `/upload`
 - `/create`
 
-script mevcut konumu YouTube ana sayfasıyla değiştirir.
+Bu bağlantılar görsel olarak gizlenir. Adresleri elle açmak yönlendirilmez.
 
-Bu yönlendirme tarayıcıda gerçekleşir. YouTube'un Studio veya yükleme işlevlerini silmez.
+Script Studio/yükleme işlevlerini, hesap izinlerini veya sunucu erişimini değiştirmez.
 
 <a id="chapter-implementation-3"></a>
 
@@ -155,7 +155,7 @@ Bu yönlendirme tarayıcıda gerçekleşir. YouTube'un Studio veya yükleme işl
 3. Geçerli sayfayı eşleşen bağlantı ve etiketler için tarar.
 4. Eşleşen öğelere gizleme sınıfı uygular.
 5. MutationObserver sonradan eklenen öğeleri tarar.
-6. Geçerli yol desteklenen içerik üretici rotalarından biriyse ana sayfaya yönlendirir.
+6. href, title veya aria-label değişimlerini yeniden kontrol eder; artık eşleşmeyen kontrolleri geri gösterir.
 
 <a id="chapter-implementation-4"></a>
 
@@ -164,7 +164,7 @@ Bu yönlendirme tarayıcıda gerçekleşir. YouTube'un Studio veya yükleme işl
 | Meta veri | Değer |
 |---|---|
 | Site eşleşmesi | `https://www.youtube.com/*` |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Çalıştırma zamanı | `document-idle` |
 | İzinler | `none` |
 | Harici API | Yok |
@@ -181,14 +181,14 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube İzleyici Modu` |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Eşleşen adresler | `https://www.youtube.com/*` |
 | Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `none` |
 | Harici bağlantı izinleri | Belirtilmemiş |
 | Harici bağımlılıklar | Belirtilmemiş |
-| Çerçeve kapsamı | Belirtilmemiş |
+| Çerçeve kapsamı | `@noframes` |
 | Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Viewer_Mode` |
 | Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js` |
@@ -198,7 +198,7 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 
 Kaynakta görülen API'ler: `MutationObserver`
 
-Örnek DOM seçicileri: Sabit DOM seçicisi bulunmadı.
+Örnek DOM seçicileri: `a[href]`, `button`, `[role="button"]`, `[role="menuitem"]`, `yt-icon-button`.
 
 #### Depolama, Ağ ve Bağımlılıklar
 
@@ -262,8 +262,8 @@ YouTube'un mevcut bağlantı rotalarına, aria-label/title niteliklerine ve gör
 
 ### Sınırlamalar
 
-1. **Metin eşleştirmesi:** Geniş anahtar kelime eşleştirmesi, yapılandırılmış ifadeleri içeren ilgisiz öğeleri de gizleyebilir.
-2. **Rota kapsamı:** Yalnızca listelenen içerik üretici rotaları yönlendirilir.
+1. **Metin eşleşmesi:** Tam İngilizce/Türkçe üretici kontrol etiketleri diğer dil veya değiştirilen YouTube etiketlerini kaçırabilir.
+2. **Rota kapsamı:** Yalnızca üretici kısayolları gizlenir; yönlendirme veya erişim kısıtlaması yoktur.
 3. **DOM bağımlılığı:** YouTube bağlantı yapılarını veya etiketleri değiştirebilir.
 4. **Yalnızca tarayıcı tarafı:** Script hesap izinlerini veya sunucu tarafı erişimi değiştirmez.
 5. **Ayar paneli yoktur:** Mevcut sürüm izin listesi veya kontrol bazlı yapılandırma sunmaz.
@@ -291,11 +291,11 @@ YouTube'un mevcut bağlantı rotalarına, aria-label/title niteliklerine ve gör
 
 **İlgisiz bir öğe gizleniyor**
 
-Script seçili içerik üretici ifadeleri için geniş metin eşleştirmesi kullanır. Öğenin etiketini ve kaynak eşleştirme kuralını inceleyin.
+Bağlantı hedefini veya tam kontrol etiketini inceleyin; ilgisiz gizleme görülürse sorun bildirin.
 
-**Studio rotasına doğrudan geçiş yönlendirilmiyor**
+**Studio rotasına doğrudan geçiş çalışıyor**
 
-Geçerli pathname'in desteklenen rota bölümlerinden biriyle başladığını ve sayfanın `www.youtube.com` üzerinde olduğunu doğrulayın.
+Bu beklenen davranıştır: İzleyici Modu yerel görünüm tercihidir, erişim kısıtlaması değildir.
 
 
 ---
@@ -310,7 +310,7 @@ Geçerli pathname'in desteklenen rota bölümlerinden biriyle başladığını v
 | Yenileme ve gezinme | Aynı senaryoyu sayfayı yeniledikten ve site içinde başka bir sayfadan döndükten sonra tekrarla. |
 | Betik etkisini ayırt etme | Yöneticiden betiği devre dışı bırak, sayfayı yenile ve aynı senaryoyu tekrar dene. |
 
-Bu tablo manuel kontrol adımlarını gösterir. Bu belgenin yeniden düzenlenmesi sırasında canlı site veya farklı yöneticilerde işlev testi yapılmadı.
+Bu tablo manuel kontrol adımlarıdır. 1.0.1 kaynak sözdizimi ve dar kapsamlı sahte kontrol eşleştirme denemeleri başarılı; yeni canlı site veya farklı yöneticilerde işlev testi yapılmadı.
 
 <a id="chapter-verification-1"></a>
 
@@ -331,10 +331,10 @@ Bu belge mevcut kaynak meta verilerini ve davranışı açıklar. Her YouTube he
 
 Scripti güncellerken:
 
-- Rota izin/engelleme mantığını açık tutun.
-- İlgisiz arayüz öğelerini gizlememek için geniş metin eşleştirmesini gözden geçirin.
+- Üretici kısayolu eşleşme mantığını açık tutun.
+- İlgisiz kontrolleri gizlememek için tam metin eşleşmesini denetleyin.
 - YouTube arayüz güncellemelerinden sonra içerik üretici bağlantı seçicilerini yeniden kontrol edin.
-- Yönlendirmeyi amaçlanan rota önekleriyle sınırlı tutun.
+- Elle gezinme ve hesap işlevlerini koruyun.
 - Rota kapsamı veya eşleştirme anahtar kelimeleri değişirse bu belgeyi güncelleyin.
 
 <a id="chapter-maintenance-2"></a>
@@ -343,6 +343,7 @@ Scripti güncellerken:
 
 | Sürüm | Açıklama |
 |---|---|
+| 1.0.1 | Üretici eşleştirmesi daraltıldı; elle gezinme korundu, yeniden kullanılan kontroller geri gösteriliyor ve GPL-3.0-only belirtildi. |
 | 1.0.0 | İlk belgelenmiş izleyici modu filtreleme ve içerik üretici rotası yönlendirmesi. |
 
 
@@ -352,19 +353,19 @@ Scripti güncellerken:
 
 ## 📄 12. Lisans ve proje bağlantıları
 
-[Lisans belgesi](../../LICENSE) · [Kaynak kod](./efem360-YouTube-Viewer-Mode.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+[Lisans belgesi](https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE) · [Kaynak kod](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Viewer_Mode/efem360.readme.md)
 
 <a id="chapter-license-1"></a>
 
 ### Lisans ve Atıf
 
-**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
+**Kemal Kalender (efem360)** tarafından GPL-3.0-only kapsamında geliştirilmiştir. Dağıtım koşulları için depo lisansını inceleyin.
 
 <a id="chapter-license-2"></a>
 
 ### Proje Bağlantıları
 
-- [Userscript kaynak kodu](./efem360-YouTube-Viewer-Mode.js)
+- [Userscript kaynak kodu](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js)
 - [efem360 GitHub profili](https://github.com/efem360)
 - [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
 - [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)

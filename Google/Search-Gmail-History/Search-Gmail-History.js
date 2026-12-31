@@ -1,22 +1,21 @@
 // ==UserScript==
 // @name         Gmail Geçmiş Görüşmeleri Ara
 // @namespace    https://github.com/efem360
-// @version      4.2.1
-// @description  Gmail'de e-posta adreslerinin yanına mektup butonu ekler. Tek-tıkla tüm geçmiş yazışmaları bulun.
+// @version      4.2.2
+// @description  Gmail'de ve Google Kişiler'de görünür e-posta adresleriyle kendi Gmail geçmişinizi kullanıcı tıklamasıyla arayın veya adresi kopyalayın.
+// @name:en      Search Gmail Conversation History
+// @description:en Search your Gmail history from visible email addresses or copy an address with an explicit user action.
 // @author       Kemal Kalender
 // @copyright    2026, Kemal Kalender (efem360)
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Search-Gmail-History
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Search-Gmail-History/Search-Gmail-History.js
-// @match        *://mail.google.com/*
-// @match        *://contacts.google.com/*
-// @match        *://gmail.com/*
-// @exclude      *://mail.google.com/mail/*/blank
-// @exclude      *://mail.google.com/mail/*/help
+// @match        https://mail.google.com/*
+// @match        https://contacts.google.com/*
+// @exclude      https://mail.google.com/mail/*/blank
+// @exclude      https://mail.google.com/mail/*/help
 // @icon         https://mail.google.com/favicon.ico
 // @license      GPL-3.0-only
-// @grant        GM_addStyle
+// @grant        none
 // @run-at       document-idle
 // ==/UserScript==
 
@@ -153,6 +152,10 @@
     // GMAIL ARAMASI
 
     function performSearch(email, searchType = 'all') {
+        if (window.location.hostname !== 'mail.google.com') {
+            searchInNewTab(email, searchType);
+            return false;
+        }
         if (isSearching) {
             return false;
         }
@@ -231,25 +234,19 @@
 
     // YENİ SEKMEDE ARAMA
 
-    function searchInNewTab(email) {
-        const accountMatch = window.location.pathname.match(/\/mail\/u\/(\d+)/);
-        const accountNumber = accountMatch ? accountMatch[1] : '0';
+    function searchInNewTab(email, searchType = 'all') {
+        const accountMatch = window.location.pathname.match(/\/(?:mail\/)?u\/(\d+)/);
+        const authuser = new URLSearchParams(window.location.search).get('authuser');
+        const accountNumber = accountMatch ? accountMatch[1] : /^\d+$/.test(authuser || '') ? authuser : '0';
 
+        const query = searchType === 'received' ? 'from:' + email :
+            searchType === 'sent' ? 'to:' + email : email;
         const url =
             'https://mail.google.com/mail/u/' + accountNumber + '/#search/' +
-            encodeURIComponent(email);
+            encodeURIComponent(query);
 
-        const newTab = window.open(url, '_blank');
-
-        if (!newTab) {
-            showNotification(
-                '❌ Yeni sekme açılamadı. Tarayıcı açılır pencereyi engellemiş olabilir.',
-                true
-            );
-            return;
-        }
-
-        showNotification('🔍 ' + email + ' yeni sekmede aranıyor...');
+        window.open(url, '_blank', 'noopener,noreferrer');
+        showNotification('🔍 Gmail araması yeni sekmeye gönderildi. Açılmazsa tarayıcı ayarlarını kontrol edin.');
     }
 
     // E-POSTA KOPYALAMA
@@ -630,28 +627,6 @@
 
         startObserver();
         insertEmailSearchIcons();
-    }
-
-    // GMAIL VE CONTACTS MESAJLARI
-
-    if (window.self === window.top) {
-        window.addEventListener('message', function (event) {
-            if (
-                event.origin !== 'https://contacts.google.com' ||
-                typeof event.data !== 'string' ||
-                !event.data.includes('searchForEmail=')
-            ) {
-                return;
-            }
-
-            const email = event.data
-                .replace('searchForEmail=', '')
-                .trim();
-
-            if (email.includes('@')) {
-                performSearch(email, 'all');
-            }
-        });
     }
 
     // BAŞLANGIÇ
