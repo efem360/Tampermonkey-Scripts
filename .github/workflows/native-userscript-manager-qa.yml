@@ -1,0 +1,24 @@
+name: Native userscript manager QA (isolated Firefox)
+on:
+  push:
+    branches:
+      - 'development/native-userscript-manager-qa'
+permissions:
+  contents: read
+jobs:
+  native-manager:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare official stable userscript manager
+        run: |
+          firefox --version
+          geckodriver --version
+          python -m pip install --disable-pip-version-check --no-cache-dir selenium==4.39.0
+          curl --fail --location --retry 1 --max-time 60 'https://github.com/violentmonkey/violentmonkey/releases/download/v2.50.0/Violentmonkey-webext-v2.50.0.zip' -o /tmp/violentmonkey-v2.50.0.xpi
+          echo 'ef9c61a6ef9c975d4823c26b493d2017464f240bba39c476da1cd7795382d8b1  /tmp/violentmonkey-v2.50.0.xpi' | sha256sum --check
+      - name: Install native manager and exercise benign public scripts
+        run: python .github/tests/native-userscript-manager-qa.py /tmp/violentmonkey-v2.50.0.xpi
