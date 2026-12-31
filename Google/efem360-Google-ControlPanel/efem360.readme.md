@@ -758,7 +758,7 @@ The panel can be opened using the control button located in the bottom-right cor
 
 The project is updated through a single, stable userscript file.
 
-Update URL:
+Stable import URL (publication after review):
 
 ```text
 https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
@@ -774,7 +774,7 @@ For example:
 
 This value is changed to the new version number for the next release.
 
-Tampermonkey can check for new versions through the update URL.
+This candidate does not declare `@updateURL` or `@downloadURL`; the installation source's update mechanism is used after stable publication.
 
 Version history and published releases:
 
@@ -896,8 +896,8 @@ This table describes the outer header read by the userscript manager during inst
 | Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel` |
-| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
-| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
+| Update URL | Not declared; use the stable import source. |
+| Download URL | Not declared; use the stable import source. |
 
 #### Browser APIs Used in the Source
 
@@ -1208,7 +1208,7 @@ Closing the browser session or clearing session data may cause records to disapp
 | Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
 | Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
 
-This is a manual checklist. A controlled local Firefox 162.0.2 page compared 4.1.9 and 4.2.0: the previous automatic IP/rate requests and synthetic private history in the language catalog were reproduced; the candidate had zero external calls on startup/tab navigation or declined consent, verified consented IP/rate/text actions and a private-data-free language pack, with user input/history restored. No real external service, Google account or userscript manager was tested.
+This is a manual checklist. A controlled local Firefox 162.0.2 page compared 4.1.9 and 4.2.0: the previous automatic IP/rate requests and synthetic private history in the language catalog were reproduced; the candidate had zero external calls on startup/tab navigation or declined consent, verified consented IP/rate/text actions and a private-data-free language pack, with user input/history restored. An additional controlled test verified that a corrupted stored country cannot redirect Google search/maps off the approved host list; unsafe history URLs were rejected while valid Google and AI shortcuts were retained. No real external service, Google account or userscript manager was tested.
 
 
 ---
@@ -1224,6 +1224,7 @@ This is a manual checklist. A controlled local Firefox 162.0.2 page compared 4.1
 - IP and rate requests require an explicit button and confirmation.
 - The language pack is generated from a clean default interface; private user inputs and history are excluded.
 - Translation text requires explicit confirmation; unused grants and development-branch update URLs removed.
+- Search/maps links use the validated Google country list; history navigation is restricted to supported HTTPS project destinations.
 
 ### v4.1.9
 
@@ -1338,7 +1339,7 @@ Anyone interested in improving the project, reporting bugs, or suggesting new fe
 
 ## 📄 12. License and project links
 
-[License file](LICENSE) · [Source code](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360.readme.tr.md)
+[License file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE) · [Source code](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360.readme.tr.md)
 
 <a id="chapter-license-1"></a>
 

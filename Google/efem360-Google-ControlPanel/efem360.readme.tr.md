@@ -801,7 +801,7 @@ Panel, sayfanın sağ alt bölümünde bulunan kontrol düğmesi üzerinden aç�
 
 Proje, sabit bir kullanıcı betiği dosyası üzerinden güncellenmektedir.
 
-Güncelleme adresi:
+Kararlı içe aktarma adresi (inceleme sonrası yayın):
 
 ```text
 https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
@@ -817,7 +817,7 @@ https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable
 
 Bir sonraki sürümde bu değer yeni sürüm numarasıyla değiştirilir.
 
-Tampermonkey, güncelleme adresi üzerinden yeni sürümü kontrol edebilir.
+Bu aday `@updateURL` ve `@downloadURL` tanımlamaz; kararlı yayın sonrasında kurulum kaynağının güncelleme sistemi kullanılır.
 
 Sürüm geçmişi ve yayımlanan sürümler:
 
@@ -939,8 +939,8 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Çerçeve kapsamı | Belirtilmemiş |
 | Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel` |
-| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
-| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
+| Güncelleme adresi | Tanımlanmadı; kararlı içe aktarma kaynağı kullanılır. |
+| İndirme adresi | Tanımlanmadı; kararlı içe aktarma kaynağı kullanılır. |
 
 #### Kaynakta Kullanılan Tarayıcı API'leri
 
@@ -1251,7 +1251,7 @@ Tarayıcı oturumunun kapanması veya oturum verilerinin temizlenmesi kayıtlar�
 | Yenileme ve gezinme | Aynı senaryoyu sayfayı yeniledikten ve site içinde başka bir sayfadan döndükten sonra tekrarla. |
 | Betik etkisini ayırt etme | Yöneticiden betiği devre dışı bırak, sayfayı yenile ve aynı senaryoyu tekrar dene. |
 
-Bu tablo manuel kontrol adımlarını gösterir. Firefox 162.0.2 kontrollü yerel sayfasında 4.1.9 ve 4.2.0 karşılaştırıldı: önceki otomatik IP/kur istekleri ve dil paketine giren sentetik özel geçmiş yeniden üretildi; aday açılış/sekme geziniminde sıfır dış istek, onay reddinde sıfır istek, onaylı IP/kur/metin işlemi ve özel verisiz dil paketi doğrulandı. Kullanıcı girdisi ve geçmişi aynen korundu. Gerçek dış servisler, Google hesabı veya kullanıcı betiği yöneticisi denenmedi.
+Bu tablo manuel kontrol adımlarını gösterir. Firefox 162.0.2 kontrollü yerel sayfasında 4.1.9 ve 4.2.0 karşılaştırıldı: önceki otomatik IP/kur istekleri ve dil paketine giren sentetik özel geçmiş yeniden üretildi; aday açılış/sekme geziniminde sıfır dış istek, onay reddinde sıfır istek, onaylı IP/kur/metin işlemi ve özel verisiz dil paketi doğrulandı. Kullanıcı girdisi ve geçmişi aynen korundu. Ek kontrollü testte sayfa depolamasındaki geçersiz ülke değeri artık Google arama/harita dışında bir sunucuya yönelmedi; güvensiz geçmiş adresleri açılmadı, geçerli Google ve yapay zekâ kısayolları çalıştı. Gerçek dış servisler, Google hesabı veya kullanıcı betiği yöneticisi denenmedi.
 
 
 ---
@@ -1267,6 +1267,7 @@ Bu tablo manuel kontrol adımlarını gösterir. Firefox 162.0.2 kontrollü yere
 - IP ve kur istekleri yalnızca açık düğme ve onayla yapılır.
 - Dil paketi temiz varsayılan arayüzden hazırlanır; özel kullanıcı girdileri ve geçmiş hariç tutulur.
 - Çeviri metni açık onayla gönderilir; gereksiz izinler ve geliştirme dalı güncelleme adresleri kaldırılır.
+- Arama/harita bağlantıları doğrulanmış Google ülke listesini kullanır; geçmişten açılan bağlantılar yalnızca desteklenen HTTPS proje adresleriyle sınırlıdır.
 
 ### v4.1.9
 
@@ -1381,7 +1382,7 @@ Projeyi geliştirmek, hata bildirmek veya yeni özellik önermek isteyen herkes 
 
 ## 📄 12. Lisans ve proje bağlantıları
 
-[Lisans belgesi](LICENSE) · [Kaynak kod](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360.readme.md)
+[Lisans belgesi](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE) · [Kaynak kod](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360.readme.md)
 
 <a id="chapter-license-1"></a>
 

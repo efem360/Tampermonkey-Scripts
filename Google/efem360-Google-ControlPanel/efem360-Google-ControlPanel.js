@@ -884,7 +884,7 @@ function googleUrl(q,extra={}) {
 
   Object.entries(extra).forEach(([k,v])=>p.set(k,v));
 
-  return `https://${state.country}/search?${p.toString()}`;
+  return `https://${country[0]}/search?${p.toString()}`;
 }
 
 function validDate(v) {
@@ -1442,7 +1442,7 @@ function renderTactics() {
       explain('Hava durumu',`${q} için hava durumu sonuçlarını açıyorum.`);
     } else if(t[0]==='maps') {
       const c=countrySettings();
-url=`https://${state.country}/maps/search/${enc(q)}?hl=${c[3]}&gl=${c[2]}`;
+url=`https://${c[0]}/maps/search/${enc(q)}?hl=${c[3]}&gl=${c[2]}`;
       explain('Harita',`${q} konumunu Google Haritalar'da arıyorum.`);
     } else if(['images','news','video','shopping','books'].includes(t[0])) {
       const tbm={images:'isch',news:'nws',video:'vid',shopping:'shop',books:'bks'}[t[0]];
@@ -2220,6 +2220,18 @@ openUrl(googleUrl(q),'Döviz dönüşümü',{
 
 
 
+function safeHistoryUrl(value) {
+  try {
+    const url=new URL(value);
+    if(url.protocol!=='https:' || url.username || url.password || url.port) return '';
+    if(aiAssistants.some(a=>new URL(a[1]).href===url.href)) return url.href;
+    if(!countries.some(c=>c[0]===url.hostname)) return '';
+    if(url.pathname==='/search' || url.pathname.startsWith('/maps/search/') ||
+       url.pathname==='/travel/flights' || url.pathname==='/travel/search') return url.href;
+  } catch(_) {}
+  return '';
+}
+
 function historyLabelHtml(h) {
   const query=h.query||'';
   const action=h.action||'';
@@ -2596,7 +2608,12 @@ function renderTools() {
     const h=state.history[+b.dataset.openLink];
     if(!h||!h.url) return;
 
-    window.open(h.url,'_blank','noopener,noreferrer');
+    const url=safeHistoryUrl(h.url);
+    if(!url) {
+      explain('Bağlantı açılmadı','Geçmiş kaydı desteklenen güvenli proje bağlantılarından biri değil.');
+      return;
+    }
+    window.open(url,'_blank','noopener,noreferrer');
   });
 
 // Arama bağlantısını panoya kopyala
@@ -2877,7 +2894,7 @@ function applyUiPackageToPanel() {
 
 function collectPanelStrings() {
   const strings=new Set();
-  const privateArea='script,style,.goai-preview,.goai-history,#goai-history-drawer,.goai-example,#goai-explain-body,#goai-ui-language,#goai-translation-result,#goai-currency-result,#goai-ip,#goai-browser,#goai-platform,#goai-screen,#goai-language,#goai-timezone';
+  const privateArea='script,style,.goai-preview,.goai-history,#goai-history-drawer,.goai-example,#goai-explain-body,#goai-token-count,#goai-ui-language,#goai-translation-result,#goai-currency-result,#goai-ip,#goai-browser,#goai-platform,#goai-screen,#goai-language,#goai-timezone';
   const isPrivate=element=>!element || !!element.closest(privateArea);
 
   const scan=()=>{
@@ -2965,61 +2982,6 @@ function collectPanelStrings() {
   }
 
   return [...strings];
-}
-
-function googleCurrencyRate(from,to) {
-  return new Promise((resolve,reject)=>{
-    const query=`1 ${from} to ${to}`;
-    const url='https://www.google.com/search?'+new URLSearchParams({
-      q:query,
-      hl:'en'
-    }).toString();
-
-    GM_xmlhttpRequest({
-      method:'GET',
-      url,
-      timeout:30000,
-      headers:{
-        'Accept':'text/html'
-      },
-      onload(response) {
-        try {
-          if(response.status<200 || response.status>=300) {
-            throw new Error('Google HTTP '+response.status);
-          }
-
-          const parser=new DOMParser();
-          const doc=parser.parseFromString(response.responseText,'text/html');
-
-          const rateElement=doc.querySelector('.DFlfde[data-value], .DFlfde');
-
-          if(!rateElement) {
-            throw new Error('Google kur verisi bulunamadı.');
-          }
-
-          let raw=rateElement.getAttribute('data-value');
-
-          if(!raw) {
-            raw=rateElement.textContent.trim().replace(/\s/g,'');
-            raw=raw.replace(/,/g,'');
-          }
-
-          const rate=Number(raw);
-
-          if(!Number.isFinite(rate) || rate<=0) {
-            throw new Error('Google geçerli bir kur değeri döndürmedi.');
-          }
-
-          resolve(rate);
-
-        } catch(error) {
-          reject(error);
-        }
-      },
-      onerror:()=>reject(new Error('Google bağlantısı kurulamadı.')),
-      ontimeout:()=>reject(new Error('Kur sorgusu zaman aşımına uğradı.'))
-    });
-  });
 }
 
 function gmTranslateRequest(source,target,text) {
