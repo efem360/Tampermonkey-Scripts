@@ -6,10 +6,10 @@
 
 [![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Show-Dislike-Counts.js)
-[![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Sürüm 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360.readme.md)
 
 **Kemal Kalender · efem360**
 
@@ -98,11 +98,11 @@ Bu betik ayrı GM izni istemiyor. Yöneticinin URL eşleşmelerini ve başlatma 
 ## 📥 4. Kurulum ve güncelleme
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
-2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js). Bu bağlantı doğrudan ham dosyayı açar.
-3. Yönetici kurulum ekranını gösterirse adı, `1.0.0` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js). Bu bağlantı doğrudan ham dosyayı açar.
+3. Yönetici kurulum ekranını gösterirse adı, `1.0.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
-GitHub’da önce incelemek için [kaynak dosyasına](./efem360-YouTube-Show-Dislike-Counts.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+GitHub’da önce incelemek için [kaynak dosyasına](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Greasy Fork kurulumları dağıtım hizmetinin güncelleme mekanizmasını kullanır; geliştirme-main adresleri betiğe gömülmez.
 
 
 ---
@@ -158,6 +158,11 @@ Uygun bir bağlantı noktası bulunduğunda tahmini mevcut Beğen kontrollerinin
 
 ### İstek ve Önbellek Davranışı
 
+**Veri kaynağı ve gizlilik:** Görünen `≈` işareti bunun tahmin olduğunu belirtir; `RYD` bağlantısı doğrudan [Return YouTube Dislike](https://www.returnyoutubedislike.com/) projesine gider. Betik etkin olduğunda yalnızca geçerli izleme/Shorts video ID'si, [resmî GET API'sine](https://www.returnyoutubedislike.com/docs/fetching) gönderilir. Kimlik bilgileri ve sayfa referansı gönderilmez (credentials omit/no-referrer); servis normal bağlantıda IP gibi ağ meta verilerini görebilir. Oy, hesap işlemi, kişisel video dosyası veya medya isteği yoktur. Bu üçüncü taraf sorgusunu istemiyorsanız betiği kullanmayın veya devre dışı bırakın.
+
+**İstek sınırı:** Aynı ID'nin eşzamanlı isteği birleştirilir; başarılı veriler 15 dakika, hatalar bir dakika ve en fazla 256 sonuç bellekte tutulur. Her sayfa bağlamında en az iki saniye aralık, 24 saatte 9.000 istek üst sınırı, 10 saniye zaman aşımı uygulanır. 429 yanıtı en az 60 saniye veya sunucunun Retry-After süresi boyunca yeni istekleri durdurur. Yönlendirme kabul edilmez. [API kullanım koşulları ve atıf](https://github.com/Anarios/return-youtube-dislike#api-documentation).
+
+
 - API isteği geçerli video kimliği için yapılır.
 - Sonuçlar bellek içi `Map` içinde önbelleğe alınır.
 - Önbellek geçerli sayfa yürütmesiyle sınırlıdır; kalıcı kullanıcı veritabanı değildir.
@@ -172,7 +177,7 @@ Uygun bir bağlantı noktası bulunduğunda tahmini mevcut Beğen kontrollerinin
 |---|---|
 | Site eşleşmeleri | `https://www.youtube.com/*`, `https://m.youtube.com/*` |
 | Hariç tutulan alan | YouTube Music |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Çalıştırma zamanı | `document-idle` |
 | İzinler | `none` |
 | Harici servis | Return YouTube Dislike |
@@ -189,18 +194,18 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Beğenmeme Sayılarını Göster` |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Eşleşen adresler | `https://www.youtube.com/*`<br>`https://m.youtube.com/*` |
 | Hariç tutulan adresler | `*://music.youtube.com/*` |
 | Çalıştırma aşaması | `document-idle` |
 | İzinler | `none` |
 | Harici bağlantı izinleri | Belirtilmemiş |
 | Harici bağımlılıklar | Belirtilmemiş |
-| Çerçeve kapsamı | Belirtilmemiş |
+| Çerçeve kapsamı | `@noframes` |
 | Enjeksiyon bağlamı | Belirtilmemiş |
-| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Show_Dislike_Counts` |
-| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js` |
-| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js` |
+| Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts` |
+| Güncelleme adresi | Distribution service / dağıtım hizmeti |
+| İndirme adresi | Distribution service / dağıtım hizmeti |
 
 #### Tarayıcı API'leri ve DOM Entegrasyonu
 
@@ -319,6 +324,9 @@ YouTube Beğen kontrol alanını yeniden oluşturmuş olabilir. Gözlemcinin say
 
 ## ✅ 10. Doğrulama senaryoları
 
+**1.0.1 kontrollü doğrulama:** Node üzerinde sentetik DOM, taklit API ve sanal zamanlama ile 13/13 senaryo geçti. Eski sürümde geç oluşturulan veya değiştirilen kontrolün rozeti dolmuyor, kopyalarda eski rozet kalabiliyordu. Yeni sürüm geç bağlama, aynı video kontrol değişimi, kopya temizliği, hızlı video geçişi, geç Shorts ankrajı, yanlış ID yanıtı, 429 beklemesi, kimlik bilgisi/referans gönderilmemesi ve izleme dışı URL'de istek olmamasını doğruladı. Gerçek YouTube, RYD servisi, hesap, medya veya userscript yöneticisi testi yapılmadı.
+
+
 | Senaryo | Elle kontrol |
 |---|---|
 | İlk kullanım | Beğenmeme servisi erişilebilirken bir video ve bir Short aç. Tahmini değeri iki görünümde de kontrol et. |
@@ -359,6 +367,7 @@ Scripti güncellerken:
 
 | Sürüm | Açıklama |
 |---|---|
+| 1.0.1 | Geç bağlanan kontrol/SPA ve kopya rozet düzeltmesi; saydam tahmin ve servis atfı, istek sınırı ve yanıt doğrulaması, GPL-3.0-only. |
 | 1.0.0 | Video kimliği doğrulama, Return YouTube Dislike sorgusu, bellek içi önbellek ve Beğen alanı göstergesini içeren ilk belgelenmiş sürüm. |
 
 
@@ -368,20 +377,20 @@ Scripti güncellerken:
 
 ## 📄 12. Lisans ve proje bağlantıları
 
-[Lisans belgesi](../../LICENSE) · [Kaynak kod](./efem360-YouTube-Show-Dislike-Counts.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+[Lisans belgesi](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE) · [Kaynak kod](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360.readme.md)
 
 <a id="chapter-license-1"></a>
 
 ### Lisans ve Atıf
 
-**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Return YouTube Dislike bağımsız bir üçüncü taraf servisidir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
+**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Return YouTube Dislike bağımsız bir üçüncü taraf servisidir. GPL-3.0-only lisanslıdır; depo lisansına ve kaynak metadata bilgisine bakın.
 
 <a id="chapter-license-2"></a>
 
 ### Proje Bağlantıları
 
-- [Userscript kaynak kodu](./efem360-YouTube-Show-Dislike-Counts.js)
-- [Return YouTube Dislike](https://returnyoutubedislikeapi.com/)
+- [Userscript kaynak kodu](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js)
+- [Return YouTube Dislike](https://www.returnyoutubedislike.com/)
 - [efem360 GitHub profili](https://github.com/efem360)
 - [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
 - [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)

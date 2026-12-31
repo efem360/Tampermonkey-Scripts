@@ -6,10 +6,10 @@
 
 [![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Show-Dislike-Counts.js)
-[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
 
@@ -98,11 +98,11 @@ This script requests no privileged GM APIs. The manager still needs to honor its
 ## 📥 4. Installation and updates
 
 1. Enable a userscript manager that supports the grants in the script header.
-2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js). This link opens the raw file directly.
-3. If your manager opens an installer, review the script name, version `1.0.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `1.0.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
-To browse the code on GitHub first, open the [source file](./efem360-YouTube-Show-Dislike-Counts.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+To browse the code on GitHub first, open the [source file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js). The **Raw** button there opens the same installation file. Greasy Fork installations use the distribution service's update mechanism; development-main update URLs are not embedded.
 
 
 ---
@@ -158,6 +158,11 @@ When a suitable anchor is available, it inserts the estimate near the existing L
 
 ### Request and Cache Behavior
 
+**Data provider and privacy:** The visible `≈` marks an estimate; the `RYD` link credits [Return YouTube Dislike](https://www.returnyoutubedislike.com/). When the script is enabled it sends only the valid current watch/Shorts video ID to the [official read-only GET API](https://www.returnyoutubedislike.com/docs/fetching). No credentials or page referrer are sent (credentials omit/no-referrer); the service can receive ordinary connection metadata such as the IP address. It never votes, modifies accounts, requests media or sends a video file. Disable or do not install the script if you do not want this third-party lookup.
+
+**Request limits:** Concurrent lookups for the same ID are coalesced. Success is cached for 15 minutes and errors for one minute; the page cache is capped at 256 results. Per page context, queries start no closer than two seconds apart with a 9,000-per-24-hour ceiling and a 10-second timeout. A 429 pauses new queries for at least 60 seconds or the server's longer Retry-After period. Redirects are rejected. [API usage/attribution terms](https://github.com/Anarios/return-youtube-dislike#api-documentation).
+
+
 - The API request is made for the current video ID.
 - Results are cached in an in-memory `Map`.
 - The cache is limited to the current page execution; it is not a persistent user database.
@@ -172,7 +177,7 @@ When a suitable anchor is available, it inserts the estimate near the existing L
 |---|---|
 | Website matches | `https://www.youtube.com/*`, `https://m.youtube.com/*` |
 | Excluded host | YouTube Music |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Execution timing | `document-idle` |
 | Grants | `none` |
 | External service | Return YouTube Dislike |
@@ -189,18 +194,18 @@ This table describes the outer header read by the userscript manager during inst
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Beğenmeme Sayılarını Göster` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Matched URLs | `https://www.youtube.com/*`<br>`https://m.youtube.com/*` |
 | Excluded URLs | `*://music.youtube.com/*` |
 | Execution stage | `document-idle` |
 | Grants | `none` |
 | External connection permissions | Not declared |
 | External dependencies | Not declared |
-| Frame scope | Not declared |
+| Frame scope | `@noframes` |
 | Injection context | Not declared |
-| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Show_Dislike_Counts` |
-| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js` |
-| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js` |
+| Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts` |
+| Update URL | Distribution service / dağıtım hizmeti |
+| Download URL | Distribution service / dağıtım hizmeti |
 
 #### Browser APIs and DOM Integration
 
@@ -319,6 +324,9 @@ YouTube may have rebuilt the Like-control area. The observer should reprocess th
 
 ## ✅ 10. Verification scenarios
 
+**1.0.1 controlled verification:** 13/13 Node scenarios with synthetic DOM, mocked API and virtual timing passed. The earlier script left late-mounted/replaced controls blank or stale. The candidate covered late mounting, control replacement, cloned badge cleanup, navigation, Shorts late anchor, response identity rejection, 429 backoff, omission of credentials/referrer, and no request on non-watch URLs. No live YouTube, RYD server, account, media or fresh manager test was performed.
+
+
 | Scenario | Manual check |
 |---|---|
 | First use | Open a video and a Short while the dislike service is available. Check the estimate on both surfaces. |
@@ -359,6 +367,7 @@ When updating this script:
 
 | Version | Notes |
 |---|---|
+| 1.0.1 | Late anchor/SPA and duplicate badge repair, visible estimate and API attribution, rate limits and response validation, GPL-3.0-only. |
 | 1.0.0 | Initial documented version with video-ID validation, Return YouTube Dislike lookup, in-memory caching and Like-area indicator. |
 
 
@@ -368,7 +377,7 @@ When updating this script:
 
 ## 📄 12. License and project links
 
-[License file](../../LICENSE) · [Source code](./efem360-YouTube-Show-Dislike-Counts.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+[License file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE) · [Source code](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360.readme.tr.md)
 
 <a id="chapter-license-1"></a>
 
@@ -380,8 +389,8 @@ Developed by **Kemal Kalender (efem360)**. Return YouTube Dislike is an independ
 
 ### Project Links
 
-- [Userscript source](./efem360-YouTube-Show-Dislike-Counts.js)
-- [Return YouTube Dislike](https://returnyoutubedislikeapi.com/)
+- [Userscript source](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js)
+- [Return YouTube Dislike](https://www.returnyoutubedislike.com/)
 - [efem360 GitHub profile](https://github.com/efem360)
 - [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
 - [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
