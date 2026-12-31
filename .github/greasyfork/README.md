@@ -2,7 +2,7 @@
 
 ## Scope
 
-This is a **disabled-by-default** infrastructure candidate, not an active publication or a general permission to distribute scripts. The eight existing manually imported Greasy Fork listings are registered with exact existing source paths, initial versions and SHA-256. The initial pilot [#613713](https://greasyfork.org/scripts/613713) and other prior user/controlled-test exceptions apply only to those releases; none is a reusable manager PASS. Registering a localized Markdown path does not assert that the live locale sync setting has been configured.
+This is a **disabled-by-default** infrastructure candidate, not an active publication or a general permission to distribute scripts. The eighteen existing manually imported Greasy Fork listings are registered with exact existing source paths, initial versions and SHA-256. The initial pilot [#613713](https://greasyfork.org/scripts/613713) and other prior user/controlled-test exceptions apply only to those releases; none is a reusable manager PASS. Registering a localized Markdown path does not assert that the live locale sync setting has been configured.
 
 The GitHub draft does not modify the current Greasy Fork listing, the stable branch, main, account settings, or any existing development PR.
 
@@ -33,7 +33,7 @@ The GitHub draft does not modify the current Greasy Fork listing, the stable bra
 
 Greasy Fork supports separate URLs for localized additional info; the push webhook matches each configured URL independently to changed repository files ([upstream webhook source](https://github.com/greasyfork-org/greasyfork/blob/main/app/controllers/concerns/webhooks.rb)). It is possible for the store to accept code and reject a description separately, so GitHub's atomic commit is not a claim of an atomic store update.
 
-- Each registered script may have an `additionalInfo` array of exact Markdown sibling paths and locales. The existing eight registrations use their already committed public files. English and Turkish have separate `efem360.readme.md` and `efem360.readme.tr.md` paths where applicable; PiP and Wallpaper use a bilingual `README.md` for the default additional-info field. Do not infer live configured locale settings from these records.
+- Each registered script may have an `additionalInfo` array of exact Markdown sibling paths and locales. The existing eighteen registrations use their already committed public files (34 Markdown mappings). English and Turkish have separate `efem360.readme.md` and `efem360.readme.tr.md` paths where applicable; PiP and Wallpaper use a bilingual `README.md` for the default additional-info field. Do not infer live configured locale settings from these records.
 - A maintainer must configure the appropriate stable raw URL(s) in the actual script's **Source syncing → Additional info**, choosing Markdown and corresponding locale/default, once. A new script still requires its first manual import and the individual URL setup. Verify the correct target ID and displayed content afterward. The webhook needs no new store secret in this repository.
 - For each script included in a reviewed release plan, include every registered document in `additionalInfo` with exact `path`, `sha256` (candidate bytes) and `previousSha256` (exact current stable bytes, or JSON null only for a new file). Even unchanged docs need their matching hashes; only changed docs are placed into the single stable commit. The validator will reject unknown, cross-directory, duplicate, invalid-UTF-8, oversized, symlink, executable or stale-baseline paths. Registered docs must be permitted Markdown filename forms in the exact script directory. Review the actual content and any embedded links before approval.
 - The same script version increase and real manager proof remain required. The conservative flow does not allow a docs-only plan to bypass them. No implicit file discovery, whole-directory copy, doc deletion, source overwrite or extra push is allowed.
@@ -71,7 +71,7 @@ The second command defaults to a non-mutating dry run and requires an actual loc
 
 ## Türkçe özeti
 
-Bu altyapı yeni mağaza yayını veya gerçek yönetici testi değildir. Sekiz mevcut mağaza kaydının kesin sürüm ve kaynak özeti korunur; ilk yayın onayları ilerideki hiçbir sürüm veya yeni betik için test muafiyeti taşımaz. Geliştirme dalından otomatik mağaza yayını yapılmaz.
+Bu altyapı yeni mağaza yayını veya gerçek yönetici testi değildir. On sekiz mevcut mağaza kaydının kesin sürüm ve kaynak özeti korunur; ilk yayın onayları ilerideki hiçbir sürüm veya yeni betik için test muafiyeti taşımaz. Geliştirme dalından otomatik mağaza yayını yapılmaz.
 
 Gerçek yönetici testini geçen kesin dosya yolu, sürüm ve SHA-256 ile kanıt kaydı onaylanır. İncelenen plan main'e alınmadan ve korumalı yayımlanmış `greasyfork-vX.Y.Z` release etiketi olmadan kararlı dal ilerlemez. Ek olarak sahibi `GREASYFORK_STABLE_PROMOTION_ENABLED=true`, tam onaylı etiketi `GREASYFORK_APPROVED_RELEASE_TAG` ve tam commit özetini `GREASYFORK_APPROVED_RELEASE_SHA` değişkenlerinde yayımdan önce belirlemelidir. Sonuç doğrulanınca iki onay değişkeni temizlenir. Yalnız ilk çalışma kabul edilir; eski release yeniden çalıştırılarak yayın yapılamaz. Bu taslak ayarları değiştirmez. GitHub'ın kendi dar kapsamlı iş akışı anahtarı kullanılır, mağaza parolası/anahtarı gerekmez.
 
