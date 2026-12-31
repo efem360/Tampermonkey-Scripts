@@ -1,0 +1,3 @@
+# Visible AI Disclosure Filter (Local)
+
+Off by default. Use the manager menu to hide or dim cards with explicit rendered disclosure badges on supported YouTube lists, restore all cards, or (with confirmation) keep labelled cards only. Unlabelled content is **unknown**, not proven human-made; some pages may contain no labelled cards. Titles and sources are not searched. This does not reproduce automatic Shorts skipping or any broad external detection. No network, credential, account or watch history requests. Stores only the selected mode locally. Independent GPL-3.0-only implementation, no copied original source.

@@ -1,0 +1,25 @@
+name: Local channel list and summary browser fixture
+on:
+  pull_request:
+    paths:
+      - 'YouTube/Independent-Local-Channel-List/**'
+      - 'YouTube/Independent-Local-Extractive-Summary/**'
+      - '.github/tests/local-channel-summary.cjs'
+      - '.github/workflows/local-channel-summary-fixture.yml'
+permissions:
+  contents: read
+jobs:
+  native-chrome-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+      - name: Verify browser and run local synthetic fixture
+        run: |
+          google-chrome --version
+          node .github/tests/local-channel-summary.cjs

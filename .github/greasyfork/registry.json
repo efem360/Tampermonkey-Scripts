@@ -400,6 +400,74 @@
         }
       ],
       "note": "Independent original code, user explicitly approved first stable import 2026-12-31 20:39 TSİ after Chrome controlled fixture 16/16 standard and 16/16 reduced motion. Anonymous public listing and bilingual source sync verified. Actual live/manager acceptance unverified; approval not reusable."
+    },
+    {
+      "path": "YouTube/Independent-Visible-AI-Disclosure-Filter/Independent-Visible-AI-Disclosure-Filter.user.js",
+      "greasyForkId": 614046,
+      "initialVersion": "1.1.0",
+      "initialSha256": "bbe94c68e559e6e28578076f813748cec3ad8cac1d16e34f79fa21132ff9808a",
+      "additionalInfo": [
+        {
+          "path": "YouTube/Independent-Visible-AI-Disclosure-Filter/README.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/Independent-Visible-AI-Disclosure-Filter/README.TR.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Independent local utility, explicitly owner-approved scope and first stable import 2026-12-31 21:01 TSİ; exact controlled native Chrome fixture run 53011314519, manager API mocked, not live/manager PASS. Anonymous public profile and bilingual source synchronization verified; approval not reusable."
+    },
+    {
+      "path": "YouTube/Independent-Local-Logo-Label/Independent-Local-Logo-Label.user.js",
+      "greasyForkId": 614047,
+      "initialVersion": "1.1.0",
+      "initialSha256": "e725138d0e187131fd483b403342562b788eb92475ce1a0459878ce1f8e2eae3",
+      "additionalInfo": [
+        {
+          "path": "YouTube/Independent-Local-Logo-Label/README.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/Independent-Local-Logo-Label/README.TR.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Independent local utility, explicitly owner-approved scope and first stable import 2026-12-31 21:01 TSİ; exact controlled native Chrome fixture run 53011314519, manager API mocked, not live/manager PASS. Anonymous public profile and bilingual source synchronization verified; approval not reusable."
+    },
+    {
+      "path": "YouTube/Independent-Local-Channel-List/Independent-Local-Channel-List.user.js",
+      "greasyForkId": 614048,
+      "initialVersion": "1.0.0",
+      "initialSha256": "b344bc73eb93bfab318bfae131bfb87bbfc103487ad1d730584e381b387b164e",
+      "additionalInfo": [
+        {
+          "path": "YouTube/Independent-Local-Channel-List/README.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/Independent-Local-Channel-List/README.TR.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Independent local utility, explicitly owner-approved scope and first stable import 2026-12-31 21:01 TSİ; exact controlled native Chrome fixture run 53012309624, manager API mocked, not live/manager PASS. Anonymous public profile and bilingual source synchronization verified; approval not reusable."
+    },
+    {
+      "path": "YouTube/Independent-Local-Extractive-Summary/Independent-Local-Extractive-Summary.user.js",
+      "greasyForkId": 614049,
+      "initialVersion": "1.0.0",
+      "initialSha256": "390cf6991db46caead19949131f1429bd5691c176e8dc3d657ac3dce75d82617",
+      "additionalInfo": [
+        {
+          "path": "YouTube/Independent-Local-Extractive-Summary/README.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/Independent-Local-Extractive-Summary/README.TR.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Independent local utility, explicitly owner-approved scope and first stable import 2026-12-31 21:01 TSİ; exact controlled native Chrome fixture run 53012309624, manager API mocked, not live/manager PASS. Anonymous public profile and bilingual source synchronization verified; approval not reusable."
     }
   ]
 }
