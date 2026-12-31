@@ -9,7 +9,7 @@
 [![Sürüm 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js)
 [![Lisans](https://img.shields.io/badge/License-GPL--3.0--or--later-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_User_Blocker/efem360.readme.md)
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_User_Blocker/efem360.readme.md)
 
 **Özgün çalışma: Schegge · Uyarlama: Kemal Kalender (efem360)**
 
@@ -99,7 +99,7 @@ Tampermonkey, Violentmonkey veya Greasemonkey kullanıyorsan yöneticinin başl�
 ## 📥 4. Kurulum ve güncelleme
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
-2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js). Bu bağlantı doğrudan ham dosyayı açar.
+2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js). Bu bağlantı doğrudan ham dosyayı açar.
 3. Yönetici kurulum ekranını gösterirse adı, `1.0.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
@@ -116,7 +116,7 @@ GitHub’da önce incelemek için [kaynak dosyasına](https://github.com/efem360
 5. Kanalları kara veya beyaz listeye eklemek için script menüsünü/arayüzünü kullanın.
 6. Shorts filtrelemesini ayrıca yapılandırın.
 
-[Userscript kaynak kodunu aç / kur](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js)
+[Userscript kaynak kodunu aç / kur](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js)
 
 
 ---
@@ -213,8 +213,8 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Çerçeve kapsamı | Belirtilmemiş |
 | Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_User_Blocker` |
-| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js` |
-| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js` |
+| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js` |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js` |
 
 #### Tarayıcı API'leri ve DOM Entegrasyonu
 

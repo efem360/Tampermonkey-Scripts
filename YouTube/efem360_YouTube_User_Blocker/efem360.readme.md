@@ -9,7 +9,7 @@
 [![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js)
 [![License](https://img.shields.io/badge/License-GPL--3.0--or--later-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_User_Blocker/efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/main/YouTube/efem360_YouTube_User_Blocker/efem360.readme.tr.md)
 
 **Original work: Schegge · Adaptation: Kemal Kalender (efem360)**
 
@@ -101,7 +101,7 @@ With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager suppor
 ## 📥 4. Installation and updates
 
 1. Enable a userscript manager that supports the grants in the script header.
-2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js). This link opens the raw file directly.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js). This link opens the raw file directly.
 3. If your manager opens an installer, review the script name, version `1.0.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
@@ -118,7 +118,7 @@ To browse the code on GitHub first, open the [source file](https://github.com/ef
 5. Use the script's menu/interface to add channels to the blacklist or whitelist.
 6. Configure Shorts filtering separately.
 
-[Install / open the userscript source](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js)
+[Install / open the userscript source](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js)
 
 
 ---
@@ -205,8 +205,8 @@ This table describes the outer header read by the userscript manager during inst
 | Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_User_Blocker` |
-| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js` |
-| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js` |
+| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js` |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js` |
 
 #### Browser APIs and DOM Integration
 

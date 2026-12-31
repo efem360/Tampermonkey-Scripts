@@ -6,8 +6,8 @@
 // @author       Schegge (original); Kemal Kalender (efem360 adaptation)
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_User_Blocker
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js
+// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js
+// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js
 // @match        https://www.youtube.com/*
 // @exclude      *://*.youtube.com/embed/*
 // @exclude      *://*.youtube.com/live_chat*
