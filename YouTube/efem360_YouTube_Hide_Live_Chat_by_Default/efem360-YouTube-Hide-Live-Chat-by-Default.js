@@ -104,7 +104,7 @@
     function schedule() {
         if (queued) return;
         queued = true;
-        requestAnimationFrame(reconcile);
+        setTimeout(reconcile, 25);
     }
     const observer = new MutationObserver(schedule);
     observer.observe(document.documentElement, {childList: true, subtree: true, attributes: true,
