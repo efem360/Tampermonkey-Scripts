@@ -584,9 +584,13 @@
         {
           "path": "Python/Independent-Example-Line-Map/README.md",
           "locale": "en"
+        },
+        {
+          "path": "Python/Independent-Example-Line-Map/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032195872; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032195872; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "StackOverflow/Independent-Accepted-Answer-Jump/Independent-Accepted-Answer-Jump.user.js",
@@ -601,9 +605,13 @@
         {
           "path": "StackOverflow/Independent-Accepted-Answer-Jump/README.md",
           "locale": "en"
+        },
+        {
+          "path": "StackOverflow/Independent-Accepted-Answer-Jump/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032195872; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032195872; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "PyPI/Independent-Pinned-Requirement/Independent-Pinned-Requirement.user.js",
@@ -618,9 +626,13 @@
         {
           "path": "PyPI/Independent-Pinned-Requirement/README.md",
           "locale": "en"
+        },
+        {
+          "path": "PyPI/Independent-Pinned-Requirement/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032195872; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032195872; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "W3C/Independent-WCAG-Level-Index/Independent-WCAG-Level-Index.user.js",
@@ -635,9 +647,13 @@
         {
           "path": "W3C/Independent-WCAG-Level-Index/README.md",
           "locale": "en"
+        },
+        {
+          "path": "W3C/Independent-WCAG-Level-Index/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032195872; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032195872; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "Documentation/Independent-Selected-Text-Counter/Independent-Selected-Text-Counter.user.js",
@@ -652,9 +668,13 @@
         {
           "path": "Documentation/Independent-Selected-Text-Counter/README.md",
           "locale": "en"
+        },
+        {
+          "path": "Documentation/Independent-Selected-Text-Counter/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032604549; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032604549; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "GitHub/Independent-Checklist-Progress/Independent-Checklist-Progress.user.js",
@@ -669,9 +689,13 @@
         {
           "path": "GitHub/Independent-Checklist-Progress/README.md",
           "locale": "en"
+        },
+        {
+          "path": "GitHub/Independent-Checklist-Progress/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032604549; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032604549; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "GitHub/Independent-Code-Line-Range/Independent-Code-Line-Range.user.js",
@@ -686,9 +710,13 @@
         {
           "path": "GitHub/Independent-Code-Line-Range/README.md",
           "locale": "en"
+        },
+        {
+          "path": "GitHub/Independent-Code-Line-Range/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032604549; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032604549; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "GitHub/Independent-Diff-Whitespace-Inspector/Independent-Diff-Whitespace-Inspector.user.js",
@@ -703,9 +731,13 @@
         {
           "path": "GitHub/Independent-Diff-Whitespace-Inspector/README.md",
           "locale": "en"
+        },
+        {
+          "path": "GitHub/Independent-Diff-Whitespace-Inspector/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032604549; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032604549; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "Go/Independent-Exported-Symbol-Jump/Independent-Exported-Symbol-Jump.user.js",
@@ -720,9 +752,13 @@
         {
           "path": "Go/Independent-Exported-Symbol-Jump/README.md",
           "locale": "en"
+        },
+        {
+          "path": "Go/Independent-Exported-Symbol-Jump/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032904719; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032904719; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "Python/Independent-Glossary-Term-Finder/Independent-Glossary-Term-Finder.user.js",
@@ -737,9 +773,13 @@
         {
           "path": "Python/Independent-Glossary-Term-Finder/README.md",
           "locale": "en"
+        },
+        {
+          "path": "Python/Independent-Glossary-Term-Finder/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032904719; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032904719; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "Rust/Independent-Method-Signature-Copy/Independent-Method-Signature-Copy.user.js",
@@ -754,9 +794,13 @@
         {
           "path": "Rust/Independent-Method-Signature-Copy/README.md",
           "locale": "en"
+        },
+        {
+          "path": "Rust/Independent-Method-Signature-Copy/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032904719; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032904719; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "WHATWG/Independent-HTML-Table-Filter/Independent-HTML-Table-Filter.user.js",
@@ -771,9 +815,13 @@
         {
           "path": "WHATWG/Independent-HTML-Table-Filter/README.md",
           "locale": "en"
+        },
+        {
+          "path": "WHATWG/Independent-HTML-Table-Filter/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032904719; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032904719; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "Wikipedia/Reading-Guide/efem360-Wikipedia-Reading-Guide.user.js",
@@ -788,9 +836,13 @@
         {
           "path": "Wikipedia/Reading-Guide/README.md",
           "locale": "en"
+        },
+        {
+          "path": "Wikipedia/Reading-Guide/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032951300; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032951300; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "MDN/Code-Line-Clipper/efem360-MDN-Code-Line-Clipper.user.js",
@@ -805,9 +857,13 @@
         {
           "path": "MDN/Code-Line-Clipper/README.md",
           "locale": "en"
+        },
+        {
+          "path": "MDN/Code-Line-Clipper/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032951300; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032951300; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "GitHub/Visible-Issue-Label-Filter/efem360-GitHub-Visible-Issue-Label-Filter.user.js",
@@ -822,9 +878,13 @@
         {
           "path": "GitHub/Visible-Issue-Label-Filter/README.md",
           "locale": "en"
+        },
+        {
+          "path": "GitHub/Visible-Issue-Label-Filter/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032951300; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032951300; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     },
     {
       "path": "NPM/Install-Command-Picker/efem360-NPM-Install-Command-Picker.user.js",
@@ -839,9 +899,13 @@
         {
           "path": "NPM/Install-Command-Picker/README.md",
           "locale": "en"
+        },
+        {
+          "path": "NPM/Install-Command-Picker/README.BILINGUAL.md",
+          "locale": "default"
         }
       ],
-      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032951300; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032951300; no live-site or userscript-manager PASS. Live successful automatic default bilingual Markdown synchronization verified for both rendered language headings; separate TR/EN source docs retained."
     }
   ]
 }
