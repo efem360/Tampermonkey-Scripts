@@ -6,10 +6,10 @@
 
 [![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](./efem360-YouTube-Hide-Members-Only-Videos.js)
-[![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Sürüm 1.0.2](https://img.shields.io/badge/Version-1.0.2-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360.readme.md)
 
 **Kemal Kalender · efem360**
 
@@ -96,11 +96,11 @@ Bu betik ayrı GM izni istemiyor. Yöneticinin URL eşleşmelerini ve başlatma 
 ## 📥 4. Kurulum ve güncelleme
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
-2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js). Bu bağlantı doğrudan ham dosyayı açar.
-3. Yönetici kurulum ekranını gösterirse adı, `1.0.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js). Bu bağlantı doğrudan ham dosyayı açar.
+3. Yönetici kurulum ekranını gösterirse adı, `1.0.2` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
-GitHub’da önce incelemek için [kaynak dosyasına](./efem360-YouTube-Hide-Members-Only-Videos.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+GitHub’da önce incelemek için [kaynak dosyasına](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Bu sürüm geliştirme dalına bağlı `@updateURL` veya `@downloadURL` tanımlamaz. Yayımlanan sürümler için kurulum kaynağının kendi güncelleme mekanizmasını kullanın.
 
 
 ---
@@ -149,7 +149,7 @@ Scriptin üyelik verisini harici bir servisten alması gerekmez. YouTube'un sayf
 | Meta veri | Değer |
 |---|---|
 | Site eşleşmeleri | `https://www.youtube.com/*`, `https://m.youtube.com/*` |
-| Sürüm | `1.0.1` |
+| Sürüm | `1.0.2` |
 | Çalıştırma zamanı | `document-start` |
 | İzinler | `none` |
 | Harici API | Yok |
@@ -166,7 +166,7 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Katıla Özel Videoları Gizle` |
-| Sürüm | `1.0.1` |
+| Sürüm | `1.0.2` |
 | Eşleşen adresler | `https://www.youtube.com/*`<br>`https://m.youtube.com/*` |
 | Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
@@ -176,8 +176,8 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Çerçeve kapsamı | Belirtilmemiş |
 | Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos` |
-| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js` |
-| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js` |
+| Güncelleme adresi | Tanımlanmadı (kararlı yayın kaynağı üzerinden yönetilir) |
+| İndirme adresi | Tanımlanmadı (kararlı yayın kaynağı üzerinden yönetilir) |
 
 #### Tarayıcı API'leri ve DOM Entegrasyonu
 
@@ -299,7 +299,7 @@ YouTube dinamik renderer veya sayfa kapsayıcısını değiştirmiş olabilir. M
 | Yenileme ve gezinme | Aynı senaryoyu sayfayı yeniledikten ve site içinde başka bir sayfadan döndükten sonra tekrarla. |
 | Betik etkisini ayırt etme | Yöneticiden betiği devre dışı bırak, sayfayı yenile ve aynı senaryoyu tekrar dene. |
 
-Bu tablo manuel kontrol adımlarını gösterir. Bu belgenin yeniden düzenlenmesi sırasında canlı site veya farklı yöneticilerde işlev testi yapılmadı.
+Bu tablo manuel kontrol adımlarını gösterir. 1.0.1 kaynak gövdesi ve 1.0.2 meta veri adayı, Firefox 162.0.2 üzerinde kontrollü yerel test sayfasında ayrı ayrı **6/6** geçti: İngilizce/Türkçe/Almanca ve mobil rozetler, normal/gizli/ilişkisiz kartlar, sonradan gelen metin/ARIA/rozet değişimleri, yeniden kullanılan kartlar, içerik kökü değişimi ve sahip olunan işaretlerin temizlenmesi. Gerçek YouTube hesabı, oynatma veya userscript yöneticisi ile yeni canlı kabul yapılmadı.
 
 <a id="chapter-verification-1"></a>
 
@@ -334,6 +334,7 @@ Scripti güncellerken:
 | Sürüm | Açıklama |
 |---|---|
 | 1.0.1 | Türkçe üyelik rozetleri tanınır ve önizleme modülü kapatılırken gözlemciler ile gizleme sınıfları temizlenir. |
+| 1.0.2 | Mevcut çalışma mantığı korunur; iki dilli başlık/açıklama ve GPL-3.0-only meta verileri düzenlenir, geliştirme dalına bağlı güncelleme adresleri kaldırılır. |
 | 1.0.0 | Masaüstü/mobil kart algılama ve dinamik Katıla özel filtreleme içeren ilk belgelenmiş sürüm. |
 
 
@@ -343,19 +344,19 @@ Scripti güncellerken:
 
 ## 📄 12. Lisans ve proje bağlantıları
 
-[Lisans belgesi](../../LICENSE) · [Kaynak kod](./efem360-YouTube-Hide-Members-Only-Videos.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+[Lisans belgesi](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE) · [Kaynak kod](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360.readme.md)
 
 <a id="chapter-license-1"></a>
 
 ### Lisans ve Atıf
 
-**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
+**Copyright © 2026 Kemal Kalender (efem360).** Özgün proje kodu [GPL-3.0-only](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE) kapsamında sunulur.
 
 <a id="chapter-license-2"></a>
 
 ### Proje Bağlantıları
 
-- [Userscript kaynak kodu](./efem360-YouTube-Hide-Members-Only-Videos.js)
+- [Userscript kaynak kodu](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js)
 - [efem360 GitHub profili](https://github.com/efem360)
 - [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
 - [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)

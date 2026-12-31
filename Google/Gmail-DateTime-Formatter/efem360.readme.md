@@ -6,10 +6,10 @@
 
 [![Platform: Google](https://img.shields.io/badge/Platform-Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 2.5.1](https://img.shields.io/badge/Version-2.5.1-2563EB?style=for-the-badge)](./Gmail-DateTime-Formatter.js)
+[![Version 2.5.1](https://img.shields.io/badge/Version-2.5.1-2563EB?style=for-the-badge)](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)
 [![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/Gmail-DateTime-Formatter/efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
 
@@ -231,7 +231,7 @@ This script requests no privileged GM APIs. The manager still needs to honor its
 3. If your manager opens an installer, review the script name, version `2.5.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
-To browse the code on GitHub first, open the [source file](./Gmail-DateTime-Formatter.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+To browse the code on GitHub first, open the [source file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
 
 <a id="chapter-installation-1"></a>
 
@@ -550,7 +550,7 @@ If the feature is missing, check the [page match](#guide-requirements) and confi
 | Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
 | Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
 
-This is a manual checklist, not a claim of live site or cross-manager verification. The 2.5.1 candidate passed 30 controlled Node checks (seven baseline failures reproduced on 2.5.0, plus five time-first date cases protected after independent review). The tests execute the production script against synthetic elements and mutation records; they do not access Gmail or an actual userscript manager. Native-manager verification and Greasy Fork approval remain pending. See [Greasy Fork verification](./GREASY-FORK.md).
+This is a manual checklist, not a claim of live site or cross-manager verification. The 2.5.1 candidate passed 30 controlled Node checks (seven baseline failures reproduced on 2.5.0, plus five time-first date cases protected after independent review). The tests execute the production script against synthetic elements and mutation records; they do not access Gmail or an actual userscript manager. Version 2.5.1 is published on [Greasy Fork](https://greasyfork.org/scripts/613903) from the stable source. A fresh native-manager acceptance run was not completed. See [Greasy Fork verification](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/Gmail-DateTime-Formatter/GREASY-FORK.md).
 
 
 ---
@@ -594,13 +594,13 @@ Contributions that improve language compatibility, performance, and reliability 
 
 ## 📄 12. License and project links
 
-[License file](LICENSE) · [Source code](./Gmail-DateTime-Formatter.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+[License file](LICENSE) · [Source code](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/Gmail-DateTime-Formatter/efem360.readme.tr.md)
 
 <a id="chapter-license-1"></a>
 
 ### 📄 License
 
-**Copyright:** © 2026 Kemal Kalender (efem360). Original project code is licensed under [GPL-3.0-only](./LICENSE). Distributed derivatives must comply with GPL terms; private modifications need not be published. Third-party components retain their respective licenses.
+**Copyright:** © 2026 Kemal Kalender (efem360). Original project code is licensed under [GPL-3.0-only](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/Gmail-DateTime-Formatter/LICENSE). Distributed derivatives must comply with GPL terms; private modifications need not be published. Third-party components retain their respective licenses.
 
 This project is released under the **GNU General Public License v3.0 (GPL-3.0)**.
 

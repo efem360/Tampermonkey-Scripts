@@ -6,10 +6,10 @@
 
 [![Platform: Google](https://img.shields.io/badge/Platform-Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 2.5.1](https://img.shields.io/badge/Version-2.5.1-2563EB?style=for-the-badge)](./Gmail-DateTime-Formatter.js)
+[![Sürüm 2.5.1](https://img.shields.io/badge/Version-2.5.1-2563EB?style=for-the-badge)](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js)
 [![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/Gmail-DateTime-Formatter/efem360.readme.md)
 
 **Kemal Kalender · efem360**
 
@@ -229,7 +229,7 @@ Bu betik ayrı GM izni istemiyor. Yöneticinin URL eşleşmelerini ve başlatma 
 3. Yönetici kurulum ekranını gösterirse adı, `2.5.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
-GitHub’da önce incelemek için [kaynak dosyasına](./Gmail-DateTime-Formatter.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+GitHub’da önce incelemek için [kaynak dosyasına](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
 
 <a id="chapter-installation-1"></a>
 
@@ -542,7 +542,7 @@ Betik, Gmail'de kayıtlı mesaj tarihlerini veya zaman damgalarını değiştirm
 
 ## ✅ 10. Doğrulama senaryoları
 
-2.5.1 adayında 30 kontrollü Node testi geçti; 2.5.0 tabanında yedi başarısızlık üretildi; bağımsız incelemede görülen beş saat-önce tarih biçimi için de geri dönüş testi eklendi. Testler asıl scripti sentetik elemanlar ve mutasyon kayıtlarıyla yürütür; Gmail hesabına veya gerçek userscript yöneticisine erişmez. Gerçek yönetici doğrulaması ve Greasy Fork yayını onayı bekliyor. [Greasy Fork doğrulama notları](./GREASY-FORK.md).
+2.5.1 adayında 30 kontrollü Node testi geçti; 2.5.0 tabanında yedi başarısızlık üretildi; bağımsız incelemede görülen beş saat-önce tarih biçimi için de geri dönüş testi eklendi. Testler asıl scripti sentetik elemanlar ve mutasyon kayıtlarıyla yürütür; Gmail hesabına veya gerçek userscript yöneticisine erişmez. 2.5.1 sürümü kararlı kaynaktan [Greasy Fork’ta](https://greasyfork.org/scripts/613903) yayımlandı. Bu sürüm için gerçek betik yöneticisi kabul testi ayrıca tamamlanmadı. [Greasy Fork doğrulama notları](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/Gmail-DateTime-Formatter/GREASY-FORK.md).
 
 | Senaryo | Elle kontrol |
 |---|---|
@@ -594,13 +594,13 @@ Dil uyumluluğunu, performansı ve güvenilirliği geliştiren katkılar memnuni
 
 ## 📄 12. Lisans ve proje bağlantıları
 
-[Lisans belgesi](LICENSE) · [Kaynak kod](./Gmail-DateTime-Formatter.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+[Lisans belgesi](LICENSE) · [Kaynak kod](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/Gmail-DateTime-Formatter/Gmail-DateTime-Formatter.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/Gmail-DateTime-Formatter/efem360.readme.md)
 
 <a id="chapter-license-1"></a>
 
 ### 📄 Lisans
 
-**Telif:** Copyright © 2026 Kemal Kalender (efem360). Özgün proje kodu [GPL-3.0-only](./LICENSE) kapsamındadır. Dağıtılan türevler GPL koşullarına tabidir; özel değişikliklerin yayımlanması zorunlu değildir. Üçüncü taraf bileşenleri kendi lisanslarını korur.
+**Telif:** Copyright © 2026 Kemal Kalender (efem360). Özgün proje kodu [GPL-3.0-only](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Google/Gmail-DateTime-Formatter/LICENSE) kapsamındadır. Dağıtılan türevler GPL koşullarına tabidir; özel değişikliklerin yayımlanması zorunlu değildir. Üçüncü taraf bileşenleri kendi lisanslarını korur.
 
 Bu proje **GNU Genel Kamu Lisansı v3.0 (GPL-3.0)** kapsamında lisanslanmıştır.
 
