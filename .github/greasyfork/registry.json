@@ -128,6 +128,176 @@
         }
       ],
       "note": "Existing manually imported initial release. Prior user/controlled test acceptance is not reusable manager PASS. Additional-info path registration does not prove each locale is configured in Greasy Fork."
+    },
+    {
+      "path": "YouTube/efem360_YouTube_Disable_Autoplay/efem360-YouTube-Disable-Autoplay.js",
+      "greasyForkId": 613911,
+      "initialVersion": "1.0.1",
+      "initialSha256": "fbee4537aa63e67d22dd41b650e4097af20daabe3adbeedbc68b03e584a76f64",
+      "additionalInfo": [
+        {
+          "path": "YouTube/efem360_YouTube_Disable_Autoplay/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/efem360_YouTube_Disable_Autoplay/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing manually imported initial release. Previous user/controlled test acceptance is not reusable manager PASS. Additional-info path registration does not prove each locale is configured in Greasy Fork."
+    },
+    {
+      "path": "Instagram/efem360_Video_Scrub_Bar/efem360-Instagram-Video-Scrub-Bar.js",
+      "greasyForkId": 613912,
+      "initialVersion": "2.1.12",
+      "initialSha256": "b7739625edd93b29b984d46534c60dbbb77ed913faed16858bb23da9f84bbfdb",
+      "additionalInfo": [
+        {
+          "path": "Instagram/efem360_Video_Scrub_Bar/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "Instagram/efem360_Video_Scrub_Bar/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing manually imported initial release. Previous user/controlled test acceptance is not reusable manager PASS. Additional-info path registration does not prove each locale is configured in Greasy Fork."
+    },
+    {
+      "path": "Google/Search-Gmail-History/Search-Gmail-History.js",
+      "greasyForkId": 613913,
+      "initialVersion": "4.2.2",
+      "initialSha256": "a5f6315f17c0fdbd4fcd79c7fc689695552613ce925c966e9ba01ec6d7063a1a",
+      "additionalInfo": [
+        {
+          "path": "Google/Search-Gmail-History/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "Google/Search-Gmail-History/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing manually imported initial release. Previous user/controlled test acceptance is not reusable manager PASS. Additional-info path registration does not prove each locale is configured in Greasy Fork."
+    },
+    {
+      "path": "YouTube/efem360_YouTube_Comment_Column_and_Layout_Cleanup/efem360-YouTube-Comment-Column-and-Layout-Cleanup.js",
+      "greasyForkId": 613914,
+      "initialVersion": "1.0.1",
+      "initialSha256": "5573182b5b4571468fe2714ed192173f5cf39e642ffff6b9686e1462c6e19167",
+      "additionalInfo": [
+        {
+          "path": "YouTube/efem360_YouTube_Comment_Column_and_Layout_Cleanup/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/efem360_YouTube_Comment_Column_and_Layout_Cleanup/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing manually imported initial release. Previous user/controlled test acceptance is not reusable manager PASS. Additional-info path registration does not prove each locale is configured in Greasy Fork."
+    },
+    {
+      "path": "YouTube/efem360_YouTube_Tabbed_Layout/efem360-YouTube-Tabbed-Layout.js",
+      "greasyForkId": 613915,
+      "initialVersion": "1.0.1",
+      "initialSha256": "612af9e1bcefc1af129b79631caa05245e1b2da11c2c94f52b09c0b5b81fdab9",
+      "additionalInfo": [
+        {
+          "path": "YouTube/efem360_YouTube_Tabbed_Layout/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/efem360_YouTube_Tabbed_Layout/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing manually imported initial release. Previous user/controlled test acceptance is not reusable manager PASS. Additional-info path registration does not prove each locale is configured in Greasy Fork. Historical source retains main update/download URLs; next approved candidate must remove or use exact stable URLs."
+    },
+    {
+      "path": "YouTube/efem360_YouTube_Viewer_Mode/efem360-YouTube-Viewer-Mode.js",
+      "greasyForkId": 613916,
+      "initialVersion": "1.0.1",
+      "initialSha256": "1d827a61d4f8fd1c913eb137fac586e7ef897c63dd8cac7d55338ab12804fdc9",
+      "additionalInfo": [
+        {
+          "path": "YouTube/efem360_YouTube_Viewer_Mode/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/efem360_YouTube_Viewer_Mode/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing manually imported initial release. Previous user/controlled test acceptance is not reusable manager PASS. Additional-info path registration does not prove each locale is configured in Greasy Fork. Historical source retains main update/download URLs; next approved candidate must remove or use exact stable URLs."
+    },
+    {
+      "path": "WhatsApp/efem360_Message_Unsaved_Contacts/efem360-WhatsApp-Message-Unsaved-Contacts.js",
+      "greasyForkId": 613917,
+      "initialVersion": "2.2.1",
+      "initialSha256": "e73a1e675f5c6f10cac2a80e29a46306ec78931928fa7258127d286c04b0dcc2",
+      "additionalInfo": [
+        {
+          "path": "WhatsApp/efem360_Message_Unsaved_Contacts/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "WhatsApp/efem360_Message_Unsaved_Contacts/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing manually imported initial release. Previous user/controlled test acceptance is not reusable manager PASS. Additional-info path registration does not prove each locale is configured in Greasy Fork."
+    },
+    {
+      "path": "YouTube/efem360_YouTube_Country_Selector/efem360-YouTube-Country-Selector.js",
+      "greasyForkId": 613918,
+      "initialVersion": "1.0.1",
+      "initialSha256": "f725364b1d6c84a830bcd35ffead38fc1d89987e5aef112b519daa27f111af7b",
+      "additionalInfo": [
+        {
+          "path": "YouTube/efem360_YouTube_Country_Selector/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/efem360_YouTube_Country_Selector/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing manually imported initial release. Previous user/controlled test acceptance is not reusable manager PASS. Additional-info path registration does not prove each locale is configured in Greasy Fork."
+    },
+    {
+      "path": "YouTube/efem360_YouTube_Compact_Watch_Layout/efem360-YouTube-Compact-Watch-Layout.js",
+      "greasyForkId": 613919,
+      "initialVersion": "1.0.1",
+      "initialSha256": "8475adb71bc549a27facb82a388184261fcbb16a0380041ea926be9e0185a958",
+      "additionalInfo": [
+        {
+          "path": "YouTube/efem360_YouTube_Compact_Watch_Layout/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/efem360_YouTube_Compact_Watch_Layout/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing manually imported initial release. Previous user/controlled test acceptance is not reusable manager PASS. Additional-info path registration does not prove each locale is configured in Greasy Fork."
+    },
+    {
+      "path": "YouTube/efem360_YouTube_Language_Selector/efem360-YouTube-Language-Selector.js",
+      "greasyForkId": 613920,
+      "initialVersion": "1.0.1",
+      "initialSha256": "de02f79d0946a678d4e8edfddd982cc1a7b216db4348607767cf4789963d2386",
+      "additionalInfo": [
+        {
+          "path": "YouTube/efem360_YouTube_Language_Selector/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/efem360_YouTube_Language_Selector/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing manually imported initial release. Previous user/controlled test acceptance is not reusable manager PASS. Additional-info path registration does not prove each locale is configured in Greasy Fork."
     }
   ]
 }
