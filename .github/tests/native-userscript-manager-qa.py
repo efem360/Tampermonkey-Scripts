@@ -24,20 +24,21 @@ class FixtureServer(http.server.BaseHTTPRequestHandler):
             self.send_error(404)
             return
         self.send_response(200)
-        self.send_header("Content-Type","application/javascript; charset=utf-8")
+        self.send_header("Content-Type","text/plain; charset=utf-8")
         self.send_header("Content-Length",str(len(CODE[name])))
         self.end_headers()
         self.wfile.write(CODE[name])
-    def log_message(self,*args): pass
+    def log_message(self,fmt,*args): print("Local fixture",fmt%args,flush=True)
 
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),FixtureServer)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 options=webdriver.FirefoxOptions()
 options.add_argument("-headless")
+options.page_load_strategy="eager"
 options.set_preference("intl.accept_languages","en-US,en")
 # No account credentials, no existing profile, no certificate bypass.
 driver=webdriver.Firefox(options=options)
-driver.set_page_load_timeout(35)
+driver.set_page_load_timeout(15)
 checks=[]
 def check(condition,label):
     if not condition: raise AssertionError(label)
@@ -63,7 +64,15 @@ def install(key):
                         return (window, button, url)
             except Exception: pass
         return False
-    window,button,url=WebDriverWait(driver,30,poll_frequency=.5).until(find_installer)
+    try:
+        window,button,url=WebDriverWait(driver,25,poll_frequency=.5).until(find_installer)
+    except Exception:
+        for handle in driver.window_handles:
+            try:
+                driver.switch_to.window(handle)
+                print("Installer diagnostic",driver.current_url,driver.title,driver.find_element(By.TAG_NAME,"body").text[:500],flush=True)
+            except Exception as exc: print("Installer diagnostic unavailable",type(exc).__name__,flush=True)
+        raise
     check(url.startswith("moz-extension://") and "/confirm/" in url,key+" native manager installer")
     origin=url.split("/confirm/")[0]
     button.click()
@@ -85,6 +94,8 @@ try:
     addon_id=driver.install_addon(str(pathlib.Path(sys.argv[1]).resolve()),temporary=True)
     print("Actual Firefox",driver.capabilities.get("browserVersion"),"addon",addon_id,"official Violentmonkey 2.50.0",flush=True)
     check(bool(addon_id),"real Firefox native extension install")
+    time.sleep(4) # permit native manager background initialization
+    print("Initial tabs",driver.window_handles,flush=True)
     origin=None
     for key in CODE: origin=install(key)
     driver.switch_to.new_window("tab")
