@@ -8,7 +8,7 @@ from selenium.webdriver.support import expected_conditions as EC
 SCRIPTS = {
     "outline": ("GitHub/Independent-Public-Markdown-Outline/Independent-Public-Markdown-Outline.user.js", "2ef6c455ad149f12ca466cf0e3110d19cb2fdab3cd3aa7228ada89dd67bfda3d"),
     "wrap": ("MDN/Independent-Code-Wrap/Independent-Code-Wrap.user.js", "4838b42a308f21c97be7fa02587abd7d76dd15a9f3df447dd19a6488fae509bf"),
-    "wiki": ("Wikipedia/Independent-Citation-Navigator/Independent-Citation-Navigator.user.js", "467d07ab3dd67b3a7f0855cabd2d6ee131a4213b23d58887ee711"),
+    "wiki": ("Wikipedia/Independent-Citation-Navigator/Independent-Citation-Navigator.user.js", "467d07ab3dd67b3a7f0855cabd2d6ab1c8b5d1d6ee131a4213b23d58887ee711"),
 }
 CODE = {}
 for name,(path,sha) in SCRIPTS.items():
