@@ -1,28 +1,25 @@
 // ==UserScript==
 // @name         efem360 Google Control Panel
 // @namespace    https://github.com/efem360
-// @version      4.1.9
-// @description  Google arama ve OSINT deneyiminizi tek panelden yönetin. Gelişmiş operatörler, yerel dil paketleri, çeviri ve döviz araçlarıyla aramalarınızı özelleştirin.
+// @version      4.2.0
+// @description  Google arama tercihleri, yerel panel dil paketleri, isteğe bağlı çeviri, kur ve IP araçlarını tek panelde yönetin.
+// @name:en      efem360 Google Control Panel
+// @description:en Manage Google search preferences, local interface language packs and optional translation, currency and IP tools in one panel.
 // @author       Kemal Kalender
 // @copyright    2026, Kemal Kalender (efem360)
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
-// @match        *://www.google.com/*
-// @match        *://www.google.com.tr/*
-// @match        *://www.google.*/*
-// @exclude      *://*.google.com/recaptcha/*
-// @exclude      *://*.google.com/sorry/*
+// @match        https://www.google.com/*
+// @match        https://www.google.com.tr/*
+// @exclude      https://www.google.com/recaptcha/*
+// @exclude      https://www.google.com.tr/recaptcha/*
+// @exclude      https://www.google.com/sorry/*
+// @exclude      https://www.google.com.tr/sorry/*
 // @icon         https://www.google.com/favicon.ico
 // @license      GPL-3.0-only
 // @grant        GM_getValue
 // @grant        GM_setValue
-// @grant        GM_addStyle
-// @grant        GM_registerMenuCommand
-// @grant        GM_notification
 // @grant        GM_xmlhttpRequest
-// @grant        GM.xmlHttpRequest
 // @connect      www.piyasadoviz.com
 // @connect      piyasadoviz.com
 // @connect      translate.googleapis.com
@@ -96,7 +93,9 @@ try {
   state.uiLanguage=savedPackage ? savedLanguage : 'tr';
 } catch(_) { state.uiLanguage='tr'; }
 
+let collectingUiCatalog = false;
 const save = () => {
+  if(collectingUiCatalog) return;
   try { sessionStorage.setItem(STORE,JSON.stringify(state)); } catch(_) {}
 };
 
@@ -1140,8 +1139,6 @@ else if(key==='resultLanguage') {
   save();
 }
 
-let collectingUiCatalog = false;
-
 function renderSearch() {
   $('#goai-content').innerHTML=`
     <details class="goai-drawer">
@@ -1254,7 +1251,7 @@ function renderSearch() {
     <div class="goai-card">
       <div class="goai-title">💻 Sistem Bilgileri</div>
       <div class="goai-system">
-        <div><small>Genel IP</small><b id="goai-ip">Kontrol ediliyor…</b></div>
+        <div><small>Genel IP</small><b id="goai-ip">İsteğe bağlı</b><button type="button" class="goai-btn" id="goai-ip-check" title="Dış IP sorgusu">IP adresini göster</button></div>
         <div><small>Tarayıcı</small><b id="goai-browser">—</b></div>
         <div><small>İşletim sistemi</small><b id="goai-platform">—</b></div>
         <div><small>Ekran</small><b id="goai-screen">—</b></div>
@@ -1368,7 +1365,10 @@ $('#goai-result-language').onchange=e=>{
     refreshPreview();
   });
 
-  if(!collectingUiCatalog) loadSystemInfo();
+  if(!collectingUiCatalog) {
+    loadSystemInfo();
+    $('#goai-ip-check').onclick=()=>loadSystemInfo(true);
+  }
 }
 
 
@@ -1682,6 +1682,7 @@ function renderTranslate() {
       $('#goai-translate-text').focus();
       return;
     }
+    if(!confirm('Çevirmek istediğiniz metin Google Translate hizmetine gönderilir. Özel veya gizli veri göndermeyin. Devam edilsin mi?')) return;
     const myRun=++textTranslationRun;
     translationStatus.textContent='Çevriliyor...';
     translationResult.classList.remove('empty');
@@ -1748,7 +1749,7 @@ function renderTranslate() {
 
   const currencyFeedUrl='https://www.piyasadoviz.com/eklenti/veri.json';
   let currencyFeed=null, currencyLoading=false, currencyLastLoaded=0,
-      currencyRefreshTimer=null, currencyRequestNo=0;
+      currencyRequestNo=0;
 
   const currencyResult=$('#goai-currency-result');
   const currencyStatus=$('#goai-currency-status');
@@ -1887,7 +1888,7 @@ currencyResult.innerHTML=
   };
 
   const loadCurrencyFeed=force=>{
-    if(currencyLoading) return;
+    if(collectingUiCatalog || currencyLoading) return;
 
     if(!force&&currencyFeed&&Date.now()-currencyLastLoaded<30000){
       renderCurrencyResult();
@@ -1904,6 +1905,7 @@ currencyResult.innerHTML=
 
     GM_xmlhttpRequest({
       method:'GET',
+      anonymous:true,
       url:currencyFeedUrl,
       timeout:15000,
       headers:{'Accept':'application/json'},
@@ -1966,8 +1968,6 @@ currencyResult.innerHTML=
     save();
     renderCurrencyResult();
 
-    if(state.currencySource!=='google')
-      loadCurrencyFeed(false);
   };
 
   currencyTypeSelect.onchange=e=>{
@@ -2036,6 +2036,7 @@ openUrl(googleUrl(q),'Döviz dönüşümü',{
     return;
   }
 
+  if(!confirm('Kuru yenilemek için piyasadoviz.com hizmetinden genel kur verisi istenir. Tutarınız ve geçmişiniz gönderilmez. Devam edilsin mi?')) return;
   explain(
     'Döviz kuru bilgisi',
     'Banka kurları güncel verilerden çekilir, Google seçeneği doğrudan siteyi açar. Kurlar kaynak güncellendikçe yenilenir; lütfen son güncelleme tarihini kontrol ederek işlem yapınız.'
@@ -2091,17 +2092,7 @@ openUrl(googleUrl(q),'Döviz dönüşümü',{
   fillCurrencySelects();
   renderCurrencyResult();
 
-  if(state.currencySource!=='google')
-    loadCurrencyFeed(false);
-
-  if(!currencyRefreshTimer){
-    currencyRefreshTimer=setInterval(()=>{
-      const drawer=$('#goai-currency-drawer');
-
-      if(drawer?.open&&state.currencySource!=='google')
-        loadCurrencyFeed(true);
-    },60000);
-  }
+  // Public currency data is requested only by the explicit refresh action.
 
   const flightFields = [
     ['flightFrom','goai-flight-from'],['flightTo','goai-flight-to'],
@@ -2886,6 +2877,8 @@ function applyUiPackageToPanel() {
 
 function collectPanelStrings() {
   const strings=new Set();
+  const privateArea='script,style,.goai-preview,.goai-history,#goai-history-drawer,.goai-example,#goai-explain-body,#goai-ui-language,#goai-translation-result,#goai-currency-result,#goai-ip,#goai-browser,#goai-platform,#goai-screen,#goai-language,#goai-timezone';
+  const isPrivate=element=>!element || !!element.closest(privateArea);
 
   const scan=()=>{
     const walker=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT);
@@ -2893,14 +2886,14 @@ function collectPanelStrings() {
 
     while((node=walker.nextNode())) {
       const parent=node.parentElement;
-      if(!parent || parent.closest('script,style,input,textarea,.goai-preview,.goai-history,.goai-example,#goai-ui-language')) continue;
+      if(isPrivate(parent) || parent.closest('input,textarea')) continue;
 
       const raw=node.__goaiOriginal!==undefined ? node.__goaiOriginal : node.nodeValue;
       if(raw && raw.trim()) strings.add(raw);
     }
 
     panel.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>{
-      if(el.matches('#goai-ui-language')) return;
+      if(isPrivate(el)) return;
 
       for(const attr of ['placeholder','title','aria-label']) {
         const value=el.getAttribute(attr);
@@ -2909,10 +2902,13 @@ function collectPanelStrings() {
     });
   };
 
+  const previousState=state;
   const previousTab=state.tab;
   const previousScroll=scrollArea.scrollTop;
 
   collectingUiCatalog=true;
+  // Render the language catalog from clean defaults, never from a live user session.
+  state={...defaults, operator:[], logic:[], filters:[...defaults.filters], history:[]};
 
   try {
     state.tab='search'; renderSearch(); scan();
@@ -2955,6 +2951,7 @@ function collectPanelStrings() {
     ].forEach(value=>strings.add(value));
 
   } finally {
+    state=previousState;
     collectingUiCatalog=false;
     state.tab=previousTab;
 
@@ -3033,6 +3030,7 @@ function gmTranslateRequest(source,target,text) {
 
     GM_xmlhttpRequest({
       method:'GET',
+      anonymous:true,
       url,
       timeout:30000,
 
@@ -3162,6 +3160,7 @@ async function applySelectedUiLanguage() {
     return;
   }
 
+  if(!confirm('Dil paketini oluşturmak için yalnızca sabit arayüz metinleri Google Translate hizmetine gönderilir. Devam edilsin mi?')) return;
   uiApplyInProgress=true;
   const generation=++uiApplyGeneration;
   const previousLanguage=state.uiLanguage||'tr';
@@ -3252,7 +3251,7 @@ function detectPlatform() {
 
 let systemInfoPromise=null;
 
-function loadSystemInfo() {
+function loadSystemInfo(requestPublicIp=false) {
   const ip=$('#goai-ip');
   if(!ip) return;
 
@@ -3270,6 +3269,9 @@ function loadSystemInfo() {
     return;
   }
 
+  if(!requestPublicIp) return;
+  if(!confirm('Genel IP adresinizi göstermek için ipify.org veya ipwho.is hizmetine bağlantı kurulur. Devam edilsin mi?')) return;
+  ip.textContent='Kontrol ediliyor…';
   systemInfoPromise=(async()=>{
   const services=[
     'https://api.ipify.org?format=json',
@@ -3279,7 +3281,7 @@ function loadSystemInfo() {
 
   for(const url of services){
     try{
-      const r=await fetch(url,{cache:'no-store'});
+      const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
       if(!r.ok) continue;
       const data=await r.json();
       const ip=data.ip || data.ip_address;
