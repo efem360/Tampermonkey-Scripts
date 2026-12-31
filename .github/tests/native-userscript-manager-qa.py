@@ -1,5 +1,5 @@
 """Isolated, logged-out Firefox with real Violentmonkey manager. No repository/store publishing."""
-import hashlib, http.server, pathlib, sys, threading, time, urllib.parse
+import hashlib, http.server, pathlib, sys, threading, time, urllib.parse, json
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -36,6 +36,10 @@ options=webdriver.FirefoxOptions()
 options.add_argument("-headless")
 options.page_load_strategy="eager"
 options.set_preference("intl.accept_languages","en-US,en")
+# A deterministic UUID in this new disposable Firefox profile lets WebDriver open the documented manager dashboard.
+manager_uuid="8b179900-3f3a-4d9b-a5b0-cb2d49a70f28"
+options.set_preference("extensions.webextensions.uuids",json.dumps({"{aecec67f-0d10-4fa7-b7c7-609a2db280cf}":manager_uuid}))
+manager_origin="moz-extension://"+manager_uuid
 # No account credentials, no existing profile, no certificate bypass.
 driver=webdriver.Firefox(options=options)
 driver.set_page_load_timeout(15)
@@ -47,12 +51,26 @@ def check(condition,label):
 def install(key):
     initial=driver.current_window_handle
     driver.switch_to.new_window("tab")
-    source_window=driver.current_window_handle
+    driver.get(manager_origin+"/options/index.html")
+    wait=WebDriverWait(driver,15)
     try:
-        driver.get(f"http://127.0.0.1:{server.server_port}/{key}.user.js")
-    except Exception as exc:
-        # Firefox may interrupt navigation as the extension opens its native installer.
-        print("Installer navigation",type(exc).__name__,flush=True)
+        wait.until(lambda d: "Installed scripts" in d.find_element(By.TAG_NAME,"body").text)
+        menu=driver.find_elements(By.XPATH,"//*[normalize-space()='Install from URL' and not(*)]")
+        if not any(e.is_displayed() for e in menu):
+            candidates=driver.find_elements(By.CSS_SELECTOR,"[title='New'],[aria-label='New'],[title='Add'],[aria-label='Add'],.btn-ghost")
+            for candidate in candidates:
+                if candidate.is_displayed() and candidate.is_enabled():
+                    candidate.click()
+                    if any(e.is_displayed() for e in driver.find_elements(By.XPATH,"//*[normalize-space()='Install from URL' and not(*)]")): break
+        item=wait.until(lambda d: next((e for e in d.find_elements(By.XPATH,"//*[normalize-space()='Install from URL' and not(*)]") if e.is_displayed()),False))
+        item.click()
+        field=wait.until(lambda d: next((e for e in d.find_elements(By.CSS_SELECTOR,"input:not([type=hidden])") if e.is_displayed() and e.is_enabled() and e.find_element(By.XPATH,"..").is_displayed() and "search" not in (e.get_attribute("placeholder") or "").lower()),False))
+        field.send_keys(f"http://127.0.0.1:{server.server_port}/{key}.user.js")
+        field.send_keys("\ue007")
+    except Exception:
+        print("Dashboard diagnostic",driver.current_url,driver.title,driver.find_element(By.TAG_NAME,"body").text[:600],flush=True)
+        print("Visible controls",driver.execute_script("return Array.from(document.querySelectorAll('button,[role=button],a,input,.btn-ghost')).filter(e=>e.offsetWidth && e.offsetHeight).slice(0,40).map(e=>({text:e.innerText,title:e.title,aria:e.getAttribute('aria-label'),cls:e.className,placeholder:e.placeholder}))"),flush=True)
+        raise
     def find_installer(_):
         for window in driver.window_handles:
             try:
