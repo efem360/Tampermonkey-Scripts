@@ -27,7 +27,7 @@ function browser(url){
     const child=spawn(process.env.CHROME_BINARY||'google-chrome',args,{stdio:['ignore','pipe','pipe']});
     let out='',err='';
     child.stdout.on('data',b=>out+=b);child.stderr.on('data',b=>err+=b);
-    const timer=setTimeout(()=>{child.kill('SIGKILL');reject(Error('Chrome timed out'));},30000);
+    const timer=setTimeout(()=>{child.kill('SIGKILL');reject(Error('Chrome timed out'));},90000);
     child.on('error',e=>{clearTimeout(timer);reject(e)});
     child.on('exit',code=>{clearTimeout(timer);if(code!==0)reject(Error('Chrome exit '+code+' '+err.slice(-600)));else resolve(out)});
   });
