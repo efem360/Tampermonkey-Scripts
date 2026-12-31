@@ -1,0 +1,25 @@
+name: Music and local translation browser fixture
+on:
+  pull_request:
+    paths:
+      - 'YouTube/efem360_YouTube_Music_Sleep_Timer/**'
+      - 'WhatsApp/efem360_WhatsApp_Local_Selected_Text_Translator/**'
+      - '.github/tests/music-local-translation.cjs'
+      - '.github/workflows/music-local-translation.yml'
+permissions:
+  contents: read
+jobs:
+  native-chrome-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+      - name: Verify browser and run local synthetic fixture
+        run: |
+          google-chrome --version
+          node .github/tests/music-local-translation.cjs

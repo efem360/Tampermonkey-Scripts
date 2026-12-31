@@ -1,0 +1,3 @@
+# WhatsApp Local Selected Text Translator
+
+Open the userscript menu after selecting text, or paste into the local panel. Choose languages, prepare the browser's local Translator model and click Translate. A supported browser (Chrome local Translator API) and language pair are required; the browser may download its model. No server fallback, automatic message sending, chat history reading or persistent text. This is not an official WhatsApp extension. GPL-3.0-only.
