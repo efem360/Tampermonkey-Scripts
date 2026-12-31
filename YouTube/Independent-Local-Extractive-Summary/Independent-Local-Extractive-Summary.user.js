@@ -17,6 +17,7 @@
 (() => {
   'use strict';
   const id='efem360-local-summary-dialog',max=30000;
+  let dismissActive=null,openedUrl=null;
   const tr=()=>document.documentElement.lang.toLowerCase().startsWith('tr');
   const t=(en,tu)=>tr()?tu:en;
   const stop=new Set(('a an the and or but if is are was were am be been being have has had do does did to in of for on at by from as with it this that these those i you he she we they its our your their can could would should not so very than then there here when where what which who how into about over more most also ve veya bir bu şu o da de ile için olmak olan olarak gibi ise ama ancak çok daha en ne nasıl neden hangi kim kadar sonra önce her ben sen biz siz onlar mı mi mu mü ve nin nın nun nün birden').split(' '));
@@ -64,10 +65,14 @@
     const status=make('p');status.id=id+'-status';status.setAttribute('aria-live','polite');
     const run=make('button',t('Extract summary','Özet çıkar'));run.type='button';run.id=id+'-run';run.addEventListener('click',()=>{const result=summarize(input.value,Number(n.value));output.value=result.text||'';status.textContent=result.error||t('Extractive summary ready.','Metin özeti hazır.');});
     const copy=make('button',t('Copy / select','Kopyala / seç'));copy.type='button';copy.addEventListener('click',async()=>{if(!output.value)return;try{await navigator.clipboard.writeText(output.value);status.textContent=t('Copied.','Kopyalandı.')}catch{output.select();status.textContent=t('Selected. Use your copy shortcut.','Seçildi. Kopyalama kısayolunu kullanın.')}});
-    const close=make('button',t('Close and clear','Kapat ve temizle'));close.type='button';close.id=id+'-close';close.addEventListener('click',()=>dialog.close());
-    dialog.addEventListener('close',()=>{input.value='';output.value='';dialog.remove()},{once:true});
-    dialog.append(h,description,input,n,run,status,output,copy,close);document.body.append(dialog);dialog.showModal();
+    const close=make('button',t('Close and clear','Kapat ve temizle'));close.type='button';close.id=id+'-close';
+    let disposed=false;
+    const dispose=()=>{if(disposed)return;disposed=true;input.value='';output.value='';if(dialog.open)dialog.close();dialog.remove();dismissActive=null;openedUrl=null;};
+    close.addEventListener('click',dispose);dialog.addEventListener('close',dispose,{once:true});
+    dialog.addEventListener('cancel',event=>{event.preventDefault();dispose()},{once:true});
+    dialog.append(h,description,input,n,run,status,output,copy,close);document.body.append(dialog);openedUrl=location.pathname+location.search;dismissActive=dispose;dialog.showModal();
   }
   GM_registerMenuCommand('Open local extractive summary',open);
-  document.addEventListener('yt-navigate-finish',()=>{if(location.pathname!=='/watch')document.getElementById(id)?.close()});
+  const onNavigate=()=>{if(dismissActive&&(location.pathname+location.search!==openedUrl))dismissActive()};
+  document.addEventListener('yt-navigate-finish',onNavigate);window.addEventListener('popstate',onNavigate);
 })();
