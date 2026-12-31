@@ -21,6 +21,8 @@ VERSION = re.compile(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 COMMIT = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z")
 SAFE_PATH = re.compile(r"[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*/[A-Za-z0-9_.-]+\.js\Z")
+INFO_LOCALE = re.compile(r"(?:default|[a-z]{2,3}(?:-[A-Z]{2})?)\Z")
+INFO_BASENAME = re.compile(r"(?:README|efem360\.readme|GREASY-FORK|ADDITIONAL-INFO)(?:[._-][A-Za-z0-9_-]{1,20})?\.md\Z", re.IGNORECASE)
 PROOF_PATH = re.compile(r"\.github/greasyfork/evidence/[A-Za-z0-9_-]+\.json\Z")
 CHECKS = ("installed", "enabled", "disabledReload", "restored", "metadataVerified", "noAccountSideEffects")
 REPO_RAW = "https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/"
@@ -108,6 +110,64 @@ def safe_path(path):
         x not in (".", "..", "") for x in parts
     ) and not any(x.lower() in ("archive", "archives", "backup", "backups", "dist", "vendor", "incoming") for x in parts[:-1])
 
+def additional_info_path(script, path):
+    # Only a reviewed Markdown sibling in this exact registered script directory.
+    if not isinstance(path, str):
+        return False
+    p, source = PurePosixPath(path), PurePosixPath(script)
+    return str(p) == path and p.parent == source.parent and bool(INFO_BASENAME.fullmatch(p.name))
+
+def additional_info_registry(row, script, global_paths):
+    items = row.get("additionalInfo", [])
+    need(isinstance(items, list), "Invalid additional-info registry")
+    records, locales = {}, set()
+    for item in items:
+        need(isinstance(item, dict), "Invalid additional-info registry entry")
+        path, locale = item.get("path"), item.get("locale")
+        need(additional_info_path(script, path) and path not in global_paths,
+             "Unexpected or duplicate additional-info path")
+        need(isinstance(locale, str) and INFO_LOCALE.fullmatch(locale) and locale not in locales,
+             "Invalid or duplicate additional-info locale")
+        need(set(item) == {"path", "locale"}, "Unexpected additional-info registry fields")
+        global_paths.add(path)
+        locales.add(locale)
+        records[path] = locale
+    return records
+
+def additional_info_bytes(raw):
+    try:
+        value = raw.decode("utf-8")
+    except UnicodeError as exc:
+        raise Rejected("Additional info is not UTF-8 Markdown") from exc
+    need(value.strip() and len(value) <= 50_000 and not any(ord(c) < 32 and c not in "\t\r\n" for c in value),
+         "Additional info must be nonempty text Markdown within the store length limit")
+
+def prepare_additional_info(source, stable, script, registry, plan):
+    need(isinstance(plan, list), "Invalid additional-info promotion plan")
+    seen = set()
+    result = []
+    for item in plan:
+        need(isinstance(item, dict) and set(item) == {"path", "sha256", "previousSha256"},
+             "Additional-info plan must contain exact path, SHA-256 and previous SHA-256")
+        path, sha, previous = item["path"], item["sha256"], item["previousSha256"]
+        need(isinstance(path, str) and path in registry and path not in seen,
+             "Unregistered or duplicate additional-info path")
+        seen.add(path)
+        need(isinstance(sha, str) and SHA256.fullmatch(sha) and
+             (previous is None or isinstance(previous, str) and SHA256.fullmatch(previous)),
+             "Invalid additional-info hash")
+        oid, raw = blob(source, path)
+        need(digest(raw) == sha, "Additional-info candidate hash mismatch: " + path)
+        additional_info_bytes(raw)
+        old = blob(stable, path, optional=True)
+        need((digest(old[1]) if old is not None else None) == previous,
+             "Additional-info stable baseline hash mismatch: " + path)
+        if sha != previous:
+            result.append({"path": path, "oid": oid, "sha256": sha, "previousSha256": previous,
+                           "kind": "additionalInfo", "scriptPath": script, "locale": registry[path]})
+    need(seen == set(registry), "All registered additional-info paths require exact plan hashes")
+    return result
+
 def verify_release_context(source, tag, env):
     """Independently fail closed for the real workflow, including a manual rerun."""
     need(env.get("GITHUB_REPOSITORY") == "efem360/Tampermonkey-Scripts", "Unexpected repository")
@@ -157,6 +217,8 @@ def prepare(source, stable, tag):
     need(isinstance(scripts, list) and isinstance(entries, list) and entries, "Empty or invalid promotion plan")
     allowed = {}
     listing_ids = set()
+    doc_paths = set()
+    docs_by_script = {}
     for row in scripts:
         need(isinstance(row, dict), "Invalid registry entry")
         path = row.get("path")
@@ -175,6 +237,7 @@ def prepare(source, stable, tag):
             need(basehash is None, "Initial version/hash must be paired")
         if gid is not None:
             need(baseline is not None, "Established listing needs initial recorded version/hash")
+        docs_by_script[path] = additional_info_registry(row, path, doc_paths)
         allowed[path] = row
     output = []
     seen = set()
@@ -214,6 +277,8 @@ def prepare(source, stable, tag):
         output.append({"path": path, "oid": oid, "sha256": sha, "version": version,
                        "previousVersion": previous_version, "greasyForkId": row.get("greasyForkId"),
                        "evidencePath": proof_path})
+        output.extend(prepare_additional_info(source, stable, path, docs_by_script[path],
+                                              entry.get("additionalInfo", [])))
     return sorted(output, key=lambda x: x["path"])
 
 def create_atomic_commit(stable, tag, promotions):
@@ -247,7 +312,9 @@ def main():
         promotions = prepare(args.source, args.stable, args.tag)
         commit = create_atomic_commit(args.stable, args.tag, promotions) if args.apply else None
         print(json.dumps({"mode": "prepare-local-commit" if args.apply else "dry-run",
-                          "base": args.stable, "commit": commit, "scripts": promotions}, sort_keys=True))
+                          "base": args.stable, "commit": commit,
+                          "scripts": [p for p in promotions if p.get("kind") != "additionalInfo"],
+                          "additionalInfo": [p for p in promotions if p.get("kind") == "additionalInfo"]}, sort_keys=True))
     except Rejected as exc:
         parser.exit(2, "Promotion rejected: " + str(exc) + "\n")
 
