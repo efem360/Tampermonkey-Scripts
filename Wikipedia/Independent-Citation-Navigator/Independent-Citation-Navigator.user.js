@@ -55,7 +55,7 @@
     const status=box.querySelector('[role="status"]');const label=(index<0?t('Citations: ','Atıflar: '):t('Citation: ','Atıf: '))+(index<0?items.length:(index+1)+'/'+items.length);
     if(status.textContent!==label)status.textContent=label;
   }
-  const queue=()=>{if(!queued){queued=true;requestAnimationFrame(reconcile);}};
+  const queue=()=>{if(!queued){queued=true;setTimeout(reconcile, 30);}};
   new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-hidden','href','class']});
   window.addEventListener('popstate',queue);
   reconcile();

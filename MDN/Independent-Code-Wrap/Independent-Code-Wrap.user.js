@@ -51,7 +51,7 @@
       pre.before(btn);records.set(pre,btn);
     }
   }
-  const queue=()=>{if(!queued){queued=true;requestAnimationFrame(reconcile);}};
+  const queue=()=>{if(!queued){queued=true;setTimeout(reconcile, 30);}};
   new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-hidden']});
   window.addEventListener('popstate',queue);
   reconcile();

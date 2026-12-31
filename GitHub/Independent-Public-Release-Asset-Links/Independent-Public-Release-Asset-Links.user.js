@@ -87,8 +87,8 @@
     box.append(reveal, status, output, copy);
     main.prepend(box);
   }
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(reconcile); } };
-  new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','aria-hidden']});
+  const queue = () => { if (!queued) { queued = true; setTimeout(reconcile, 30); } };
+  new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden']});
   for (const event of ['turbo:load','pjax:end','popstate']) window.addEventListener(event,queue);
   reconcile();
 })();
