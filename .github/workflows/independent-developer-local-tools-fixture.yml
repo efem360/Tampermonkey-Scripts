@@ -1,0 +1,29 @@
+name: Independent developer local tools browser fixture
+on:
+  pull_request:
+    paths:
+      - 'GitHub/Independent-Checklist-Progress/**'
+      - 'GitHub/Independent-Diff-Whitespace-Inspector/**'
+      - 'GitHub/Independent-Code-Line-Range/**'
+      - 'Documentation/Independent-Selected-Text-Counter/**'
+      - '.github/tests/independent-developer-local-tools.cjs'
+      - '.github/workflows/independent-developer-local-tools-fixture.yml'
+  push:
+    branches: ['development/independent-developer-local-tools']
+permissions:
+  contents: read
+jobs:
+  native-chrome-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+      - name: Verify browser and run local synthetic fixture
+        run: |
+          google-chrome --version
+          node .github/tests/independent-developer-local-tools.cjs

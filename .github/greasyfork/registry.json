@@ -570,6 +570,278 @@
         }
       ],
       "note": "Independent newly authored utility; user directly authorized six additional publications; signed stable import 2026-12-31 21:17 TSİ. Exact native Chrome fixture 53015300386 and PR run53015307711, total39 controlled checks PASS after DOM lifecycle fix; no live/manager PASS. Automatic source and TR/EN Markdown synchronization verified."
+    },
+    {
+      "path": "Python/Independent-Example-Line-Map/Independent-Example-Line-Map.user.js",
+      "greasyForkId": 614068,
+      "initialVersion": "1.0.0",
+      "initialSha256": "3353afe2ef2b573de94bfce57a5fb0b76739facc33050492656be3740125dffb",
+      "additionalInfo": [
+        {
+          "path": "Python/Independent-Example-Line-Map/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "Python/Independent-Example-Line-Map/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032195872; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "StackOverflow/Independent-Accepted-Answer-Jump/Independent-Accepted-Answer-Jump.user.js",
+      "greasyForkId": 614069,
+      "initialVersion": "1.0.0",
+      "initialSha256": "53577c0cc860f75d3450cf7fc17a00fb2ffca58b1777fd1960d47a135f8d3a77",
+      "additionalInfo": [
+        {
+          "path": "StackOverflow/Independent-Accepted-Answer-Jump/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "StackOverflow/Independent-Accepted-Answer-Jump/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032195872; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "PyPI/Independent-Pinned-Requirement/Independent-Pinned-Requirement.user.js",
+      "greasyForkId": 614070,
+      "initialVersion": "1.0.0",
+      "initialSha256": "2a7a698b59ddaba037df53fd2bed4c91b350c5d5b20d74899c0b8770ff1cbae8",
+      "additionalInfo": [
+        {
+          "path": "PyPI/Independent-Pinned-Requirement/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "PyPI/Independent-Pinned-Requirement/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032195872; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "W3C/Independent-WCAG-Level-Index/Independent-WCAG-Level-Index.user.js",
+      "greasyForkId": 614071,
+      "initialVersion": "1.0.0",
+      "initialSha256": "489187c2326c339a84dbe8462dbcb6962986c725fdf701e579ff016d348ed91a",
+      "additionalInfo": [
+        {
+          "path": "W3C/Independent-WCAG-Level-Index/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "W3C/Independent-WCAG-Level-Index/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032195872; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "Documentation/Independent-Selected-Text-Counter/Independent-Selected-Text-Counter.user.js",
+      "greasyForkId": 614072,
+      "initialVersion": "1.0.0",
+      "initialSha256": "a65eb6c7f4117ccba4b942c045e46d390cd13985612ef713688063c2891e2911",
+      "additionalInfo": [
+        {
+          "path": "Documentation/Independent-Selected-Text-Counter/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "Documentation/Independent-Selected-Text-Counter/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032604549; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "GitHub/Independent-Checklist-Progress/Independent-Checklist-Progress.user.js",
+      "greasyForkId": 614073,
+      "initialVersion": "1.0.0",
+      "initialSha256": "fb01f83d24b340ada0b1c3da24c09ba2026487b53802d7db030175d584e1d24c",
+      "additionalInfo": [
+        {
+          "path": "GitHub/Independent-Checklist-Progress/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "GitHub/Independent-Checklist-Progress/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032604549; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "GitHub/Independent-Code-Line-Range/Independent-Code-Line-Range.user.js",
+      "greasyForkId": 614074,
+      "initialVersion": "1.0.0",
+      "initialSha256": "41588c19193d38c06aad0da431f6b96331e046dd6a34032dfea7c7490d6d86e1",
+      "additionalInfo": [
+        {
+          "path": "GitHub/Independent-Code-Line-Range/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "GitHub/Independent-Code-Line-Range/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032604549; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "GitHub/Independent-Diff-Whitespace-Inspector/Independent-Diff-Whitespace-Inspector.user.js",
+      "greasyForkId": 614075,
+      "initialVersion": "1.0.0",
+      "initialSha256": "4c848891fc67bc8b739c614a5b5a7aa89a7b35972c6bd29796c14cff10e72156",
+      "additionalInfo": [
+        {
+          "path": "GitHub/Independent-Diff-Whitespace-Inspector/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "GitHub/Independent-Diff-Whitespace-Inspector/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032604549; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "Go/Independent-Exported-Symbol-Jump/Independent-Exported-Symbol-Jump.user.js",
+      "greasyForkId": 614076,
+      "initialVersion": "1.0.0",
+      "initialSha256": "7816d048a9a9659a88258ae5685bde3f0f6859340238ce1e6cf6426d40dc8e50",
+      "additionalInfo": [
+        {
+          "path": "Go/Independent-Exported-Symbol-Jump/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "Go/Independent-Exported-Symbol-Jump/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032904719; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "Python/Independent-Glossary-Term-Finder/Independent-Glossary-Term-Finder.user.js",
+      "greasyForkId": 614077,
+      "initialVersion": "1.0.0",
+      "initialSha256": "ecfb8a8221936f9315807bfafd95b63275f55e10ffca1773139fba03e3f22fa4",
+      "additionalInfo": [
+        {
+          "path": "Python/Independent-Glossary-Term-Finder/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "Python/Independent-Glossary-Term-Finder/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032904719; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "Rust/Independent-Method-Signature-Copy/Independent-Method-Signature-Copy.user.js",
+      "greasyForkId": 614078,
+      "initialVersion": "1.0.0",
+      "initialSha256": "b3f2f35e711ea906699694a0e9ae78d5d99f3302228d70cf24121fa4473a53e6",
+      "additionalInfo": [
+        {
+          "path": "Rust/Independent-Method-Signature-Copy/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "Rust/Independent-Method-Signature-Copy/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032904719; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "WHATWG/Independent-HTML-Table-Filter/Independent-HTML-Table-Filter.user.js",
+      "greasyForkId": 614079,
+      "initialVersion": "1.0.0",
+      "initialSha256": "332f1a2aded50de19db593881b7f2a635de4a67d0b6a42c31e25f701b4c9cb9f",
+      "additionalInfo": [
+        {
+          "path": "WHATWG/Independent-HTML-Table-Filter/README.TR.md",
+          "locale": "tr"
+        },
+        {
+          "path": "WHATWG/Independent-HTML-Table-Filter/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032904719; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "Wikipedia/Reading-Guide/efem360-Wikipedia-Reading-Guide.user.js",
+      "greasyForkId": 614080,
+      "initialVersion": "1.0.0",
+      "initialSha256": "42b09f16b3c1df1ce9a127946fabe61ba737a8b742f695e74d0e7977111e6846",
+      "additionalInfo": [
+        {
+          "path": "Wikipedia/Reading-Guide/README.tr.md",
+          "locale": "tr"
+        },
+        {
+          "path": "Wikipedia/Reading-Guide/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032951300; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "MDN/Code-Line-Clipper/efem360-MDN-Code-Line-Clipper.user.js",
+      "greasyForkId": 614081,
+      "initialVersion": "1.0.0",
+      "initialSha256": "6404b950a218cac236754793156cd89a5bec2c483ec1467989fd9a513e9adddd",
+      "additionalInfo": [
+        {
+          "path": "MDN/Code-Line-Clipper/README.tr.md",
+          "locale": "tr"
+        },
+        {
+          "path": "MDN/Code-Line-Clipper/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032951300; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "GitHub/Visible-Issue-Label-Filter/efem360-GitHub-Visible-Issue-Label-Filter.user.js",
+      "greasyForkId": 614082,
+      "initialVersion": "1.0.0",
+      "initialSha256": "94500e52ee4129b5340fb632f38484ebb314486b7c52edef2f3253ba543cff85",
+      "additionalInfo": [
+        {
+          "path": "GitHub/Visible-Issue-Label-Filter/README.tr.md",
+          "locale": "tr"
+        },
+        {
+          "path": "GitHub/Visible-Issue-Label-Filter/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032951300; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
+    },
+    {
+      "path": "NPM/Install-Command-Picker/efem360-NPM-Install-Command-Picker.user.js",
+      "greasyForkId": 614083,
+      "initialVersion": "1.0.0",
+      "initialSha256": "12a9f1e22472b8acd4997b594ec11e981fdea32489241164c488a3d6440ab2b9",
+      "additionalInfo": [
+        {
+          "path": "NPM/Install-Command-Picker/README.tr.md",
+          "locale": "tr"
+        },
+        {
+          "path": "NPM/Install-Command-Picker/README.md",
+          "locale": "en"
+        }
+      ],
+      "note": "Independently authored GPL-3.0 utility; owner-authorized 50-script target. Verified signed official stable import and unique visible profile listing on 2026-12-31; automatic code sync. Native Chrome controlled DOM fixture run 53032951300; no live-site or userscript-manager PASS. Localized Markdown files staged; live description sync verified separately."
     }
   ]
 }

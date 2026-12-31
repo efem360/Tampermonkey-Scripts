@@ -1,0 +1,28 @@
+name: Independent reference tools browser fixture
+on:
+  pull_request:
+    paths:
+      - 'Python/Independent-Example-Line-Map/**'
+      - 'StackOverflow/Independent-Accepted-Answer-Jump/**'
+      - 'PyPI/Independent-Pinned-Requirement/**'
+      - 'W3C/Independent-WCAG-Level-Index/**'
+      - '.github/tests/independent-reference-tools.cjs'
+  push:
+    branches:
+      - 'development/independent-reference-tools'
+permissions:
+  contents: read
+jobs:
+  native-chrome-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+      - run: |
+          google-chrome --version
+          node .github/tests/independent-reference-tools.cjs
