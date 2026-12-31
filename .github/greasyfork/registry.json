@@ -298,6 +298,108 @@
         }
       ],
       "note": "Existing manually imported initial release. Previous user/controlled test acceptance is not reusable manager PASS. Additional-info path registration does not prove each locale is configured in Greasy Fork."
+    },
+    {
+      "path": "YouTube/efem360_YouTube_Show_Dislike_Counts/efem360-YouTube-Show-Dislike-Counts.js",
+      "greasyForkId": 613922,
+      "initialVersion": "1.0.1",
+      "initialSha256": "72e7b55dedb5681e3cf775ef067c5406eb38cef92092a9ce7968b2f1a6c1342d",
+      "additionalInfo": [
+        {
+          "path": "YouTube/efem360_YouTube_Show_Dislike_Counts/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/efem360_YouTube_Show_Dislike_Counts/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing public listing with user-approved controlled release; not actual manager PASS. Exact main/stable source/readme verified."
+    },
+    {
+      "path": "YouTube/efem360_YouTube_User_Blocker/efem360-YouTube-User-Blocker.js",
+      "greasyForkId": 613923,
+      "initialVersion": "1.0.1",
+      "initialSha256": "fe50666e1f60629dda2c248f068b35bac5bf9e24922c3ddf44d980d91f147f1d",
+      "additionalInfo": [
+        {
+          "path": "YouTube/efem360_YouTube_User_Blocker/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/efem360_YouTube_User_Blocker/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing public attributed release; controlled evidence only, not actual manager PASS. Exact main/stable verified."
+    },
+    {
+      "path": "Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js",
+      "greasyForkId": 613926,
+      "initialVersion": "4.2.0",
+      "initialSha256": "d0d486ee35ffaabb4c0e1bb3065ad6b0cef63fc58354f26b599e918177e1d9b1",
+      "additionalInfo": [
+        {
+          "path": "Google/efem360-Google-ControlPanel/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "Google/efem360-Google-ControlPanel/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing public privacy-scoped release; explicit owner-approved exception, not actual manager PASS. Exact main/stable source and both Markdown files verified."
+    },
+    {
+      "path": "YouTube/efem360_YouTube_Show_Commenter_Names/efem360-YouTube-Show-Commenter-Names.js",
+      "greasyForkId": 613941,
+      "initialVersion": "1.0.1",
+      "initialSha256": "e5da4be366519331c49c8749c8471afa7b637cdfee7b1efbda2605a3b8d7fda2",
+      "additionalInfo": [
+        {
+          "path": "YouTube/efem360_YouTube_Show_Commenter_Names/efem360.readme.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/efem360_YouTube_Show_Commenter_Names/efem360.readme.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Existing public MIT-attributed user-initiated API adaptation; controlled release, not actual manager PASS. Exact main/stable source and Markdown verified."
+    },
+    {
+      "path": "YouTube/Independent-Live-Chat-Visibility/Independent-Live-Chat-Visibility.user.js",
+      "greasyForkId": 614042,
+      "initialVersion": "1.1.0",
+      "initialSha256": "5c873ab3f1a993bd59d0f522d6d24f9a7aaff59f9e3dcb136e8322f9396f4594",
+      "additionalInfo": [
+        {
+          "path": "YouTube/Independent-Live-Chat-Visibility/README.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/Independent-Live-Chat-Visibility/README.TR.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Independent original code, user explicitly approved first stable import 2026-12-31 20:39 TSİ after Chrome controlled fixture 16/16 standard and 16/16 reduced motion. Anonymous public listing and bilingual source sync verified. Actual live/manager acceptance unverified; approval not reusable."
+    },
+    {
+      "path": "YouTube/Independent-Rainbow-Theme/Independent-Rainbow-Theme.user.js",
+      "greasyForkId": 614043,
+      "initialVersion": "1.1.0",
+      "initialSha256": "1a71181642c2c01f45e45862dba494e3308268e31c2a64c2ca6853d7ca9014b5",
+      "additionalInfo": [
+        {
+          "path": "YouTube/Independent-Rainbow-Theme/README.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/Independent-Rainbow-Theme/README.TR.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Independent original code, user explicitly approved first stable import 2026-12-31 20:39 TSİ after Chrome controlled fixture 16/16 standard and 16/16 reduced motion. Anonymous public listing and bilingual source sync verified. Actual live/manager acceptance unverified; approval not reusable."
     }
   ]
 }
