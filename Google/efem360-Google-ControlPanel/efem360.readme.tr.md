@@ -13,7 +13,7 @@
 
 **Kemal Kalender · efem360**
 
-**4.2.0 geliştirme adayı:** Gizlilik düzeltmesi kontrollü Firefox testinde doğrulandı; bağımsız inceleme ve kararlı yayın henüz tamamlanmadı.
+**4.2.0:** Gizlilik düzeltmesi kontrollü Firefox testinde doğrulandı ve bağımsız incelemeden geçti. Dağıtım için kararlı kaynak kullanılır.
 
 </div>
 
@@ -1262,7 +1262,7 @@ Bu tablo manuel kontrol adımlarını gösterir. Firefox 162.0.2 kontrollü yere
 
 <a id="chapter-maintenance-1"></a>
 
-### v4.2.0 — gizlilik adayı
+### v4.2.0 — gizlilik güncellemesi
 
 - IP ve kur istekleri yalnızca açık düğme ve onayla yapılır.
 - Dil paketi temiz varsayılan arayüzden hazırlanır; özel kullanıcı girdileri ve geçmiş hariç tutulur.
