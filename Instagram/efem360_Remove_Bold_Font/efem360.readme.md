@@ -6,10 +6,10 @@
 
 [![Platform: Instagram](https://img.shields.io/badge/Platform-Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](./efem360-Instagram-Remove-Bold-Font.js)
+[![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js)
 [![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Instagram/efem360_Remove_Bold_Font/efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
 
@@ -87,7 +87,7 @@ With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager suppor
 3. If your manager opens an installer, review the script name, version `1.0.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
-To browse the code on GitHub first, open the [source file](./efem360-Instagram-Remove-Bold-Font.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+To browse the code on GitHub first, open the [source file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
 
 
 ---
@@ -347,15 +347,15 @@ This document reflects the current CSS and metadata. It does not claim a live te
 
 <a id="chapter-maintenance-1"></a>
 
-### Greasy Fork preparation
+### Greasy Fork publication
 
-[Stable release and verification plan](GREASY-FORK.md). Four offline automated regression tests passed for this source candidate; the first 1.0.1 pilot is approved on controlled evidence only; actual userscript-manager verification and store publication are not yet complete.
+[Stable release and verification plan](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Instagram/efem360_Remove_Bold_Font/GREASY-FORK.md). Four offline automated regression tests passed for this source candidate; version 1.0.1 is published on [Greasy Fork](https://greasyfork.org/scripts/613713), using the stable GitHub source; fresh userscript-manager acceptance was not completed.
 
 ### Version History
 
 | Version | Notes |
 |---|---|
-| 1.0.1 | Greasy Fork candidate: GPL-3.0 and English metadata; CSS behaviour unchanged. Controlled tests passed; limited pilot approved, real user-script manager installation and Greasy Fork publication pending. |
+| 1.0.1 | Greasy Fork release: GPL-3.0 and English metadata; CSS behaviour unchanged. Four controlled tests passed; published from the stable source. |
 | 1.0.0 | Initial documented version that normalizes targeted text to font weight 400. |
 
 
@@ -365,7 +365,7 @@ This document reflects the current CSS and metadata. It does not claim a live te
 
 ## 📄 12. License and project links
 
-[License file](../../LICENSE) · [Source code](./efem360-Instagram-Remove-Bold-Font.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+[License file](https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE) · [Source code](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Instagram/efem360_Remove_Bold_Font/efem360.readme.tr.md)
 
 <a id="chapter-license-1"></a>
 
@@ -377,7 +377,7 @@ Developed by **Kemal Kalender (efem360)**. Refer to the repository license and u
 
 ### Project Links
 
-- [Userscript source](./efem360-Instagram-Remove-Bold-Font.js)
+- [Userscript source](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js)
 - [efem360 GitHub profile](https://github.com/efem360)
 - [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
 - [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)

@@ -6,10 +6,10 @@
 
 [![Platform: Instagram](https://img.shields.io/badge/Platform-Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](./efem360-Instagram-Remove-Bold-Font.js)
+[![Sürüm 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js)
 [![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Instagram/efem360_Remove_Bold_Font/efem360.readme.md)
 
 **Kemal Kalender · efem360**
 
@@ -86,7 +86,7 @@ Tampermonkey, Violentmonkey veya Greasemonkey kullanıyorsan yöneticinin başl�
 3. Yönetici kurulum ekranını gösterirse adı, `1.0.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
-GitHub’da önce incelemek için [kaynak dosyasına](./efem360-Instagram-Remove-Bold-Font.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+GitHub’da önce incelemek için [kaynak dosyasına](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
 
 
 ---
@@ -344,15 +344,15 @@ Scripti güncellerken:
 
 <a id="chapter-maintenance-2"></a>
 
-### Greasy Fork hazırlığı
+### Greasy Fork yayını
 
-[Kararlı yayın ve sınama planı](GREASY-FORK.md). Bu kaynak adayı için dört ağsız otomatik regresyon geçti; ilk 1.0.1 pilotu kontrollü kanıtla onaylandı; gerçek bir userscript yöneticisiyle işlev doğrulaması ve mağaza yayını henüz tamamlanmadı.
+[Kararlı yayın ve sınama planı](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Instagram/efem360_Remove_Bold_Font/GREASY-FORK.md). Bu kaynak adayı için dört ağsız otomatik regresyon geçti; 1.0.1 sürümü kararlı GitHub kaynağından [Greasy Fork’ta](https://greasyfork.org/scripts/613713) yayımlandı; bu sürüm için yeni bir gerçek betik yöneticisi kabul testi yapılmadı.
 
 ### Sürüm Geçmişi
 
 | Sürüm | Açıklama |
 |---|---|
-| 1.0.1 | Greasy Fork adayı: GPL-3.0 ve İngilizce meta veriler; CSS davranışı değişmedi. Kontrollü testler geçti; sınırlı pilot onaylandı, gerçek userscript yöneticisi kurulumu ve Greasy Fork yayını bekliyor. |
+| 1.0.1 | Greasy Fork sürümü: GPL-3.0 ve İngilizce meta veriler; CSS davranışı değişmedi. Dört kontrollü test geçti; kararlı kaynaktan yayımlandı. |
 | 1.0.0 | Hedeflenen metinleri 400 yazı kalınlığına getiren ilk belgelenmiş sürüm. |
 
 
@@ -362,7 +362,7 @@ Scripti güncellerken:
 
 ## 📄 12. Lisans ve proje bağlantıları
 
-[Lisans belgesi](../../LICENSE) · [Kaynak kod](./efem360-Instagram-Remove-Bold-Font.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+[Lisans belgesi](https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE) · [Kaynak kod](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Instagram/efem360_Remove_Bold_Font/efem360.readme.md)
 
 <a id="chapter-license-1"></a>
 
@@ -374,7 +374,7 @@ Scripti güncellerken:
 
 ### Proje Bağlantıları
 
-- [Userscript kaynak kodu](./efem360-Instagram-Remove-Bold-Font.js)
+- [Userscript kaynak kodu](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Instagram/efem360_Remove_Bold_Font/efem360-Instagram-Remove-Bold-Font.js)
 - [efem360 GitHub profili](https://github.com/efem360)
 - [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
 - [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)
