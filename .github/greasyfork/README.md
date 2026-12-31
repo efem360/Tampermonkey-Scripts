@@ -2,7 +2,7 @@
 
 ## Scope
 
-This is a **disabled-by-default** infrastructure candidate, not an active publication or a general permission to distribute scripts. The existing pilot (Greasy Fork [#613713](https://greasyfork.org/scripts/613713), version 1.0.1) is registered with its exact existing source path and SHA-256. Its controlled-test exception applies only to that historical release. The pilot source remains unchanged; the exception cannot approve future updates or any other script.
+This is a **disabled-by-default** infrastructure candidate, not an active publication or a general permission to distribute scripts. The eighteen existing manually imported Greasy Fork listings are registered with exact existing source paths, initial versions and SHA-256. The initial pilot [#613713](https://greasyfork.org/scripts/613713) and other prior user/controlled-test exceptions apply only to those releases; none is a reusable manager PASS. Registering a localized Markdown path does not assert that the live locale sync setting has been configured.
 
 The GitHub draft does not modify the current Greasy Fork listing, the stable branch, main, account settings, or any existing development PR.
 
@@ -26,7 +26,39 @@ The GitHub draft does not modify the current Greasy Fork listing, the stable bra
    The release plan uses `schema: 1`, `tag` (exact batch tag), and `scripts` entries with `path`, `version`, `sha256`, `evidencePath`, and `evidenceSha256`. No example claims or fabricated evidence are seeded. The validator checks identity/integrity/completeness, **not the truth of human test claims**; reviewers must inspect real evidence. Sources need explicit GPL-3.0 metadata, and any explicit update/download URLs must point only to their own exact stable path (or be omitted). Future pilot updates must meet this rule too.
 4. Review the plan and source together on main. Only a maintainer-approved protected **published, non-prerelease release** tagged `greasyfork-vX.Y.Z` is eligible. This tag identifies a release batch, not every individual script version. The source commit must be an ancestor of main. The workflow also requires repository variables `GREASYFORK_STABLE_PROMOTION_ENABLED=true`, `GREASYFORK_APPROVED_RELEASE_TAG` and `GREASYFORK_APPROVED_RELEASE_SHA` matching the exact selected tag and full commit. Set the latter two before publishing the approved release, then clear them when verified. The job is eligible only on the original first attempt; a manual rerun of an older release cannot publish, even after enabling these variables. **Do not set it until the workflow has been reviewed, the matching tag protection/ruleset and stable branch operation are verified, and the owner explicitly enables it.** No variable, protections, or settings are changed by this draft. A repository with strict branch restrictions may refuse the push; do not weaken them to bypass a refusal.
 5. The workflow runs read-only fixture tests first. Pull requests and manual runs cannot publish. The promotion job alone uses the built-in GitHub Actions `GITHUB_TOKEN` with `contents: write`, and only on the gated release event. It runs a dry-run then creates one local commit from the existing stable tree with only vetted blobs, and requests one ordinary fast-forward push. If stable moves concurrently, push fails; there is no force push, branch reset, merge to main, or Greasy Fork token. Existing unrelated stable paths remain intact.
-6. Review the workflow result and exact stable source hash/version. For the existing pilot, the already configured Greasy Fork periodic sync may ingest updates from its known stable raw URL. Verify each script's actual store version and sync status; periodic sync is not instantaneous and an individual result is not guaranteed. **A new script still requires its first manual Greasy Fork import and configuration of its own stable URL.** Later updates can flow through GitHub without repeated manual uploads. This draft does not connect or change Greasy Fork, establish a webhook, or assert a first automated release succeeded.
+6. Review the workflow result and exact stable source hash/version plus any changed additional-info Markdown. The repository's existing Greasy Fork push webhook can ingest configured stable raw source and additional-info URLs. Periodic sync is an alternative where configured. Verify each script's actual store version and sync status; periodic sync is not instantaneous and an individual result is not guaranteed. **A new script still requires its first manual Greasy Fork import and configuration of its own stable URL.** Later updates can flow through GitHub without repeated manual uploads. The webhook was configured separately; this change does not alter it or assert a first automated release succeeded.
+
+
+## Additional-info Markdown / Ek açıklama eşitlemesi
+
+Greasy Fork supports separate URLs for localized additional info; the push webhook matches each configured URL independently to changed repository files ([upstream webhook source](https://github.com/greasyfork-org/greasyfork/blob/main/app/controllers/concerns/webhooks.rb)). It is possible for the store to accept code and reject a description separately, so GitHub's atomic commit is not a claim of an atomic store update.
+
+- Each registered script may have an `additionalInfo` array of exact Markdown sibling paths and locales. The existing eighteen registrations use their already committed public files (34 Markdown mappings). English and Turkish have separate `efem360.readme.md` and `efem360.readme.tr.md` paths where applicable; PiP and Wallpaper use a bilingual `README.md` for the default additional-info field. Do not infer live configured locale settings from these records.
+- A maintainer must configure the appropriate stable raw URL(s) in the actual script's **Source syncing → Additional info**, choosing Markdown and corresponding locale/default, once. A new script still requires its first manual import and the individual URL setup. Verify the correct target ID and displayed content afterward. The webhook needs no new store secret in this repository.
+- For each script included in a reviewed release plan, include every registered document in `additionalInfo` with exact `path`, `sha256` (candidate bytes) and `previousSha256` (exact current stable bytes, or JSON null only for a new file). Even unchanged docs need their matching hashes; only changed docs are placed into the single stable commit. The validator will reject unknown, cross-directory, duplicate, invalid-UTF-8, oversized, symlink, executable or stale-baseline paths. Registered docs must be permitted Markdown filename forms in the exact script directory. Review the actual content and any embedded links before approval.
+- The same script version increase and real manager proof remain required. The conservative flow does not allow a docs-only plan to bypass them. No implicit file discovery, whole-directory copy, doc deletion, source overwrite or extra push is allowed.
+- A successful webhook HTTP response alone does not prove that every locale or script was synchronized. Check each listing's real version, per-locale rendered additional info and sync status; report failures without repeating mutations or overwriting existing content.
+
+Example plan fragment (placeholders only, not evidence or a real release):
+
+```json
+{
+  "path": "<registered-script-path>",
+  "version": "<new-numeric-version>",
+  "sha256": "<script-bytes-sha256>",
+  "evidencePath": "<real-manager-evidence-path>",
+  "evidenceSha256": "<real-evidence-sha256>",
+  "additionalInfo": [
+    {
+      "path": "<registered-markdown-path>",
+      "sha256": "<candidate-markdown-sha256>",
+      "previousSha256": "<exact-stable-markdown-sha256>"
+    }
+  ]
+}
+```
+
+TR: Mağazadaki ek açıklama eşitlemesi her dil için bir kez, o betiğin kendi kararlı Markdown URL'sine bağlanır. Sonraki onaylı sürümün betiği ve değişen açıklamaları aynı Git commit'ine alınır; sürüm artışı, gerçek manager kanıtı ve mevcut korumalı etiket/onay koşulları aynen kalır. Her dilin ve mağaza sürümünün gerçek sonucunu ayrı doğrulayın. İlk mağaza aktarımı ve henüz ayarlanmamış diller otomatik olarak kurulmaz.
 
 ## Local validation, no publication
 
@@ -39,7 +71,7 @@ The second command defaults to a non-mutating dry run and requires an actual loc
 
 ## Türkçe özeti
 
-Bu taslak ilk yayın veya gerçek yönetici testi değildir. İlk pilot #613713 ve mevcut 1.0.1 kaynak özeti korunur; ilerideki hiçbir sürüm veya yeni betik için test muafiyeti taşımaz. Geliştirme dalından otomatik mağaza yayını yapılmaz.
+Bu altyapı yeni mağaza yayını veya gerçek yönetici testi değildir. On sekiz mevcut mağaza kaydının kesin sürüm ve kaynak özeti korunur; ilk yayın onayları ilerideki hiçbir sürüm veya yeni betik için test muafiyeti taşımaz. Geliştirme dalından otomatik mağaza yayını yapılmaz.
 
 Gerçek yönetici testini geçen kesin dosya yolu, sürüm ve SHA-256 ile kanıt kaydı onaylanır. İncelenen plan main'e alınmadan ve korumalı yayımlanmış `greasyfork-vX.Y.Z` release etiketi olmadan kararlı dal ilerlemez. Ek olarak sahibi `GREASYFORK_STABLE_PROMOTION_ENABLED=true`, tam onaylı etiketi `GREASYFORK_APPROVED_RELEASE_TAG` ve tam commit özetini `GREASYFORK_APPROVED_RELEASE_SHA` değişkenlerinde yayımdan önce belirlemelidir. Sonuç doğrulanınca iki onay değişkeni temizlenir. Yalnız ilk çalışma kabul edilir; eski release yeniden çalıştırılarak yayın yapılamaz. Bu taslak ayarları değiştirmez. GitHub'ın kendi dar kapsamlı iş akışı anahtarı kullanılır, mağaza parolası/anahtarı gerekmez.
 
