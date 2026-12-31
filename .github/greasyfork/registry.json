@@ -468,6 +468,40 @@
         }
       ],
       "note": "Independent local utility, explicitly owner-approved scope and first stable import 2026-12-31 21:01 TSİ; exact controlled native Chrome fixture run 53012309624, manager API mocked, not live/manager PASS. Anonymous public profile and bilingual source synchronization verified; approval not reusable."
+    },
+    {
+      "path": "YouTube/efem360_YouTube_Music_Sleep_Timer/efem360-YouTube-Music-Sleep-Timer.js",
+      "greasyForkId": 614053,
+      "initialVersion": "1.0.0",
+      "initialSha256": "1aecded1774cd67779686149fd67114a6b3c1c0f686767fc300e0a777e8ff05a",
+      "additionalInfo": [
+        {
+          "path": "YouTube/efem360_YouTube_Music_Sleep_Timer/README.md",
+          "locale": "en"
+        },
+        {
+          "path": "YouTube/efem360_YouTube_Music_Sleep_Timer/README.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Independent newly authored utility; user directly requested six additional publications, first two signed imports 2026-12-31 21:12 TSİ. Exact native Chrome controlled fixture 53014458719 19/19 (media and Translator mocks, no live/manager PASS). Automatic source + bilingual Markdown sync confirmed."
+    },
+    {
+      "path": "WhatsApp/efem360_WhatsApp_Local_Selected_Text_Translator/efem360-WhatsApp-Local-Selected-Text-Translator.js",
+      "greasyForkId": 614054,
+      "initialVersion": "1.0.0",
+      "initialSha256": "c1821de97c2872a57307ca3c213833da7a6f813f632f64b5a22657cbabf508f0",
+      "additionalInfo": [
+        {
+          "path": "WhatsApp/efem360_WhatsApp_Local_Selected_Text_Translator/README.md",
+          "locale": "en"
+        },
+        {
+          "path": "WhatsApp/efem360_WhatsApp_Local_Selected_Text_Translator/README.tr.md",
+          "locale": "tr"
+        }
+      ],
+      "note": "Independent newly authored utility; user directly requested six additional publications, first two signed imports 2026-12-31 21:12 TSİ. Exact native Chrome controlled fixture 53014458719 19/19 (media and Translator mocks, no live/manager PASS). Automatic source + bilingual Markdown sync confirmed."
     }
   ]
 }

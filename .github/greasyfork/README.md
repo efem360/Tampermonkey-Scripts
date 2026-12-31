@@ -78,3 +78,7 @@ Gerçek yönetici testini geçen kesin dosya yolu, sürüm ve SHA-256 ile kanıt
 Yalnız onaylı dosyalar aynı kararlı yollarına tek Git commit'iyle taşınır. Eski/tekrar kullanılan sürümler, belirsiz kaynaklar, arşivler, hatalı özetler ve eksik yönetici kanıtı reddedilir. Diğer kararlı dosyalar korunur; force push yoktur. İlk içe aktarım ve her betiğin kararlı URL eşitlemesi Greasy Fork'ta ayrıca doğrulanmalıdır. Sonraki onaylı güncellemeler periyodik eşitleme ile GitHub'dan gelebilir. Yeni betiğin ilk mağaza kaydı otomatik oluşturulmaz.
 
 Resmî kaynaklar: [Greasy Fork sync/API](https://greasyfork.org/en/help/api), [metadata](https://greasyfork.org/en/help/meta-keys), [GitHub release events](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#release), [token permissions](https://docs.github.com/en/actions/security-guides/automatic-token-authentication).
+
+## 2026-12-31 21:12 TSİ — 30 public listings
+
+Two distinct original utility releases (#614053 Music sleep timer and #614054 local selected-text translator), both first imported from approved stable 600aa3dfc9bef8507092d03eef0bbb9525d47302, with automatic code and EN/TR Markdown synchronization. Chrome fixture 53014458719 passed 19 controlled checks (mock media and Translator model; real userscript-manager and live-site acceptance remain separate). No historical source file was overwritten. The guarded future promotion workflow and plan are unchanged.
