@@ -1,16 +1,15 @@
 // ==UserScript==
 // @name         efem360 YouTube Hız Kontrol Paneli
+// @name:en      efem360 YouTube Playback Speed Control Panel
 // @namespace    https://github.com/efem360
-// @version      1.0.0
+// @version      1.0.1
 // @description  YouTube oynatıcı kontrol çubuğuna 0.5x adımlarla 5.0x hıza kadar video oynatma hızı ayarlama düğmeleri ekler.
+// @description:en Adds playback speed controls to the YouTube player in 0.5x steps up to 5.0x.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js
 // @match        https://www.youtube.com/*
-// @icon         https://www.google.com/s2/favicons?sz=64&domain=youtube.com
-// @license      GPL 3.0
+// @license      GPL-3.0-only
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==
@@ -23,7 +22,8 @@
     const CTRL_ID = 'yt-spd-ctrl';
 
     let idx = DEFAULT_IDX;
-    const watchedVideos = new WeakSet();
+    let watchedVideo = null;
+    let resetTimer = null;
 
     function video() {
         return document.querySelector('video');
@@ -32,6 +32,7 @@
     function applySpeed(newIdx) {
         idx = Math.max(0, Math.min(SPEEDS.length - 1, newIdx));
         const v = video();
+        watchRate(v);
         if (v) v.playbackRate = SPEEDS[idx];
         updateDisplay();
     }
@@ -43,17 +44,26 @@
 
     function onRateChange(e) {
         const v = e.currentTarget;
-        if (idx === DEFAULT_IDX || v.playbackRate !== 1.0) return;
-        setTimeout(() => {
-            if (v.playbackRate === 1.0 && idx !== DEFAULT_IDX)
+        if (v !== watchedVideo || idx === DEFAULT_IDX || v.playbackRate !== 1.0) return;
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+            resetTimer = null;
+            if (v === watchedVideo && v.isConnected && v === video() &&
+                v.playbackRate === 1.0 && idx !== DEFAULT_IDX)
                 v.playbackRate = SPEEDS[idx];
         }, 200);
     }
 
     function watchRate(v) {
-        if (!v || watchedVideos.has(v)) return;
-        watchedVideos.add(v);
+        if (v === watchedVideo) return;
+        watchedVideo?.removeEventListener('ratechange', onRateChange);
+        clearTimeout(resetTimer);
+        resetTimer = null;
+        watchedVideo = v;
+        if (!v) return;
         v.addEventListener('ratechange', onRateChange);
+        // A renderer can replace the current video while retaining its toolbar.
+        if (idx !== DEFAULT_IDX) v.playbackRate = SPEEDS[idx];
     }
 
     function buildControls() {
@@ -112,6 +122,7 @@
     }
 
     function inject() {
+        watchRate(video());
         if (document.getElementById(CTRL_ID)) return;
 
         const rightControls = document.querySelector('.ytp-right-controls');
@@ -119,7 +130,6 @@
 
         rightControls.prepend(buildControls());
         updateDisplay();
-        watchRate(video());
     }
 
     document.addEventListener('yt-navigate-finish', () => {
@@ -128,10 +138,7 @@
         setTimeout(inject, 800);
     });
 
-    const obs = new MutationObserver(() => {
-        if (!document.getElementById(CTRL_ID) && document.querySelector('.ytp-right-controls'))
-            inject();
-    });
+    const obs = new MutationObserver(inject);
     obs.observe(document.body, { childList: true, subtree: true });
 
     setTimeout(inject, 1000);
