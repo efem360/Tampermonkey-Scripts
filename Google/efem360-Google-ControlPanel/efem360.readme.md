@@ -13,7 +13,7 @@
 
 **Kemal Kalender · efem360**
 
-**4.2.0 development candidate:** Privacy correction verified in a controlled Firefox test; independent review and stable publication are still pending.
+**4.2.0:** Privacy correction verified in a controlled Firefox test and independently reviewed. The stable source is used for distribution.
 
 </div>
 
@@ -717,7 +717,7 @@ With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager suppor
 3. If your manager opens an installer, review the script name, version `4.2.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
-To browse the code on GitHub first, open the [source file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js). The **Raw** button there opens the same installation file. This candidate does not declare development-branch `@updateURL` or `@downloadURL` entries; the stable publication source is updated after review.
+To browse the code on GitHub first, open the [source file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js). The **Raw** button there opens the same installation file. This version does not declare development-branch `@updateURL` or `@downloadURL` entries; the stable publication source contains the reviewed release.
 
 <a id="installation"></a>
 <a id="chapter-installation-1"></a>
@@ -774,7 +774,7 @@ For example:
 
 This value is changed to the new version number for the next release.
 
-This candidate does not declare `@updateURL` or `@downloadURL`; the installation source's update mechanism is used after stable publication.
+This version does not declare `@updateURL` or `@downloadURL`; the installation source's update mechanism is used for the stable release.
 
 Version history and published releases:
 
@@ -851,7 +851,7 @@ The project is a JavaScript-based Tampermonkey userscript that runs in the brows
 
 #### Supported URLs
 
-This candidate runs only on the following two HTTPS hosts. Country selection still builds search links; the userscript does not automatically load on other Google domains.
+This version runs only on the following two HTTPS hosts. Country selection still builds search links; the userscript does not automatically load on other Google domains.
 
 ```text
 https://www.google.com/*
@@ -1208,7 +1208,7 @@ Closing the browser session or clearing session data may cause records to disapp
 | Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
 | Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
 
-This is a manual checklist. A controlled local Firefox 162.0.2 page compared 4.1.9 and 4.2.0: the previous automatic IP/rate requests and synthetic private history in the language catalog were reproduced; the candidate had zero external calls on startup/tab navigation or declined consent, verified consented IP/rate/text actions and a private-data-free language pack, with user input/history restored. An additional controlled test verified that a corrupted stored country cannot redirect Google search/maps off the approved host list; unsafe history URLs were rejected while valid Google and AI shortcuts were retained. No real external service, Google account or userscript manager was tested.
+This is a manual checklist. A controlled local Firefox 162.0.2 page compared 4.1.9 and 4.2.0: the previous automatic IP/rate requests and synthetic private history in the language catalog were reproduced; 4.2.0 had zero external calls on startup/tab navigation or declined consent, verified consented IP/rate/text actions and a private-data-free language pack, with user input/history restored. An additional controlled test verified that a corrupted stored country cannot redirect Google search/maps off the approved host list; unsafe history URLs were rejected while valid Google and AI shortcuts were retained. No real external service, Google account or userscript manager was tested.
 
 
 ---
@@ -1219,7 +1219,7 @@ This is a manual checklist. A controlled local Firefox 162.0.2 page compared 4.1
 
 <a id="chapter-maintenance-1"></a>
 
-### v4.2.0 — privacy candidate
+### v4.2.0 — privacy update
 
 - IP and rate requests require an explicit button and confirmation.
 - The language pack is generated from a clean default interface; private user inputs and history are excluded.
