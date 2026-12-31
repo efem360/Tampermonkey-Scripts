@@ -6,10 +6,10 @@
 
 [![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Playback-Speed-Control-Panel.js)
-[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
 
@@ -63,10 +63,10 @@ The selected value is applied to the current HTML video element through its `pla
 - Adds a playback-speed control to the YouTube player bar.
 - Offers ten speed values in 0.5x increments.
 - Supports speeds from 0.5x to 5.0x.
-- Starts with 1.0x as the default selected speed.
+- Starts with 1.0x as the displayed default; the initial video speed is not forced until a speed is selected.
 - Applies the selected rate to the current video element.
 - Updates the visible control state when the speed changes.
-- Observes player changes and avoids duplicate controls on the same video.
+- Observes player changes, avoids duplicate controls and reapplies a selected non-default speed when the current video element is replaced.
 - Requires no external API or persistent storage.
 
 
@@ -93,11 +93,11 @@ This script requests no privileged GM APIs. The manager still needs to honor its
 ## 📥 4. Installation and updates
 
 1. Enable a userscript manager that supports the grants in the script header.
-2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js). This link opens the raw file directly.
-3. If your manager opens an installer, review the script name, version `1.0.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `1.0.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
-To browse the code on GitHub first, open the [source file](./efem360-YouTube-Playback-Speed-Control-Panel.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+To browse the code on GitHub first, open the [source file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js). The **Raw** button there opens the same installation file. The Greasy Fork installation uses the release channel. GitHub's `greasyfork-stable` branch contains the publication source; the development `main` branch is not the update channel. The script does not hard-code update or download URLs; your manager handles updates according to its installation source.
 
 
 ---
@@ -106,8 +106,9 @@ To browse the code on GitHub first, open the [source file](./efem360-YouTube-Pla
 
 ## 🎛️ 5. Usage and configuration
 
-1. Use the player’s speed controls to move up and down one step.
-2. **Expected result.** Compare the displayed and actual playback rate, including near the maximum.
+1. Open a YouTube page with a standard player and wait for the controls to appear on the right of the player bar.
+2. Click **−** or **+** to decrease or increase the speed by 0.5x; the available range is 0.5x–5.0x.
+3. Click the displayed speed value to reset to 1.0x. The selected non-default speed is reapplied if the current video is replaced or its rate returns to 1.0x during the same page session.
 
 <a id="chapter-usage-1"></a>
 
@@ -145,7 +146,7 @@ The speed list is defined in the source. The default index points to 1.0x.
 4. When the viewer selects a speed, the script updates the selected index.
 5. It assigns the corresponding value to `video.playbackRate`.
 6. It updates the visible speed indicator.
-7. A watched-video set helps prevent duplicate control initialization.
+7. The script tracks the current video, removes the old rate-change listener, cancels pending resets and binds the replacement video.
 
 The script controls the browser's existing video element. It does not transcode or modify the media file.
 
@@ -156,7 +157,7 @@ The script controls the browser's existing video element. It does not transcode 
 | Metadata | Value |
 |---|---|
 | Website match | `https://www.youtube.com/*` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Execution timing | `document-idle` |
 | Grants | `none` |
 | External API | None |
@@ -173,7 +174,7 @@ This table describes the outer header read by the userscript manager during inst
 | Field | Source value |
 |---|---|
 | Script name | `efem360 YouTube Hız Kontrol Paneli` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Matched URLs | `https://www.youtube.com/*` |
 | Excluded URLs | Not declared |
 | Execution stage | `document-idle` |
@@ -183,8 +184,8 @@ This table describes the outer header read by the userscript manager during inst
 | Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel` |
-| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js` |
-| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js` |
+| Update URL | Not declared; handled by the installation source |
+| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js` |
 
 #### Browser APIs and DOM Integration
 
@@ -256,8 +257,8 @@ Browser media implementations may impose practical limits on very high playback 
 
 1. **Player dependency:** YouTube can change the player bar or control insertion points.
 2. **Browser limits:** High playback rates may be constrained by the browser or media pipeline.
-3. **Video replacement:** A new video element may require the control to be initialized again.
-4. **No persistent speed:** The current implementation does not document a saved speed preference.
+3. **Video replacement:** The script observes and rebinds the current video element; player layouts with other media elements may need further adjustment.
+4. **No persistent speed:** The selected value exists only in the current page session; a complete reload resets the displayed selection.
 5. **No external engine:** The script uses the browser's native video playback-rate property.
 
 
@@ -301,7 +302,7 @@ The source includes duplicate-initialization protection. If YouTube changes how 
 | Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
 | Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
 
-This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+This is a manual checklist. Version 1.0.1 passed six controlled Firefox 162 checks using local empty video elements, including replacement and reset. Fresh live-site and userscript-manager acceptance was not part of that check.
 
 <a id="chapter-verification-1"></a>
 
@@ -334,6 +335,7 @@ When updating this script:
 
 | Version | Notes |
 |---|---|
+| 1.0.1 | Rebinds replaced video elements, retains selected speed and cancels stale reset timers; publication metadata updated. |
 | 1.0.0 | Initial documented version with ten player-bar speed choices from 0.5x to 5.0x. |
 
 
@@ -343,19 +345,19 @@ When updating this script:
 
 ## 📄 12. License and project links
 
-[License file](../../LICENSE) · [Source code](./efem360-YouTube-Playback-Speed-Control-Panel.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+[License file](https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE) · [Source code](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360.readme.tr.md)
 
 <a id="chapter-license-1"></a>
 
 ### License and Attribution
 
-Developed by **Kemal Kalender (efem360)**. Refer to the repository license and userscript metadata for distribution terms.
+Developed by **Kemal Kalender (efem360)**. Licensed under GPL-3.0-only. See the repository license and userscript metadata for distribution terms.
 
 <a id="chapter-license-2"></a>
 
 ### Project Links
 
-- [Userscript source](./efem360-YouTube-Playback-Speed-Control-Panel.js)
+- [Userscript source](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js)
 - [efem360 GitHub profile](https://github.com/efem360)
 - [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
 - [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)

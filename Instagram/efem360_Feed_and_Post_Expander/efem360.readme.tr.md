@@ -6,10 +6,10 @@
 
 [![Platform: Instagram](https://img.shields.io/badge/Platform-Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](./efem360-Instagram-Feed-and-Post-Expander.js)
-[![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Sürüm 1.0.2](https://img.shields.io/badge/Version-1.0.2-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
+[Kararlı dağıtım kaynağı](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Instagram/efem360_Feed_and_Post_Expander/efem360.readme.md)
 
 **Kemal Kalender · efem360**
 
@@ -97,11 +97,11 @@ Tampermonkey, Violentmonkey veya Greasemonkey kullanıyorsan yöneticinin başl�
 ## 📥 4. Kurulum ve güncelleme
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
-2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js). Bu bağlantı doğrudan ham dosyayı açar.
-3. Yönetici kurulum ekranını gösterirse adı, `1.0.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+2. Greasy Fork sayfasındaki **Bu betiği kur** düğmesini kullan. Kaynağı önce incelemek için kararlı dağıtım dalındaki betiği aç.
+3. Yönetici kurulum ekranını gösterirse adı, `1.0.2` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Yönetici kurulum ekranını açmazsa userscript yöneticinin etkin olduğunu doğrula.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
-GitHub’da önce incelemek için [kaynak dosyasına](./efem360-Instagram-Feed-and-Post-Expander.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+Sürüm 1.0.2 doğrudan geliştirme dalından kendini güncellemez. Greasy Fork üzerinden kurulan betiğin güncellemeleri userscript yöneticisi ve mağaza kanalı üzerinden sağlanır; [kararlı kaynak](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js) dağıtım için ayrılmıştır.
 
 
 ---
@@ -165,7 +165,7 @@ Stil sayfası sayfaya eklendikten sonra etkin kaldığı için aynı CSS tanıml
 | Meta veri | Değer |
 |---|---|
 | Site eşleşmeleri | `https://www.instagram.com/*`, `https://instagram.com/*` |
-| Sürüm | `1.0.1` |
+| Sürüm | `1.0.2` |
 | Çalıştırma zamanı | `document-start` |
 | Tanımlı izin | `GM_addStyle` |
 | Çerçeve davranışı | `@noframes` |
@@ -192,7 +192,7 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 Instagram Akış ve Gönderi Genişletici` |
-| Sürüm | `1.0.1` |
+| Sürüm | `1.0.2` |
 | Eşleşen adresler | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
 | Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-start` |
@@ -202,24 +202,24 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Çerçeve kapsamı | `@noframes` |
 | Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Feed_and_Post_Expander` |
-| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js` |
-| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js` |
+| Güncelleme adresi | Meta veride tanımlanmamış; dağıtım kanalı yönetir |
+| İndirme adresi | Meta veride tanımlanmamış; dağıtım kanalı yönetir |
 
 #### Kaynakta Kullanılan Tarayıcı API'leri
 
-Kaynak taramasında ayrıca listelenen bir tarayıcı API kalıbı bulunmadı.
+`GM_addStyle` veya yerel `document.createElement('style')` ve `appendChild` kullanılır.
 
 Bu liste kaynak dosyada bulunan API kullanımlarını gösterir; her API'nin her sayfa durumunda çalıştığını garanti etmez.
 
 #### DOM Entegrasyon Noktaları
 
-Kaynakta sabit metin olarak tanımlanmış bir DOM seçicisi bulunmadı.
+CSS, `article` alt öğelerini, Instagram sınıf dizilerini ve `:has()` ilişkisel seçicisini kullanır; belirli genişlik kuralı `role="dialog"` öğelerini hariç tutar.
 
 Seçiciler web sitesinin mevcut arayüz yapısına bağlıdır. Site DOM'u veya erişilebilirlik niteliklerini değiştirdiğinde ilgili entegrasyon noktaları yeniden kontrol edilmelidir.
 
 #### Depolama ve Veri Akışı
 
-Kaynak taramasında sabit anahtarla çağrılan bir userscript/localStorage depolama işlemi bulunmadı.
+Script userscript depolaması, localStorage veya ağ isteği kullanmaz.
 
 Meta veride ayrıca `@connect` izni tanımlanmamıştır. Bu durum, sayfanın kendi kaynaklarına yaptığı normal istekler hakkında tek başına hüküm vermez.
 Meta veride `@require` bağımlılığı tanımlanmamıştır.
@@ -333,7 +333,7 @@ Instagram'ın özgün genişlik sınırlarına dönmek için userscript'i devre 
 | Yenileme ve gezinme | Aynı senaryoyu sayfayı yeniledikten ve site içinde başka bir sayfadan döndükten sonra tekrarla. |
 | Betik etkisini ayırt etme | Yöneticiden betiği devre dışı bırak, sayfayı yenile ve aynı senaryoyu tekrar dene. |
 
-Bu tablo manuel kontrol adımlarını gösterir. Bu belgenin yeniden düzenlenmesi sırasında canlı site veya farklı yöneticilerde işlev testi yapılmadı.
+Bu tablo canlı görünümü doğrulamak için kullanılabilecek kontrol adımlarını gösterir. 1.0.2'de çalışma kodu değişmedi; stil ekleme ve yerel yedek yöntem kontrollü ortamda doğrulandı.
 
 <a id="chapter-verification-1"></a>
 
@@ -368,6 +368,7 @@ Stil sayfasını güncellerken:
 
 | Sürüm | Açıklama |
 |---|---|
+| 1.0.2 | GPL-3.0-only lisansı, İngilizce meta veriler ve güncelleme kanalı düzenlendi; CSS ve çalışma kodu değişmedi. |
 | 1.0.1 | Stil sayfasının yüklenmesini engelleyen JavaScript sözdizimi düzeltildi. |
 | 1.0.0 | Instagram akış, gönderi ve profil içerik alanlarını genişletmek için ilk belgelenmiş stil sayfası. |
 
@@ -378,19 +379,19 @@ Stil sayfasını güncellerken:
 
 ## 📄 12. Lisans ve proje bağlantıları
 
-[Lisans belgesi](../../LICENSE) · [Kaynak kod](./efem360-Instagram-Feed-and-Post-Expander.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+[Lisans belgesi](https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE) · [Kaynak kod](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Instagram/efem360_Feed_and_Post_Expander/efem360.readme.md)
 
 <a id="chapter-license-1"></a>
 
 ### Lisans ve Atıf
 
-**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
+**Kemal Kalender (efem360)** tarafından geliştirilmiştir. GPL-3.0-only lisansıyla dağıtılır; depo lisansı ve userscript meta verisi geçerlidir.
 
 <a id="chapter-license-2"></a>
 
 ### Proje Bağlantıları
 
-- [Userscript kaynak kodu](./efem360-Instagram-Feed-and-Post-Expander.js)
+- [Userscript kaynak kodu](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js)
 - [efem360 GitHub profili](https://github.com/efem360)
 - [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
 - [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)

@@ -1,20 +1,17 @@
 // ==UserScript==
 // @name         Google Images Quick Viewer
 // @namespace    https://github.com/efem360
-// @version      1.1
-// @description  Google Görseller'e F1 tuşuyla hızlı görüntüleme butonları ekler. Tek tıkla orijinal görseli açın.
+// @version      1.1.1
+// @description  Adds F1-activated quick-view buttons to Google Images to open an original image in a new tab.
+// @description:tr Google Görseller'e F1 tuşuyla hızlı görüntüleme butonları ekler. Tek tıkla orijinal görseli açın.
 // @author       Kemal Kalender
 // @copyright    2026, Kemal Kalender (efem360)
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/Google-Images-Quick-View-Button
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/Google-Images-Quick-View-Button/Google-Images-Quick-View-Button.js
-// @match        *://www.google.com/*
-// @match        *://www.google.com.tr/*
-// @match        *://google.com/*
-// @match        *://google.com.tr/*
-// @match        *://*.google.*/search*
-// @icon         https://www.google.com/favicon.ico
+// @match        https://www.google.com/search*
+// @match        https://www.google.com.tr/search*
+// @match        https://google.com/search*
+// @match        https://google.com.tr/search*
 // @license      GPL-3.0-only
 // @grant        none
 // @run-at       document-idle
@@ -23,10 +20,26 @@
 (function() {
     'use strict';
 
-    if (!location.href.includes('tbm=isch') && !location.href.includes('udm=2')) return;
+    const isImageSearch = () => {
+        const params = new URLSearchParams(location.search);
+        return location.pathname === '/search' && (params.get('tbm') === 'isch' || params.get('udm') === '2');
+    };
+    if (!isImageSearch()) return;
 
     let processed = new Set(); // İşlenen linkleri hatırla
     let totalAdded = 0;
+
+    let statusInfo, statusTimer;
+    function showStatus(text, timeout) {
+        if (statusInfo) statusInfo.remove();
+        clearTimeout(statusTimer);
+        statusInfo = document.createElement('div');
+        statusInfo.textContent = text;
+        statusInfo.setAttribute('role', 'status');
+        statusInfo.style.cssText = 'position:fixed;bottom:20px;right:20px;background:#1a73e8;color:white;padding:8px 16px;border-radius:8px;font:13px Arial;z-index:10000;';
+        document.body.appendChild(statusInfo);
+        statusTimer = setTimeout(() => statusInfo.remove(), timeout);
+    }
 
     function butonlariEkle() {
         let added = 0;
@@ -36,24 +49,24 @@
             // Daha önce işlendiyse atla
             if (processed.has(link)) return;
 
-            const match = link.href.match(/imgurl=([^&]+)/);
-            if (!match) return;
-
-            const url = decodeURIComponent(match[1]);
-            if (!url || url.includes('gstatic')) return;
-
-            if (
-            !location.search.includes('tbm=isch') &&
-            !location.search.includes('udm=2')
-            ) {
-        return;
-       }
+            if (!isImageSearch()) return;
+            let url;
+            try {
+                const candidate = new URL(link.href).searchParams.get('imgurl');
+                if (!candidate || !/^https?:\/\//i.test(candidate)) return;
+                const parsed = new URL(candidate);
+                if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password || parsed.hostname.includes('gstatic')) return;
+                url = parsed.href;
+            } catch {
+                return;
+            }
 
             // İşlendi olarak işaretle
             processed.add(link);
 
             const btn = document.createElement('button');
-            btn.innerHTML = '📷';
+            btn.type = 'button';
+            btn.textContent = '📷';
             btn.title = 'Resmi Görüntüle';
             btn.className = 'google-view-btn';
             btn.style.cssText = `
@@ -77,7 +90,7 @@
             btn.onclick = (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                window.open(url, '_blank');
+                if (isImageSearch()) window.open(url, '_blank', 'noopener,noreferrer');
                 return false;
             };
 
@@ -95,24 +108,16 @@
 
         // Bildirim göster
         if (added > 0) {
-            GM_notification({
-                text: `✨ ${added} yeni buton eklendi (Toplam: ${totalAdded})`,
-                title: '📷 Google Görsel',
-                timeout: 1500
-            });
+            showStatus(`✨ ${added} yeni buton eklendi (Toplam: ${totalAdded})`, 1500);
             console.log(`✅ F1 tuşu: ${added} buton eklendi (Toplam: ${totalAdded})`);
         } else {
-            GM_notification({
-                text: `⚠️ Yeni buton yok (Toplam: ${totalAdded})`,
-                title: '📷 Google Görsel',
-                timeout: 1000
-            });
+            showStatus(`⚠️ Yeni buton yok (Toplam: ${totalAdded})`, 1000);
         }
     }
 
     // F1 tuşunu yakala
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'F1') {
+        if (e.key === 'F1' && isImageSearch()) {
             e.preventDefault(); // Tarayıcının yardım sayfasını açmasını engelle
             butonlariEkle();
         }

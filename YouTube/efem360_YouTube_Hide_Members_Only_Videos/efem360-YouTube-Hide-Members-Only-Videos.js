@@ -1,17 +1,17 @@
 // ==UserScript==
 // @name         efem360 YouTube Katıla Özel Videoları Gizle
 // @namespace    https://github.com/efem360
-// @version      1.0.1
-// @description  YouTube masaüstü ve mobil arayüzünde "Katıla özel" (Members only) rozeti taşıyan video kartlarını gizler.
+// @version      1.0.2
+// @description  YouTube'da Katıla özel (Members only) rozeti taşıyan kartları yalnızca görünümden gizler; üyelik erişimini değiştirmez.
+// @name:en      efem360 YouTube Hide Members-only Videos
+// @description:en Hides video cards bearing a Members only badge in supported YouTube layouts; does not change membership access.
 // @author       Kemal Kalender
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Hide_Members_Only_Videos/efem360-YouTube-Hide-Members-Only-Videos.js
 // @match        https://www.youtube.com/*
 // @match        https://m.youtube.com/*
 // @icon         https://www.youtube.com/img/favicon_32.png
-// @license      GPL 3.0
+// @license      GPL-3.0-only
 // @grant        none
 // @run-at       document-start
 // ==/UserScript==

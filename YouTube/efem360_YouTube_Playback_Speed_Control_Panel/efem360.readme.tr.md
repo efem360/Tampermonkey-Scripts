@@ -6,10 +6,10 @@
 
 [![Platform: YouTube](https://img.shields.io/badge/Platform-YouTube-EA4335?style=for-the-badge&logo=youtube&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 1.0.0](https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge)](./efem360-YouTube-Playback-Speed-Control-Panel.js)
-[![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Sürüm 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360.readme.md)
 
 **Kemal Kalender · efem360**
 
@@ -63,10 +63,10 @@ Seçilen değer geçerli HTML video öğesine `playbackRate` özelliği üzerind
 - YouTube oynatıcı çubuğuna oynatma hızı kontrolü ekler.
 - 0.5x adımlarla on hız değeri sunar.
 - 0.5x ile 5.0x aralığını destekler.
-- Varsayılan seçili hız 1.0x'tir.
+- Gösterilen varsayılan hız 1.0x'tir; kullanıcı seçim yapana kadar başlangıçtaki video hızı zorlanmaz.
 - Seçilen hızı geçerli video öğesine uygular.
 - Hız değiştiğinde görünür kontrol durumunu günceller.
-- Oynatıcı değişikliklerini izler ve aynı videoda yinelenen kontrolü önler.
+- Oynatıcı değişikliklerini izler, yinelenen kontrolü önler ve geçerli video öğesi değiştiğinde seçilen varsayılan dışı hızı yeniden uygular.
 - Harici API veya kalıcı depolama gerektirmez.
 
 
@@ -93,11 +93,11 @@ Bu betik ayrı GM izni istemiyor. Yöneticinin URL eşleşmelerini ve başlatma 
 ## 📥 4. Kurulum ve güncelleme
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
-2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js). Bu bağlantı doğrudan ham dosyayı açar.
-3. Yönetici kurulum ekranını gösterirse adı, `1.0.0` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js). Bu bağlantı doğrudan ham dosyayı açar.
+3. Yönetici kurulum ekranını gösterirse adı, `1.0.1` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
-GitHub’da önce incelemek için [kaynak dosyasına](./efem360-YouTube-Playback-Speed-Control-Panel.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+GitHub’da önce incelemek için [kaynak dosyasına](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Greasy Fork kurulumu yayın kanalını kullanır. GitHub'daki `greasyfork-stable` dalı yayın kaynağıdır; geliştirme dalı `main` güncelleme kanalı değildir. Betik sabit güncelleme/indirme adresi tanımlamaz; yönetici kurulum kaynağına göre güncellemeleri yönetir.
 
 
 ---
@@ -106,8 +106,9 @@ GitHub’da önce incelemek için [kaynak dosyasına](./efem360-YouTube-Playback
 
 ## 🎛️ 5. Kullanım ve ayarlar
 
-1. Oynatıcının hız denetimleriyle bir adım artırıp azalt.
-2. **Beklenen sonuç.** Üst sınıra yakın değerler dahil görünen ve uygulanan hızı karşılaştır.
+1. Standart oynatıcısı olan bir YouTube sayfasını aç ve oynatıcı çubuğunun sağındaki kontrollerin görünmesini bekle.
+2. **−** veya **+** düğmeleriyle hızı 0.5x adımlarla değiştir. Aralık 0.5x–5.0x'tir.
+3. Gösterilen hız değerine tıklayarak 1.0x'e dön. Aynı sayfa oturumunda geçerli video değişirse veya oynatıcı 1.0x'e dönerse seçili varsayılan dışı hız yeniden uygulanır.
 
 <a id="chapter-usage-1"></a>
 
@@ -145,7 +146,7 @@ Hız listesi kaynak kodunda tanımlanmıştır. Varsayılan indeks 1.0x değerin
 4. İzleyici bir hız seçtiğinde script seçili indeksi günceller.
 5. İlgili değeri `video.playbackRate` özelliğine atar.
 6. Görünür hız göstergesini günceller.
-7. İzlenen video kümesi aynı videoya yinelenen kontrol kurulmasını önlemeye yardımcı olur.
+7. Betik güncel video öğesini izler, eski hız değişikliği dinleyicisini kaldırır, bekleyen sıfırlamaları iptal eder ve yeni video öğesine bağlanır.
 
 Script tarayıcının mevcut video öğesini kontrol eder. Medya dosyasını dönüştürmez veya değiştirmez.
 
@@ -156,7 +157,7 @@ Script tarayıcının mevcut video öğesini kontrol eder. Medya dosyasını dö
 | Meta veri | Değer |
 |---|---|
 | Site eşleşmesi | `https://www.youtube.com/*` |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Çalıştırma zamanı | `document-idle` |
 | İzinler | `none` |
 | Harici API | Yok |
@@ -173,7 +174,7 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 YouTube Hız Kontrol Paneli` |
-| Sürüm | `1.0.0` |
+| Sürüm | `1.0.1` |
 | Eşleşen adresler | `https://www.youtube.com/*` |
 | Hariç tutulan adresler | Belirtilmemiş |
 | Çalıştırma aşaması | `document-idle` |
@@ -183,8 +184,8 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Çerçeve kapsamı | Belirtilmemiş |
 | Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel` |
-| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js` |
-| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js` |
+| Güncelleme adresi | Belirtilmemiş; kurulum kaynağı tarafından yönetilir |
+| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js` |
 
 #### Tarayıcı API'leri ve DOM Entegrasyonu
 
@@ -256,8 +257,8 @@ Tarayıcı medya uygulamaları çok yüksek oynatma hızlarına pratik sınırla
 
 1. **Oynatıcı bağımlılığı:** YouTube oynatıcı çubuğunu veya kontrol ekleme noktalarını değiştirebilir.
 2. **Tarayıcı sınırları:** Yüksek hızlar tarayıcı veya medya hattı tarafından kısıtlanabilir.
-3. **Video değişimi:** Yeni video öğesi için kontrolün yeniden başlatılması gerekebilir.
-4. **Kalıcı hız yoktur:** Mevcut uygulamada kayıtlı hız tercihi belgelenmemiştir.
+3. **Video değişimi:** Betik geçerli video öğesini izler ve yeniden bağlanır; farklı medya öğeleri içeren oynatıcı düzenleri ek uyarlama gerektirebilir.
+4. **Kalıcı hız yoktur:** Seçilen değer yalnızca mevcut sayfa oturumunda tutulur; tam sayfa yenilemesinde gösterilen seçim sıfırlanır.
 5. **Harici oynatma motoru yoktur:** Script tarayıcının yerel video oynatma hızı özelliğini kullanır.
 
 
@@ -301,7 +302,7 @@ Kaynak kodu yinelenen başlatma koruması içerir. YouTube oynatıcıyı değiş
 | Yenileme ve gezinme | Aynı senaryoyu sayfayı yeniledikten ve site içinde başka bir sayfadan döndükten sonra tekrarla. |
 | Betik etkisini ayırt etme | Yöneticiden betiği devre dışı bırak, sayfayı yenile ve aynı senaryoyu tekrar dene. |
 
-Bu tablo manuel kontrol adımlarını gösterir. Bu belgenin yeniden düzenlenmesi sırasında canlı site veya farklı yöneticilerde işlev testi yapılmadı.
+Bu tablo manuel kontrol adımlarını gösterir. 1.0.1 sürümü, yerel boş video öğeleriyle Firefox 162 üzerinde video değişimi ve sıfırlama dahil altı kontrollü senaryoyu geçti. Yeni canlı site veya userscript yöneticisi kabul testi bu kontrolün kapsamında değildi.
 
 <a id="chapter-verification-1"></a>
 
@@ -334,6 +335,7 @@ Scripti güncellerken:
 
 | Sürüm | Açıklama |
 |---|---|
+| 1.0.1 | Değişen video öğesine yeniden bağlanma, seçili hızın korunması, eski sıfırlama zamanlayıcılarının iptali ve yayın meta verileri. |
 | 1.0.0 | 0.5x ile 5.0x arasında on oynatıcı çubuğu hız seçeneği içeren ilk belgelenmiş sürüm. |
 
 
@@ -343,19 +345,19 @@ Scripti güncellerken:
 
 ## 📄 12. Lisans ve proje bağlantıları
 
-[Lisans belgesi](../../LICENSE) · [Kaynak kod](./efem360-YouTube-Playback-Speed-Control-Panel.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+[Lisans belgesi](https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE) · [Kaynak kod](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360.readme.md)
 
 <a id="chapter-license-1"></a>
 
 ### Lisans ve Atıf
 
-**Kemal Kalender (efem360)** tarafından geliştirilmiştir. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
+**Kemal Kalender (efem360)** tarafından geliştirilmiştir. GPL-3.0-only ile lisanslanmıştır. Dağıtım koşulları için depo lisansını ve userscript meta verilerini inceleyin.
 
 <a id="chapter-license-2"></a>
 
 ### Proje Bağlantıları
 
-- [Userscript kaynak kodu](./efem360-YouTube-Playback-Speed-Control-Panel.js)
+- [Userscript kaynak kodu](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/YouTube/efem360_YouTube_Playback_Speed_Control_Panel/efem360-YouTube-Playback-Speed-Control-Panel.js)
 - [efem360 GitHub profili](https://github.com/efem360)
 - [Tampermonkey-Scripts deposu](https://github.com/efem360/Tampermonkey-Scripts)
 - [Sorun bildirimleri](https://github.com/efem360/Tampermonkey-Scripts/issues)

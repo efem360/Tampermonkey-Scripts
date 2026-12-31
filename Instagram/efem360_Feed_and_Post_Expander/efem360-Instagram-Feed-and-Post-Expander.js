@@ -1,13 +1,14 @@
 // ==UserScript==
 // @name         efem360 Instagram Akış ve Gönderi Genişletici
 // @namespace    https://github.com/efem360
-// @version      1.0.1
+// @version      1.0.2
 // @description  Instagram akış, tekil gönderi ve profil içerik alanlarını kullanılabilir genişliğe yayar.
+// @name:en      efem360 Instagram Feed and Post Expander
+// @description:en Expands the Instagram feed, individual posts, and profile content areas to the available width.
 // @author       Kemal Kalender
+// @license      GPL-3.0-only
 // @homepageURL  https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Feed_and_Post_Expander
 // @supportURL   https://github.com/efem360/Tampermonkey-Scripts/issues
-// @updateURL    https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js
-// @downloadURL  https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js
 // @match        https://www.instagram.com/*
 // @match        https://instagram.com/*
 // @icon         https://www.instagram.com/favicon.ico

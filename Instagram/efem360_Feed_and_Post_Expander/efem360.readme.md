@@ -6,10 +6,10 @@
 
 [![Platform: Instagram](https://img.shields.io/badge/Platform-Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-2563EB?style=for-the-badge)](./efem360-Instagram-Feed-and-Post-Expander.js)
-[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Version 1.0.2](https://img.shields.io/badge/Version-1.0.2-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Stable distribution source](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Instagram/efem360_Feed_and_Post_Expander/efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
 
@@ -97,11 +97,11 @@ With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager suppor
 ## 📥 4. Installation and updates
 
 1. Enable a userscript manager that supports the grants in the script header.
-2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js). This link opens the raw file directly.
-3. If your manager opens an installer, review the script name, version `1.0.1`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+2. Use the **Install this script** button on its Greasy Fork listing. To review the distributed code first, open the script in the stable distribution branch.
+3. If your manager opens an installer, review the script name, version `1.0.2`, site matches and grants before confirming. If the manager does not open the installer, confirm that your userscript manager is enabled.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
-To browse the code on GitHub first, open the [source file](./efem360-Instagram-Feed-and-Post-Expander.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+Version 1.0.2 does not self-update directly from the development branch. Updates for a Greasy Fork installation are handled by the userscript manager and listing; the [stable source](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js) is reserved for distribution.
 
 
 ---
@@ -165,7 +165,7 @@ Because the stylesheet remains attached to the page, the script does not need a 
 | Metadata | Value |
 |---|---|
 | Website matches | `https://www.instagram.com/*`, `https://instagram.com/*` |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Execution timing | `document-start` |
 | Declared grant | `GM_addStyle` |
 | Frame behavior | `@noframes` |
@@ -196,7 +196,7 @@ This table describes the outer header read by the userscript manager during inst
 | Field | Source value |
 |---|---|
 | Script name | `efem360 Instagram Akış ve Gönderi Genişletici` |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Matched URLs | `https://www.instagram.com/*`<br>`https://instagram.com/*` |
 | Excluded URLs | Not declared |
 | Execution stage | `document-start` |
@@ -206,24 +206,24 @@ This table describes the outer header read by the userscript manager during inst
 | Frame scope | `@noframes` |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Instagram/efem360_Feed_and_Post_Expander` |
-| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js` |
-| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js` |
+| Update URL | Not declared; managed by distribution channel |
+| Download URL | Not declared; managed by distribution channel |
 
 #### Browser APIs Used in the Source
 
-No additional browser API pattern was found in the source scan.
+Uses `GM_addStyle`, or native `document.createElement('style')` and `appendChild`.
 
 This list records API usage found in the source file; it does not guarantee that every API path is exercised on every page state.
 
 #### DOM Integration Points
 
-No fixed DOM selector was found as a source string.
+The CSS uses `article` descendants, Instagram class chains and `:has()`; a specific width rule excludes elements with `role="dialog"`.
 
 Selectors depend on the website's current interface. Re-check these integration points if the site changes its DOM or accessibility attributes.
 
 #### Storage and Data Flow
 
-No userscript/localStorage operation with a literal key was found in the source scan.
+The script uses no userscript storage, localStorage or network requests.
 
 No additional `@connect` permission is declared. This alone does not make a claim about ordinary requests to the page's own origin.
 No `@require` dependency is declared in metadata.
@@ -345,7 +345,7 @@ Disable the userscript to return to Instagram's original width constraints. The 
 | Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
 | Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
 
-This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+Use this checklist to verify live layout behavior. Version 1.0.2 retains the previous runtime; style injection and the native fallback were verified in a controlled environment.
 
 <a id="chapter-verification-1"></a>
 
@@ -368,6 +368,7 @@ A source-level review cannot guarantee that the current Instagram website still 
 
 | Version | Notes |
 |---|---|
+| 1.0.2 | Declared GPL-3.0-only, added English metadata and aligned update delivery; CSS and runtime unchanged. |
 | 1.0.1 | Fixed JavaScript parsing so the stylesheet can load. |
 | 1.0.0 | Initial documented stylesheet for expanding selected Instagram feed, post, and profile content areas. |
 
@@ -378,19 +379,19 @@ A source-level review cannot guarantee that the current Instagram website still 
 
 ## 📄 12. License and project links
 
-[License file](../../LICENSE) · [Source code](./efem360-Instagram-Feed-and-Post-Expander.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+[License file](https://github.com/efem360/Tampermonkey-Scripts/blob/main/LICENSE) · [Source code](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/main/Instagram/efem360_Feed_and_Post_Expander/efem360.readme.tr.md)
 
 <a id="chapter-license-1"></a>
 
 ### License and Attribution
 
-Developed by **Kemal Kalender (efem360)**. See the repository license and the userscript metadata for distribution terms.
+Developed by **Kemal Kalender (efem360)**. Distributed under GPL-3.0-only; the repository license and userscript metadata describe the terms.
 
 <a id="chapter-license-2"></a>
 
 ### Project Links
 
-- [Userscript source](./efem360-Instagram-Feed-and-Post-Expander.js)
+- [Userscript source](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Instagram/efem360_Feed_and_Post_Expander/efem360-Instagram-Feed-and-Post-Expander.js)
 - [efem360 GitHub profile](https://github.com/efem360)
 - [Tampermonkey-Scripts repository](https://github.com/efem360/Tampermonkey-Scripts)
 - [Issue tracker](https://github.com/efem360/Tampermonkey-Scripts/issues)
