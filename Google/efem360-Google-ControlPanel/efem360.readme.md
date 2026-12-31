@@ -6,12 +6,14 @@
 
 [![Platform: Google](https://img.shields.io/badge/Platform-Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Version 4.1.9](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](./efem360-Google-ControlPanel.js)
-[![License](https://img.shields.io/badge/License-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Version 4.2.0](https://img.shields.io/badge/Version-4.2.0-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)
+[![License](https://img.shields.io/badge/License-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](./efem360.readme.tr.md)
+[Installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [Features](#guide-features) · [Architecture](#guide-implementation) · [Troubleshooting](#guide-troubleshooting) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360.readme.tr.md)
 
 **Kemal Kalender · efem360**
+
+**4.2.0:** Privacy correction verified in a controlled Firefox test and independently reviewed. The stable source is used for distribution.
 
 </div>
 
@@ -53,7 +55,7 @@
   - [26. History Records Are Missing](#chapter-troubleshooting-5)
 - [10. Verification scenarios](#guide-verification)
 - [11. Maintenance and version history](#guide-maintenance)
-  - [v4.1.9](#chapter-maintenance-1)
+  - [v4.2.0](#chapter-maintenance-1)
   - [v4.1.7](#chapter-maintenance-2)
   - [v4.1.2](#chapter-maintenance-3)
   - [v4.1.0](#chapter-maintenance-4)
@@ -435,7 +437,7 @@ Translation requests contain the text entered by the user and the selected langu
 
 The translation operation may fail if the translation service is unavailable.
 
-**Privacy Note:** Text entered for translation is sent to Google's translation service. Avoid entering confidential or sensitive information into the translation field.
+**Privacy note:** Only the entered text you explicitly confirm on Translate is sent to Google Translate. Avoid confidential or sensitive text. Language-pack requests use clean default UI labels, excluding history, searches, entered text, results and system values.
 
 <a id="chapter-features-9"></a>
 
@@ -488,7 +490,7 @@ The Currency Converter allows users to convert between currencies using exchange
 - Currency conversion.
 - Display of source information.
 - Display of data timestamps.
-- Automatic data refresh.
+- Exchange-rate refresh only on explicit user action.
 - Error notifications when data cannot be retrieved.
 
 #### Data Source
@@ -499,7 +501,7 @@ Piyasadöviz data service:
 https://www.piyasadoviz.com/eklenti/veri.json
 ```
 
-While the currency panel is open, automatic refresh is performed at approximately 60-second intervals.
+The rate request runs only after the refresh button and confirmation. Opening the panel, changing a source or generating a language pack does not automatically contact the rate service; amount and history are not sent.
 
 #### About Data Accuracy
 
@@ -585,7 +587,7 @@ The system information section displays general information about the browser an
 
 #### IP Lookup System
 
-Different services may be used to identify the public IP address:
+Public IP lookup is performed only after selecting Show IP address and confirming the service connection. The following services may be used:
 
 ```text
 https://api.ipify.org/?format=json
@@ -593,7 +595,7 @@ https://api64.ipify.org/?format=json
 https://ipwho.is/
 ```
 
-If the first service does not return a result, the other services may be tried.
+During the consented lookup, alternatives may be tried if the first service fails; requests omit credentials and referrer information.
 
 **Important:** The IP address displayed here is the public IP address of the internet connection. It is not the local network IP address and does not represent a complete analysis of all network connections on the device.
 
@@ -696,10 +698,10 @@ This section redirects users to the corresponding Google service pages.
 
 | Requirement | Value in the source header |
 |---|---|
-| Page matches | `*://www.google.com/*`, `*://www.google.com.tr/*`, `*://www.google.*/*` |
-| Excluded pages | `*://*.google.com/recaptcha/*`, `*://*.google.com/sorry/*` |
+| Page matches | `https://www.google.com/*`, `https://www.google.com.tr/*` |
+| Excluded pages | `https://www.google.com/recaptcha/*`, `https://www.google.com.tr/recaptcha/*`, `https://www.google.com/sorry/*`, `https://www.google.com.tr/sorry/*` |
 | Startup phase | `document-idle` |
-| Requested grants | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_registerMenuCommand`, `GM_notification`, `GM_xmlhttpRequest`, `GM.xmlHttpRequest` |
+| Requested grants | `GM_getValue`, `GM_setValue`, `GM_xmlhttpRequest` |
 
 With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager supports the exact API names requested by the header. This header declares legacy GM APIs. Managers that only expose modern GM APIs may need an adaptation.
 
@@ -711,11 +713,11 @@ With Tampermonkey, Violentmonkey or Greasemonkey, check that your manager suppor
 ## 📥 4. Installation and updates
 
 1. Enable a userscript manager that supports the grants in the script header.
-2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js). This link opens the raw file directly.
-3. If your manager opens an installer, review the script name, version `4.1.9`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
+2. [Open the JavaScript installation file](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js). This link opens the raw file directly.
+3. If your manager opens an installer, review the script name, version `4.2.0`, site matches and grants before confirming. If the browser displays plain text, use the same URL in the manager’s install-from-URL or import option.
 4. Reload a matching page and try the [usage scenario](#guide-usage).
 
-To browse the code on GitHub first, open the [source file](./efem360-Google-ControlPanel.js). The **Raw** button there opens the same installation file. Managers that support update checks use the `@updateURL` and `@downloadURL` entries in the installed copy. You can also start an update check from your manager.
+To browse the code on GitHub first, open the [source file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js). The **Raw** button there opens the same installation file. This version does not declare development-branch `@updateURL` or `@downloadURL` entries; the stable publication source contains the reviewed release.
 
 <a id="installation"></a>
 <a id="chapter-installation-1"></a>
@@ -740,7 +742,7 @@ https://www.tampermonkey.net/
 
 Open the following link to access the installation page:
 
-**[Install efem360 Google ControlPanel](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
+**[Install efem360 Google ControlPanel](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
 
 Click **Install** on the Tampermonkey installation screen.
 
@@ -756,10 +758,10 @@ The panel can be opened using the control button located in the bottom-right cor
 
 The project is updated through a single, stable userscript file.
 
-Update URL:
+Stable import URL (publication after review):
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
 ```
 
 **Important:** A separate JavaScript file is not created for every new release. The contents of the same file are updated, and the `@version` value in the userscript header is changed.
@@ -767,12 +769,12 @@ https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem3
 For example:
 
 ```javascript
-// @version      4.1.9
+// @version      4.2.0
 ```
 
 This value is changed to the new version number for the next release.
 
-Tampermonkey can check for new versions through the update URL.
+This version does not declare `@updateURL` or `@downloadURL`; the installation source's update mechanism is used for the stable release.
 
 Version history and published releases:
 
@@ -849,12 +851,11 @@ The project is a JavaScript-based Tampermonkey userscript that runs in the brows
 
 #### Supported URLs
 
-The userscript is configured to run on Google domains, including:
+This version runs only on the following two HTTPS hosts. Country selection still builds search links; the userscript does not automatically load on other Google domains.
 
 ```text
-*://www.google.com/*
-*://www.google.com.tr/*
-*://www.google.*/*
+https://www.google.com/*
+https://www.google.com.tr/*
 ```
 
 #### Excluded Pages
@@ -885,18 +886,18 @@ This table describes the outer header read by the userscript manager during inst
 | Field | Source value |
 |---|---|
 | Script name | `efem360 Google Control Panel` |
-| Version | `4.1.9` |
-| Matched URLs | `*://www.google.com/*`<br>`*://www.google.com.tr/*`<br>`*://www.google.*/*` |
-| Excluded URLs | `*://*.google.com/recaptcha/*`<br>`*://*.google.com/sorry/*` |
+| Version | `4.2.0` |
+| Matched URLs | `https://www.google.com/*`<br>`https://www.google.com.tr/*` |
+| Excluded URLs | `https://www.google.com/recaptcha/*`, `https://www.google.com.tr/recaptcha/*`<br>`https://www.google.com/sorry/*`, `https://www.google.com.tr/sorry/*` |
 | Execution stage | `document-idle` |
-| Grants | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM.xmlHttpRequest` |
+| Grants | `GM_getValue`<br>`GM_setValue`<br>`GM_xmlhttpRequest` |
 | External connection permissions | `www.piyasadoviz.com`<br>`piyasadoviz.com`<br>`translate.googleapis.com` |
 | External dependencies | Not declared |
 | Frame scope | Not declared |
 | Injection context | Not declared |
 | Project homepage | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel` |
-| Update URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
-| Download URL | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
+| Update URL | Not declared; use the stable import source. |
+| Download URL | Not declared; use the stable import source. |
 
 #### Browser APIs Used in the Source
 
@@ -925,9 +926,9 @@ Selectors depend on the website's current interface. Re-check these integration 
 
 #### Storage and Data Flow
 
-No userscript/localStorage operation with a literal key was found in the source scan.
+Settings and language packs use userscript and local storage; queries and translation history are stored under `goai_mini_v3` in page-origin sessionStorage. Site scripts can access this storage; use the panel history-clear actions as needed.
 
-No additional `@connect` permission is declared. This alone does not make a claim about ordinary requests to the page's own origin.
+The header declares `@connect` permissions for Piyasadöviz and Google Translate; rate and translation requests use `anonymous:true` after user confirmation.
 No `@require` dependency is declared in metadata.
 
 #### Manual Verification and Maintenance
@@ -966,11 +967,7 @@ The following permissions are declared in the userscript header:
 |---|---|
 | `GM_getValue` | Read data from Tampermonkey storage |
 | `GM_setValue` | Write data to Tampermonkey storage |
-| `GM_addStyle` | Add custom CSS styles |
-| `GM_registerMenuCommand` | Register Tampermonkey menu commands |
-| `GM_notification` | Browser notification support |
 | `GM_xmlhttpRequest` | External HTTP request support |
-| `GM.xmlHttpRequest` | External HTTP request support |
 
 #### External Connection Permissions
 
@@ -1066,9 +1063,9 @@ Some features require information entered by the user to be sent to the relevant
 Examples:
 
 - Search queries are sent to Google for Google searches.
-- Text entered for translation is sent to Google Translate.
-- Currency data is retrieved from the selected data provider.
-- IP information may be retrieved through external IP lookup services.
+- Explicitly confirmed translation text is sent to Google Translate; the interface language pack includes only static UI labels.
+- A confirmed refresh obtains general rates from Piyasadöviz; amount/history are not sent.
+- Public IP information is obtained only after its separate button and confirmation.
 - Flight and hotel searches are redirected to Google services.
 
 #### What Users Should Keep in Mind
@@ -1211,7 +1208,7 @@ Closing the browser session or clearing session data may cause records to disapp
 | Reload and navigation | Repeat after a full reload and after visiting another page on the site and returning. |
 | Isolate the script’s effect | Disable the script in your manager, reload and repeat the same scenario. |
 
-This is a manual checklist. The documentation revision did not include live site or cross-manager runtime tests.
+This is a manual checklist. A controlled local Firefox 162.0.2 page compared 4.1.9 and 4.2.0: the previous automatic IP/rate requests and synthetic private history in the language catalog were reproduced; 4.2.0 had zero external calls on startup/tab navigation or declined consent, verified consented IP/rate/text actions and a private-data-free language pack, with user input/history restored. An additional controlled test verified that a corrupted stored country cannot redirect Google search/maps off the approved host list; unsafe history URLs were rejected while valid Google and AI shortcuts were retained. No real external service, Google account or userscript manager was tested.
 
 
 ---
@@ -1221,6 +1218,13 @@ This is a manual checklist. The documentation revision did not include live site
 ## 🛠️ 11. Maintenance and version history
 
 <a id="chapter-maintenance-1"></a>
+
+### v4.2.0 — privacy update
+
+- IP and rate requests require an explicit button and confirmation.
+- The language pack is generated from a clean default interface; private user inputs and history are excluded.
+- Translation text requires explicit confirmation; unused grants and development-branch update URLs removed.
+- Search/maps links use the validated Google country list; history navigation is restricted to supported HTTPS project destinations.
 
 ### v4.1.9
 
@@ -1335,13 +1339,13 @@ Anyone interested in improving the project, reporting bugs, or suggesting new fe
 
 ## 📄 12. License and project links
 
-[License file](LICENSE) · [Source code](./efem360-Google-ControlPanel.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](./efem360.readme.tr.md)
+[License file](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE) · [Source code](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [Report an issue](https://github.com/efem360/Tampermonkey-Scripts/issues) · [Türkçe](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360.readme.tr.md)
 
 <a id="chapter-license-1"></a>
 
 ### 📄 License
 
-**Copyright:** © 2026 Kemal Kalender (efem360). Original project code is licensed under [GPL-3.0-only](./LICENSE). Distributed derivatives must comply with GPL terms; private modifications need not be published. Third-party components retain their respective licenses.
+**Copyright:** © 2026 Kemal Kalender (efem360). Original project code is licensed under [GPL-3.0-only](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE). Distributed derivatives must comply with GPL terms; private modifications need not be published. Third-party components retain their respective licenses.
 
 This project is released under the **GNU General Public License v3.0 (GPL-3.0)**.
 
@@ -1357,7 +1361,7 @@ See the `LICENSE` file in the project repository for details.
 |---|---|
 | GitHub Repository | https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel |
 | Releases | https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel |
-| Userscript | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js |
+| Userscript | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js |
 | Tampermonkey | https://www.tampermonkey.net/ |
 
 ---

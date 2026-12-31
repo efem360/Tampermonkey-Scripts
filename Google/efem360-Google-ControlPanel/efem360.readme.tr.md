@@ -6,12 +6,14 @@
 
 [![Platform: Google](https://img.shields.io/badge/Platform-Google-4285F4?style=for-the-badge&logo=google&logoColor=white)](#guide-requirements)
 [![Userscript](https://img.shields.io/badge/Runtime-Userscript-0F766E?style=for-the-badge)](#guide-requirements)
-[![Sürüm 4.1.9](https://img.shields.io/badge/Version-4.1.9-2563EB?style=for-the-badge)](./efem360-Google-ControlPanel.js)
-[![Lisans](https://img.shields.io/badge/Lisans-Terms-7C3AED?style=for-the-badge)](#guide-license)
+[![Sürüm 4.2.0](https://img.shields.io/badge/Version-4.2.0-2563EB?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)
+[![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0--only-7C3AED?style=for-the-badge)](#guide-license)
 
-[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](./efem360.readme.md)
+[Kurulum dosyası](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [Özellikler](#guide-features) · [Mimari](#guide-implementation) · [Sorun giderme](#guide-troubleshooting) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360.readme.md)
 
 **Kemal Kalender · efem360**
+
+**4.2.0:** Gizlilik düzeltmesi kontrollü Firefox testinde doğrulandı ve bağımsız incelemeden geçti. Dağıtım için kararlı kaynak kullanılır.
 
 </div>
 
@@ -57,7 +59,7 @@
   - [26. Geçmiş Kayıtları Görünmüyor](#chapter-troubleshooting-5)
 - [10. Doğrulama senaryoları](#guide-verification)
 - [11. Bakım ve sürüm geçmişi](#guide-maintenance)
-  - [v4.1.9](#chapter-maintenance-1)
+  - [v4.2.0](#chapter-maintenance-1)
   - [v4.1.7](#chapter-maintenance-2)
   - [v4.1.2](#chapter-maintenance-3)
   - [v4.1.0](#chapter-maintenance-4)
@@ -478,7 +480,7 @@ https://translate.googleapis.com/
 
 Çeviri servisine erişilememesi durumunda işlem başarısız olabilir.
 
-**Gizlilik notu:** Çeviri için girilen metin Google'ın çeviri servisine gönderilir. Gizli veya hassas bilgilerin çeviri alanına yazılmaması önerilir.
+**Gizlilik notu:** Çevir düğmesine basıp açıkça onayladığınız metin Google Translate'e gönderilir. Gizli veya hassas veri girmeyin. Dil paketi isteğinde yalnızca temiz varsayılan arayüz etiketleri kullanılır; geçmiş, arama, metin, sonuç ve sistem değerleri gönderilmez.
 
 <a id="chapter-features-10"></a>
 
@@ -531,7 +533,7 @@ Döviz Çevirici, farklı veri kaynaklarından alınan döviz bilgileriyle para 
 - Para birimleri arasında dönüşüm.
 - Kaynak bilgisinin gösterilmesi.
 - Veri zamanının gösterilmesi.
-- Otomatik veri yenileme.
+- Açık kullanıcı işlemiyle kur yenileme.
 - Veri alınamadığında hata bildirimi.
 
 #### Veri kaynağı
@@ -542,7 +544,7 @@ Piyasadöviz veri servisi:
 https://www.piyasadoviz.com/eklenti/veri.json
 ```
 
-Döviz paneli açıkken otomatik yenileme yaklaşık 60 saniyelik aralıklarla gerçekleştirilir.
+Veri isteği Kuru yenile düğmesi ve onaydan sonra yapılır. Panel açılışı, kaynak seçimi veya dil paketi oluşturma kendiliğinden kur servisine bağlanmaz; tutar ve geçmiş verisi gönderilmez.
 
 #### Veri doğruluğu hakkında
 
@@ -628,7 +630,7 @@ Panelin sistem bilgileri bölümü, tarayıcı ve cihaz hakkında bazı genel bi
 
 #### IP sorgulama sistemi
 
-Genel IP adresini belirlemek için farklı servisler kullanılabilir:
+Genel IP sorgusu yalnızca IP adresini göster düğmesine basıp servis bağlantısını onayladıktan sonra yapılır; aşağıdaki servisler kullanılabilir:
 
 ```text
 https://api.ipify.org/?format=json
@@ -636,7 +638,7 @@ https://api64.ipify.org/?format=json
 https://ipwho.is/
 ```
 
-İlk servis üzerinden sonuç alınamaması durumunda diğer servisler denenebilir.
+Onaylanan sorguda ilk servis yanıt vermezse diğerleri denenebilir; istekte çerezler ve yönlendiren sayfa bilgisi gönderilmez.
 
 **Önemli:** Burada görüntülenen IP adresi internet bağlantısının genel IP adresidir. Yerel ağ IP adresi veya cihazın bütün ağ bağlantılarını gösteren bir analiz değildir.
 
@@ -739,10 +741,10 @@ Bu bölüm, ilgili Google servislerinin sayfalarına yönlendirme yapar.
 
 | Gereksinim | Kaynak başlığındaki değer |
 |---|---|
-| Sayfa eşleşmeleri | `*://www.google.com/*`, `*://www.google.com.tr/*`, `*://www.google.*/*` |
-| Hariç tutulan sayfalar | `*://*.google.com/recaptcha/*`, `*://*.google.com/sorry/*` |
+| Sayfa eşleşmeleri | `https://www.google.com/*`, `https://www.google.com.tr/*` |
+| Hariç tutulan sayfalar | `https://www.google.com/recaptcha/*`, `https://www.google.com.tr/recaptcha/*`, `https://www.google.com/sorry/*`, `https://www.google.com.tr/sorry/*` |
 | Başlatma aşaması | `document-idle` |
-| İstenen izinler | `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_registerMenuCommand`, `GM_notification`, `GM_xmlhttpRequest`, `GM.xmlHttpRequest` |
+| İstenen izinler | `GM_getValue`, `GM_setValue`, `GM_xmlhttpRequest` |
 
 Tampermonkey, Violentmonkey veya Greasemonkey kullanıyorsan yöneticinin başlıkta istenen API adlarını desteklediğini kontrol et. Başlıkta eski biçimde GM API’leri bulunuyor. Yalnızca modern GM API’lerini sunan yöneticilerde uyarlama gerekebilir.
 
@@ -754,11 +756,11 @@ Tampermonkey, Violentmonkey veya Greasemonkey kullanıyorsan yöneticinin başl�
 ## 📥 4. Kurulum ve güncelleme
 
 1. Betiğin başlığındaki izinleri destekleyen userscript yöneticisini etkinleştir.
-2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js). Bu bağlantı doğrudan ham dosyayı açar.
-3. Yönetici kurulum ekranını gösterirse adı, `4.1.9` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
+2. [JavaScript kurulum dosyasını aç](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js). Bu bağlantı doğrudan ham dosyayı açar.
+3. Yönetici kurulum ekranını gösterirse adı, `4.2.0` sürümünü, sayfa eşleşmelerini ve izinleri inceleyip kurulumu onayla. Tarayıcı düz metin gösterirse yöneticinin URL’den yükleme veya içe aktarma seçeneğinde aynı adresi kullan.
 4. Eşleşen sayfayı yenile ve [kullanım senaryosunu](#guide-usage) dene.
 
-GitHub’da önce incelemek için [kaynak dosyasına](./efem360-Google-ControlPanel.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Mevcut kurulumda yönetici güncelleme kontrolünü destekliyorsa betiğin `@updateURL` ve `@downloadURL` alanlarını kullanır. Güncelleme denetimini yöneticinden de başlatabilirsin.
+GitHub’da önce incelemek için [kaynak dosyasına](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) git. Oradaki **Raw** düğmesi aynı kurulum dosyasına açılır. Bu aday geliştirme dalına bağlı `@updateURL` veya `@downloadURL` tanımlamaz; kararlı yayın kaynağı bağımsız inceleme sonrasında güncellenir.
 
 <a id="kurulum"></a>
 <a id="chapter-installation-1"></a>
@@ -783,7 +785,7 @@ https://www.tampermonkey.net/
 
 Aşağıdaki bağlantıyı açarak kurulum ekranına ulaşabilirsiniz:
 
-**[efem360 Google ControlPanel – Betiği Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
+**[efem360 Google ControlPanel – Betiği Yükle](https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js)**
 
 Tampermonkey kurulum ekranında **Yükle** seçeneğine tıklayın.
 
@@ -799,10 +801,10 @@ Panel, sayfanın sağ alt bölümünde bulunan kontrol düğmesi üzerinden aç�
 
 Proje, sabit bir kullanıcı betiği dosyası üzerinden güncellenmektedir.
 
-Güncelleme adresi:
+Kararlı içe aktarma adresi (inceleme sonrası yayın):
 
 ```text
-https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
+https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js
 ```
 
 **Önemli:** Her yeni sürümde farklı bir JavaScript dosyası oluşturulmaz. Aynı dosyanın içeriği güncellenir ve betik başlığındaki `@version` değeri değiştirilir.
@@ -810,12 +812,12 @@ https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem3
 Örneğin:
 
 ```javascript
-// @version      4.1.9
+// @version      4.2.0
 ```
 
 Bir sonraki sürümde bu değer yeni sürüm numarasıyla değiştirilir.
 
-Tampermonkey, güncelleme adresi üzerinden yeni sürümü kontrol edebilir.
+Bu aday `@updateURL` ve `@downloadURL` tanımlamaz; kararlı yayın sonrasında kurulum kaynağının güncelleme sistemi kullanılır.
 
 Sürüm geçmişi ve yayımlanan sürümler:
 
@@ -892,12 +894,11 @@ Proje, tarayıcı üzerinde çalışan JavaScript tabanlı bir Tampermonkey kull
 
 #### Çalışma adresleri
 
-Betik aşağıdaki Google alan adlarında çalışacak şekilde yapılandırılmıştır:
+Bu aday yalnızca aşağıdaki iki HTTPS alan adında çalışır. Ülke seçimi arama bağlantılarını oluşturmaya devam eder; diğer Google alan adlarında betik otomatik yüklenmez.
 
 ```text
-*://www.google.com/*
-*://www.google.com.tr/*
-*://www.google.*/*
+https://www.google.com/*
+https://www.google.com.tr/*
 ```
 
 #### Hariç tutulan sayfalar
@@ -928,18 +929,18 @@ Bu tablo, yöneticinin betiği kurarken okuduğu ana başlığı gösterir.
 | Alan | Kaynak değeri |
 |---|---|
 | Script adı | `efem360 Google Control Panel` |
-| Sürüm | `4.1.9` |
-| Eşleşen adresler | `*://www.google.com/*`<br>`*://www.google.com.tr/*`<br>`*://www.google.*/*` |
-| Hariç tutulan adresler | `*://*.google.com/recaptcha/*`<br>`*://*.google.com/sorry/*` |
+| Sürüm | `4.2.0` |
+| Eşleşen adresler | `https://www.google.com/*`<br>`https://www.google.com.tr/*` |
+| Hariç tutulan adresler | `https://www.google.com/recaptcha/*`, `https://www.google.com.tr/recaptcha/*`<br>`https://www.google.com/sorry/*`, `https://www.google.com.tr/sorry/*` |
 | Çalıştırma aşaması | `document-idle` |
-| İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_addStyle`<br>`GM_registerMenuCommand`<br>`GM_notification`<br>`GM_xmlhttpRequest`<br>`GM.xmlHttpRequest` |
+| İzinler | `GM_getValue`<br>`GM_setValue`<br>`GM_xmlhttpRequest` |
 | Harici bağlantı izinleri | `www.piyasadoviz.com`<br>`piyasadoviz.com`<br>`translate.googleapis.com` |
 | Harici bağımlılıklar | Belirtilmemiş |
 | Çerçeve kapsamı | Belirtilmemiş |
 | Enjeksiyon bağlamı | Belirtilmemiş |
 | Proje ana sayfası | `https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel` |
-| Güncelleme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
-| İndirme adresi | `https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js` |
+| Güncelleme adresi | Tanımlanmadı; kararlı içe aktarma kaynağı kullanılır. |
+| İndirme adresi | Tanımlanmadı; kararlı içe aktarma kaynağı kullanılır. |
 
 #### Kaynakta Kullanılan Tarayıcı API'leri
 
@@ -968,9 +969,9 @@ Seçiciler web sitesinin mevcut arayüz yapısına bağlıdır. Site DOM'u veya 
 
 #### Depolama ve Veri Akışı
 
-Kaynak taramasında sabit anahtarla çağrılan bir userscript/localStorage depolama işlemi bulunmadı.
+Ayarlar ve dil paketleri userscript ve yerel depolamada; sorgular ve çeviri geçmişi sayfa kökenine ait sessionStorage içindeki `goai_mini_v3` anahtarında tutulur. Bu alanı sitenin kendi betikleri okuyabilir; paneldeki geçmişi silme seçenekleri kullanılabilir.
 
-Meta veride ayrıca `@connect` izni tanımlanmamıştır. Bu durum, sayfanın kendi kaynaklarına yaptığı normal istekler hakkında tek başına hüküm vermez.
+Meta veride `@connect` izinleri Piyasadöviz ve Google Translate için tanımlanmıştır; oran ve çeviri istekleri kullanıcı onayıyla ve `anonymous:true` ile yapılır.
 Meta veride `@require` bağımlılığı tanımlanmamıştır.
 
 #### Manuel Doğrulama ve Bakım
@@ -1009,11 +1010,7 @@ Betiğin başlığında aşağıdaki izinler tanımlanmıştır:
 |---|---|
 | `GM_getValue` | Tampermonkey depolama alanından veri okuma |
 | `GM_setValue` | Tampermonkey depolama alanına veri yazma |
-| `GM_addStyle` | Özel CSS stilleri ekleme |
-| `GM_registerMenuCommand` | Tampermonkey menü komutu kaydetme |
-| `GM_notification` | Tarayıcı bildirimi desteği |
 | `GM_xmlhttpRequest` | Harici HTTP isteği desteği |
-| `GM.xmlHttpRequest` | Harici HTTP isteği desteği |
 
 #### Harici bağlantı izinleri
 
@@ -1109,9 +1106,9 @@ Bazı özelliklerin çalışması için kullanıcı tarafından girilen bilgiler
 Örnekler:
 
 - Google araması için arama sorguları Google'a gönderilir.
-- Çeviri için girilen metin Google Translate servisine iletilir.
-- Döviz verileri ilgili veri sağlayıcısından alınır.
-- IP bilgisi harici IP sorgulama servislerinden alınabilir.
+- Açıkça onaylanan çeviri metni Google Translate'e iletilir; dil paketi yalnızca sabit arayüz etiketlerini içerir.
+- Kur yenileme onayından sonra Piyasadöviz'den genel veri alınır; tutar/geçmiş gönderilmez.
+- Genel IP bilgisi yalnızca ayrı düğme ve onaydan sonra dış IP servisinden alınır.
 - Uçuş ve otel aramaları Google servislerine yönlendirilir.
 
 #### Kullanıcının dikkat etmesi gerekenler
@@ -1254,7 +1251,7 @@ Tarayıcı oturumunun kapanması veya oturum verilerinin temizlenmesi kayıtlar�
 | Yenileme ve gezinme | Aynı senaryoyu sayfayı yeniledikten ve site içinde başka bir sayfadan döndükten sonra tekrarla. |
 | Betik etkisini ayırt etme | Yöneticiden betiği devre dışı bırak, sayfayı yenile ve aynı senaryoyu tekrar dene. |
 
-Bu tablo manuel kontrol adımlarını gösterir. Bu belgenin yeniden düzenlenmesi sırasında canlı site veya farklı yöneticilerde işlev testi yapılmadı.
+Bu tablo manuel kontrol adımlarını gösterir. Firefox 162.0.2 kontrollü yerel sayfasında 4.1.9 ve 4.2.0 karşılaştırıldı: önceki otomatik IP/kur istekleri ve dil paketine giren sentetik özel geçmiş yeniden üretildi; aday açılış/sekme geziniminde sıfır dış istek, onay reddinde sıfır istek, onaylı IP/kur/metin işlemi ve özel verisiz dil paketi doğrulandı. Kullanıcı girdisi ve geçmişi aynen korundu. Ek kontrollü testte sayfa depolamasındaki geçersiz ülke değeri artık Google arama/harita dışında bir sunucuya yönelmedi; güvensiz geçmiş adresleri açılmadı, geçerli Google ve yapay zekâ kısayolları çalıştı. Gerçek dış servisler, Google hesabı veya kullanıcı betiği yöneticisi denenmedi.
 
 
 ---
@@ -1264,6 +1261,13 @@ Bu tablo manuel kontrol adımlarını gösterir. Bu belgenin yeniden düzenlenme
 ## 🛠️ 11. Bakım ve sürüm geçmişi
 
 <a id="chapter-maintenance-1"></a>
+
+### v4.2.0 — gizlilik güncellemesi
+
+- IP ve kur istekleri yalnızca açık düğme ve onayla yapılır.
+- Dil paketi temiz varsayılan arayüzden hazırlanır; özel kullanıcı girdileri ve geçmiş hariç tutulur.
+- Çeviri metni açık onayla gönderilir; gereksiz izinler ve geliştirme dalı güncelleme adresleri kaldırılır.
+- Arama/harita bağlantıları doğrulanmış Google ülke listesini kullanır; geçmişten açılan bağlantılar yalnızca desteklenen HTTPS proje adresleriyle sınırlıdır.
 
 ### v4.1.9
 
@@ -1378,13 +1382,13 @@ Projeyi geliştirmek, hata bildirmek veya yeni özellik önermek isteyen herkes 
 
 ## 📄 12. Lisans ve proje bağlantıları
 
-[Lisans belgesi](LICENSE) · [Kaynak kod](./efem360-Google-ControlPanel.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](./efem360.readme.md)
+[Lisans belgesi](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE) · [Kaynak kod](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js) · [Sorun bildir](https://github.com/efem360/Tampermonkey-Scripts/issues) · [English](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360.readme.md)
 
 <a id="chapter-license-1"></a>
 
 ### 📄 Lisans
 
-**Telif:** Copyright © 2026 Kemal Kalender (efem360). Özgün proje kodu [GPL-3.0-only](./LICENSE) kapsamındadır. Dağıtılan türevler GPL koşullarına tabidir; özel değişikliklerin yayımlanması zorunlu değildir. Üçüncü taraf bileşenleri kendi lisanslarını korur.
+**Telif:** Copyright © 2026 Kemal Kalender (efem360). Özgün proje kodu [GPL-3.0-only](https://github.com/efem360/Tampermonkey-Scripts/blob/greasyfork-stable/LICENSE) kapsamındadır. Dağıtılan türevler GPL koşullarına tabidir; özel değişikliklerin yayımlanması zorunlu değildir. Üçüncü taraf bileşenleri kendi lisanslarını korur.
 
 Bu proje **GNU Genel Kamu Lisansı v3.0 (GPL-3.0)** kapsamında lisanslanmıştır.
 
@@ -1400,7 +1404,7 @@ Detaylı bilgi için proje deposundaki `LICENSE` dosyasına göz atabilirsiniz.
 |---|---|
 | GitHub Deposu | https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel |
 | Sürümler | https://github.com/efem360/Tampermonkey-Scripts/tree/main/Google/efem360-Google-ControlPanel |
-| Kullanıcı Betiği | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/main/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js |
+| Kullanıcı Betiği | https://raw.githubusercontent.com/efem360/Tampermonkey-Scripts/greasyfork-stable/Google/efem360-Google-ControlPanel/efem360-Google-ControlPanel.js |
 | Tampermonkey | https://www.tampermonkey.net/ |
 
 ---
