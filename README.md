@@ -109,3 +109,5 @@ Managers that support update checks read <code>@updateURL</code> and <code>@down
 ### License
 
 Review the repository license alongside any script-specific terms and third-party attributions. [Repository license](./LICENSE)
+
+**Maintainer:** [Kemal Kalender · efem360](https://github.com/efem360) · [Official portfolio](https://efem360.github.io/)
