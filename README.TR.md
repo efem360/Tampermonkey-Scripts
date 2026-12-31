@@ -1,14 +1,27 @@
 <div align="center">
 
-<h1><img src="./assets/efem360-userscripts.webp" width="1200" alt="efem360 Userscripts"></h1>
+<img src="./docs/assets/readme/hero.tr.svg" width="1040" alt="efem360 Tampermonkey Scripts — Tarayıcını kendi ihtiyaçlarına uyarla.">
 
-**YouTube, Google, Instagram, WhatsApp ve LinkedIn için bağımsız tarayıcı betikleri.**
+# efem360 Tampermonkey Scripts
 
-[![Platformları keşfet](https://img.shields.io/badge/Platformlar%C4%B1%20ke%C5%9Ffet-1D4ED8?style=for-the-badge)](#platforms)
-[![Kurulum adımları](https://img.shields.io/badge/Kurulum%20ad%C4%B1mlar%C4%B1-047857?style=for-the-badge)](#install)
-[![Kılavuz kısayolları](https://img.shields.io/badge/K%C4%B1lavuz%20k%C4%B1sayollar%C4%B1-075985?style=for-the-badge)](#guide-shortcuts)
-[![Sorun bildir](https://img.shields.io/badge/Sorun%20bildir-9F1239?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-bug-report.md)
-[![English](https://img.shields.io/badge/English-4C1D95?style=for-the-badge)](./README.md)
+[![English](./docs/assets/readme/lang-en.svg)](./README.md) [![Türkçe](./docs/assets/readme/lang-tr.svg)](./README.TR.md)
+
+### Tarayıcını kendi ihtiyaçlarına uyarla.
+
+**Bağımsız betikler · Platformlar · Yerel araçlar**
+
+[![Greasy Fork 50 Betik](https://img.shields.io/badge/Greasy%20Fork-50%20Betik-670000?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://greasyfork.org/tr/users/929592-efem360)
+[![Tampermonkey Yönetici](https://img.shields.io/badge/Tampermonkey-Y%C3%B6netici-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
+[![Violentmonkey Yönetici](https://img.shields.io/badge/Violentmonkey-Y%C3%B6netici-1D4ED8?style=for-the-badge)](https://violentmonkey.github.io/)
+[![Greasemonkey Yönetici](https://img.shields.io/badge/Greasemonkey-Y%C3%B6netici-B45309?style=for-the-badge)](https://www.greasespot.net/)
+[![License GPL--3.0](https://img.shields.io/badge/License-GPL--3.0-7C3AED?style=for-the-badge&logo=gnu&logoColor=white)](./LICENSE)
+
+[![Greasy Fork](./docs/assets/readme/nav-distribution.tr.svg)](https://greasyfork.org/tr/users/929592-efem360) [![Betik kataloğu](./docs/assets/readme/nav-source.tr.svg)](./.github/greasyfork/registry.json) [![Özellikler](./docs/assets/readme/nav-features.tr.svg)](#platforms) [![Yardım](./docs/assets/readme/nav-help.tr.svg)](#contribute)
+
+[![Kurulum](./docs/assets/readme/nav-installation.tr.svg)](#install) [![Kılavuzlar](./docs/assets/readme/nav-guides.tr.svg)](#guide-shortcuts) [![Güvenlik](./docs/assets/readme/nav-security.tr.svg)](./SECURITY.md) [![Geliştirici kitaplığı](./docs/assets/readme/nav-library.tr.svg)](#guide-shortcuts)
+
+
+[![Hata bildir](./docs/assets/readme/nav-bug.tr.svg)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?title=%5BBug%5D%20) [![Özellik öner](./docs/assets/readme/nav-feature.tr.svg)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?title=%5BFeature%5D%20) [![Projeye yıldız ver](./docs/assets/readme/nav-star.tr.svg)](https://github.com/efem360/Tampermonkey-Scripts)
 
 </div>
 

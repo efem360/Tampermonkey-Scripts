@@ -1,14 +1,27 @@
 <div align="center">
 
-<h1><img src="./assets/efem360-userscripts.webp" width="1200" alt="efem360 Userscripts"></h1>
+<img src="./docs/assets/readme/hero.en.svg" width="1040" alt="efem360 Tampermonkey Scripts — Independent tools for your browser.">
 
-**Independent browser userscripts for YouTube, Google, Instagram, WhatsApp and LinkedIn.**
+# efem360 Tampermonkey Scripts
 
-[![Explore platforms](https://img.shields.io/badge/Explore%20platforms-1D4ED8?style=for-the-badge)](#platforms)
-[![Installation guide](https://img.shields.io/badge/Installation%20guide-047857?style=for-the-badge)](#install)
-[![Guide shortcuts](https://img.shields.io/badge/Guide%20shortcuts-075985?style=for-the-badge)](#guide-shortcuts)
-[![Report a bug](https://img.shields.io/badge/Report%20a%20bug-9F1239?style=for-the-badge)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?template=userscript-bug-report.md)
-[![Türkçe](https://img.shields.io/badge/T%C3%BCrk%C3%A7e-4C1D95?style=for-the-badge)](./README.TR.md)
+[![English](./docs/assets/readme/lang-en.svg)](./README.md) [![Türkçe](./docs/assets/readme/lang-tr.svg)](./README.TR.md)
+
+### Independent tools for your browser.
+
+**Independent scripts · Platforms · Local tools**
+
+[![Greasy Fork 50 Scripts](https://img.shields.io/badge/Greasy%20Fork-50%20Scripts-670000?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://greasyfork.org/tr/users/929592-efem360)
+[![Tampermonkey Manager](https://img.shields.io/badge/Tampermonkey-Manager-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
+[![Violentmonkey Manager](https://img.shields.io/badge/Violentmonkey-Manager-1D4ED8?style=for-the-badge)](https://violentmonkey.github.io/)
+[![Greasemonkey Manager](https://img.shields.io/badge/Greasemonkey-Manager-B45309?style=for-the-badge)](https://www.greasespot.net/)
+[![License GPL--3.0](https://img.shields.io/badge/License-GPL--3.0-7C3AED?style=for-the-badge&logo=gnu&logoColor=white)](./LICENSE)
+
+[![Greasy Fork](./docs/assets/readme/nav-distribution.en.svg)](https://greasyfork.org/tr/users/929592-efem360) [![Script catalogue](./docs/assets/readme/nav-source.en.svg)](./.github/greasyfork/registry.json) [![Features](./docs/assets/readme/nav-features.en.svg)](#platforms) [![Help](./docs/assets/readme/nav-help.en.svg)](#contribute)
+
+[![Installation](./docs/assets/readme/nav-installation.en.svg)](#install) [![Guide shortcuts](./docs/assets/readme/nav-guides.en.svg)](#guide-shortcuts) [![Security](./docs/assets/readme/nav-security.en.svg)](./SECURITY.md) [![Developer library](./docs/assets/readme/nav-library.en.svg)](#guide-shortcuts)
+
+
+[![Report a bug](./docs/assets/readme/nav-bug.en.svg)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?title=%5BBug%5D%20) [![Request a feature](./docs/assets/readme/nav-feature.en.svg)](https://github.com/efem360/Tampermonkey-Scripts/issues/new?title=%5BFeature%5D%20) [![Star the project](./docs/assets/readme/nav-star.en.svg)](https://github.com/efem360/Tampermonkey-Scripts)
 
 </div>
 
