@@ -1,0 +1,24 @@
+name: Original reading and local productivity native Chrome tests
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/tests/reading-productivity.cjs'
+      - '.github/workflows/reading-productivity.yml'
+      - 'Wikipedia/Reading-Guide/**'
+      - 'MDN/Code-Line-Clipper/**'
+      - 'GitHub/Visible-Issue-Label-Filter/**'
+      - 'NPM/Install-Command-Picker/**'
+permissions:
+  contents: read
+jobs:
+  native-chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 22
+      - run: google-chrome --version
+      - run: node .github/tests/reading-productivity.cjs
