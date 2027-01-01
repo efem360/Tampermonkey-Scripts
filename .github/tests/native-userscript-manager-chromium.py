@@ -48,18 +48,27 @@ with sync_playwright() as playwright, tempfile.TemporaryDirectory() as profile:
         print("Manager dashboard",dashboard.title(),flush=True)
         # MV3 requires browser user-scripts permission. Enable only using actual browser UI in this disposable profile.
         permission=context.new_page()
-        permission.goto("chrome://extensions/?id="+origin.split("//")[1])
-        permission.wait_for_timeout(800)
-        toggles=permission.get_by_text("Allow user scripts",exact=True)
-        if toggles.count() and toggles.first.is_visible():
-            row=toggles.first.locator("xpath=..")
-            toggle=row.locator("cr-toggle")
-            if not toggle.count(): toggle=permission.locator("#allow-user-scripts")
-            if toggle.count() and toggle.first.get_attribute("aria-pressed")!="true":
-                toggle.first.click()
-                permission.wait_for_timeout(500)
-            print("Allow user scripts UI available",flush=True)
-        else: print("No separate userscripts toggle exposed",flush=True)
+        permission.goto("chrome://extensions/")
+        card=permission.locator("extensions-item").filter(has_text="Violentmonkey")
+        try:
+            detail=card.get_by_role("button",name="Details")
+            detail.wait_for(timeout=8000)
+            detail.click()
+        except Exception:
+            permission.goto("chrome://extensions/?id="+origin.split("//")[1])
+        # Chromium's published detail-view UI source names this exact visible control.
+        toggle=permission.locator("extensions-detail-view #allow-user-scripts")
+        try:
+            toggle.wait_for(state="visible",timeout=10000)
+            print("Actual permission control before",toggle.evaluate("e=>({checked:e.checked,tag:e.tagName,outer:e.outerHTML.slice(0,300)})"),flush=True)
+            if toggle.evaluate("e=>!e.checked"):
+                toggle.click()
+                permission.wait_for_timeout(1000)
+            check(toggle.evaluate("e=>e.checked===true"),"explicit browser UI Allow User Scripts enabled in isolated profile")
+        except Exception:
+            print("Actual extension permission UI",permission.url,permission.title(),permission.locator("body").inner_text()[:1200],flush=True)
+            print("Observed visible chrome extension control tags",permission.locator("extensions-detail-view cr-toggle,extensions-detail-view cr-toggle-row,extensions-detail-view extensions-toggle-row").evaluate_all("(es)=>es.map(e=>({id:e.id,checked:e.checked,text:e.innerText}))"),flush=True)
+            raise
         permission.close()
         for key in CODE:
             before_pages=set(context.pages)
