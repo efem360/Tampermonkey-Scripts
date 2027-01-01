@@ -1,0 +1,24 @@
+name: Native userscript manager QA (isolated Chromium)
+on:
+  push:
+    branches:
+      - 'development/native-userscript-manager-qa'
+permissions:
+  contents: read
+jobs:
+  native-manager:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare official stable native Chromium manager
+        run: |
+          python -m pip install --disable-pip-version-check --no-cache-dir playwright==1.66.1
+          python -m playwright install chromium
+          curl --fail --location --retry 1 --max-time 60 'https://github.com/violentmonkey/violentmonkey/releases/download/v2.50.0/Violentmonkey-mv3-v2.50.0.zip' -o /tmp/violentmonkey-v2.50.0.zip
+          echo '72f1de5a2edc4bc3cd3b3ca06c2b3631cdde4f06f8ed9e8b2b565bf77258b36c  /tmp/violentmonkey-v2.50.0.zip' | sha256sum --check
+          unzip -q /tmp/violentmonkey-v2.50.0.zip -d /tmp/violentmonkey-native
+      - name: Exercise actual Chromium native manager and public scripts
+        run: python .github/tests/native-userscript-manager-chromium.py /tmp/violentmonkey-native
