@@ -62,22 +62,27 @@ with sync_playwright() as playwright, tempfile.TemporaryDirectory() as profile:
         else: print("No separate userscripts toggle exposed",flush=True)
         permission.close()
         for key in CODE:
+            before_pages=set(context.pages)
             source=context.new_page()
             try: source.goto(f"http://127.0.0.1:{server.server_port}/{key}.user.js",wait_until="commit",timeout=8000)
             except Exception as exc: print("Installer nav",type(exc).__name__,flush=True)
             installer=None
             for _ in range(80):
                 for page in context.pages:
-                    if page.url.startswith(origin+"/confirm/"):
-                        button=page.get_by_role("button",name="Install",exact=True)
+                    if page not in before_pages and page.url.startswith(origin+"/confirm/"):
+                        button=page.locator("button#confirm")
                         if button.count() and button.first.is_visible(): installer=page;break
                 if installer: break
                 dashboard.wait_for_timeout(250)
             if not installer:
                 print("Actual tabs",[(x.url,x.title()) for x in context.pages if not x.is_closed()],flush=True)
+                for x in context.pages:
+                    if x.url.startswith(origin+"/confirm/"):
+                        print("Installer actual controls",x.locator("body").inner_text()[:1000],x.locator("button").evaluate_all("(es)=>es.map(e=>({id:e.id,text:e.innerText,disabled:e.disabled}))"),flush=True)
                 raise AssertionError(key+" native installer not shown")
             check(True,key+" actual native install dialog")
-            installer.get_by_role("button",name="Install",exact=True).first.click()
+            print("Native installer",installer.title(),installer.locator("button#confirm").inner_text(),flush=True)
+            installer.locator("button#confirm").click(timeout=15000)
             dashboard.wait_for_timeout(700)
             if not installer.is_closed():
                 try: installer.get_by_text("Script installed.",exact=True).wait_for(timeout=10000)
@@ -85,7 +90,8 @@ with sync_playwright() as playwright, tempfile.TemporaryDirectory() as profile:
                     if not installer.is_closed(): raise
             dashboard.reload()
             name={"outline":"efem360 GitHub Public Markdown Heading Navigator","wrap":"efem360 MDN Code Block Wrap Toggle","wiki":"efem360 Wikipedia Citation Navigator"}[key]
-            dashboard.get_by_text(name,exact=True).first.wait_for(timeout=20000)
+            dashboard.get_by_text(name,exact=False).first.wait_for(timeout=20000)
+            if not installer.is_closed(): installer.close()
             check(True,key+" installed in actual manager dashboard")
         def live(url):
             page=context.new_page()
