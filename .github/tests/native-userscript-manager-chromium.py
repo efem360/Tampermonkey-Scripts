@@ -84,13 +84,16 @@ with sync_playwright() as playwright, tempfile.TemporaryDirectory() as profile:
             print("Native installer",installer.title(),installer.locator("button#confirm").inner_text(),flush=True)
             installer.locator("button#confirm").click(timeout=15000)
             dashboard.wait_for_timeout(700)
+            # A transient toast is not required; persisted dashboard readback is the actual acceptance gate.
             if not installer.is_closed():
-                try: installer.get_by_text("Script installed.",exact=True).wait_for(timeout=10000)
-                except Exception:
-                    if not installer.is_closed(): raise
+                print("Installer after confirmed click",installer.locator("body").inner_text()[:500],flush=True)
             dashboard.reload()
             name={"outline":"efem360 GitHub Public Markdown Heading Navigator","wrap":"efem360 MDN Code Block Wrap Toggle","wiki":"efem360 Wikipedia Citation Navigator"}[key]
-            dashboard.get_by_text(name,exact=False).first.wait_for(timeout=20000)
+            try:
+                dashboard.get_by_text(name,exact=False).first.wait_for(timeout=20000)
+            except Exception:
+                print("Dashboard post-install",dashboard.locator("body").inner_text()[:1200],flush=True)
+                raise
             if not installer.is_closed(): installer.close()
             check(True,key+" installed in actual manager dashboard")
         def live(url):
